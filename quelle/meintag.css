@@ -1,0 +1,53 @@
+/* ============================================================
+   Mein Tag (meintag.js) – ruhiger Block auf „Heute“, Blatt zum Anlegen, Ort in der To-do-Liste.
+   Nur Dorfladen-Tokens. Alles Klickbare ist .liste-zeile/.chip/.knopf (HAPSEL, position: relative in app.css).
+   Bewegung: nur der kleine Stern neben dem Text glänzt einmal (≤ 1,2 s), nie hinter Text; unter „ruhig“ gar nicht.
+   ============================================================ */
+.mt-zeile { gap: 10px; min-height: 64px; }
+.mt-zeile .mt-box { width: 28px; height: 28px; color: var(--moos); }
+.mt-zeile svg.ic-f { width: 42px; height: 42px; padding: 4px; }
+.mt-zeile.mt-an { background: color-mix(in srgb, var(--moos) 7%, var(--bogen)); }
+.mt-zeile.mt-an .titel { color: var(--tinte-2); }
+.mt-fertig { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 14px; border-radius: 14px;
+  background: var(--mulde); color: var(--tinte); font-family: var(--f-stimme); line-height: 1.4; }
+.mt-stern { flex: none; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; }
+.mt-stern svg { width: 30px; height: 30px; }
+.mt-taler { font-family: var(--f-text); font-weight: 700; white-space: nowrap; color: var(--tinte); }
+.mt-glanz { animation: mt-glanz 1.2s ease-out 1 both; }
+@keyframes mt-glanz {
+  0% { transform: scale(.96); opacity: .4; filter: drop-shadow(0 0 0 transparent); }
+  40% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ocker) 70%, transparent)); }
+  100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 0 transparent); }
+}
+:root[data-motion="ruhig"] .mt-glanz { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mt-glanz { animation: none; } }
+
+/* Einladung, solange es keine Gewohnheit gibt: klein, wegtippbar */
+.mt-einladung { padding: 8px 8px 14px 14px; }
+.mt-einl-kopf { display: flex; align-items: center; gap: 10px; }
+.mt-einl-kopf > svg { flex: none; width: 30px; height: 30px; }
+.mt-einl-weg { flex: none; min-width: 48px; min-height: 48px; padding: 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.mt-einl-weg svg { width: 22px; height: 22px; }
+.mt-einladung > .knopf { width: calc(100% - 6px); }
+
+/* Blatt: Symbole als Raster großer Ziele */
+.mt-symbole { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+.mt-symbol { justify-content: center; min-height: 56px; padding: 6px; }
+.mt-symbol svg, .mt-symbol svg.ic-f { width: 34px; height: 34px; }
+.mt-symbol[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--moos); background: color-mix(in srgb, var(--moos) 10%, var(--bogen)); }
+.mt-tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.mt-tage .chip { min-width: 0; min-height: 52px; padding: 0 2px; justify-content: center; }
+.mt-tage .chip svg { display: none; } /* gewählt = gefüllt; der Haken nähme den Platz */
+html[data-size="3"] .mt-tage { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* To-do-Liste: Ort eines übernommenen Angebots als kleine Zeile */
+.liste-zeile .liste-ort { display: inline-block; margin-top: 2px; font-weight: 500; }
+
+/* Rückblick „Diese Woche“ */
+.mt-woche { margin-top: 4px; color: var(--tinte-2); }
+
+/* Schriftgröße 3: weniger nebeneinander, nichts abgeschnitten */
+html[data-size="3"] .mt-zeile svg.ic-f { display: none; }
+html[data-size="3"] .mt-fertig { align-items: flex-start; }
+html[data-size="3"] .mt-symbole { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+.liste-kontakt { margin: -2px 0 6px; padding: 0 4px; }

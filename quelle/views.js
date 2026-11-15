@@ -127,6 +127,7 @@ function viewHeute() {
   if (ohneHaken.length) {
     html += `<section class="abschnitt"><h2>Heute eingetragen</h2><div class="liste">${ohneHaken.slice().reverse().map(e => eintragZeile(e, true, true)).join("")}</div></section>`;
   }
+  if (typeof meinTagHTML === "function") html += meinTagHTML(); // Mein Tag: feste Gewohnheiten zum Abhaken (meintag.js)
   html += neuFuerDichHTML(tf);
   html += listeHTML();
   const st = D.stufen[stufe()];
@@ -345,6 +346,7 @@ function cFunde() {
     { id: "tv", ort: "drinnen", act: `data-act="fenster" data-ziel="tv-auf"`, icon: "fernseher", ton: "senf", titel: "Film & Fernsehen", text: "Krimis und Filme aus der Mediathek" },
     { id: "winter", ort: "drinnen", act: `data-act="fenster" data-ziel="wi-auf"`, icon: "tasse", ton: "petrol", titel: "Gut durch den Winter", text: "Tees, Ingwer, Heizen und Lüften" },
     { id: "wissen", ort: "drinnen", act: `data-act="fenster" data-ziel="wissen"`, icon: "funke", ton: "senf", titel: "Wissen", text: "Kurze Häppchen mit Quelle" },
+    { id: "kurse", ort: "drinnen", act: `data-act="fenster" data-ziel="kurse-auf"`, icon: "handy", ton: "dala", titel: "Kurse: ChatGPT & Claude", text: "Schritt für Schritt zum Mitmachen" }, // kurse.js
     { id: "erzaehl", ort: "drinnen", act: `data-act="fenster" data-ziel="lebensbuch"`, icon: "sprechen", ton: "pflaume", titel: "Erzähl\u00ADfragen", text: "Zum Plaudern, mit Max oder beim Kaffee" },
     { id: "vorhaben", ort: "drinnen", act: `data-act="fenster" data-ziel="missionen"`, icon: "stern", ton: "dala", titel: "Kleine Vorhaben", text: "Ein paar Tage dranbleiben" },
     ...(S.spiel && S.spiel.an ? [{ id: "spiel", ort: "drinnen", act: `data-act="fenster" data-ziel="spiel"`, icon: "karten", ton: "petrol", titel: "Wald\u00ADpatience", text: "Eine ruhige Runde Karten" }] : []),
@@ -1146,7 +1148,7 @@ function listeHTML() {
   const L = S.liste || [], h = heute();
   const offen = L.filter(x => !x.erledigt), heuteFertig = L.filter(x => x.erledigt === h);
   return `<section class="abschnitt"><div class="zeile zwischen"><h2 style="margin:0">Meine To-do-Liste</h2><button class="knopf klein leise frage-knopf" data-act="liste-hilfe" aria-label="Wofür ist die To-do-Liste?">${ic("frage")}</button></div>
-    <div class="liste" style="margin-top:10px">${LISTE_EDIT ? offen.map(x => `<div class="zeile liste-edit"><input class="text" data-liste-text="${x.id}" value="${esc(x.text)}" aria-label="Punkt umbenennen"><button class="knopf zweit" data-act="liste-weg" data-id="${x.id}" aria-label="${esc(x.text)} löschen">${ic("schliessen")}</button></div>`).join("") : offen.map(x => `<button class="liste-zeile" data-act="liste-hak" data-id="${x.id}" aria-pressed="false" aria-label="${esc(x.text)} – offen, antippen zum Abhaken">${ic("box")}<span class="text"><span class="titel">${esc(x.text)}</span></span></button>`).join("")}
+    <div class="liste" style="margin-top:10px">${LISTE_EDIT ? offen.map(x => `<div class="zeile liste-edit"><input class="text" data-liste-text="${x.id}" value="${esc(x.text)}" aria-label="Punkt umbenennen"><button class="knopf zweit" data-act="liste-weg" data-id="${x.id}" aria-label="${esc(x.text)} löschen">${ic("schliessen")}</button></div>${typeof listeKontaktHTML === "function" ? listeKontaktHTML(x) : ""}`).join("") : offen.map(x => `<button class="liste-zeile" data-act="liste-hak" data-id="${x.id}" aria-pressed="false" aria-label="${esc(x.text)} – offen, antippen zum Abhaken">${ic("box")}<span class="text"><span class="titel">${esc(x.text)}</span>${typeof listeOrtHTML === "function" ? listeOrtHTML(x) : ""}</span></button>`).join("")}
     ${heuteFertig.map(x => `<button class="liste-zeile" data-act="liste-zurueck" data-id="${x.id}" style="opacity:.75" aria-pressed="true" aria-label="${esc(x.text)} – abgehakt, antippen zum Zurücknehmen">${ic("boxhaken")}<span class="text"><span class="titel" style="text-decoration:line-through">${esc(x.text)}</span></span></button>`).join("")}</div>
     ${offen.length ? `<button class="knopf klein leise" data-act="liste-edit" style="margin-top:4px">${LISTE_EDIT ? "Fertig" : "Liste bearbeiten"}</button>` : ""}<div class="zeile" style="margin-top:10px"><input id="liste-neu" class="text" placeholder="Was steht an?" aria-label="Neuer Punkt für die To-do-Liste" style="min-height:56px"><button class="knopf zweit" data-act="liste-neu" aria-label="Auf die Liste setzen">${ic("plus")}</button></div></section>`;
 }

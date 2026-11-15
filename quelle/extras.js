@@ -143,6 +143,10 @@ function postGefuehlArm() {
   document.addEventListener("pointerdown", ende, true);
   if (REDUCED()) { herz.classList.add("pg-still"); marke.appendChild(herz); T.push(setTimeout(ende, 2500)); return; }
   T.push(setTimeout(() => maxLacht(svg, { ha: false, dauer: 1020 }), 450));
+  if (p.gefuehl === "freudig") { // ohne „Autsch“: strahlen, dann Herz
+    T.push(setTimeout(() => { svg.classList.remove("lacht"); marke.appendChild(herz); }, 1470));
+    T.push(setTimeout(ende, 2280)); return;
+  }
   T.push(setTimeout(() => { svg.classList.remove("lacht"); svg.classList.add("pg-autsch"); }, 1470));
   T.push(setTimeout(() => { svg.classList.remove("pg-autsch"); marke.appendChild(herz); }, 1910));
   T.push(setTimeout(ende, 2720));

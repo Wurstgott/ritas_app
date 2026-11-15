@@ -11,14 +11,14 @@ stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
 # --- Datei-Listen: genau EINMAL definiert (Reihenfolge trägt Logik: spätere Dateien patchen frühere) ---
 CSS = ["fonts.css", "app.css", "skins.css", "goennen.css", "maxbriefe.css", "feedback.css", "hp.css", "design.css",
-       "rundgang.css", "nachtrag.css", "huhnfutter.css", "figuren.css", "jahrfarben.css", "tabzahl.css", "rueckblick.css", "teilen.css"]
+       "rundgang.css", "nachtrag.css", "huhnfutter.css", "figuren.css", "jahrfarben.css", "tabzahl.css", "rueckblick.css", "teilen.css", "meintag.css", "kurse.css"]
 DATA = ["data.js", "data-orte.js", "data-inhalte.js", "data-laden.js", "data-korrektur.js", "data-sprache.js", "data-lektorat.js",
         "data-ablenkung.js", "data-winter.js", "data-angebote.js", "data-eier.js", "data-eier2.js", "data-anrufe.js", "data-anrufe2.js",
         "data-brevvan.js", "data-ereignisse2.js", "data-anrufe3.js", "data-feinschliff.js", "data-hp.js"]
 APP = ["core.js", "feedback.js", "skins.js", "figuren.js", "avatar.js", "scene.js", "views.js", "ruheplan.js", "eigenes.js", "eier.js",
        "extras.js", "telefon.js", "brevvan.js", "buecher.js", "hp.js", "tv.js", "winter.js", "ereignisse.js", "wunsch.js", "wetter.js",
        "game.js", "goennen.js", "laden2.js", "huhnfutter.js", "maxbriefe.js", "dank.js", "jahrfarben.js", "rede.js", "main.js",
-       "rundgang.js", "tabzahl.js", "rueckblick.js", "teilen.js"]
+       "rundgang.js", "tabzahl.js", "rueckblick.js", "meintag.js", "teilen.js", "kurse.js"]
 # data-angebote.js ist nur der Notfall-Stand: Gibt es angebote.json, ersetzt der Build D.angebote ohnehin vollständig.
 if (d / "angebote.json").exists(): DATA.remove("data-angebote.js")
 _fehlt = [f for f in ["app.html"] + CSS + DATA + APP if not (d / f).exists()]

@@ -1,0 +1,81 @@
+/* ============================================================
+   Kurse zum Mitmachen (kurse.js) – nur Dorfladen-Tokens.
+   Tippbar: .kachel, .liste-zeile, .knopf (alle in HAPSEL) → position:relative.
+   Bewegung: nur der Haken-Glanz (einmal, ≤ 1,1 s, nur am Symbol), unter „ruhig“ gar nichts. Text bewegt sich nie.
+   ============================================================ */
+.ku-karte, .ku-zeile, .ku-kopie, .ku-haken, .ku-weiter, .ku-store, .ku-mehr-satz { position: relative; }
+
+/* Übersicht: zwei Kurs-Karten */
+.ku-karten { gap: 12px; }
+.kachel.ku-karte { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 14px 14px 12px; min-height: 104px; }
+.ku-karte .ku-bild { flex: none; }
+.ku-karte-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ku-karte .titel { font-size: 1.08rem; }
+.ku-karte .unter { color: var(--tinte-2); }
+.ku-karte > .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
+.ku-stand { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.ku-stand-text { font-weight: 700; font-size: .88rem; color: var(--moos); white-space: nowrap; }
+.ku-balken { flex: 1; min-width: 40px; margin: 0; }
+.ku-balken > i { background: var(--moos); }
+
+/* Kurs: Kopf und Lektionsliste */
+.ku-kopf { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.ku-kopf > div { flex: 1; min-width: 0; }
+.ku-kopf .ku-bild { flex: none; }
+.ku-kopf-unter { margin: 0 0 4px; color: var(--tinte-2); }
+.ku-kopf-stand { margin: 0 0 6px; color: var(--moos); }
+.ku-alles { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--mulde); color: var(--tinte); }
+.ku-liste { display: flex; flex-direction: column; gap: 8px; }
+.ku-nr {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--mulde); color: var(--tinte); font: 400 1.15rem/1 var(--f-schild);
+}
+.ku-zeile.ku-ok .ku-nr { background: color-mix(in srgb, var(--moos) 16%, var(--bogen)); color: var(--moos); }
+.ku-nr .ku-hk { width: 30px; height: 30px; }
+.ku-zeile.ku-ok .unter { color: var(--moos); }
+
+/* Lektion */
+.ku-kicker { margin: 0 0 8px; }
+.ku-ziel { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--mulde); }
+.ku-ziel-wort { display: block; font: 700 .72rem/1.2 var(--f-text); letter-spacing: .16em; text-transform: uppercase; color: var(--moos); margin-bottom: 4px; }
+.ku-ziel p { margin: 0; font-weight: 700; color: var(--tinte); }
+.ku-schritte { list-style: none; counter-reset: ku; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ku-schritte li { counter-increment: ku; position: relative; padding-left: 50px; min-height: 38px; line-height: 1.45; color: var(--tinte); }
+.ku-schritte li::before {
+  content: counter(ku); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--moos); color: var(--auf-moos); font: 400 1.1rem/1 var(--f-schild);
+}
+.ku-beispiel { margin: 4px 0 6px; padding: 14px; border-radius: 14px; background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+.ku-beispiel-kopf { margin: 0 0 6px; font: 700 .72rem/1.2 var(--f-text); letter-spacing: .16em; text-transform: uppercase; color: var(--ziegel); }
+.ku-satz { margin: 0 0 12px; font-family: var(--f-stimme); font-weight: 450; font-size: 1.05rem; line-height: 1.5; color: var(--tinte); overflow-wrap: anywhere; }
+.ku-kopie { min-height: 52px; width: 100%; }
+.ku-kopie .icon { width: 22px; height: 22px; }
+.ku-mehr { gap: 4px; }
+.ku-mehr-satz { text-align: left; justify-content: flex-start; min-height: 48px; white-space: normal; }
+.ku-geschafft { margin: 18px 0 12px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--moos) 9%, var(--bogen)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--moos) 30%, transparent); }
+.ku-geschafft-kopf { margin: 0 0 4px; font-weight: 700; color: var(--moos); }
+.ku-haken { min-height: 60px; font-size: 1.1rem; gap: 10px; }
+.ku-haken .ku-hk { width: 30px; height: 30px; flex: none; }
+.ku-haken[aria-pressed="false"] .ku-hk-strich { opacity: .25; }
+.ku-weg-hinweis { margin: 8px 0 0; text-align: center; }
+.ku-weiter { margin-top: 4px; }
+
+/* Kleine Freude: Glanz am Haken-Symbol (einmal, kurz, still – ux80) */
+.ku-haken.ku-glanz .ku-hk { animation: ku-glanz 1s ease-out 1; }
+@keyframes ku-glanz {
+  0% { transform: scale(.96); filter: drop-shadow(0 0 0 transparent); }
+  35% { transform: scale(1.06); filter: drop-shadow(0 0 6px var(--licht)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 0 transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .ku-haken.ku-glanz .ku-hk { animation: none; } }
+html[data-motion="ruhig"] .ku-haken.ku-glanz .ku-hk { animation: none; }
+
+/* Schriftgröße 3: Bild über den Text, nichts abgeschnitten */
+html[data-size="3"] .kachel.ku-karte { flex-wrap: wrap; }
+html[data-size="3"] .ku-karte .ku-bild { width: 52px; height: 52px; }
+html[data-size="3"] .ku-karte-text { flex-basis: calc(100% - 100px); }
+html[data-size="3"] .ku-stand { flex-wrap: wrap; }
+html[data-size="3"] .ku-stand-text { white-space: normal; }
+html[data-size="3"] .ku-kopf .ku-bild { width: 56px; height: 56px; }
+html[data-size="3"] .ku-schritte li { padding-left: 46px; }
+html[data-size="3"] .ku-nr { width: 40px; height: 40px; }

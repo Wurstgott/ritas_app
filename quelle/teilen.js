@@ -34,7 +34,7 @@ const TEILEN_BLAETTER = {
   "jf-tag": "Tagesfarbe", "hp-pinnwand": "Akte Pinnwand", funde: "Fundstücke", rede: "Redensarten", einst: "Einstellungen",
   helfer: "Technik & Sicherung", wunsch: "Wunsch an Max", eigenes: "Eigene Tätigkeit", tuer: "Ideen-Tür", thema: "Ideen-Thema",
   fenster: "Schaufenster", takt: "Takt", spotify: "Spotify-Info", teilen: "Nutzung teilen",
-  sammlung: "Meine Sammlung", stoeber: "Stöberkiste"
+  sammlung: "Meine Sammlung", stoeber: "Stöberkiste", kurse: "Kurse", kurs: "Kurs", lektion: "Kurs-Lektion"
 };
 const TEILEN_TABS = { heute: "Heute", ideen: "Ideen", lichtung: "Zuhause", tagebuch: "Rückblick" };
 
@@ -100,7 +100,7 @@ function teilenDaten() {
   const kats = Object.entries(kat).sort((a, b) => b[1].g - a[1].g);
   const dunkel = S.theme === "dark" || (S.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
   const B = {}; // Bereiche: { label, ja, info, kurz }
-  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch-Frage", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", plaudern: "Plaudern", goennen: "Gönn-Karten", sammlung: "Sammlung", tagesfarben: "Tagesfarben", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch" };
+  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch-Frage", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", plaudern: "Plaudern", goennen: "Gönn-Karten", sammlung: "Sammlung", tagesfarben: "Tagesfarben", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch", meintag: "Mein Tag", kurse: "Kurse" };
   const add = (k, label, ja, info, kurz) => { B[k] = { label, kl: KL[k], ja: !!ja, info: info || "", kurz: kurz == null ? (ja ? 1 : 0) : kurz }; };
   const ent = tlObj(S.entdeckt), off = T.offen, z = T.z;
   // Kurz plaudern: Anrufe pro Figur (gezählt) und verschiedene Gespräche (aus dem Telefon-Zähler)
@@ -170,6 +170,14 @@ function teilenDaten() {
   const mo = Object.keys(tlObj(S.momente)).length; add("schoen", "Was war heute schön?", mo, tlTagen(mo), mo);
   const er = Object.keys(tlObj(S.ereignisse)).length; add("ereignisse", "Besuch (Ereignisse)", er, `${er} verschiedene erlebt`, er);
   const wu = (S.wuensche || []).length; add("wunsch", "Wunsch an Max", wu || off.wunsch, `${wu} geschickt`, wu);
+  try { // Kurse ChatGPT & Claude (kurse.js): nur Anzahl abgehakter Lektionen
+    const ku = S.kurse || {}, n = k => Object.values(tlObj(ku[k])).filter(v => typeof v === "string").length, a = n("chatgpt"), c = n("claude");
+    add("kurse", "Kurse ChatGPT & Claude", a + c || off.kurse, `ChatGPT ${a} Lektionen, Claude ${c} Lektionen · ${tlN(off.lektion)}× eine Lektion geöffnet`, a + c);
+    T._ku = `${a}/${c}`;
+  } catch (e) { add("kurse", "Kurse ChatGPT & Claude", false); }
+  // Mein Tag (meintag.js): nur Zahlen – wie viele Gewohnheiten, wie viele Haken insgesamt; keine Namen
+  const mtN = (S.gewohnheiten || []).filter(g => g && !g.aus).length, mtH = Object.values(tlObj(S.gewohnheitHaken)).reduce((s, t) => s + Object.keys(tlObj(t)).length, 0);
+  add("meintag", "Mein Tag", mtN || mtH, `${mtN} Gewohnheiten, ${mtH} Haken`, mtH);
   const zahlen = {
     tschuess: tlN(S.tschuessSiege), daumen: tlN(S.daumen), menschen: (S.menschen || []).length,
     liste: (S.liste || []).length, listeErl: (S.liste || []).filter(x => x && x.erledigt).length,
@@ -221,7 +229,7 @@ function teilenMaschine(d) {
   kv("e", d.kats.map(([k, v]) => `${k}:${v.g}${v.m ? "/" + v.m : ""}`).join(","));
   kv("t", Object.entries(T.tabs).filter(([k]) => TEILEN_TABS[k]).map(([k, n]) => `${k}:${tlN(n)}`).join(","));
   kv("o", Object.entries(T.offen).filter(([k]) => TEILEN_BLAETTER[k]).map(([k, n]) => `${k}:${tlN(n)}`).join(","));
-  kv("tel", T._tel || ""); kv("hp", T._hp || ""); kv("lb", T._lb || ""); kv("ka", T._ka || ""); kv("sk", T._sk || ""); kv("fh", T._fh || "");
+  kv("tel", T._tel || ""); kv("hp", T._hp || ""); kv("lb", T._lb || ""); kv("ka", T._ka || ""); kv("sk", T._sk || ""); kv("fh", T._fh || ""); kv("ku", T._ku || "");
   kv("u", Object.entries(d.B).filter(([, b]) => b.ja).map(([k, b]) => `${k}:${tlN(b.kurz) || 1}`).join(",")); // fehlt ein Bereich, wurde er nie genutzt
   kv("tl", `${tlN(S.taler)}/${tlN(S.talerAusgegeben)}`); kv("gs", T.gesendet.length);
   return `[RA-NUTZUNG ${q.join(";")}]`;

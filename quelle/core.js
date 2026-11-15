@@ -84,7 +84,9 @@ function frisch() {
     goenn: { ausgestellt: -1, gesehen: 0, karten: [], ideen: [] }, // Gönn-Karten (goennen.js); -1 = noch nie gezählt
     letzteSicherung: "",
     geburtstag: "12-07", entdeckt: {}, // Briefe von Max (maxbriefe.js)
-    maxBriefe: { archiv: [], gbMigr: 0, entMigr: 0, letzteEmpf: "", puste: "", gbTaler: "", benutzt: {} }
+    maxBriefe: { archiv: [], gbMigr: 0, entMigr: 0, letzteEmpf: "", puste: "", gbTaler: "", benutzt: {} },
+    gewohnheiten: [], gewohnheitHaken: {}, meinTag: { weg: "", lohn: {} }, // Mein Tag (meintag.js): feste Gewohnheiten, Haken je Tag
+    kurse: { chatgpt: {}, claude: {}, taler: {} } // Kurse zum Mitmachen (kurse.js): { lektionId: "JJJJ-MM-TT" }, taler: einmal je Lektion
   };
 }
 let LADEFEHLER = null;   // unlesbarer Stand: Rohtext wird gesichert, Notfall-Ansicht statt Überschreiben
@@ -197,6 +199,8 @@ function migrieren() {
   if (typeof skinsMigrieren === "function") try { skinsMigrieren(); } catch (e) { } // Kleiderschrank, Bild-Spielereien (skins.js)
   if (typeof jfMigrieren === "function") try { jfMigrieren(); } catch (e) { S.jf = { an: true, tage: {}, weg: "" }; } // Deine Tage (jahrfarben.js)
   if (typeof mbMigrieren === "function") try { mbMigrieren(); } catch (e) { } // Briefe von Max, Geburtstag (maxbriefe.js)
+  if (typeof kurseMigrieren === "function") try { kurseMigrieren(); } catch (e) { } // Kurse ChatGPT & Claude (kurse.js)
+  if (typeof mtMigrieren === "function") try { mtMigrieren(); } catch (e) { } // Mein Tag, Ort in der To-do-Liste (meintag.js)
   speichern();
 }
 
