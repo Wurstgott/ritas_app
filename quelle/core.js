@@ -384,8 +384,10 @@ function toast(text, opt = {}) {
   document.body.appendChild(t);
   hebeToast();
   armHaptics();
-  let rest = opt.dauer || (opt.rueck ? 14000 : 8000);
-  const tick = () => { toastTimer = setTimeout(() => { if (beruehrt) { tick(); return; } t.remove(); }, rest); };
+  // Lesezeit statt fester 8 s (Max 28.11.: „schließt sich zu langsam“): 3,5 s + Länge, höchstens 6 s; mit Rückgängig/Knopf 8 s
+  const laenge = String(text).replace(/\n/g, " ").length;
+  let rest = opt.rueck || opt.knopf ? Math.max(opt.dauer || 0, 8000) : Math.min(opt.dauer || 99999, Math.min(6000, 3500 + Math.max(0, laenge - 40) * 30));
+  const tick = () => { toastTimer = setTimeout(() => { if (beruehrt) { tick(); return; } t.classList.add("weg"); setTimeout(() => t.remove(), 250); }, rest); };
   tick();
   sag(String(text).replace(/\n/g, ' '));
 }

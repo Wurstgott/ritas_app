@@ -90,7 +90,7 @@ const U2_STATIONEN = [
     huhn: "Ich hab beim Umbau zugeguckt. Sehr anstrengend." },
   { id: "u2-morgen", titel: "Am Morgen", tab: "heute", ueberspringen: true,
     ziel: [["#main .tm-wahl .tm-gross"], [".tm-wahl", ".tm-anders"], [".tm-gewaehlt"]], alle: true, // die zwei neuen Knöpfe, frei neben der Karte
-    max: () => { const m = U2_MITTEN(); return m ? `Morgens gibt’s jetzt zwei Knöpfe für die Mitte: ${m}. Die Ideen richten sich danach.` : "Morgens tippst du an, was ansteht. Für die Mitte gibt’s jetzt zwei Knöpfe, die Ideen richten sich danach."; },
+    max: () => { const m = U2_MITTEN(); return m ? `Morgens gibt’s jetzt zwei neue große Knöpfe: ${m}. Die Ideen richten sich danach.` : "Morgens tippst du an, was ansteht. Dafür gibt’s jetzt zwei neue große Knöpfe, die Ideen richten sich danach."; },
     huhn: "Ich frag trotzdem weiter jeden Morgen. Das ist mein Job." },
   { id: "u2-essen", titel: "Einkauf und Essensplan", tab: "heute", ueberspringen: true,
     ziel: [["#einkauf-heute .es-knopf"], ["[data-act=ek-auf]", "[data-act=es-auf]"]], alle: true,
@@ -116,11 +116,11 @@ const U2_STATIONEN = [
   { id: "u2-einladen", titel: "Ich lade ein", tab: "ideen", ueberspringen: true,
     ziel: [[".ini-kachel"], ["[data-act=ini-auf]"]], bereich: el => el.closest(".ini-abschnitt") || el,
     max: "Neu für den Winter: „Ich lade ein“. Kleine Unternehmungen für zwei bis vier Leute, meist draußen, mit allem, was man dafür braucht. Das Planetarium steht auch drin.",
-    huhn: "Ich komm mit. Ich bin klein, ich zähl nicht." },
+    huhn: "Ich komm mit. Ich brauch auch kaum Platz." },
   { id: "u2-sterne", titel: "Sternbilder", tab: "ideen", ueberspringen: true,
     ziel: [["[data-ziel=sterne-auf]"], ["[data-act=sterne-auf]"]],
     max: "Und für Sofa-Abende: Sternbilder lernen. Hier üben, draußen finden.",
-    huhn: "Ich kenn schon eins: das Große Huhn." },
+    huhn: "Ich üb mit. Den Großen Wagen find ich schon." },
   { id: "u2-ende", titel: "Das war’s", tab: "heute", mitte: true, lacht: "ha",
     max: "Das war’s schon. Wenn was hakt oder dir was fehlt: Ich frag morgen noch mal kurz nach. Viel Spaß beim Stöbern!",
     huhn: () => U2_HUHN() ? "Und ich bin wie immer hier. Wo auch sonst." : null }
@@ -156,7 +156,7 @@ function u2Figur(setzen) {
 const U2_TEXT = {
   mk1: "Na, klappt alles mit dem Umbau? Wenn was hakt oder komisch aussieht: Schick mir einfach eine Sprachnachricht über Signal. Das geht am schnellsten.",
   mk2: "Ich frag nur noch einmal, versprochen: Kommst du gut zurecht? Fehlt was, nervt was, hast du eine Idee? Ruf einfach an oder sprich mir was auf.",
-  foto: "Ich hab eine Bitte: Schick mir doch ein frisches Foto vom echten Hühnchen bei dir. Ich will sehen, ob es auch so guckt. Per Signal reicht."
+  foto: "Ich hab eine Bitte: Schick mir doch ein frisches Foto vom echten Hühnchen bei dir. Ich will sehen, ob es noch so guckt wie in der App. Per Signal reicht."
 };
 function u2SignalLink() { return `https://signal.me/#p/+${MAX_WA}`; } // Nummer wie in wunsch.js, nicht im Klartext
 function u2TelLink() { return `tel:+${MAX_WA}`; }

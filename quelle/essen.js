@@ -148,8 +148,8 @@ function tmAbendExtra() {
 var TM_HUHN = {
   sport: ["Sport obendrauf? Ich mach mit. Also, ich guck sehr aufmerksam zu.", "Wichtiges und Sport. Ich stell schon mal die Wasserflasche hin."],
   pause: ["Das Wichtige und Pausen dazwischen. Klingt nach meinem Tagesplan.", "Erst das Wichtige, zwischendurch Tee. Ich halt dir den Platz warm."],
-  A: ["Bäume ausreißen? Lass mir den einen stehen, da sitz ich gern drunter."],
-  C: ["Ruhiger Tag. Da bin ich Profi, ich steh seit Jahren still."]
+  A: ["Bäume ausreißen? Dann los! Ich feuer dich an."],
+  C: ["Ruhiger Tag. Gute Wahl, ich mach’s mir mit dir gemütlich."]
 };
 function tmHuhnSatz(k) { const v = TM_HUHN[k]; return v ? v[hash32("tmh" + S.seed + heute()) % v.length] : ""; }
 
@@ -394,7 +394,7 @@ function ekSchiebbar(x) { return !!ekZiel2() && x && !x.an && !ekR2(x) && (x.fre
 function ekSchwerHTML() {
   const schwer = ekOffen().filter(x => ekSchwer(x) && !ekR2(x)); if (schwer.length < 2) return "";
   const schieb = schwer.filter(ekSchiebbar);
-  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schweres wie ${esc(schwer.slice(0, 2).map(x => x.text).join(" und "))} auf zwei Taschen verteilen – links und rechts gleich viel, wie bei den Flaschen. Dein Bauch freut sich über leichte Taschen.</span></p>
+  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schweres wie ${esc(schwer.slice(0, 2).map(x => x.text).join(" und "))} auf zwei Taschen verteilen – links und rechts gleich viel, wie bei den Flaschen. Leichte Taschen schonen deinen Bauch.</span></p>
     ${schieb.length ? `<button class="knopf klein zweit" data-act="ek-r2-schwer">Schweres auf den 2. Einkauf legen (${esc(esRundeTitel(ekZiel2(), 2).tag)})</button>` : ""}</div>`;
 }
 function ekZeile(x) {
@@ -423,7 +423,7 @@ function ekFuss() {
   return `<div class="stapel">${alles ? `<button class="knopf haupt voll" data-act="ek-fertig">${ic("haken")} Alles erledigt, Abgehaktes wegräumen</button>` : ab ? `<button class="link-knopf ek-wegraeumen" data-act="ek-fertig">Abgehaktes wegräumen</button>` : ""}<div class="zeile ek-fuss-zeile" style="gap:8px"><button class="knopf zweit" data-act="es-auf" style="flex:1">Essensplan</button>${alle.length ? `<button class="knopf leise" data-act="ek-edit" style="flex:1">${EK_EDIT ? "Fertig" : "Entfernen …"}</button>` : ""}</div></div>`;
 }
 function ekLohnSatz() {
-  const v = ["Alles im Korb. Ich hätte nur Körner gekauft.", "Zwei Taschen, zwei Hände, null Ächzer. Wie Flaschen tragen, nur mit Gemüse.", "Einkauf geschafft. Jetzt erst mal hinsetzen.", "Liste leer, Tasche voll. So mag ich das.", "Fertig! Und an Kekse gedacht? Nur so gefragt."];
+  const v = ["Alles im Korb. Ich hätte nur Körner gekauft.", "Zwei Taschen, gut verteilt. Genau wie bei den Flaschen.", "Einkauf geschafft. Jetzt erst mal hinsetzen.", "Liste leer, Tasche voll. So mag ich das.", "Fertig! Und an Kekse gedacht? Nur so gefragt."];
   return v[hash32("ek" + S.seed + heute()) % v.length];
 }
 function ekNeu(text) {
@@ -508,7 +508,7 @@ function essenAktion(a, d, el) {
       const z = ekZiel2(); if (!z || !ekSchiebbar(x)) return true; x.r2 = z; speichern(); haptik("auswahl"); ekNeuZeichnen(); sag(`${x.text}: kommt in den 2. Einkauf.`); return true; }
     case "ek-r2-schwer": { const z = ekZiel2(), xs = ekOffen().filter(x => ekSchwer(x) && ekSchiebbar(x)); if (!z || !xs.length) return true;
       xs.forEach(x => { x.r2 = z; }); EK_R2_RUECK = xs.map(x => x.id); speichern(); haptik("auswahl"); ekNeuZeichnen();
-      const rt = esRundeTitel(z, 2); toast(`${xs.length === 1 ? xs[0].text + " wandert" : xs.length + " schwere Sachen wandern"} in den zweiten Einkauf (${rt.titel.replace(/^(2\. )?Einkauf (· )?/, "")}).\nHühnchen: „Halbe Last, doppelt Laune.“`, { knopf: { act: "ek-r2-rueck", text: "Rückgängig" } }); return true; }
+      const rt = esRundeTitel(z, 2); toast(`${xs.length === 1 ? xs[0].text + " wandert" : xs.length + " schwere Sachen wandern"} in den zweiten Einkauf (${rt.titel.replace(/^(2\. )?Einkauf (· )?/, "")}).\nHühnchen: „Zweimal leicht ist besser als einmal schwer.“`, { knopf: { act: "ek-r2-rueck", text: "Rückgängig" } }); return true; }
     case "ek-r2-rueck": { $$(".toast").forEach(t => t.remove()); const ids = EK_R2_RUECK || []; EK_R2_RUECK = null; ekS().liste.forEach(x => { if (ids.includes(x.id)) delete x.r2; }); speichern(); ekNeuZeichnen(); toast("Rückgängig gemacht."); return true; }
     case "ek-weg": { const x = ekS().liste.find(y => y.id === d.id); if (!x) return true; ekWegraeumen([x.id]); speichern(); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
       toast(`Entfernt: ${x.text}.`, { knopf: { act: "ek-rueck", text: "Rückgängig" } }); return true; }

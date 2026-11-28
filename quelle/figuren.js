@@ -40,10 +40,7 @@ function ritaSVG(gr = 40, opt = {}) {
   const L = typeof skinSchichten === "function" ? skinSchichten("rita", "rita", opt.skin, gr) : null;
   const H = L && L.haar; // Frisur und Haarfarbe aus dem Salon (salon.js); ohne: Ritas eigener Bob
   const kid = "rk" + (ritaSVG.n = (ritaSVG.n || 0) + 1); // Körper und Zusätze bleiben im runden Rahmen
-  return `<svg class="portrait rita${L ? " mit-skin" : ""}" viewBox="0 0 100 100" style="width:${gr}px;height:${gr}px" aria-hidden="true"><defs><clipPath id="${kid}"><circle cx="50" cy="50" r="49.2"/></clipPath></defs><g clip-path="url(#${kid})">
-  <circle cx="50" cy="50" r="48" fill="#F3E3C0"/>
-  <path d="M14 100 Q16 78 50 76 Q84 78 86 100Z" fill="#22304A"/>${L ? `<g class="skin-teil">${L.hinten}</g>` : ""}
-  <path d="M42 70 L58 70 L57 80 Q50 84 43 80Z" fill="#EBBC9C"/>
+  const kopf = `<path d="M42 70 L58 70 L57 80 Q50 84 43 80Z" fill="#EBBC9C"/>
   ${H ? H.hinten : `<path d="M22 56 Q17 20 50 15 Q83 20 78 56 Q78 68 71 72 L66 71 Q70 42 50 37 Q30 42 34 71 L29 72 Q22 68 22 56Z" fill="#AFA184"/>`}
   <path d="M50 28.5 C61.5 28.5 68.3 37.5 68.3 48.5 C68.3 61 64 72 50 75.4 C36 72 31.7 61 31.7 48.5 C31.7 37.5 38.5 28.5 50 28.5Z" fill="#F0C9AA"/>
   ${L && L.haut || ""}${H ? H.vorn : `<path d="M29 44 Q31 19 54 19 Q74 22 73 45 Q66 31 50 32 Q40 33 34 40 Q31 43 29 46Z" fill="#C6B999"/>
@@ -57,7 +54,13 @@ function ritaSVG(gr = 40, opt = {}) {
   <g class="mund"><path d="M43 62.6 Q50 69.1 57 62.6 Q50 64.3 43 62.6Z" fill="#9A3A2E"/><path d="M44.3 63 Q50 64.8 55.7 63 L55 64.2 Q50 65.6 45 64.2Z" fill="#FFFDF5"/></g>
   <ellipse cx="38.5" cy="56.5" rx="3.4" ry="2.1" fill="#E98B6E" opacity=".4"/><ellipse cx="61.5" cy="56.5" rx="3.4" ry="2.1" fill="#E98B6E" opacity=".4"/>
   <circle cx="31" cy="60" r="2.8" fill="none" stroke="#C9C3B6" stroke-width="1.3"/><circle cx="69" cy="60" r="2.8" fill="none" stroke="#C9C3B6" stroke-width="1.3"/>
-  <g class="brille" opacity="0"><rect x="37.5" y="44" width="11.5" height="7.5" rx="3" fill="#1C2620"/><rect x="51" y="44" width="11.5" height="7.5" rx="3" fill="#1C2620"/><path d="M49 46.5 Q50 45.5 51 46.5 M37.5 46 L32 44.5 M62.5 46 L68 44.5" stroke="#1C2620" stroke-width="1.2" fill="none"/><path d="M39.5 45.5 L42 45.5" stroke="#fff" stroke-width=".9" opacity=".6"/></g>${L ? `<g class="skin-vorn skin-teil">${L.vorn}</g>` : ""}</g>
+  <g class="brille" opacity="0"><rect x="37.5" y="44" width="11.5" height="7.5" rx="3" fill="#1C2620"/><rect x="51" y="44" width="11.5" height="7.5" rx="3" fill="#1C2620"/><path d="M49 46.5 Q50 45.5 51 46.5 M37.5 46 L32 44.5 M62.5 46 L68 44.5" stroke="#1C2620" stroke-width="1.2" fill="none"/><path d="M39.5 45.5 L42 45.5" stroke="#fff" stroke-width=".9" opacity=".6"/></g>`;
+  // Nur der Kopf (Hals, Haar, Gesicht, Creolen) im 100er-System, ohne Rahmen und Körper – z. B. für die Übungsfigur im Fitnessraum (fitness.js)
+  if (opt.nurKopf) return `<g class="rita-kopf">${kopf}${L ? `<g class="skin-vorn skin-teil">${L.vorn}</g>` : ""}</g>`;
+  return `<svg class="portrait rita${L ? " mit-skin" : ""}" viewBox="0 0 100 100" style="width:${gr}px;height:${gr}px" aria-hidden="true"><defs><clipPath id="${kid}"><circle cx="50" cy="50" r="49.2"/></clipPath></defs><g clip-path="url(#${kid})">
+  <circle cx="50" cy="50" r="48" fill="#F3E3C0"/>
+  <path d="M14 100 Q16 78 50 76 Q84 78 86 100Z" fill="#22304A"/>${L ? `<g class="skin-teil">${L.hinten}</g>` : ""}
+  ${kopf}${L ? `<g class="skin-vorn skin-teil">${L.vorn}</g>` : ""}</g>
 </svg>`;
 }
 

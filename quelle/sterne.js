@@ -189,7 +189,7 @@ const ST_BILDER = [
     linien: [["castor", "taugem", "mebsuta", "tejat", "propus"], ["pollux", "upsgem", "wasat", "mekbuda", "alhena"], ["castor", "taugem", "iotgem", "upsgem", "pollux"], ["wasat", "lamgem"]], stufe: 2,
     hell: ["Pollux", "Kastor", "Alhena"],
     wann: "Von Januar bis April abends: erst im Osten, im März hoch im Süden, im April im Südwesten.",
-    sage: "Kastor und Pollux waren unzertrennliche Brüder, und Zeus setzte sie gemeinsam an den Himmel. Sie galten als Beschützer der Seeleute. Kleiner Witz am Rande: Pollux hat den Buchstaben Beta und ist trotzdem heller als Alpha-Kastor. Selbst bei Zwillingen ist einer immer ein bisschen eitler.",
+    sage: "Kastor und Pollux waren unzertrennliche Brüder, und Zeus setzte sie gemeinsam an den Himmel. Sie galten als Beschützer der Seeleute. Übrigens: Meist bekommt der hellste Stern den Buchstaben Alpha. Hier ist es andersherum – Beta-Pollux leuchtet heller als Alpha-Kastor.",
     tipp: "Zwei helle Sterne nebeneinander, fast gleich hell. Von ihnen laufen zwei Sternketten Richtung Orion." },
   { id: "fuhrmann", de: "Fuhrmann", zusatz: "mit Kapella", la: "Auriga", sv: "Kusken",
     linien: [["capella", "menkalinan", "thetaur", "elnath", "iotaur", "capella"], ["epsaur", "zetaur", "etaaur"]], stufe: 2,
@@ -220,7 +220,7 @@ const ST_BILDER = [
     linien: [["regulus", "etaleo", "algieba", "adhafera", "rasalas", "epsleo"], ["algieba", "zosma", "denebola", "chertan", "regulus"], ["zosma", "chertan"]], stufe: 1,
     hell: ["Regulus, der kleine König", "Denebola, der Schwanz", "Algieba"],
     wann: "Von Ende Februar bis Mai abends, im April hoch im Süden.",
-    sage: "Der Löwe ist der Löwe von Nemea, den keine Waffe verletzen konnte. Herakles musste mit bloßen Händen ran, das war seine erste von zwölf Aufgaben. Regulus heißt „kleiner König“, Denebola „Schwanz des Löwen“. Die Mähne sieht aus wie ein Fragezeichen, das sich im Spiegel betrachtet.",
+    sage: "Der Löwe ist der Löwe von Nemea, den keine Waffe verletzen konnte. Herakles musste mit bloßen Händen ran, das war seine erste von zwölf Aufgaben. Regulus heißt „kleiner König“, Denebola „Schwanz des Löwen“. Die Mähne sieht aus wie ein Fragezeichen, nur spiegelverkehrt.",
     tipp: "Ein rückwärts gedrehtes Fragezeichen mit Regulus unten als Punkt, dahinter ein Dreieck als Hinterteil." },
   { id: "jungfrau", de: "Jungfrau", zusatz: "mit Spica", la: "Virgo", sv: "Jungfrun",
     linien: [["zavijava", "etavir", "porrima", "spica"], ["porrima", "delvir", "vindemiatrix"], ["delvir", "zetvir", "spica"]], stufe: 3,
@@ -601,18 +601,18 @@ function stGlyphe(id, gr = 64) {
 
 /* ---------- Hühnchen sagt ---------- */
 const ST_HUHN_JA = [
-  "Gefunden! Ich hätte ja zuerst nach dem Mond gesucht.",
+  "Gefunden! Das ging ja schnell.",
   "Richtig. Ich hab durchs Fernrohr geguckt und genickt.",
   "Sauber! Die alten Griechen wären stolz. Ich bin’s auch.",
   "Na bitte. Und das ganz ohne Planetarium.",
   "Treffer! Ich trag’s ins Heft ein. Mit dem Schnabel.",
   "Genau der. Ich hab’s von Anfang an gewusst. Fast.",
-  "Du kennst dich ja aus da oben. Ich bleib lieber auf dem Sockel."
+  "Du kennst dich ja aus da oben. Ich staune."
 ];
 const ST_HUHN_NEIN = ["Knapp daneben.", "Fast!", "Nicht ganz, aber schöne Gegend.", "Hm, da war ich auch zuerst."];
 const ST_HUHN_WEG = [
   "Siehste, so einfach findet man sich zurecht.",
-  "Das merk ich mir. Ich hab ein Gedächtnis wie ein Elefant. Ein kleiner.",
+  "Das merk ich mir. Und du dir bestimmt auch.",
   "Jetzt brauchst du kein Navi mehr. Nur noch einen klaren Himmel.",
   "Ich hab mitgezählt. Stimmt alles."
 ];

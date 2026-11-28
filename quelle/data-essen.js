@@ -60,5 +60,5 @@ D.gerichtHalt = {
    Einkaufen ist Arbeit. Die Einkaufsliste trägt sie einmal am Tag ein, wenn eine Einkaufsrunde abgehakt ist (essen.js);
    steht sie heute schon drin, zählt die Liste diesen Eintrag mit (keine doppelten Taler). */
 if (!D.taetigkeiten.some(t => t.id === "einkauf")) D.taetigkeiten.push({ id: "einkauf", name: "Eingekauft (Wocheneinkauf, Besorgungen)", kurz: "Einkauf", art: "fest", w: 12, feld: "sorge", bild: "quelle", tf: "ABC", icon: "tasche",
-  info: ["Eingekauft. Der Kühlschrank ist zufrieden.", "Alles nach Hause geschleppt. Das zählt.", "Einkauf erledigt. Jetzt erst mal hinsetzen."] });
+  info: ["Eingekauft. Jetzt ist der Kühlschrank wieder voll.", "Alles nach Hause geschleppt. Das zählt.", "Einkauf erledigt. Jetzt erst mal hinsetzen."] });
 (function () { const g = (D.gruppen || []).find(x => x.ids.includes("arzt")); if (g && !g.ids.includes("einkauf")) g.ids.splice(g.ids.indexOf("arzt") + 1, 0, "einkauf"); })();

@@ -33,7 +33,7 @@ if (typeof IC === "object") {
       info: ["Kraft getankt. Die nächste Treppe merkt das.", "Unten trainiert, oben gefreut.", "Kraft kommt vom Machen – und du hast gemacht."] });
   if (!D.taetigkeiten.some(t => t.id === "flaschen"))
     D.taetigkeiten.push({ id: "flaschen", name: "Flaschen hochgetragen – in kleinen Portionen", kurz: "Flaschen hochgetragen", art: "fest", w: 6, feld: "bewegung", bild: "kiste", tf: "ABC", icon: "flasche",
-      info: ["Drei links, drei rechts – und schon sind sie oben.", "Lieber zweimal gehen als einmal schwer. Und schon sind sie oben.", "Eine Hand fürs Geländer, eine für die Flasche. Läuft."] });
+      info: ["Drei links, drei rechts – und schon sind sie oben.", "Lieber zweimal gehen als einmal schwer. Und schon sind sie oben.", "Gleich verteilt, Schritt für Schritt nach oben. Gut gemacht."] });
   const g = (D.gruppen || []).find(x => x && x.name === "Bewegung");
   if (g && Array.isArray(g.ids)) for (const id of ["krafttraining", "flaschen"]) if (!g.ids.includes(id)) g.ids.push(id);
   if (D.huehnchenReaktionen) D.huehnchenReaktionen.kiste = ["Flaschen oben, kein Ächzer. Ich hab zugeguckt.", "Lieber zweimal gehen als einmal schwer. Wie beim Tanzen: lieber kleine Schritte.",
@@ -47,7 +47,7 @@ if (typeof IC === "object") {
   try { for (const x of (D.stattDaddeln || [])) if (x && satz[x.id] && !/Bauch bleibt locker/.test(x.text || "")) x.text = `${x.text} ${satz[x.id]}`; } catch (e) { }
 })();
 var FIT_HUHN_KRAFT = ["Kraft getankt! Ich hab im Keller nur zugeguckt. Mit Respekt.", "Unten geschwitzt, oben gefreut. So mag ich das.",
-  "Muckis! Ich sag’s keinem. Doch, allen.", "Das Ergometer hat gefragt, wann du wiederkommst."];
+  "Stark! Ich bin richtig stolz auf dich.", "Bis zum nächsten Training. Ich freu mich schon."];
 
 /* ---------- Die Übungen ----------
    Jede Übung: Name, Anleitung (2–3 Sätze), Dosis je Stufe, worauf achten, Gerät im Raum und die Figur (Keyframes).
@@ -159,7 +159,7 @@ var FIT_GERAETE = [
   { id: "ergo", name: "Ergometer", r: [72, 116, 90, 90], ok: "gut", text: "Zum Aufwärmen: 5 bis 7 Minuten locker treten, kleiner Widerstand, aufrecht sitzen. Auf- und absteigen mit Halt.", ueb: "ergo" },
   { id: "bank", name: "Liegebank mit Gewichten", r: [162, 116, 78, 80], ok: "hilfe", text: "Die Bank gehört einem Bekannten aus dem Haus. Du nutzt sie im Sitzen: Flaschen-Übungen und Beine strecken. Drücken im Liegen lässt du weg, und die Scheiben lässt du dir auf ganz leicht umbauen.", ueb: "beinstrecken" },
   { id: "hanteln", name: "Kleine Hanteln", r: [240, 98, 44, 52], ok: "gut", text: "Bis 1,5 kg gehen sie wie die Flaschen. Alles, was schwerer ist, bleibt im Regal – die Wasserflasche wiegt genau, was draufsteht.", ueb: "bizeps" },
-  { id: "rudern", name: "Rudergerät", r: [0, 196, 140, 44], ok: "nein", text: "Lieber nicht: Beim Ziehen und Vorbeugen arbeitet der Bauch kräftig mit – das mag dein Stoma nicht. Für den Rücken gibt’s die Schulterblatt-Übung im Sitzen. Ruderst du richtig gern? Dann sprich es einmal mit deiner Stomatherapeutin durch – vielleicht geht’s ganz sanft.", ueb: "schulterblaetter" },
+  { id: "rudern", name: "Rudergerät", r: [0, 196, 140, 44], ok: "nein", text: "Lieber nicht: Beim Ziehen und Vorbeugen arbeitet der Bauch kräftig mit – das belastet deinen Bauch rund ums Stoma. Für den Rücken gibt’s die Schulterblatt-Übung im Sitzen. Ruderst du richtig gern? Dann sprich es einmal mit deiner Stomatherapeutin durch – vielleicht geht’s ganz sanft.", ueb: "schulterblaetter" },
   { id: "stepper", name: "Stepper", r: [196, 186, 66, 46], ok: "halt", text: "Ganz niedrig und nur mit festem Halt an Wand oder Geländer: 2 bis 3 Minuten, kleine Schritte.", ueb: "stepper" },
   { id: "trampolin", name: "Trampolin", r: [282, 192, 76, 46], ok: "nein", text: "Lieber nicht: wackelig und hüpfig. Das Gleichgewicht übst du sicherer am Stuhl, mit dem seitlichen Beinheben.", ueb: "seitbein" },
   { id: "tuer", name: "Tür zum Tischtennisraum", r: [284, 34, 62, 112], ok: "", text: "Nebenan klackert’s: der Tischtennisraum. Für später vielleicht – ganz gemütlich, ohne Hechtsprünge." },
@@ -222,7 +222,9 @@ function fitLohnPruefen() {
    Figur, die vormacht (SVG, Strichfigur im Porträt-Stil von Rita)
    ============================================================ */
 var FIT_L = { T: 27, A1: 13.5, A2: 12.5, B1: 19, B2: 19 };
-var FIT_F = { haut: "#F0C9AA", haar: "#C6B999", haar2: "#AFA184", pulli: "#2F4A6E", pulli2: "#24395A", arm: "#4A6E9E", arm2: "#2A4264", hose: "#4A4E58", hose2: "#3A3D46", schuh: "#B5473A", schuh2: "#8E3A30" };
+/* Sport-Outfit in Ritas Farben: Petrol-Shirt mit kurzen Ärmeln, dunkelblaue Leggings (wie ihr Porträt-Oberteil), helle Turnschuhe mit rotem Streifen.
+   Haut wie im Porträt (ritaSVG). Zweitfarben (…2) für die hintere Körperseite in der Seitenansicht. */
+var FIT_F = { haut: "#F0C9AA", hals: "#EBBC9C", shirt: "#2F7A78", shirt2: "#24605F", saum: "#8FC4BC", hose: "#33405E", hose2: "#27324C", schuh: "#F7F1E6", schuh2: "#DCD3C3", sohle: "#9A8F7C", streif: "#C8463A" };
 function fitRad(g) { return g * Math.PI / 180; }
 function fitRicht(g) { const r = fitRad(g); return [Math.sin(r), Math.cos(r)]; } // 0 = nach unten, 90 = nach rechts
 function fitIK(s, z, a, b, k) {
@@ -247,22 +249,24 @@ function fitGelenke(P, sicht) {
 }
 var fitR = n => Math.round(n * 10) / 10;
 function fitStrich(pts, farbe, breite) { return `<path d="M${pts.map(p => fitR(p[0]) + " " + fitR(p[1])).join(" L")}" stroke="${farbe}" stroke-width="${breite}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`; }
-function fitSchuh(an, w, farbe, sicht) {
-  if (sicht === "vorn") return `<ellipse cx="${fitR(an[0])}" cy="${fitR(an[1] + 2.4)}" rx="3.6" ry="2.1" fill="${farbe}"/>`;
+function fitSchuh(an, w, hinten, sicht) {
+  const F = FIT_F, f = hinten ? F.schuh2 : F.schuh;
+  if (sicht === "vorn") return `<ellipse cx="${fitR(an[0])}" cy="${fitR(an[1] + 2.4)}" rx="3.9" ry="2.4" fill="${F.sohle}"/><ellipse cx="${fitR(an[0])}" cy="${fitR(an[1] + 2.1)}" rx="3.1" ry="1.8" fill="${f}"/><path d="M${fitR(an[0] - 1.6)} ${fitR(an[1] + 1.6)} H${fitR(an[0] + 1.6)}" stroke="${F.streif}" stroke-width=".8" stroke-linecap="round"/>`;
   const r = fitRad(-(w || 0)), c = Math.cos(r), s = Math.sin(r), p = (dx, dy) => [an[0] + dx * c - dy * s, an[1] + 2.2 + dx * s + dy * c];
-  return fitStrich([p(-1.6, 0), p(6.6, .4)], farbe, 4.2);
+  return fitStrich([p(-1.6, 0), p(6.6, .4)], F.sohle, 4.6) + fitStrich([p(-1.3, -.3), p(6.2, .1)], f, 3.2) + fitStrich([p(1.2, -.2), p(3.6, -.1)], F.streif, .9);
+}
+/* Kopf: Ritas eigener Kopf aus dem Porträt (ritaSVG, nurKopf) – mit Frisur, Haarfarbe und Strähne aus dem Salon, so wie sie sie gerade trägt.
+   Hüte, Brillen, Schals, Ketten, Haarschmuck und Tattoos bleiben beim Sport im Schrank; die kleinen Creolen gehören zum Porträt und bleiben.
+   Ändert sich das Porträt oder kommt eine neue Frisur dazu, trägt die Übungsfigur sie automatisch mit. */
+var FIT_KOPF_PLATZ = ["frisur", "farbe", "straehne"], FIT_KOPF_K = .36;
+function fitKopfSkins() {
+  try { return skinsEffektiv("rita").filter(id => { const s = SKIN_MAP[id]; return s && FIT_KOPF_PLATZ.includes(skPlaetze(s)[0]); }); } catch (e) { return []; }
 }
 function fitKopf(G, sicht) {
-  const [x, y] = G.kopf, F = FIT_F;
-  if (sicht === "vorn") return `<g><circle cx="${fitR(x)}" cy="${fitR(y - .8)}" r="8.6" fill="${F.haar2}"/><rect x="${fitR(x - 8.4)}" y="${fitR(y - 2)}" width="16.8" height="8.2" rx="3.4" fill="${F.haar2}"/>
-    <ellipse cx="${fitR(x)}" cy="${fitR(y + .8)}" rx="6.3" ry="7" fill="${F.haut}"/><path d="M${fitR(x - 6.6)} ${fitR(y - 1.6)} Q${fitR(x - 5)} ${fitR(y - 9.4)} ${fitR(x + 1)} ${fitR(y - 8.6)} Q${fitR(x + 7)} ${fitR(y - 8)} ${fitR(x + 6.6)} ${fitR(y - 1.4)} Q${fitR(x + 3)} ${fitR(y - 5.6)} ${fitR(x - 1.4)} ${fitR(y - 4.8)} Q${fitR(x - 4.6)} ${fitR(y - 4.4)} ${fitR(x - 6.6)} ${fitR(y - 1.6)}Z" fill="${F.haar}"/>
-    <circle cx="${fitR(x - 2.4)}" cy="${fitR(y + .2)}" r=".95" fill="#2A2420"/><circle cx="${fitR(x + 2.4)}" cy="${fitR(y + .2)}" r=".95" fill="#2A2420"/>
-    <path d="M${fitR(x - 2.2)} ${fitR(y + 3.4)} Q${fitR(x)} ${fitR(y + 5.2)} ${fitR(x + 2.2)} ${fitR(y + 3.4)}" stroke="#9A3A2E" stroke-width=".9" fill="none" stroke-linecap="round"/>
-    <circle cx="${fitR(x - 3.8)}" cy="${fitR(y + 2.4)}" r="1.4" fill="#E98B6E" opacity=".4"/><circle cx="${fitR(x + 3.8)}" cy="${fitR(y + 2.4)}" r="1.4" fill="#E98B6E" opacity=".4"/></g>`;
-  return `<g><circle cx="${fitR(x - 1.4)}" cy="${fitR(y - .7)}" r="8.2" fill="${F.haar2}"/><ellipse cx="${fitR(x - 3.4)}" cy="${fitR(y + 2.6)}" rx="5" ry="5.6" fill="${F.haar2}"/>
-    <circle cx="${fitR(x + .9)}" cy="${fitR(y + .5)}" r="6.6" fill="${F.haut}"/><ellipse cx="${fitR(x + .4)}" cy="${fitR(y - 5.2)}" rx="6.8" ry="3.2" fill="${F.haar}"/>
-    <circle cx="${fitR(x + 4)}" cy="${fitR(y - .2)}" r=".95" fill="#2A2420"/><path d="M${fitR(x + 3.2)} ${fitR(y + 3.2)} Q${fitR(x + 4.8)} ${fitR(y + 4.2)} ${fitR(x + 6)} ${fitR(y + 2.6)}" stroke="#9A3A2E" stroke-width=".9" fill="none" stroke-linecap="round"/>
-    <circle cx="${fitR(x + 3)}" cy="${fitR(y + 2)}" r="1.5" fill="#E98B6E" opacity=".4"/><circle cx="${fitR(x - 1.6)}" cy="${fitR(y + 3.6)}" r="1" fill="none" stroke="#C9C3B6" stroke-width=".7"/></g>`;
+  const t = fitRad(G.t || 0), x = G.kopf[0] + Math.sin(t) * 1.6, y = G.kopf[1] - Math.cos(t) * 1.6; // etwas höher: Platz für den Hals
+  const k = FIT_KOPF_K, w = (G.t || 0) * .5, sx = sicht === "vorn" ? 1 : .94;
+  const innen = typeof ritaSVG === "function" ? ritaSVG(40, { skin: fitKopfSkins(), nurKopf: true }) : "";
+  return `<g transform="translate(${fitR(x)} ${fitR(y)}) rotate(${fitR(w)}) scale(${fitR(k * sx * 100) / 100} ${k}) translate(-50 -49)">${innen}</g>`;
 }
 function fitFlasche(hand, ellbogen) {
   // Flasche quer zum Unterarm in der Hand (Wasser, blauer Deckel)
@@ -271,14 +275,17 @@ function fitFlasche(hand, ellbogen) {
 }
 function fitFigurSVG(G, sicht, mitFlasche) {
   const F = FIT_F, vorn = sicht === "vorn";
-  const bein = (i, f, s) => fitStrich([G.hue[i], G.beine[i][0], G.beine[i][1]], f, 6.4) + fitSchuh(G.beine[i][1], G.fuss[i], s, sicht);
-  const arm = (i, f) => fitStrich([G.sch[i], G.arme[i][0], G.arme[i][1]], f, 4.6) + `<circle cx="${fitR(G.arme[i][1][0])}" cy="${fitR(G.arme[i][1][1])}" r="2.3" fill="${F.haut}"/>` + (mitFlasche ? fitFlasche(G.arme[i][1], G.arme[i][0]) : "");
+  const bein = (i, f, hinten) => fitStrich([G.hue[i], G.beine[i][0], G.beine[i][1]], f, 6.4) + fitSchuh(G.beine[i][1], G.fuss[i], hinten, sicht);
+  // Arm: Haut, darüber der kurze Ärmel bis knapp zur Mitte des Oberarms
+  const arm = (i, f) => { const s0 = G.sch[i], e = G.arme[i][0], m = [s0[0] + (e[0] - s0[0]) * .55, s0[1] + (e[1] - s0[1]) * .55];
+    return fitStrich([s0, e, G.arme[i][1]], F.haut, 4) + fitStrich([s0, m], f, 5.6) + `<circle cx="${fitR(G.arme[i][1][0])}" cy="${fitR(G.arme[i][1][1])}" r="2.3" fill="${F.haut}"/>` + (mitFlasche ? fitFlasche(G.arme[i][1], G.arme[i][0]) : ""); };
   const rumpf = vorn
-    ? `<path d="M${fitR(G.sch[0][0])} ${fitR(G.sch[0][1] - 1)} L${fitR(G.sch[1][0])} ${fitR(G.sch[1][1] - 1)} L${fitR(G.hue[1][0] + 2.4)} ${fitR(G.hue[1][1] + 2)} L${fitR(G.hue[0][0] - 2.4)} ${fitR(G.hue[0][1] + 2)}Z" fill="${F.pulli}" stroke="${F.pulli}" stroke-width="5" stroke-linejoin="round"/>`
-    : fitStrich([[G.h[0], G.h[1] + 1], G.top], F.pulli, 11);
-  const hals = fitStrich([G.top, [G.top[0] + (G.kopf[0] - G.top[0]) * .4, G.top[1] + (G.kopf[1] - G.top[1]) * .4]], F.haut, 4.2);
-  if (vorn) return `<g class="fit-rita">${bein(0, F.hose, F.schuh)}${bein(1, F.hose, F.schuh)}${hals}${rumpf}${arm(0, F.arm)}${arm(1, F.arm)}${fitKopf(G, sicht)}</g>`;
-  return `<g class="fit-rita">${bein(0, F.hose2, F.schuh2)}${arm(0, F.arm2)}${hals}${rumpf}${fitKopf(G, sicht)}${bein(1, F.hose, F.schuh)}${arm(1, F.arm)}</g>`;
+    ? `<path d="M${fitR(G.sch[0][0])} ${fitR(G.sch[0][1] - 1)} L${fitR(G.sch[1][0])} ${fitR(G.sch[1][1] - 1)} L${fitR(G.hue[1][0] + 2.4)} ${fitR(G.hue[1][1] + 2)} L${fitR(G.hue[0][0] - 2.4)} ${fitR(G.hue[0][1] + 2)}Z" fill="${F.shirt}" stroke="${F.shirt}" stroke-width="5" stroke-linejoin="round"/>`
+      + `<path d="M${fitR(G.top[0] - 3)} ${fitR(G.top[1] - 1.6)} Q${fitR(G.top[0])} ${fitR(G.top[1] + 1.8)} ${fitR(G.top[0] + 3)} ${fitR(G.top[1] - 1.6)}" stroke="${F.saum}" stroke-width="1" fill="none" stroke-linecap="round"/>`
+    : fitStrich([[G.h[0], G.h[1] + 1], G.top], F.shirt, 11);
+  const hals = fitStrich([G.top, [G.top[0] + (G.kopf[0] - G.top[0]) * .4, G.top[1] + (G.kopf[1] - G.top[1]) * .4]], F.hals, 4.2);
+  if (vorn) return `<g class="fit-rita">${bein(0, F.hose)}${bein(1, F.hose)}${hals}${rumpf}${arm(0, F.shirt)}${arm(1, F.shirt)}${fitKopf(G, sicht)}</g>`;
+  return `<g class="fit-rita">${bein(0, F.hose2, true)}${arm(0, F.shirt2)}${hals}${rumpf}${fitKopf(G, sicht)}${bein(1, F.hose)}${arm(1, F.shirt)}</g>`;
 }
 /* Requisiten (hinter der Figur bzw. davor) */
 function fitProps(art, q, G) {
@@ -313,7 +320,12 @@ function fitInterp(ex, p) {
 /* Kleines Bild (Liste, Raum): die Figur in der Gipfel-Pose */
 function fitBildKlein(id, gr = 52) {
   const ex = FIT_UEB[id]; if (!ex) return "";
-  return `<svg class="fit-mini" viewBox="26 24 74 78" width="${gr}" height="${gr}" aria-hidden="true">${fitSzene(ex, ex.kf[ex.gipfel])}</svg>`;
+  // Ausschnitt um die ganze Figur (mit Ritas Haar), quadratisch, damit der Kopf im runden Rahmen nicht abgeschnitten wird
+  const q = ex.kf[ex.gipfel], G = fitGelenke(ex.pose(q), ex.sicht), kopfR = 12, pts = [G.top, ...G.sch, ...G.hue, ...G.arme.flat(), ...G.beine.flat()];
+  const x0 = Math.min(G.kopf[0] - kopfR, ...pts.map(p => p[0])), x1 = Math.max(G.kopf[0] + kopfR, ...pts.map(p => p[0])) + 4;
+  const y0 = Math.min(G.kopf[1] - kopfR - 3, ...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1])) + 4;
+  const a = Math.max(64, x1 - x0 + 6, y1 - y0 + 6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return `<svg class="fit-mini" viewBox="${fitR(cx - a / 2)} ${fitR(cy - a / 2)} ${fitR(a)} ${fitR(a)}" width="${gr}" height="${gr}" aria-hidden="true">${fitSzene(ex, q)}</svg>`;
 }
 function fitFigurHTML(id) {
   const ex = FIT_UEB[id]; if (!ex) return "";
@@ -569,7 +581,7 @@ function fitNfdKarte() {
   const F = fitS(), h = heute();
   if (h === S.start || F.nfd.weg === h) return null;
   if (F.nfd.zuletzt && F.nfd.zuletzt !== h && Math.round((tagDatum(h) - tagDatum(F.nfd.zuletzt)) / 864e5) < 2) return null; // höchstens jeden zweiten Tag
-  if (!F.gesehen) return { id: "fit:neu", html: `<div class="hinweis fit-nfd" role="note"><span class="nfd-huhn fit-nfd-bild" aria-hidden="true">${sebastianSVG(44)}</span><p style="margin:0">Neu im Bild: Unten im Keller ist jetzt der Fitnessraum – mit Ergometer, Bank und Sebastians Kisten. Tipp aufs Kellerfenster am Flügel oder hier.</p><div class="zeile zwischen"><button class="knopf klein zweit" data-act="fit-auf">Zum Fitnessraum</button><button class="knopf klein leise" data-act="fit-nfd-weg">Später</button></div></div>` };
+  if (!F.gesehen) return { id: "fit:neu", html: `<div class="hinweis fit-nfd" role="note"><span class="nfd-huhn fit-nfd-bild" aria-hidden="true">${sebastianSVG(44)}</span><p style="margin:0">Neu im Bild: Unten im Keller ist jetzt der Fitnessraum – mit Ergometer, Bank und Sebastians Kisten. Tipp im Bild auf das Kellerfenster unten am Haus oder gleich hier.</p><div class="zeile zwischen"><button class="knopf klein zweit" data-act="fit-auf">Zum Fitnessraum</button><button class="knopf klein leise" data-act="fit-nfd-weg">Später</button></div></div>` };
   fitAutoHaken(true);
   const offen = fitOffen(); if (!offen.length) return null;
   const k = offen[0];
@@ -748,7 +760,7 @@ function fitKarteHTML() {
       { id: "seb-tragen", wer: "sebastian", wenn: () => (S.eintraege || []).some(e => e && e.t === "flaschen"), zeilen: ["Die Kisten werden leerer, hab ich gesehen.", "Du trägst fleißig hoch, was?"],
         antworten: [{ text: "Drei links, drei rechts", sagt: "Genau richtig. Die schweren Kisten bleiben meine Sache.", effekt: "herzen" }, { text: "Fast ein Fitnessprogramm", sagt: "Ist es ja auch! Nur mit Sprudel." }] },
       { id: "seb-frost", wer: "sebastian", wann: { monate: [11, 12, 1, 2] }, zeilen: ["Bei Frost nichts auf den Balkon stellen, ne?", "Sonst gibt’s Sprudel am Stiel."],
-        antworten: [{ text: "Steht alles im Keller", sagt: "Vorbildlich. Da ist es kühl, aber nicht eisig." }, { text: "Sprudel am Stiel!", sagt: "Die Idee verkauf ich im Sommer. Nein, Spaß.", effekt: "schnee" }] }
+        antworten: [{ text: "Steht alles im Keller", sagt: "Vorbildlich. Da ist es kühl, aber nicht eisig." }, { text: "Sprudel am Stiel!", sagt: "Genau. Im Keller friert nichts ein.", effekt: "schnee" }] }
     ];
     for (const e of neu) if (!EREIGNISSE.some(x => x.id === e.id)) EREIGNISSE.push(e);
   }
