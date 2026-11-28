@@ -159,3 +159,4 @@ html[data-size="3"] .fit-k-extra, html[data-size="3"] .fit-zeit { margin-left: 0
 .fit-daheim .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--moos); }
 .fit-mein-wahl { margin-top: 10px; }
 .fit-mein-knopf { margin-top: 12px; }
+.fit-abschnitt.hinweis-puls { animation: kpuls 1s ease-in-out 1; border-radius: 14px; }

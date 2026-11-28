@@ -782,7 +782,7 @@ function stZeige(sel, block) {
     const sc = sh.querySelector(".sheet-inhalt"), r = el.getBoundingClientRect(), c = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
     const oben = Math.max(c.top, 0), unten = Math.min(c.bottom, innerHeight);
     if (!block && r.top >= oben && r.bottom <= unten) return;
-    el.scrollIntoView({ block: block || "nearest", behavior: REDUCED() ? "auto" : "smooth" });
+    imBlattZeigen(el, block || "nearest");
   } catch (e) { }
 }
 

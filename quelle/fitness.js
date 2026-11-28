@@ -617,7 +617,7 @@ function fitAktion(a, d, el) {
       if (d.nfd || !SHEETS.some(s => s.id === "keller")) render({ halteScroll: true, ohneAnim: true });
       const naechst = fitOffen()[0];
       toast(`Erledigt: ${k.text}.${lohn ? `\nAlles für den Keller erledigt: +${lohn} Taler` : naechst && d.nfd ? `\nAls Nächstes: ${naechst.text}` : ""}`, { erfolg: true, dauer: 4000 }); return true; }
-    case "fit-zur-liste": { const z = aktuellesSheet() && aktuellesSheet().querySelector(d.ziel === "fit-plan" ? "#fit-plan" : "#fit-kuemmer"); if (z) z.scrollIntoView({ block: "start", behavior: REDUCED() ? "auto" : "smooth" }); return true; }
+    case "fit-zur-liste": { const z = aktuellesSheet() && aktuellesSheet().querySelector(d.ziel === "fit-plan" ? "#fit-plan" : "#fit-kuemmer"); if (z) { haptik("auswahl"); imBlattZeigen(z, "start"); if (!REDUCED()) { z.classList.remove("hinweis-puls"); void z.offsetWidth; z.classList.add("hinweis-puls"); setTimeout(() => z.classList.remove("hinweis-puls"), 1300); } } return true; }
     case "fit-gewohnheit": fitGewohnheitAnlegen(); return true;
     case "fit-nachbarin-liste": { S.liste = Array.isArray(S.liste) ? S.liste : [];
       if (!S.liste.some(x => x && x.fit === "nachbarin" && !x.erledigt)) S.liste.push({ id: "l" + Date.now().toString(36), text: "Nachbarin fragen: Bank auf leichte Gewichte umbauen", neu: heute(), fit: "nachbarin" });

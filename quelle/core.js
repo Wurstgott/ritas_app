@@ -509,6 +509,20 @@ addEventListener("popstate", () => {
 });
 try { if (history.state && history.state.sheet) history.replaceState(null, ""); } catch (e) { }
 function aktuellesSheet() { return SHEETS.length ? SHEETS[SHEETS.length - 1].sh : null; }
+/* Im Blatt zu einem Element rücken. iOS scrollt mit scrollIntoView im Blatt nicht zuverlässig – darum scrollTo am
+   Blatt-Inhalt selbst (wie skAbtZeigen). block: "start" (Standard), "center" oder "nearest". */
+function imBlattZeigen(el, block) {
+  try {
+    if (!el) return; const sc = el.closest(".sheet-inhalt"); if (!sc) { el.scrollIntoView({ block: block || "start" }); return; }
+    const sr = sc.getBoundingClientRect(), r = el.getBoundingClientRect(), oben = Math.max(sr.top, 0), unten = Math.min(sr.bottom, innerHeight);
+    let d;
+    if (block === "nearest") { if (r.top >= oben && r.bottom <= unten) return; d = r.top < oben ? r.top - oben - 10 : Math.min(r.bottom - unten + 10, r.top - oben - 10); }
+    else if (block === "center") d = r.top + r.height / 2 - (oben + unten) / 2;
+    else d = r.top - oben - 10;
+    const soll = Math.max(0, Math.round(sc.scrollTop + d));
+    if (REDUCED() || typeof sc.scrollTo !== "function") sc.scrollTop = soll; else sc.scrollTo({ top: soll, behavior: "smooth" });
+  } catch (e) { }
+}
 function fokusMerken(sh) { const a = document.activeElement; if (!a || !sh.contains(a) || a === sh) return null; const d = a.dataset || {}; return d.act ? `[data-act="${d.act}"]${d.v != null ? `[data-v="${CSS.escape(d.v)}"]` : ""}${d.i != null ? `[data-i="${d.i}"]` : ""}${d.k != null ? `[data-k="${d.k}"]` : ""}${d.d != null ? `[data-d="${d.d}"]` : ""}` : (a.id ? "#" + CSS.escape(a.id) : null); }
 function fokusZurueck(sh, sel) { const el = sel && sh.querySelector(sel); (el || sh).focus({ preventScroll: true }); }
 function sheetInhalt(html) { const sh = aktuellesSheet(); if (sh) { const sel = fokusMerken(sh) || (sh.contains(document.activeElement) ? null : ""); const sc = $(".sheet-inhalt", sh); const y = sc.scrollTop; sc.innerHTML = html; sc.scrollTop = y; armHaptics(); if (typeof figurenMalen === "function") figurenMalen(); if (sel !== null || !sh.contains(document.activeElement)) fokusZurueck(sh, sel); } }
