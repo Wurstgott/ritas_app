@@ -421,7 +421,7 @@ function fitHuhnHops() {
 }
 function fitInfoHTML(id) {
   const g = FIT_GERAETE.find(x => x.id === id);
-  if (!g) return `<p class="klein" style="margin:0">Tipp auf ein Gerät – dann siehst du, was du damit machen kannst.</p>`;
+  if (!g) return `<p class="klein" style="margin:0">Tipp auf ein Gerät – dann siehst du, was damit geht.</p>`;
   const ok = g.ok ? `<span class="fit-ok fit-ok-${g.ok}">${esc(FIT_OK[g.ok])}</span>` : "";
   const knoepfe = [g.ueb ? `<button class="knopf klein zweit" data-act="fit-uebung" data-id="${g.ueb}">${esc(g.ok === "nein" ? "Stattdessen: " + FIT_UEB[g.ueb].name : "Übung: " + FIT_UEB[g.ueb].name)}</button>` : "",
     g.knopf ? `<button class="knopf klein zweit" data-act="${g.knopf.act}">${ic("flasche")} ${esc(g.knopf.text)}</button>` : "",
@@ -441,7 +441,7 @@ var FIT_SEB_SAETZE = ["Sebastian hat neue Kisten gebracht.", "Sebastian war da: 
 function fitSebastianHTML() {
   const schon = fitFlaschenHeute(), satz = FIT_SEB_SAETZE[hash32("seb" + heute()) % FIT_SEB_SAETZE.length];
   return `<div class="bogen fit-seb"><div class="fit-seb-kopf"><span class="fit-seb-bild fig-idle">${sebastianSVG(68)}</span><div><span class="c-kicker">Sebastian</span><p style="margin:2px 0 0">${esc(satz)}</p></div></div>
-    <p class="klein fit-regel"><span aria-hidden="true">${ic("flasche")}${ic("flasche")}</span> Deine Regel: drei links, drei rechts – so passt’s. Lieber zweimal gehen als einmal schwer.</p>
+    <p class="klein fit-regel"><span aria-hidden="true">${ic("flasche")}${ic("flasche")}</span> Deine Regel: drei links, drei rechts. Lieber zweimal gehen als einmal schwer.</p>
     ${schon ? `<p class="fit-schon">${ic("haken")} Heute schon hochgetragen. Prima!</p>` : `<button class="knopf haupt voll" data-act="fit-flaschen">${ic("flasche")} Flaschen hochgetragen</button>`}
     <button class="knopf leise" data-act="fit-seb-anruf">Bei Sebastian bestellen (zum Spaß)</button></div>`;
 }
@@ -481,7 +481,7 @@ function fitPlanChips(id) {
 }
 /* Lücken-Team B1: Rita macht Kraft auch in ihrer Morgengymnastik zu Hause */
 function fitDaheimHTML() {
-  return `<p class="klein fit-daheim">${ic("haus")}<span>Geht auch zu Hause bei der Morgengymnastik: Stuhl, Wand, zwei Flaschen. Den Keller brauchst du nur fürs Ergometer – die Spielregeln gelten oben genauso.</span></p>`;
+  return `<p class="klein fit-daheim">${ic("haus")}<span>Geht auch zu Hause bei der Morgengymnastik: Stuhl, Wand, zwei Flaschen. Runter musst du nur fürs Ergometer.</span></p>`;
 }
 function fitKZusatz(k) {
   const F = fitS();
@@ -511,19 +511,19 @@ function fitNaechstHTML() {
     <div class="fit-naechst-knoepfe">${z}${selbst ? `<button class="knopf klein zweit fit-k-extra" data-act="fit-k" data-id="${k.id}">${ic("haken")} Erledigt</button>` : ""}<button class="knopf klein leise fit-k-extra" data-act="fit-zur-liste">Was noch fehlt · ${offen.length}</button></div></div>`;
 }
 function fitRegelnHTML() {
-  return `<div class="bogen mulde fit-regeln"><h3 style="margin:0 0 6px">Spielregeln für unten – bauchschonend</h3><ul>
-    <li>Ausatmen, wenn’s anstrengt – nie pressen, die Luft nie anhalten.</li><li>Langsam, und dein Bauch bleibt locker: keine Planks, Crunches oder Sit-ups.</li>
-    <li>Beim Husten, Niesen oder Heben: kurz die Hand auf den Bauch – das schont die Naht rund ums Stoma.</li>
-    <li>Nichts über 5 kg, Lasten aufteilen – wie deine Regel bei den Flaschen: drei links, drei rechts. Zum Üben reichen Flaschen mit 0,5 bis 1,5 l.</li>
-    <li>Liegst du doch mal: über die Seite aufstehen.</li></ul>
-    <p class="klein" style="margin:8px 0 0">Im Zweifel kurz mit deiner Ärztin oder der Stomatherapeutin abstimmen – den Plan kannst du ihnen hier einfach zeigen.</p></div>`;
+  return `<div class="bogen mulde fit-regeln"><h3 style="margin:0 0 6px">Spielregeln – bauchschonend</h3><ul>
+    <li>Ausatmen, wenn’s anstrengt. Nie pressen.</li><li>Bauch bleibt locker: keine Planks, Crunches, Sit-ups.</li>
+    <li>Husten, Niesen, Heben: Hand auf den Bauch – schont die Naht ums Stoma.</li>
+    <li>Nichts über 5 kg. Aufteilen: drei links, drei rechts. Zum Üben reichen Flaschen mit 0,5 bis 1,5 l.</li>
+    <li>Aus dem Liegen über die Seite aufstehen.</li></ul>
+    <p class="klein" style="margin:8px 0 0">Im Zweifel kurz mit deiner Ärztin oder der Stomatherapeutin abstimmen – zeig ihnen einfach den Plan.</p></div>`;
 }
 function fitKellerInhalt() {
   return `${fitRaumHTML()}${fitNaechstHTML()}
     <section class="fit-abschnitt">${fitSebastianHTML()}</section>
     <section class="fit-abschnitt" id="fit-plan"><h2 class="fit-h">Mein Trainingsplan</h2><div id="fit-plan-inhalt">${fitPlanHTML(FIT_PLAN_SICHT)}</div></section>
-    <section class="fit-abschnitt" id="fit-kuemmer"><h2 class="fit-h">Was noch fehlt</h2><div id="fit-kuemmer-inhalt">${fitKuemmerHTML()}</div></section>
-    <section class="fit-abschnitt">${fitRegelnHTML()}</section>`;
+    <section class="fit-abschnitt">${fitRegelnHTML()}</section>
+    <section class="fit-abschnitt" id="fit-kuemmer"><h2 class="fit-h">Was noch fehlt</h2><div id="fit-kuemmer-inhalt">${fitKuemmerHTML()}</div></section>`;
 }
 var FIT_PLAN_SICHT = "";
 function fitKellerSheet() {
@@ -552,7 +552,7 @@ function fitUebungSheet(id) {
     <div class="bogen mulde fit-achte"><span class="c-kicker">Worauf achten</span><p style="margin:4px 0 0">${esc(ex.achte)}</p></div>
     ${geraet && geraet.ok !== "nein" && ex.geraet !== "trampolin" ? `<p class="klein">Im Keller: ${esc(geraet.name)}.</p>` : ""}
     ${fitMeinKnopf(id)}`,
-    fuss: `<div class="stapel">${fitHeuteTrainiert() ? `<p class="fit-schon" style="justify-content:center">${ic("haken")} Training heute schon eingetragen</p>` : `<button class="knopf haupt voll" data-act="eintragen" data-t="krafttraining">${ic("hantel")} Heute gemacht – Training eintragen</button>`}<button class="knopf leise" data-act="sheet-zu">Zurück</button></div>` });
+    fuss: `<div class="stapel">${fitHeuteTrainiert() ? `<p class="fit-schon" style="justify-content:center">${ic("haken")} Training heute schon eingetragen</p>` : `<button class="knopf haupt voll" data-act="eintragen" data-t="krafttraining">${ic("hantel")} Heute gemacht – Training eintragen</button>`}</div>` });
   if (!REDUCED()) setTimeout(() => fitVormachen(id), 380);
 }
 

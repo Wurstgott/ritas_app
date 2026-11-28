@@ -260,7 +260,7 @@ function esInhalt() { return ES_E ? esWahlInhalt() : esWocheInhalt(); }
 function esWocheInhalt() {
   const E = esS(), h = heute(), mo = ES_MO, diese = esMontag(h), naechste = tagPlus(diese, 7);
   const wahl = `<div class="chips es-woche" role="group" aria-label="Welche Woche?">${chip(mo === diese, "Diese Woche", `data-act="es-woche" data-mo="${diese}"`)}${chip(mo === naechste, "Nächste Woche", `data-act="es-woche" data-mo="${naechste}"`)}</div>`;
-  let html = `<p class="klein" style="margin-top:0">Pro Tag ein Gericht, oder auch keins. Frisches passt gleich nach dem Einkauf, Haltbares weiter hinten.</p>${wahl}`;
+  let html = `<p class="klein" style="margin-top:0">Pro Tag ein Gericht – oder keins. Frisches gleich nach dem Einkauf, Haltbares später.</p>${wahl}`;
   for (const r of esRunden()) {
     const rt = esRundeTitel(mo, r);
     html += `<h3 class="es-runde">${ic("tasche")}<span>${esc(rt.titel)} <span class="es-runde-fuer">${esc(rt.fuer)}</span></span></h3><div class="liste es-tage">`;
@@ -290,7 +290,7 @@ function esWahlInhalt() {
   const liste = (D.gerichte || []).filter(g => !g.aus).map((g, k) => ({ g, k })).sort((a, b) => rang[a.g.halt] - rang[b.g.halt] || a.k - b.k).map(x => x.g);
   const eigene = E.gemerkt.filter(g => !g.aus).slice(-12).reverse();
   const rt = esRundeTitel(esMontag(tag), r);
-  let html = `<p class="klein" style="margin-top:0">${esc(rt.titel)} · ${off === 0 ? "Einkaufstag" : `${off + 1}. Tag nach dem Einkauf`}. ${off <= 1 ? "Gut für Frisches." : "Gut für Haltbares."}</p>`;
+  let html = `<p class="klein" style="margin-top:0">${off === 0 ? `Einkaufstag${esRunden().length > 1 ? ` (${r}. Einkauf)` : ""}` : `${esc(rt.titel)} · ${off + 1}. Tag nach dem Einkauf`}. ${off <= 1 ? "Gut für Frisches." : "Gut für Haltbares."}</p>`;
   if (akt) html += `<div class="bogen mulde es-jetzt"><p style="margin:0"><span class="klein">Jetzt geplant</span><br><span style="font-weight:700">${esc(akt.n)}</span></p><div class="zeile" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="knopf klein zweit" data-act="es-weg">Entfernen</button>${esZutaten(akt).length && (akt.g || akt.e) ? `<button class="knopf klein zweit es-zv-voll" data-act="ek-vs" ${akt.g ? `data-g="${esc(akt.g)}"` : `data-e="${esc(akt.e)}"`} data-tag="${tag}">${ic("tasche")} Zutaten auf die Einkaufsliste …</button>` : ""}${i === 0 && G.length < 2 ? `<button class="knopf klein leise" data-act="es-zweites">Noch ein Gericht für den Tag</button>` : ""}</div></div>`;
   html += `<label class="feld" for="es-frei">Eigenes Gericht</label><input id="es-frei" class="text" maxlength="60" autocomplete="off" placeholder="z. B. Kohlrouladen">
     <label class="feld" for="es-zut">Zutaten dafür (wenn du magst, mit Komma)</label><input id="es-zut" class="text" maxlength="200" autocomplete="off" placeholder="z. B. Weißkohl, Hackfleisch, Reis">
@@ -401,9 +401,9 @@ function ekZiel2() {
 function ekSchiebbar(x) { return !!ekZiel2() && x && !x.an && !ekR2(x) && (x.frei || !x.wo || (x.wo === ekZiel2() && esRundeKlemm(Number(x.r) || 1) === 1)); }
 function ekSchwerHTML() {
   const schwer = ekOffen().filter(x => ekSchwer(x) && !ekR2(x)); if (schwer.length < 2) return "";
-  const schieb = schwer.filter(ekSchiebbar);
-  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schweres wie ${esc(schwer.slice(0, 2).map(x => x.text).join(" und "))} auf zwei Taschen verteilen – links und rechts gleich viel, wie bei den Flaschen. Leichte Taschen schonen deinen Bauch.</span></p>
-    ${schieb.length ? `<button class="knopf klein zweit" data-act="ek-r2-schwer">Schweres auf den 2. Einkauf legen (${esc(esRundeTitel(ekZiel2(), 2).tag)})</button>` : ""}</div>`;
+  const schieb = schwer.filter(ekSchiebbar), namen = [...new Map(schwer.map(x => [esKern(x.text), x.text])).values()].slice(0, 2);
+  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schweres wie ${esc(namen.join(" und "))}: auf zwei Taschen verteilen, wie bei den Flaschen. Das schont deinen Bauch.</span></p>
+    ${schieb.length ? `<button class="knopf klein zweit" data-act="ek-r2-schwer">Schweres erst am ${esc(esRundeTitel(ekZiel2(), 2).tag)} kaufen</button>` : ""}</div>`;
 }
 function ekZeile(x) {
   const an = !!x.an, unter = x.von && x.von.length ? (x.von.length > 1 ? `für ${x.von.length} Gerichte: ` : "für: ") + x.von.join(", ") : "";

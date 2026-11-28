@@ -82,6 +82,9 @@ html[data-size="3"] .huhn-karte.huhn-heute .sprechblase .wer { display: flex; al
 .ek-neu .knopf { min-width: 56px; min-height: 56px; justify-content: center; }
 .ek-zeile { gap: 10px; min-height: 56px; }
 .ek-zeile .ek-box { width: 28px; height: 28px; color: var(--moos); flex: none; }
+/* UX 28.11.: „für: …“ nur eine Zeile – die Ware selbst soll beim Einkaufen ins Auge fallen */
+.ek-zeile .unter { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ek-zeile .text { min-width: 0; }
 .ek-zeile.ek-an { background: color-mix(in srgb, var(--moos) 7%, var(--bogen)); }
 .ek-zeile.ek-an .titel { text-decoration: line-through; color: var(--tinte-2); }
 .ek-edit { display: flex; align-items: stretch; gap: 8px; }
