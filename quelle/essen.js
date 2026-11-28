@@ -291,16 +291,21 @@ function esWahlInhalt() {
   const eigene = E.gemerkt.filter(g => !g.aus).slice(-12).reverse();
   const rt = esRundeTitel(esMontag(tag), r);
   let html = `<p class="klein" style="margin-top:0">${esc(rt.titel)} · ${off === 0 ? "Einkaufstag" : `${off + 1}. Tag nach dem Einkauf`}. ${off <= 1 ? "Gut für Frisches." : "Gut für Haltbares."}</p>`;
-  if (akt) html += `<div class="bogen mulde es-jetzt"><p style="margin:0"><span class="klein">Jetzt geplant</span><br><span style="font-weight:700">${esc(akt.n)}</span></p><div class="zeile" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="knopf klein zweit" data-act="es-weg">Entfernen</button>${i === 0 && G.length < 2 ? `<button class="knopf klein leise" data-act="es-zweites">Noch ein Gericht für den Tag</button>` : ""}</div></div>`;
+  if (akt) html += `<div class="bogen mulde es-jetzt"><p style="margin:0"><span class="klein">Jetzt geplant</span><br><span style="font-weight:700">${esc(akt.n)}</span></p><div class="zeile" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="knopf klein zweit" data-act="es-weg">Entfernen</button>${esZutaten(akt).length && (akt.g || akt.e) ? `<button class="knopf klein zweit es-zv-voll" data-act="ek-vs" ${akt.g ? `data-g="${esc(akt.g)}"` : `data-e="${esc(akt.e)}"`} data-tag="${tag}">${ic("tasche")} Zutaten auf die Einkaufsliste …</button>` : ""}${i === 0 && G.length < 2 ? `<button class="knopf klein leise" data-act="es-zweites">Noch ein Gericht für den Tag</button>` : ""}</div></div>`;
   html += `<label class="feld" for="es-frei">Eigenes Gericht</label><input id="es-frei" class="text" maxlength="60" autocomplete="off" placeholder="z. B. Kohlrouladen">
     <label class="feld" for="es-zut">Zutaten dafür (wenn du magst, mit Komma)</label><input id="es-zut" class="text" maxlength="200" autocomplete="off" placeholder="z. B. Weißkohl, Hackfleisch, Reis">
     <button class="knopf zweit voll es-frei-knopf" data-act="es-frei">${ic("plus")} Gericht nehmen</button>`;
-  if (eigene.length) html += `<h3 class="es-ueber">Deine Gerichte</h3><div class="liste">${eigene.map(g => `<button class="liste-zeile es-wahl" data-act="es-wahl" data-e="${esc(g.id)}">${ic("topf")}<span class="text"><span class="titel">${esc(g.n)}</span>${g.z.length ? `<br><span class="unter">${esc(g.z.join(", "))}</span>` : ""}</span>${ic("plus", "pfeil")}</button>`).join("")}</div>`;
-  const zeile = g => `<button class="liste-zeile es-wahl" data-act="es-wahl" data-g="${g.id}">${ic("topf")}<span class="text"><span class="titel">${esc(g.name)}</span><br><span class="unter">${g.min} Min. · <span class="es-halt es-halt-${g.halt}">${esc(D.gerichtHalt[g.halt].kurz)}</span>${g.halt === passt ? " · passt gut" : ""}</span></span>${ic("plus", "pfeil")}</button>`;
+  if (eigene.length) html += `<h3 class="es-ueber">Deine Gerichte</h3><div class="liste">${eigene.map(g => esZvPaar(`<button class="liste-zeile es-wahl" data-act="es-wahl" data-e="${esc(g.id)}">${ic("topf")}<span class="text"><span class="titel">${esc(g.n)}</span>${g.z.length ? `<br><span class="unter">${esc(g.z.join(", "))}</span>` : ""}</span>${ic("plus", "pfeil")}</button>`, g.z.length ? `data-e="${esc(g.id)}"` : "", g.n)).join("")}</div>`;
+  const zeile = g => esZvPaar(`<button class="liste-zeile es-wahl" data-act="es-wahl" data-g="${g.id}">${ic("topf")}<span class="text"><span class="titel">${esc(g.name)}</span><br><span class="unter">${g.min} Min. · <span class="es-halt es-halt-${g.halt}">${esc(D.gerichtHalt[g.halt].kurz)}</span>${g.halt === passt ? " · passt gut" : ""}</span></span>${ic("plus", "pfeil")}</button>`, (g.z || []).length ? `data-g="${g.id}"` : "", g.name);
   const schnell = liste.filter(g => g.min <= 25), laenger = liste.filter(g => g.min > 25);
   html += `<h3 class="es-ueber">Schnell und einfach <span class="es-runde-fuer">10–25 Minuten</span></h3><div class="liste">${schnell.map(zeile).join("")}</div>`;
   if (laenger.length) html += `<h3 class="es-ueber">Mit etwas mehr Zeit</h3><div class="liste">${laenger.map(zeile).join("")}</div>`;
   return html;
+}
+/* Gericht-Zeile mit Knopf daneben: „Zutaten …“ öffnet den Vorschlag (ekVsOeffnen). Ohne Zutaten bleibt die Zeile allein. */
+function esZvPaar(zeile, attr, name) {
+  if (!attr) return zeile;
+  return `<div class="es-wahl-paar">${zeile}<button class="knopf zweit es-zv" data-act="ek-vs" ${attr} aria-label="Zutaten für ${esc(name)} auf die Einkaufsliste …">${ic("tasche")}<span>Zutaten …</span></button></div>`;
 }
 function esSetzen(tag, i, g) {
   const E = esS(), G = (E.tage[tag] || []).slice();
@@ -349,14 +354,17 @@ function ekAusPlan(mo) {
   for (const x of K.liste) {
     if (x.wo !== mo || x.frei) continue;
     const s = soll.get(esNorm(x.text) + "|" + x.r);
-    if (s) { x.von = s.von.slice(0, 8); if (x.weg && x.ww === "plan") { x.weg = ""; delete x.ww; } soll.delete(esNorm(x.text) + "|" + x.r); }
-    else if (!x.an && !x.weg) { x.weg = h; x.ww = "plan"; } // Gericht gestrichen: Zutat nicht mehr nötig (versteckt, nicht gelöscht)
+    if (s) { x.von = (x.vs ? [...new Set([...(x.von || []), ...s.von])] : s.von).slice(0, 8); if (x.weg && x.ww === "plan") { x.weg = ""; delete x.ww; } soll.delete(esNorm(x.text) + "|" + x.r); }
+    else if (!x.an && !x.weg && !x.vs) { x.weg = h; x.ww = "plan"; } // Gericht gestrichen: Zutat nicht mehr nötig (versteckt, nicht gelöscht). Von Rita bestätigte Vorschläge (vs) bleiben.
   }
   const nr = esNaechsteRunde(h);
   for (const s of soll.values()) {
     // frei Eingetragenes zählt nur für die Runde mit dem nächsten Einkauf mit; spätere Runden bekommen einen eigenen Eintrag
     const f = nr && nr.mo === mo && nr.r === s.r && K.liste.find(x => x.frei && !x.weg && !x.an && esKern(x.text) === esKern(s.text));
     if (f) { f.von = [...new Set([...(f.von || []), ...s.von])].slice(0, 8); continue; }
+    // Schon per Vorschlag für dasselbe Gericht eingetragen (andere Runde oder noch ohne Tag): zusammenlegen statt doppelt
+    const v = K.liste.find(x => x.vs && !x.weg && !x.an && esKern(x.text) === esKern(s.text) && s.von.some(n => (x.von || []).includes(n)));
+    if (v) { v.von = [...new Set([...(v.von || []), ...s.von])].slice(0, 8); continue; }
     K.liste.push({ id: esNeueId("k"), text: s.text, r: s.r, wo: mo, von: s.von.slice(0, 8), an: "", weg: "", frei: false }); neu++;
   }
   return neu;
@@ -462,6 +470,82 @@ function ekRueck() {
   speichern(); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); toast("Rückgängig gemacht.");
 }
 
+/* ---------- Vorschlag: Zutaten eines Gerichts auf die Einkaufsliste (Max 28.11.: „aber nur als Vorschlag“) ----------
+   Eigenes Blatt mit Häkchen-Zeilen; eingetragen wird erst nach „Diese X eintragen“. Vorgehakt ist alles außer Vorrat
+   („hast du vermutlich da“) und dem, was in dieser Runde schon offen auf der Liste steht („steht schon drauf“).
+   Ziel: geplanter Tag → dessen Einkaufsrunde (wo = Montag, r = Runde), ohne Tag die nächste Runde (esNaechsteRunde).
+   Neue Einträge tragen vs: true: ekAusPlan versteckt sie nie von selbst und legt Plan-Zutaten desselben Gerichts mit ihnen
+   zusammen („Einkaufsliste machen“ trägt nichts doppelt ein). Steht die Zutat schon drauf (esKern, also auch Milch/H-Milch),
+   kommt nur „für: Gericht“ dazu. Frei Eingetragenes zählt wie in ekAusPlan nur für die nächste Runde. Rückgängig im Toast. */
+var EK_VS = null;       // { q: { g } | { e }, n, tag, halt, zut: [], an: [bool] }
+var EK_VS_RUECK = null; // { neu: [ids], von: [{ id, von }] }
+const EK_VORRAT = /(^|[\s(-])(salz|pfeffer|(oliven|raps|sonnenblumen|speise)?öl|mehl|zucker|zimt|backpulver|essig|gewürz\w*|(gemüse|hühner|rinder)?brühe)(?![a-zäöüß])|getrocknet/i;
+function ekVorrat(z) { return EK_VORRAT.test(String(z || "")); }
+function ekVsZiel(tag) {
+  const h = heute();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(tag || "") && tag >= h) return { wo: esMontag(tag), r: esRundeKlemm(esRunde(tag)) };
+  const nr = esNaechsteRunde(h); return nr ? { wo: nr.mo, r: nr.r } : { wo: esMontag(h), r: 1 };
+}
+function ekVsDa(z, ziel) {
+  const nr = esNaechsteRunde(heute()), naechste = !!nr && nr.mo === ziel.wo && nr.r === ziel.r, k = esKern(z);
+  return ekOffen().find(x => esKern(x.text) === k && (x.frei || !x.wo ? naechste : x.wo === ziel.wo && esRundeKlemm(Number(x.r) || 1) === ziel.r)) || null;
+}
+/* Geplanter Tag des Gerichts: der offene Tag im Plan-Blatt, sonst der nächste geplante Tag ab heute (sonst ohne Tag) */
+function ekVsTagFuer(q) {
+  const E = esS(), h = heute(), passt = g => g && (q.g ? g.g === q.g : g.e === q.e);
+  if (ES_E && ES_E.tag >= h && (E.tage[ES_E.tag] || []).some(passt)) return ES_E.tag;
+  return Object.keys(E.tage).filter(t => t >= h && E.tage[t].some(passt)).sort()[0] || "";
+}
+function ekVsOeffnen(q, tag) {
+  const b = q.g ? (D.gerichte || []).find(x => x.id === q.g) : q.e ? esS().gemerkt.find(x => x.id === q.e) : null; if (!b) return;
+  const n = q.g ? b.name : b.n, zut = (b.z || []).filter(Boolean);
+  if (!zut.length) { toast(`Für ${n} sind keine Zutaten hinterlegt.`); return; }
+  tag = /^\d{4}-\d{2}-\d{2}$/.test(tag || "") && tag >= heute() ? tag : ekVsTagFuer(q);
+  const ziel = ekVsZiel(tag);
+  EK_VS = { q, n, tag, halt: b.halt || "", zut, an: zut.map(z => !ekVsDa(z, ziel) && !ekVorrat(z)) };
+  sheet({ titel: "Auf die Einkaufsliste?", inhalt: ekVsInhalt(), fuss: ekVsFuss(), id: "ek-vorschlag" });
+}
+function ekVsInhalt() {
+  const V = EK_VS; if (!V) return "";
+  const ziel = ekVsZiel(V.tag), start = esRundeStart(ziel.wo, ziel.r), nr = esRunden().length > 1 ? `${ziel.r}.\u00a0Einkauf` : "Einkauf";
+  const wann = V.tag ? `Geplant für ${WOCHENTAG[tagDatum(V.tag).getDay()]}, ${esKurzDatum(V.tag)}` : "Noch nicht im Plan.";
+  let html = `<div class="bogen mulde ek-vs-kopf"><p style="margin:0"><span class="ek-vs-gericht">${esc(V.n)}</span><br><span class="klein">${esc(wann)}</span><br><span class="klein">Kommt in den ${esc(nr)} am ${WOCHENTAG[tagDatum(start).getDay()]}, ${esKurzDatum(start)}</span></p></div>`;
+  html += `<p class="klein ek-vs-intro">Nur ein Vorschlag – du entscheidest per Haken.</p>`;
+  if (V.halt === "frisch" && D.gerichtHalt && D.gerichtHalt.frisch) html += `<p class="klein ek-vs-frisch">${esc(D.gerichtHalt.frisch.lang)}</p>`;
+  html += `<div class="liste ek-liste ek-vs-liste">${V.zut.map((z, i) => {
+    const an = !!V.an[i], da = ekVsDa(z, ziel), unter = da ? "steht schon drauf" : ekVorrat(z) ? "hast du vermutlich da" : "";
+    return `<button class="liste-zeile ek-zeile ek-vs-zeile${an ? " ek-vs-an" : ""}" data-act="ek-vs-hak" data-i="${i}" data-fb="auswahl" aria-pressed="${an}" aria-label="${esc(z)}${unter ? ", " + unter : ""} – ${an ? "kommt auf die Liste, antippen zum Weglassen" : "antippen zum Eintragen"}">${ic(an ? "boxhaken" : "box", "icon ek-box")}<span class="text"><span class="titel">${esc(z)}</span>${unter ? `<br><span class="unter">${esc(unter)}</span>` : ""}</span></button>`;
+  }).join("")}</div>`;
+  return html;
+}
+function ekVsFuss() {
+  const n = EK_VS ? EK_VS.an.filter(Boolean).length : 0;
+  return `<div class="stapel">${n ? `<button class="knopf haupt voll" data-act="ek-vs-ja">${ic("tasche")} ${n === 1 ? "Diese eine eintragen" : `Diese ${n} eintragen`}</button>` : `<button class="knopf haupt voll" data-act="ek-vs-ja" disabled>Nichts angehakt</button>`}<button class="knopf leise voll" data-act="ek-vs-nein">Lieber nicht</button></div>`;
+}
+function ekVsNeuZeichnen() {
+  const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "ek-vorschlag") return;
+  sheetInhalt(ekVsInhalt()); const f = sh.querySelector(".sheet-fuss"); if (f) f.innerHTML = ekVsFuss(); armHaptics();
+}
+/* Trägt die angehakten Zutaten ein: { neu, dazu, ziel } */
+function ekVsEintragen() {
+  const V = EK_VS; if (!V) return null;
+  const K = ekS(), ziel = ekVsZiel(V.tag), R = { neu: [], von: [] }; let neu = 0, dazu = 0;
+  V.zut.forEach((z, i) => {
+    if (!V.an[i]) return;
+    const da = ekVsDa(z, ziel);
+    if (da) { if (!(da.von || []).includes(V.n)) { R.von.push({ id: da.id, von: (da.von || []).slice() }); da.von = [...(da.von || []), V.n].slice(0, 8); } dazu++; return; }
+    const x = { id: esNeueId("k"), text: esGross(z), r: ziel.r, wo: ziel.wo, von: [V.n], an: "", weg: "", frei: false, vs: true };
+    K.liste.push(x); R.neu.push(x.id); neu++;
+  });
+  EK_VS_RUECK = R; return { neu, dazu, ziel };
+}
+function ekVsRueck() {
+  const R = EK_VS_RUECK; EK_VS_RUECK = null; if (!R) return;
+  const h = heute(), K = ekS();
+  K.liste.forEach(x => { if (R.neu.includes(x.id) && !x.weg) { x.weg = h; x.ww = "vs"; } });
+  for (const v of R.von) { const x = K.liste.find(y => y.id === v.id); if (x) x.von = v.von; }
+}
+
 /* ---------- Aktionen ---------- */
 function essenAktion(a, d, el) {
   const h = heute();
@@ -499,6 +583,16 @@ function essenAktion(a, d, el) {
       ekSheet(); render({ halteScroll: true, ohneAnim: true });
       toast(n ? `${n} ${n === 1 ? "Sache" : "Sachen"} neu auf der Einkaufsliste.` : "Die Einkaufsliste ist auf dem Stand des Plans."); return true; }
     case "ek-auf": ekSheet(); return true;
+    case "ek-vs": { const q = d.g ? { g: d.g } : d.e ? { e: d.e } : null; if (q) ekVsOeffnen(q, d.tag || ""); return true; }
+    case "ek-vs-hak": { const i = Number(d.i); if (!EK_VS || !(i >= 0 && i < EK_VS.an.length)) return true; EK_VS.an[i] = !EK_VS.an[i]; ekVsNeuZeichnen(); sag(`${EK_VS.zut[i]}: ${EK_VS.an[i] ? "kommt auf die Liste" : "bleibt weg"}.`); return true; }
+    case "ek-vs-nein": EK_VS = null; sheetZu(); sag("Gut, nichts eingetragen."); return true;
+    case "ek-vs-ja": {
+      if (!EK_VS) return true; const n = EK_VS.n, r = ekVsEintragen(); EK_VS = null; if (!r || !(r.neu + r.dazu)) return true;
+      speichern(); haptik("erfolg"); sheetZu(); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); // Plan-Blatt bleibt, wie es war (Scrollstand)
+      const rt = esRundeTitel(r.ziel.wo, r.ziel.r);
+      const kopf = r.neu ? `${r.neu} ${r.neu === 1 ? "Zutat" : "Zutaten"} für ${n} auf der Einkaufsliste.` : `Stand schon alles drauf. Jetzt steht „für: ${n}“ dabei.`;
+      toast(`${kopf}\n${rt.titel}${r.neu && r.dazu ? ` · ${r.dazu} stand schon drauf` : ""}`, { erfolg: true, knopf: { act: "ek-vs-rueck", text: "Rückgängig" } }); return true; }
+    case "ek-vs-rueck": { $$(".toast").forEach(t => t.remove()); if (!EK_VS_RUECK) return true; ekVsRueck(); speichern(); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); toast("Rückgängig gemacht."); return true; }
     case "ek-neu": { const inp = document.getElementById("ek-neu"); const v = inp ? inp.value : ""; if (!v.trim()) { if (inp) inp.focus(); return true; }
       ekNeu(v); haptik("auswahl"); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); setTimeout(() => { const i = document.getElementById("ek-neu"); if (i) i.focus({ preventScroll: true }); }, 30); return true; }
     case "ek-hak": ekHak(d.id); return true;
