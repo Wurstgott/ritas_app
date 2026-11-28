@@ -6,10 +6,10 @@ D.anrufe2 = [
 
 { id: "greta-01", wer: "greta", thema: "Vollmond",
   knoten: {
-    start: { sagt: "Hallo Rita! Ich wollt nur kurz fragen, siehst du den Mond auch? Der ist heute riesig.", antworten: [
+    start: { sagt: "Hey Rita! Ich wollt nur kurz fragen: Siehst du den Mond auch? Der ist heute sooo riesig!", antworten: [
       { text: "Der hängt direkt überm Forst.", weiter: "k2" },
       { text: "Ich seh nur meine Gardine.", weiter: "k3" } ] },
-    k2: { sagt: "Wie schön. Ich hab ihn Max gezeigt, und er hat gesagt: „Jo. Mond.“", antworten: [
+    k2: { sagt: "Wie schön! Ich hab ihn Max gezeigt, und er hat gesagt: „Jo. Mond.“ Haha.", antworten: [
       { text: "So ist er, der Romantiker.", weiter: "k4" },
       { text: "Hat er wenigstens hingeguckt?", weiter: "k4" } ] },
     k3: { sagt: "Dann zieh sie mal kurz auf! Ich warte.", antworten: [
@@ -25,23 +25,23 @@ D.anrufe2 = [
       { text: "Wenn er ihn nicht vergisst.", weiter: null },
       { text: "Den trink ich bei Vollmond.", weiter: null } ] }
   },
-  schluss: "Gute Nacht, Rita. Schlaf gut!" },
+  schluss: "Gute Nacht, Rita! Schlaf schön." },
 
 { id: "greta-02", wer: "greta", thema: "Umzugskisten",
   knoten: {
-    start: { sagt: "Rita, ich brauch Verstärkung. Max schreibt auf alle Umzugskisten nur „Zeug“.", antworten: [
+    start: { sagt: "Hey Rita, ich brauch Verstärkung!! Max schreibt auf alle Umzugskisten nur „Zeug“.", antworten: [
       { text: "Na, ehrlich ist er.", weiter: "k2" },
       { text: "Gib ihm einen dicken Stift.", weiter: "k3" } ] },
     k2: { sagt: "Ehrlich schon. Aber in Leipzig stehen dann dreißig Kisten Zeug, und ich such die Teekanne.", antworten: [
       { text: "Die Teekanne fährt auf deinem Schoß.", weiter: "k4" },
       { text: "Nummern drauf und eine Liste.", weiter: "k5" } ] },
-    k3: { sagt: "Hat er schon. Jetzt steht da „ZEUG“, in groß.", antworten: [
+    k3: { sagt: "Hat er schon. Jetzt steht da „ZEUG“. In groß. Haha.", antworten: [
       { text: "Immerhin gut lesbar.", weiter: "k2" },
       { text: "Dann kriegt er Farben.", weiter: "k5" } ] },
     k4: { sagt: "Ja, so mach ich’s, in ein Handtuch gewickelt. Die ist noch von meiner Oma.", antworten: [
       { text: "So gehört sich das.", weiter: "k6" },
       { text: "Dann muss Max hinten sitzen.", weiter: "k6" } ] },
-    k5: { sagt: "Eine Liste! Max hat gesagt, dass du genau das sagst. Er kennt dich echt gut.", antworten: [
+    k5: { sagt: "Ohhh, eine Liste! Max hat gesagt, dass du genau das sagst. Hehehe, er kennt dich echt gut.", antworten: [
       { text: "Und trotzdem schreibt er Zeug.", weiter: "k6" },
       { text: "Ich bin leicht zu erraten.", weiter: "k6" } ] },
     k6: { sagt: "Ich schreib jetzt klein drunter, was wirklich drin ist. Auf seine schreib ich Max-Zeug.", antworten: [
@@ -55,7 +55,7 @@ D.anrufe2 = [
     start: { sagt: "Ich misch grad Tee für den Winter. Was trinkst du eigentlich am liebsten?", antworten: [
       { text: "Schwarz, kräftig, mit Zucker.", weiter: "k2" },
       { text: "Kommt auf den Tag an.", weiter: "k3" } ] },
-    k2: { sagt: "Oh. Okay. Dann ist meine Kräutermischung vielleicht nicht ganz deins.", antworten: [
+    k2: { sagt: "Ohhh nein. Dann ist meine Kräutermischung vielleicht nicht ganz deins.", antworten: [
       { text: "Probieren tu ich alles.", weiter: "k4" },
       { text: "Was ist denn drin?", weiter: "k5" } ] },
     k3: { sagt: "Erzähl mal. Ich mag das, wenn jemand für jeden Tag einen eigenen Tee hat.", antworten: [
@@ -90,7 +90,7 @@ D.anrufe2 = [
     k5: { sagt: "Echt? Die meisten sagen nur „iiih“ und reden dann übers Wetter.", antworten: [
       { text: "Ich hab früher Regenwürmer gesammelt.", weiter: "k6" },
       { text: "Ich bin neugierig, nicht zimperlich.", weiter: "k6" } ] },
-    k6: { sagt: "Du bist echt die Beste. Wenn ich in Leipzig ein Beet hab, kriegst du die ersten Radieschen.", antworten: [
+    k6: { sagt: "Du bist echt die Beste!! Wenn ich in Leipzig ein Beet hab, kriegst du die ersten Radieschen.", antworten: [
       { text: "Grüß die Kevins.", weiter: null },
       { text: "Ich freu mich drauf.", weiter: null } ] }
   },
@@ -101,7 +101,7 @@ D.anrufe2 = [
     start: { sagt: "Max sagt, du fährst so gern zum Hofladen. Was holst du da am liebsten?", antworten: [
       { text: "Eier, Kartoffeln und … psst.", weiter: "k2" },
       { text: "Alles, was frisch reinkommt.", weiter: "k3" } ] },
-    k2: { sagt: "Psst? Warum flüstern wir?", antworten: [
+    k2: { sagt: "Psst? Hehehe, warum flüstern wir?", antworten: [
       { text: "Das Hühnchen steht neben mir.", weiter: "k4" },
       { text: "Es geht um Maishähnchen.", weiter: "k5" } ] },
     k3: { sagt: "Schön. Ich frag in Hofläden immer, wie die Tiere gehalten werden, das ist so ein Studiending.", antworten: [
@@ -124,13 +124,13 @@ D.anrufe2 = [
     start: { sagt: "Rita, darf ich dich was fragen? War Max als Kind auch schon so, dass er alles in letzter Minute macht?", antworten: [
       { text: "Schon im Kindergarten.", weiter: "k2" },
       { text: "Was hat er denn jetzt verschwitzt?", weiter: "k3" } ] },
-    k2: { sagt: "Wirklich? Erzähl!", antworten: [
+    k2: { sagt: "Nein!! Erzähl!", antworten: [
       { text: "Laternenfest ohne Laterne, jedes Jahr.", weiter: "k4" },
       { text: "Die Schuhe immer verkehrt rum.", weiter: "k4" } ] },
     k3: { sagt: "Er hat den Umzugswagen erst gestern bestellt. Für Samstag.", antworten: [
       { text: "Und es hat noch geklappt?", weiter: "k5" },
       { text: "Für ihn ist das früh.", weiter: "k5" } ] },
-    k4: { sagt: "Ich lach mich kaputt. Darf ich ihn damit aufziehen?", antworten: [
+    k4: { sagt: "Hahaha, ich lach mich kaputt. Darf ich ihn damit aufziehen?", antworten: [
       { text: "Aber nicht sagen, von wem.", weiter: "k6" },
       { text: "Nur ein bisschen.", weiter: "k6" } ] },
     k5: { sagt: "Ja, der letzte Wagen. Er hat sich gefreut, als hätte er im Lotto gewonnen.", antworten: [
@@ -147,7 +147,7 @@ D.anrufe2 = [
     start: { sagt: "Max hat erzählt, du schreibst Tagebuch, auf Papier. Ich hab auch wieder angefangen.", antworten: [
       { text: "Mit Füller?", weiter: "k2" },
       { text: "Was schreibst du denn rein?", weiter: "k3" } ] },
-    k2: { sagt: "Mit Bleistift. Ist das schlimm?", antworten: [
+    k2: { sagt: "Mit Bleistift. Uuups, ist das schlimm?", antworten: [
       { text: "Bleistift ist was für Vorsichtige.", weiter: "k4" },
       { text: "Hauptsache, du schreibst.", weiter: "k4" } ] },
     k3: { sagt: "Meistens, was im Garten los war. Und manchmal Sachen, die Max so sagt.", antworten: [
@@ -170,7 +170,7 @@ D.anrufe2 = [
     start: { sagt: "Die Wohnung in Leipzig hat einen Balkon! Ich plan schon, was ich da pflanze.", antworten: [
       { text: "Wie groß ist er denn?", weiter: "k2" },
       { text: "Was soll da wachsen?", weiter: "k3" } ] },
-    k2: { sagt: "Na ja. Zwei Stühle passen drauf. Oder ein Stuhl und sehr viele Töpfe.", antworten: [
+    k2: { sagt: "Sooo groß ist er nicht. Zwei Stühle passen drauf. Oder ein Stuhl und sehr viele Töpfe.", antworten: [
       { text: "Ich weiß, was du nimmst.", weiter: "k4" },
       { text: "Dann geh in die Höhe.", weiter: "k5" } ] },
     k3: { sagt: "Tomaten, Kräuter, Kapuzinerkresse. Und Max will Erdbeeren.", antworten: [
@@ -216,13 +216,13 @@ D.anrufe2 = [
     start: { sagt: "Rita, ich brauch einen Krimi für die Bahn. Max sagt, du kennst dich aus.", antworten: [
       { text: "Wie gruselig darf’s sein?", weiter: "k2" },
       { text: "Wie lange fährst du denn?", weiter: "k3" } ] },
-    k2: { sagt: "Nicht so sehr. Ich les manchmal die letzte Seite zuerst, damit ich ruhig bleibe.", antworten: [
+    k2: { sagt: "Nicht sooo doll. Ich les manchmal die letzte Seite zuerst, damit ich ruhig bleibe.", antworten: [
       { text: "Greta! Das macht man nicht.", weiter: "k4" },
       { text: "Dann was Gemütliches mit Schnee.", weiter: "k5" } ] },
     k3: { sagt: "Halle–Leipzig, eine halbe Stunde. Für einen ganzen Mord wird das knapp.", antworten: [
       { text: "Dann einen mit kurzen Kapiteln.", weiter: "k5" },
       { text: "Du fährst ja öfter.", weiter: "k5" } ] },
-    k4: { sagt: "Ich weiß. Max hat genauso geguckt, wie du gerade klingst.", antworten: [
+    k4: { sagt: "Uuups. Ich weiß. Max hat genauso geguckt, wie du gerade klingst.", antworten: [
       { text: "Ich klinge entsetzt.", weiter: "k6" },
       { text: "Lies wenigstens nicht den Namen.", weiter: "k6" } ] },
     k5: { sagt: "Gemütlich klingt gut. Mit einem netten Kommissar?", antworten: [
@@ -234,14 +234,37 @@ D.anrufe2 = [
   },
   schluss: "Danke, Rita! Ich such mir gleich einen raus." },
 
+{ id: "greta-11", wer: "greta", thema: "Der grüne Schal",
+  knoten: {
+    start: { sagt: "Hey Rita! Kurze Frage: Wie doll magst du Grün?", antworten: [
+      { text: "Kommt aufs Grün an.", weiter: "k2" },
+      { text: "Warum fragst du?", weiter: "k3" } ] },
+    k2: { sagt: "Moosgrün. So wie der Wald nach dem Regen. Ich hab nämlich Wolle gekauft. Viel zu viel Wolle, haha.", antworten: [
+      { text: "Moosgrün mag ich.", weiter: "k4" },
+      { text: "Zu viel Wolle gibt’s nicht.", weiter: "k4" } ] },
+    k3: { sagt: "Ich strick grad einen Schal. Und der wird sooo lang, dass er eigentlich für zwei reicht.", antworten: [
+      { text: "Für wen denn?", weiter: "k5" },
+      { text: "Wie lang denn?", weiter: "k5" } ] },
+    k4: { sagt: "Ohhh, schön! Dann wird er für dich. Ich bin aber langsam. Vielleicht wird’s ein Frühlingsschal, hehehe.", antworten: [
+      { text: "Ich warte gern.", weiter: "k6" },
+      { text: "Frühling braucht auch Schals.", weiter: "k6" } ] },
+    k5: { sagt: "Eigentlich für mich. Aber er wird so grün, dass ich dauernd an deinen Forst denken muss.", antworten: [
+      { text: "Dann ist er ein Forstschal.", weiter: "k4" },
+      { text: "Grün steht jedem.", weiter: "k4" } ] },
+    k6: { sagt: "Jaaa! Dann strick ich jetzt jeden Abend eine Reihe für dich. Und beim Krimi zwei.", antworten: [
+      { text: "Beim Krimi verstrickt man sich.", weiter: null },
+      { text: "Ich freu mich drauf.", weiter: null } ] }
+  },
+  schluss: "Dankeee, Rita! Ich geh jetzt Maschen zählen." },
+
 /* ==================== PAULI ==================== */
 
 { id: "pauli-01", wer: "pauli", thema: "Kochende Männer",
   knoten: {
-    start: { sagt: "Rita, kurze Umfrage für meine WG. Müssen Männer kochen können?", antworten: [
+    start: { sagt: "Yo Rita, kurze Umfrage für meine WG. Müssen Männer kochen können?", antworten: [
       { text: "Müssen nicht. Sollten.", weiter: "k2" },
       { text: "Wer will das wissen?", weiter: "k3" } ] },
-    k2: { sagt: "Gut. Das schreib ich genau so an den Kühlschrank.", antworten: [
+    k2: { sagt: "Nice. Das schreib ich genau so an den Kühlschrank.", antworten: [
       { text: "Wie viele hast du gefragt?", weiter: "k4" },
       { text: "Mit Ausrufezeichen.", weiter: "k4" } ] },
     k3: { sagt: "Ich. Weil ich gestern bei Max Nudeln gegessen hab.", antworten: [
@@ -250,7 +273,7 @@ D.anrufe2 = [
     k4: { sagt: "Drei. Dich, meine Mitbewohnerin und den Typen vom Späti, der hat nur mit den Schultern gezuckt.", antworten: [
       { text: "Das ist eine Enthaltung.", weiter: "k6" },
       { text: "Repräsentativ ist das nicht.", weiter: "k6" } ] },
-    k5: { sagt: "Lauwarm, mit Ketchup. Er nennt das italienisch.", antworten: [
+    k5: { sagt: "Lauwarm, mit Ketchup.. er nennt das italienisch. Haha.", antworten: [
       { text: "Italien würde widersprechen.", weiter: "k6" },
       { text: "Ich ruf ihn nachher an.", weiter: "k6" } ] },
     k6: { sagt: "Ich halt fest: Rita ist für kochende Männer. Und gegen Ketchup auf Nudeln.", antworten: [
@@ -261,19 +284,19 @@ D.anrufe2 = [
 
 { id: "pauli-02", wer: "pauli", thema: "Tanzen damals",
   knoten: {
-    start: { sagt: "Rita, sag mal ehrlich. Wurde früher besser getanzt als heute?", antworten: [
+    start: { sagt: "Rita, sag mal ehrlich.. wurde früher besser getanzt als heute?", antworten: [
       { text: "Früher wurde mehr getanzt.", weiter: "k2" },
       { text: "Heute wird mehr gehüpft.", weiter: "k3" } ] },
     k2: { sagt: "Mehr? Wo denn überhaupt?", antworten: [
       { text: "Überall, wo Musik lief.", weiter: "k4" },
       { text: "Im Tanzlokal, jeden Samstag.", weiter: "k4" } ] },
-    k3: { sagt: "Okay, das ist fair. Ich hüpf auf Konzerten auch nur.", antworten: [
+    k3: { sagt: "Haha okay, das ist fair. Ich hüpf auf Konzerten auch nur.", antworten: [
       { text: "Hüpfen ist auch Sport.", weiter: "k5" },
       { text: "Ich zeig dir mal einen Walzer.", weiter: "k5" } ] },
     k4: { sagt: "Und wer hat aufgefordert? Ihr oder die Jungs?", antworten: [
       { text: "Ich hab nie lange gewartet.", weiter: "k6" },
       { text: "Wer zu lange wartet, sitzt.", weiter: "k6" } ] },
-    k5: { sagt: "Walzer? Ich tret dir auf die Füße, da kannst du sicher sein.", antworten: [
+    k5: { sagt: "Walzer? Haha, ich tret dir auf die Füße, garantiert.", antworten: [
       { text: "Dann führst halt du.", weiter: "k6" },
       { text: "Meine Füße sind das gewohnt.", weiter: "k6" } ] },
     k6: { sagt: "Ehrlich, du bist cooler als die Hälfte meiner Freundinnen.", antworten: [
@@ -290,10 +313,10 @@ D.anrufe2 = [
     k2: { sagt: "Gleicher Lohn. Aber nicht so bierernst, sonst lacht die WG.", antworten: [
       { text: "Gleiche Arbeit, gleiches Geld. Punkt.", weiter: "k4" },
       { text: "Das haben wir in der Bank auch gefordert.", weiter: "k5" } ] },
-    k3: { sagt: "Kurz ist mein Problem. Ich schreib immer ganze Absätze auf die Pappe.", antworten: [
+    k3: { sagt: "Kurz ist eigentlich mein Problem. Ich schreib immer ganze Absätze auf die Pappe, hehehe.", antworten: [
       { text: "Drei Wörter, nicht mehr.", weiter: "k4" },
       { text: "Dann nimm eine größere Pappe.", weiter: "k4" } ] },
-    k4: { sagt: "Oh, das ist gut. Schön trocken.", antworten: [
+    k4: { sagt: "Hammer. Schön trocken.", antworten: [
       { text: "Und mit Ausrufezeichen.", weiter: "k6" },
       { text: "Trocken wirkt am besten.", weiter: "k6" } ] },
     k5: { sagt: "Echt? Und, habt ihr’s gekriegt?", antworten: [
@@ -316,10 +339,10 @@ D.anrufe2 = [
     k3: { sagt: "Wir haben die Heide. Und die Saale.", antworten: [
       { text: "Die Havel ist breiter.", weiter: "k4" },
       { text: "Na gut, ein Punkt für Halle.", weiter: "k5" } ] },
-    k4: { sagt: "Okay, okay. Dafür haben wir den besten Döner, das ist bewiesen.", antworten: [
+    k4: { sagt: "Okay, okay.. dafür haben wir den besten Döner. Das ist bewiesen.", antworten: [
       { text: "Das sagt jede Stadt.", weiter: "k6" },
       { text: "Spandau hält da mit.", weiter: "k6" } ] },
-    k5: { sagt: "Siehst du! Aus dir wird noch eine Hallenserin.", antworten: [
+    k5: { sagt: "Jaaa! Aus dir wird noch eine Hallenserin.", antworten: [
       { text: "Spandauerin bleib ich.", weiter: "k6" },
       { text: "Höchstens zu Besuch.", weiter: "k6" } ] },
     k6: { sagt: "Dann komm vorbei, und wir klären das vor Ort. Mit Döner.", antworten: [
@@ -333,7 +356,7 @@ D.anrufe2 = [
     start: { sagt: "Max zieht nach Leipzig. Dann bin ich die Einzige von uns in Halle.", antworten: [
       { text: "Dann gehört die Stadt dir.", weiter: "k2" },
       { text: "Wirst du ihn vermissen?", weiter: "k3" } ] },
-    k2: { sagt: "Genau. Als Erstes übernehm ich sein Lieblingscafé, da gibt’s den besten Käsekuchen.", antworten: [
+    k2: { sagt: "Jaaa. Als Erstes übernehm ich sein Lieblingscafé, da gibt’s den besten Käsekuchen.", antworten: [
       { text: "Feindliche Übernahme.", weiter: "k4" },
       { text: "Weiß er das schon?", weiter: "k4" } ] },
     k3: { sagt: "Pff. Vielleicht ein bisschen. Wem soll ich denn jetzt was vorschimpfen, wenn die Nachrichten laufen?", antworten: [
@@ -356,7 +379,7 @@ D.anrufe2 = [
     start: { sagt: "Ich hab heute mein Fahrrad selbst repariert. Ohne Video und ohne einen Typen, der’s mir erklärt.", antworten: [
       { text: "Bravo! Was war kaputt?", weiter: "k2" },
       { text: "Und, fährt es noch?", weiter: "k3" } ] },
-    k2: { sagt: "Die Kette ist dauernd rausgesprungen. Jetzt nicht mehr.", antworten: [
+    k2: { sagt: "Die Kette ist dauernd rausgesprungen. Jetzt nicht mehr. Hammer, oder?", antworten: [
       { text: "Hast du sie gespannt?", weiter: "k4" },
       { text: "Dann bist du jetzt Mechanikerin.", weiter: "k5" } ] },
     k3: { sagt: "Es fährt. Quietscht ein bisschen, aber es fährt.", antworten: [
@@ -365,7 +388,7 @@ D.anrufe2 = [
     k4: { sagt: "Mit dem Schlüssel von Micha. Den hab ich ihm letztes Jahr geklaut, er weiß es noch nicht.", antworten: [
       { text: "Gib ihn Sonntag zurück.", weiter: "k6" },
       { text: "Der merkt das schon noch.", weiter: "k6" } ] },
-    k5: { sagt: "Ich bin ganz schön stolz, ehrlich gesagt. Hast du so was früher auch gemacht?", antworten: [
+    k5: { sagt: "Bin eigentlich ganz schön stolz, hehehe. Hast du so was früher auch gemacht?", antworten: [
       { text: "Was ich nicht konnte, hab ich gelernt.", weiter: "k6" },
       { text: "Selbst ist die Frau.", weiter: "k6" } ] },
     k6: { sagt: "Ich nenn das Rad jetzt Rosa. Du weißt schon, nach wem.", antworten: [
@@ -402,7 +425,7 @@ D.anrufe2 = [
     start: { sagt: "Ich schreib was für die Uni über starke Frauen. Wer war dein Vorbild?", antworten: [
       { text: "Ich hab mir keins gesucht.", weiter: "k2" },
       { text: "Jede, die einfach anfängt.", weiter: "k3" } ] },
-    k2: { sagt: "Gar keins? Das ist ja fast noch stärker.", antworten: [
+    k2: { sagt: "Gar keins? Wow, das ist ja fast noch stärker.", antworten: [
       { text: "Ich hatte keine Zeit dafür.", weiter: "k4" },
       { text: "Ich hab einfach gemacht.", weiter: "k4" } ] },
     k3: { sagt: "Einfach anfangen. Klingt leicht, ist es aber nicht.", antworten: [
@@ -425,10 +448,10 @@ D.anrufe2 = [
     start: { sagt: "Grundsatzfrage: Kaffee oder Tee?", antworten: [
       { text: "Tee. Da verhandle ich nicht.", weiter: "k2" },
       { text: "Morgens Kaffee, nachmittags Tee.", weiter: "k3" } ] },
-    k2: { sagt: "Respekt. Ich bin bei vier Kaffee am Tag. Mit Hafermilch.", antworten: [
+    k2: { sagt: "Respekt. Ich bin bei vier Kaffee am Tag.. mit Hafermilch, immerhin.", antworten: [
       { text: "Vier? Du zitterst ja.", weiter: "k4" },
       { text: "Hafermilch hab ich auch probiert.", weiter: "k5" } ] },
-    k3: { sagt: "Vernünftig. Ich hab um vier noch einen getrunken und bereu es jetzt schon.", antworten: [
+    k3: { sagt: "Vernünftig. Ich hab um vier noch einen getrunken und bereu es jetzt schon, haha.", antworten: [
       { text: "Probier mal Tee.", weiter: "k4" },
       { text: "Das wird eine lange Nacht.", weiter: "k4" } ] },
     k4: { sagt: "Okay, was soll ich nehmen? Ich hab nur so einen Beuteltee, den meine Mitbewohnerin dagelassen hat.", antworten: [
@@ -437,7 +460,7 @@ D.anrufe2 = [
     k5: { sagt: "Echt? Und?", antworten: [
       { text: "Im Kaffee geht’s. Pur nicht.", weiter: "k4" },
       { text: "Schmeckt wie flüssiger Haferbrei.", weiter: "k4" } ] },
-    k6: { sagt: "Gut. Ich trink morgen einen und schreib dir, wie’s war.", antworten: [
+    k6: { sagt: "Sweet. Ich trink morgen einen und schreib dir, wie’s war.", antworten: [
       { text: "Ich erwarte einen Bericht.", weiter: null },
       { text: "Und keinen Kaffee hinterher.", weiter: null } ] }
   },
@@ -448,7 +471,7 @@ D.anrufe2 = [
     start: { sagt: "Rita, unsere WG hat einen Putzplan. Hält sich nur keiner dran.", antworten: [
       { text: "Wie sieht der Plan aus?", weiter: "k2" },
       { text: "Du auch nicht?", weiter: "k3" } ] },
-    k2: { sagt: "Ein Zettel am Kühlschrank, mit Smileys. Die keiner abhakt.", antworten: [
+    k2: { sagt: "Ein Zettel am Kühlschrank, mit Smileys.. die keiner abhakt.", antworten: [
       { text: "Smileys sind zu nett.", weiter: "k4" },
       { text: "Ohne Haken wird nicht geputzt.", weiter: "k4" } ] },
     k3: { sagt: "Ich auch nicht. Aber ich hab wenigstens ein schlechtes Gewissen.", antworten: [
@@ -465,6 +488,29 @@ D.anrufe2 = [
       { text: "Viel Glück damit.", weiter: null } ] }
   },
   schluss: "Ich geh jetzt revolutionieren. Erst den Plan, dann das Bad." },
+
+{ id: "pauli-11", wer: "pauli", thema: "Mit der Dampflok",
+  knoten: {
+    start: { sagt: "Yo Rita! Rate mal, womit ich am Wochenende gefahren bin.. mit einer Dampflok, mitten durch die Berge.", antworten: [
+      { text: "Mit einer echten Dampflok?", weiter: "k2" },
+      { text: "Wie schnell fährt die denn?", weiter: "k3" } ] },
+    k2: { sagt: "Jaaa, mit Pfeifen und Dampf und allem. Ich stand die ganze Fahrt am Fenster. Mit Ruß auf der Nase.", antworten: [
+      { text: "Wie im Film.", weiter: "k4" },
+      { text: "Und die Haare?", weiter: "k5" } ] },
+    k3: { sagt: "Gar nicht schnell. Die schnauft den Berg hoch, als hätte sie alle Zeit der Welt. Ehrlich gesagt das Beste daran.", antworten: [
+      { text: "Langsam ist schön.", weiter: "k4" },
+      { text: "Wie ein Sonntagsausflug.", weiter: "k4" } ] },
+    k4: { sagt: "Find ich auch. Oben gab’s Aussicht bis sonstwohin und eine Bratwurst. Hammer.", antworten: [
+      { text: "Klingt nach einem perfekten Tag.", weiter: "k6" },
+      { text: "Bratwurst gehört dazu.", weiter: "k6" } ] },
+    k5: { sagt: "Riechen nach Lagerfeuer. Meine Mitbewohnerin sagt, ich bin jetzt ein Räucheraal, haha.", antworten: [
+      { text: "Ein glücklicher Räucheraal.", weiter: "k4" },
+      { text: "Das wäscht sich raus.", weiter: "k4" } ] },
+    k6: { sagt: "Ich schick dir ein Foto vom Schornstein. Ist eigentlich das schönste Foto, das ich je gemacht hab.", antworten: [
+      { text: "Ich häng’s an den Kühlschrank.", weiter: null },
+      { text: "Ich freu mich drauf.", weiter: null } ] }
+  },
+  schluss: "So, ich wasch mir jetzt den Ruß ab. Vielleicht. Tschau, Rita!" },
 
 /* ==================== MICHA ==================== */
 
@@ -525,7 +571,7 @@ D.anrufe2 = [
     k3: { sagt: "Sie sagt, die Tassen halten sich aneinander fest.", antworten: [
       { text: "Meine Tassen sind sportlich.", weiter: "k4" },
       { text: "Na gut, ein bisschen.", weiter: "k5" } ] },
-    k4: { sagt: "Ich komm Samstag mit der Wasserwaage.", antworten: [
+    k4: { sagt: "Wird schon. Ich komm Samstag mit der Wasserwaage.", antworten: [
       { text: "Bring Hunger mit.", weiter: "k6" },
       { text: "Und kein Wort zu Christiane.", weiter: "k6" } ] },
     k5: { sagt: "Elegant schief. Merk ich mir.", antworten: [

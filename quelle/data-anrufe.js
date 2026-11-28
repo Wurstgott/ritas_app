@@ -829,10 +829,10 @@ D.anrufe = [
 
 { id: "jane-01", wer: "jane", thema: "Sonntagsessen",
   knoten: {
-    start: { sagt: "Rita, ich bin’s. Sag mal, Sonntag, Rouladen oder Braten? Ich kann mich nicht entscheiden.", antworten: [
+    start: { sagt: "Ich bin’s. Sonntag: Rouladen oder Braten? Ich kann mich nicht entscheiden.", antworten: [
       { text: "Rouladen, ganz klar.", weiter: "k2" },
       { text: "Was sagt denn Micha?", weiter: "k3" } ] },
-    k2: { sagt: "Hab ich mir gedacht. Dann muss ich nur noch Senf holen, wir haben nur noch so einen süßen.", antworten: [
+    k2: { sagt: "Hab ich mir gedacht. Dann brauch ich noch Senf. Wir haben nur den süßen.", antworten: [
       { text: "Süßer Senf geht gar nicht.", weiter: "k4" },
       { text: "Ich bring dir ein Glas mit.", weiter: "k4" } ] },
     k3: { sagt: "„Mir egal.“ Das sagt er immer, und dann isst er drei Stück.", antworten: [
@@ -841,18 +841,18 @@ D.anrufe = [
     k4: { sagt: "Und dazu Rotkohl und Klöße. Die Klöße werden diesmal rund, das schwör ich dir.", antworten: [
       { text: "Ich mochte die letzten.", weiter: "k6" },
       { text: "Rund ist überbewertet.", weiter: "k6" } ] },
-    k5: { sagt: "Beides? Du bist gut, ich hab einen Ofen und zwei Hände. Na gut, Rouladen.", antworten: [
+    k5: { sagt: "Beides? Ich hab einen Ofen und zwei Hände. Ok, Rouladen.", antworten: [
       { text: "Gute Entscheidung.", weiter: "k4" },
       { text: "Siehst du, war doch einfach.", weiter: "k4" } ] },
     k6: { sagt: "Ach du. Und zum Nachtisch, sag nichts, ich weiß schon: rote Grütze.", antworten: [
       { text: "Mit Vanillesoße, bitte.", weiter: null },
       { text: "Du kennst mich zu gut.", weiter: null } ] }
   },
-  schluss: "Gut, dann schreib ich mir das auf. Bis Sonntag, und komm mit Hunger!" },
+  schluss: "Super, ich schreib’s mir auf. Bis Sonntag, und komm mit Hunger." },
 
 { id: "jane-02", wer: "jane", thema: "Der launische Ofen",
   knoten: {
-    start: { sagt: "Mein Ofen spinnt wieder. Der heizt, wann er will.", antworten: [
+    start: { sagt: "Oje. Mein Ofen spinnt wieder. Der heizt, wann er will.", antworten: [
       { text: "Wie alt ist der denn?", weiter: "k2" },
       { text: "Hast du Micha gefragt?", weiter: "k3" } ] },
     k2: { sagt: "Den hab ich, seit wir hier wohnen. Der kennt jeden Kuchen von mir.", antworten: [
@@ -861,10 +861,10 @@ D.anrufe = [
     k3: { sagt: "Micha hat reingeguckt und gesagt: „Der geht doch.“ Und dann war er wieder auf dem Sofa.", antworten: [
       { text: "Typisch Micha.", weiter: "k4" },
       { text: "Und, geht er?", weiter: "k4" } ] },
-    k4: { sagt: "Mal so, mal so. Der Marmorkuchen gestern war oben fast schwarz und innen noch feucht.", antworten: [
+    k4: { sagt: "Mal so, mal so. Der Marmorkuchen gestern: oben fast schwarz, innen noch feucht.", antworten: [
       { text: "Oberhitze runter, länger backen.", weiter: "k5" },
       { text: "Habt ihr ihn trotzdem gegessen?", weiter: "k6" } ] },
-    k5: { sagt: "Ach, du bist gut. Probier ich Sonntag, dann kannst du gleich mitessen.", antworten: [
+    k5: { sagt: "Ok, probier ich Sonntag. Dann kannst du gleich mitessen.", antworten: [
       { text: "Ich bring Sahne mit.", weiter: null },
       { text: "Ich bin gern Testesserin.", weiter: null } ] },
     k6: { sagt: "Na klar, Micha hat die Mitte rausgelöffelt. Er sagt, das ist jetzt ein Napfkuchen.", antworten: [
@@ -878,13 +878,13 @@ D.anrufe = [
     start: { sagt: "Rita, du musst entscheiden. Samstag: Apfelkuchen oder Käsekuchen?", antworten: [
       { text: "Apfel mit Streuseln.", weiter: "k2" },
       { text: "Käsekuchen, aber ohne Rosinen.", weiter: "k3" } ] },
-    k2: { sagt: "Streusel, gut. Wie viel? Ich frag, weil Micha immer sagt, zu wenig.", antworten: [
+    k2: { sagt: "Streusel, gut. Wie viele? Micha sagt ja immer: zu wenig.", antworten: [
       { text: "Mehr Streusel als Apfel.", weiter: "k4" },
       { text: "Da hat Micha mal recht.", weiter: "k4" } ] },
     k3: { sagt: "Ohne Rosinen, versteht sich. Ich weiß gar nicht, wer die mal eingeladen hat.", antworten: [
       { text: "Die haben sich reingeschmuggelt.", weiter: "k5" },
       { text: "Pauli pult die eh raus.", weiter: "k5" } ] },
-    k4: { sagt: "Dann mach ich die doppelte Menge, und der Rest kommt in die Dose, für unter der Woche.", antworten: [
+    k4: { sagt: "Dann mach ich die doppelte Menge. Der Rest kommt in die Dose, für unter der Woche.", antworten: [
       { text: "Eine Streuseldose. Das ist Luxus.", weiter: "k6" },
       { text: "Die ist Montag leer.", weiter: "k6" } ] },
     k5: { sagt: "Dann wird er schön hoch. Wenn er mir nur nicht wieder einfällt.", antworten: [
@@ -910,7 +910,7 @@ D.anrufe = [
     k4: { sagt: "Er sagt, er hat nur probiert, ob er gut ist. Mit einem ganzen Stück.", antworten: [
       { text: "Gründlich ist er ja.", weiter: "k6" },
       { text: "Und, war er gut?", weiter: "k6" } ] },
-    k5: { sagt: "Na ja, eine Kante. Aber das ganze Stück war Micha, da wett ich drauf.", antworten: [
+    k5: { sagt: "Ok, eine Kante. Aber das ganze Stück war Micha. Da wett ich drauf.", antworten: [
       { text: "Ich glaub dir. Fast.", weiter: "k6" },
       { text: "Ihr seid beide verdächtig.", weiter: "k6" } ] },
     k6: { sagt: "Jedenfalls macht er heute den Abwasch. Da hat er Zeit zum Nachdenken.", antworten: [
@@ -930,7 +930,7 @@ D.anrufe = [
     k3: { sagt: "Ich wollte ja immer. Aber dann hätte ich dich nicht mehr damit locken können.", antworten: [
       { text: "Locken kannst du mich trotzdem.", weiter: "k2" },
       { text: "Na los, raus damit.", weiter: "k2" } ] },
-    k4: { sagt: "Nee, das ist nur die halbe Wahrheit. Die andere Hälfte ist ein Schuss Rum, aber nicht Micha erzählen.", antworten: [
+    k4: { sagt: "Nee, das ist nur die halbe Wahrheit. Die andere Hälfte ist ein Schuss Rum. Nicht Micha erzählen.", antworten: [
       { text: "Warum nicht Micha?", weiter: "k6" },
       { text: "Ich schweige.", weiter: "k6" } ] },
     k5: { sagt: "Unterheben! Sonst fällt alles wieder zusammen. Mit dem Teigschaber, ganz sachte von unten nach oben.", antworten: [
@@ -944,7 +944,7 @@ D.anrufe = [
 
 { id: "jane-06", wer: "jane", thema: "Übermütiger Hefeteig",
   knoten: {
-    start: { sagt: "Rita, der Hefeteig geht mir über. Der hebt schon das Handtuch hoch.", antworten: [
+    start: { sagt: "Oje, Rita. Der Hefeteig geht mir über. Der hebt schon das Handtuch hoch.", antworten: [
       { text: "Zu viel Hefe genommen?", weiter: "k2" },
       { text: "Wo steht er denn?", weiter: "k3" } ] },
     k2: { sagt: "Einen ganzen Würfel, wie immer. Aber in der Küche ist es heute so warm.", antworten: [
@@ -973,16 +973,16 @@ D.anrufe = [
     k2: { sagt: "Hab ich schon. Klingt wie Nudeln. Oder wie Vogelfutter.", antworten: [
       { text: "Hat der einen Wellensittich?", weiter: "k4" },
       { text: "Vielleicht kocht er heimlich.", weiter: "k4" } ] },
-    k3: { sagt: "Weiß ich doch. Ich guck’s ja nur an, es steht halt auf meinem Küchentisch.", antworten: [
+    k3: { sagt: "Weiß ich doch. Ich guck’s nur an. Es steht halt auf meinem Küchentisch.", antworten: [
       { text: "Na gut, einmal schütteln.", weiter: "k2" },
       { text: "Stell’s in den Flur.", weiter: "k5" } ] },
     k4: { sagt: "Das wüsste ich. Die Wände sind hier so dünn, da piept nichts.", antworten: [
       { text: "Dann zieht was Neues ein.", weiter: "k6" },
       { text: "Du hörst durch die Wand?", weiter: "k6" } ] },
-    k5: { sagt: "Im Flur steht es dann und guckt mich an, jedes Mal, wenn ich vorbeigeh.", antworten: [
+    k5: { sagt: "Im Flur guckt es mich dann an. Jedes Mal, wenn ich vorbeigeh.", antworten: [
       { text: "Back was, dann vergisst du’s.", weiter: "k6" },
       { text: "Pakete gucken nicht, Christiane.", weiter: "k6" } ] },
-    k6: { sagt: "Oh, es klingelt. Das ist er bestimmt, ich frag mal ganz nebenbei, was drin ist.", antworten: [
+    k6: { sagt: "Oh, es klingelt. Das ist er bestimmt. Ich frag mal ganz nebenbei, was drin ist.", antworten: [
       { text: "Ganz nebenbei, natürlich.", weiter: null },
       { text: "Erzähl mir alles.", weiter: null } ] }
   },
@@ -1005,7 +1005,7 @@ D.anrufe = [
     k5: { sagt: "Ha, stimmt! Aber nee, dann denk ich bei jedem Kuchen an Kontoauszüge.", antworten: [
       { text: "Dann Hildegard.", weiter: "k4" },
       { text: "Gut, was Feines ohne Bank.", weiter: "k3" } ] },
-    k6: { sagt: "Ich hab’s gerade auf ein Stück Kreppband geschrieben und drangeklebt. Micha guckt, als hätt ich sie nicht alle.", antworten: [
+    k6: { sagt: "Steht jetzt auf Kreppband, vorne dran. Micha guckt, als hätt ich sie nicht alle.", antworten: [
       { text: "Micha hat keine Ahnung von Öfen.", weiter: null },
       { text: "Kleb ihm auch eins an.", weiter: null } ] }
   },
@@ -1019,7 +1019,7 @@ D.anrufe = [
     k2: { sagt: "Sag ich ja. Micha sagt, ich spinn.", antworten: [
       { text: "Essen tut er sie trotzdem.", weiter: "k4" },
       { text: "Was hast du für Formen?", weiter: "k5" } ] },
-    k3: { sagt: "Wenn ich jetzt nicht anfang, isst Micha alles weg, bevor die Dose überhaupt voll ist.", antworten: [
+    k3: { sagt: "Wenn ich jetzt nicht anfang, isst Micha alles weg. Bevor die Dose überhaupt voll ist.", antworten: [
       { text: "Dann musst du sie verstecken.", weiter: "k4" },
       { text: "Was hast du für Formen?", weiter: "k5" } ] },
     k4: { sagt: "Versteckt hab ich die schon überall. Letztes Jahr hab ich im März noch eine Dose gefunden.", antworten: [
@@ -1028,7 +1028,7 @@ D.anrufe = [
     k5: { sagt: "Sterne, Herzen und so ein Tier, keiner weiß, was das sein soll. Pauli sagt, ein Huhn.", antworten: [
       { text: "Dann gibt’s Hühnerplätzchen.", weiter: "k4" },
       { text: "Schick mir mal ein Foto.", weiter: "k4" } ] },
-    k6: { sagt: "Im Wäscheschrank, hinter den Handtüchern. Und die waren noch gut, Vanillekipferl halten ewig.", antworten: [
+    k6: { sagt: "Im Wäscheschrank, hinter den Handtüchern. Die waren noch gut. Vanillekipferl halten ewig.", antworten: [
       { text: "Ich komm zum Ausstechen.", weiter: null },
       { text: "Die ersten Kipferl gehören mir.", weiter: null } ] }
   },
@@ -1036,10 +1036,10 @@ D.anrufe = [
 
 { id: "jane-10", wer: "jane", thema: "Probeessen",
   knoten: {
-    start: { sagt: "Ich hab ein neues Rezept, Kürbis-Quiche mit Walnüssen. Und ich brauch jemanden, der ehrlich ist.", antworten: [
+    start: { sagt: "Neues Rezept: Kürbis-Quiche mit Walnüssen. Ich brauch jemanden, der ehrlich ist.", antworten: [
       { text: "Da bist du bei mir richtig.", weiter: "k2" },
       { text: "Ist Micha nicht ehrlich?", weiter: "k3" } ] },
-    k2: { sagt: "Weiß ich doch. Kannst du Donnerstag? Dann ist sie noch warm, wenn du kommst.", antworten: [
+    k2: { sagt: "Weiß ich doch. Kannst du Donnerstag? Zum Mittag, dann ist sie noch warm.", antworten: [
       { text: "Donnerstag passt.", weiter: "k4" },
       { text: "Ich schreib’s mir auf.", weiter: "k4" } ] },
     k3: { sagt: "Micha sagt zu allem „lecker“. Auch zu dem Auflauf, den ich selber weggeschmissen hätte.", antworten: [
@@ -1059,7 +1059,7 @@ D.anrufe = [
 
 { id: "jane-11", wer: "jane", thema: "Christiane will tanzen",
   knoten: {
-    start: { sagt: "Du gibst doch Tanzstunden. Ich will auch mal, aber ich warn dich, ich trete.", antworten: [
+    start: { sagt: "Du gibst doch Tanzstunden. Ich will auch mal. Ich warn dich aber, ich trete.", antworten: [
       { text: "Wir fangen ganz langsam an.", weiter: "k2" },
       { text: "Ich hab festes Schuhwerk.", weiter: "k3" } ] },
     k2: { sagt: "Langsam ist gut. Ich kann im Takt umrühren, zählt das?", antworten: [
@@ -1068,7 +1068,7 @@ D.anrufe = [
     k3: { sagt: "Ha! Micha sagt immer, ich tanz, wie ich koche. Mit vollem Einsatz und ohne Rezept.", antworten: [
       { text: "Das klingt doch gut.", weiter: "k4" },
       { text: "Ohne Rezept tanzt sich’s freier.", weiter: "k4" } ] },
-    k4: { sagt: "Wann denn? Nach dem Sonntagsessen, da hab ich noch Schwung.", antworten: [
+    k4: { sagt: "Wann denn? Vor dem Sonntagsessen oder danach? Danach hab ich mehr Schwung.", antworten: [
       { text: "Nach dem Essen schläfst du ein.", weiter: "k5" },
       { text: "Gut, in der Küche.", weiter: "k6" } ] },
     k5: { sagt: "Ich schlaf nie ein. Das ist Micha, der schläft ein, und ich räum ab.", antworten: [
@@ -1082,7 +1082,7 @@ D.anrufe = [
 
 { id: "jane-12", wer: "jane", thema: "Zettel vergessen",
   knoten: {
-    start: { sagt: "Rita, ich steh im Laden und hab den Zettel zu Hause liegen lassen. Du musst mir helfen.", antworten: [
+    start: { sagt: "Oje, Rita. Ich steh im Laden, und der Zettel liegt zu Hause. Hilf mir mal.", antworten: [
       { text: "Was wolltest du denn backen?", weiter: "k2" },
       { text: "Wie soll ich das wissen?", weiter: "k3" } ] },
     k2: { sagt: "Zitronenkuchen. Oder Mohn? Irgendwas mit Puderzucker obendrauf.", antworten: [
@@ -1151,7 +1151,7 @@ D.anrufe = [
 
 { id: "jane-15", wer: "jane", thema: "Der Riesenkürbis",
   knoten: {
-    start: { sagt: "Rita, ich hab einen Kürbis gekauft, der ist größer als mein Kopf. Ich krieg den nicht auf.", antworten: [
+    start: { sagt: "Rita, ich hab einen Kürbis gekauft. Größer als mein Kopf. Ich krieg den nicht auf.", antworten: [
       { text: "Mit dem großen Messer.", weiter: "k2" },
       { text: "Lass das Micha machen.", weiter: "k3" } ] },
     k2: { sagt: "Hab ich versucht. Jetzt steckt das Messer drin und will nicht mehr raus.", antworten: [
@@ -1160,7 +1160,7 @@ D.anrufe = [
     k3: { sagt: "Micha hat gesagt: „Moment.“ Das war vor zwanzig Minuten.", antworten: [
       { text: "Dann ruf nochmal.", weiter: "k4" },
       { text: "Ich wart mit dir.", weiter: "k5" } ] },
-    k4: { sagt: "Hat geklappt! Jetzt hab ich zwei Hälften und überall Kerne.", antworten: [
+    k4: { sagt: "Super, hat geklappt. Jetzt hab ich zwei Hälften und überall Kerne.", antworten: [
       { text: "Die Kerne röstest du.", weiter: "k6" },
       { text: "Und jetzt Suppe?", weiter: "k6" } ] },
     k5: { sagt: "Oh, da kommt er. Mit der Säge. Ich glaub, er freut sich richtig.", antworten: [
@@ -1223,7 +1223,7 @@ D.anrufe = [
     start: { sagt: "Rita, ich hab aus Versehen ein Blech Pflaumenkuchen zu viel gebacken.", antworten: [
       { text: "Aus Versehen, ja?", weiter: "k2" },
       { text: "Wie viele sind es denn?", weiter: "k3" } ] },
-    k2: { sagt: "Ganz aus Versehen. Die Pflaumen waren im Angebot, da hat meine Hand einfach zugegriffen.", antworten: [
+    k2: { sagt: "Ganz aus Versehen. Die Pflaumen waren so schön. Da hat meine Hand einfach zugegriffen.", antworten: [
       { text: "Diese Hand kenn ich.", weiter: "k4" },
       { text: "Und wie viele Bleche?", weiter: "k3" } ] },
     k3: { sagt: "Drei. Eins für uns, eins für die Nachbarn und eins … tja.", antworten: [
@@ -1232,12 +1232,35 @@ D.anrufe = [
     k4: { sagt: "Genau. Sahne hab ich auch schon geschlagen. Auch aus Versehen.", antworten: [
       { text: "Was für ein Zufall.", weiter: "k5" },
       { text: "Die Zufälle häufen sich.", weiter: "k5" } ] },
-    k5: { sagt: "Max kommt doch bald zu dir. Der kommt vorher bei mir vorbei und kriegt den Kuchen mit.", antworten: [
+    k5: { sagt: "Max kommt doch bald zu dir. Vorher kommt er bei mir vorbei und kriegt den Kuchen mit.", antworten: [
       { text: "Zähl die Stücke vorher.", weiter: "k6" },
       { text: "Der kommt nie mit allen an.", weiter: "k6" } ] },
     k6: { sagt: "Ein Stück darf er unterwegs essen. Hab ich ihm gesagt, er hat nur gegrinst.", antworten: [
       { text: "Das heißt zwei.", weiter: null },
       { text: "Ich freu mich auf den Rest.", weiter: null } ] }
   },
-  schluss: "Ich hab dich lieb, Rita. Und jetzt such ich die Kuchenbox." }
+  schluss: "Ich hab dich lieb, Rita. Und jetzt such ich die Kuchenbox." },
+
+{ id: "jane-19", wer: "jane", thema: "Mond im Ohr",
+  knoten: {
+    start: { sagt: "Rita, hast du kurz Zeit? Ich hab einen Podcast über die Mondlandung gehört. Die erzählen das wie einen Krimi.", antworten: [
+      { text: "Wie einen Krimi?", weiter: "k2" },
+      { text: "Wie hört man so was?", weiter: "k3" } ] },
+    k2: { sagt: "Ja. Am Ende hatten die nur noch Sprit für ein paar Sekunden. Ich hab beim Bügeln die Luft angehalten.", antworten: [
+      { text: "Und, sind sie gelandet?", weiter: "k4" },
+      { text: "Beim Bügeln? Mutig.", weiter: "k4" } ] },
+    k3: { sagt: "Am Handy. Max hat’s mir eingerichtet. Ich drück aufs Dreieck, dann geht’s los. Mehr weiß ich auch nicht.", antworten: [
+      { text: "Das reicht doch.", weiter: "k2" },
+      { text: "Schick mir den Namen.", weiter: "k5" } ] },
+    k4: { sagt: "Ich weiß ja, wie’s ausgeht. Trotzdem spannend. Seitdem guck ich abends öfter hoch.", antworten: [
+      { text: "Heute ist er fast voll.", weiter: "k6" },
+      { text: "Ich auch, wegen der Sternbilder.", weiter: "k6" } ] },
+    k5: { sagt: "Ok, mach ich. Hörst du lieber morgens oder abends?", antworten: [
+      { text: "Abends, mit Tee.", weiter: "k4" },
+      { text: "Beim Kochen.", weiter: "k4" } ] },
+    k6: { sagt: "Dann gucken wir heute beide hin. Du am Fenster, ich auf dem Balkon. Ist fast wie zusammen.", antworten: [
+      { text: "Abgemacht.", weiter: null },
+      { text: "Ich wink mal hoch.", weiter: null } ] }
+  },
+  schluss: "Ok. Ich bügel jetzt weiter. Mit Mond im Ohr." }
 ];

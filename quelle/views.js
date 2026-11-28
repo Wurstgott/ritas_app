@@ -100,17 +100,19 @@ function viewHeute() {
   const tfStd = jetzt().getHours(), tfSpaet = (tfStd >= 16 || tfStd < 4) && !TF_NEU_WAEHLEN;
   if (tf || !tfSpaet) html += `<section class="abschnitt" aria-labelledby="tf-h">`;
   if (!tf && !tfSpaet) {
-    const frage = A("Wie ist deine Energie heute?", "Wie ist Ihre Energie heute?");
-    html += S.huhn ? `<div class="huhn-karte" style="margin-bottom:12px">${huhnSVG({ gr: 76, stimmung: "spricht" })}<div class="sprechblase"><span class="wer">Hühnchen</span><span id="tf-h">${tfFrageSatz()} ${frage}</span></div></div>` : `<h2 id="tf-h">${frage}</h2>`;
-    html += `<div class="tagesform">${D.tagesformen.map(f => `<button class="tf" aria-pressed="false" data-act="tf" data-v="${f.id}">${ic(f.icon)}<span>${f.name}<br><span class="tf-text">${esc(f.text)}</span></span></button>`).join("")}</div><p class="klein" style="margin-top:8px">Danach richten sich die Ideen.</p>`;
+    const frage = "Was steht an?";
+    html += S.huhn ? `<div class="huhn-karte huhn-frage" style="margin-bottom:12px">${huhnSVG({ gr: 76, stimmung: "spricht" })}<div class="sprechblase"><span class="wer">Hühnchen</span><span id="tf-h">${tfFrageSatz()} ${frage}</span></div></div>` : `<h2 id="tf-h">${frage}</h2>`;
+    // Tagesmodus (essen.js): zwei große Knöpfe für die Mitte, leise darunter die selteneren Tage. Gespeichert bleibt S.tf (+ S.tm).
+    html += tmWahlHTML();
   } else if (tf) {
-    const f = D.tagesformen.find(x => x.id === tf);
-    html += `<div class="bogen mulde zeile zwischen" style="padding:10px 12px 10px 16px"><span class="tf-kurz">${ic(f.icon)}<span><span style="font-weight:700">${f.name}</span><br><span class="klein">${esc(TF_WIRKUNG[tf] || f.text)}</span></span></span><button class="knopf klein leise" data-act="tf-aendern">Ändern</button></div>`;
+    html += tmGewaehltHTML(tf); // Name des Modus und was er heute bewirkt (essen.js)
   }
   if (tf || !tfSpaet) html += `</section>`;
 
-  // Hühnchen sagt etwas (ein Satz am Tag), ab und zu Post von Max
-  if (S.huhn && (tf || tfSpaet)) html += `<section class="abschnitt"><div class="huhn-karte" data-act="huhn-tap">${huhnSVG({ gr: 84, stimmung: "spricht" })}<div class="sprechblase"><span class="wer">Hühnchen</span>${esc(huehnchenSatz())}</div></div></section>`;
+  // Figuren-Platz (genau eine Stimme): sonntags die Frage nach dem Essensplan (essen.js), sonst Hühnchens Tagessatz; ab und zu Post von Max
+  const esFrage = typeof esFrageKarteHTML === "function" ? esFrageKarteHTML(S.huhn && !tf && !tfSpaet) : "";
+  if (esFrage) html += esFrage;
+  else if (S.huhn && (tf || tfSpaet)) html += `<section class="abschnitt"><div class="huhn-karte huhn-heute" data-act="huhn-tap">${huhnSVG({ gr: 84, stimmung: "spricht" })}<div class="sprechblase"><span class="wer">Hühnchen</span>${esc(huehnchenSatz())}</div></div></section>`;
   const ruhig = tf === "C" || tf === "D";
   const post = postHeute();
   if (post) { const von = EI_WER[post.wer] || "Max", gruss = post.wer === "christiane" ? "Deine Christiane" : post.wer === "huhn" ? "Dein Hühnchen" : "Dein Max";
@@ -130,6 +132,7 @@ function viewHeute() {
   if (typeof meinTagHTML === "function") html += meinTagHTML(); // Mein Tag: feste Gewohnheiten zum Abhaken (meintag.js)
   html += neuFuerDichHTML(tf);
   html += listeHTML();
+  html += essenHeuteHTML(); // Einkaufsliste und Essensplan: zwei schlichte Zeilen, sonntagabends die Frage nach dem Plan (essen.js)
   const st = D.stufen[stufe()];
   html += `<section class="abschnitt"><div class="buehne flach" id="buehne-heute"><canvas id="bild-heute" role="img" aria-label="${esc(bildBeschreibung(modell()).join(" "))}"></canvas><button class="ueber" data-tab="lichtung" aria-label="Das Bild groß ansehen"></button></div>
     <p class="klein" style="margin-top:8px">${esc(st.name)}${!S.eintraege.some(x => (x.w || 0) > 0) ? " · bald wächst hier was" : modell().letzte && D.orte[modell().letzte] ? ` · zuletzt gewachsen: ${esc(D.orte[modell().letzte].name.replace(/^(Der|Die|Das) /, m => m.toLowerCase()))}` : ""}</p></section>`;
@@ -347,13 +350,15 @@ function cFunde() {
     { id: "winter", ort: "drinnen", act: `data-act="fenster" data-ziel="wi-auf"`, icon: "tasse", ton: "petrol", titel: "Gut durch den Winter", text: "Tees, Ingwer, Heizen und Lüften" },
     { id: "wissen", ort: "drinnen", act: `data-act="fenster" data-ziel="wissen"`, icon: "funke", ton: "senf", titel: "Wissen", text: "Kurze Häppchen mit Quelle" },
     { id: "kurse", ort: "drinnen", act: `data-act="fenster" data-ziel="kurse-auf"`, icon: "handy", ton: "dala", titel: "Kurse: ChatGPT & Claude", text: "Schritt für Schritt zum Mitmachen" }, // kurse.js
+    { id: "sterne", ort: "drinnen", act: `data-act="fenster" data-ziel="sterne-auf"`, icon: "fernrohr", ton: "petrol", titel: "Sternbilder lernen", text: "Erkennen, finden, Geschichten hören" }, // sterne.js
     { id: "erzaehl", ort: "drinnen", act: `data-act="fenster" data-ziel="lebensbuch"`, icon: "sprechen", ton: "pflaume", titel: "Erzähl\u00ADfragen", text: "Zum Plaudern, mit Max oder beim Kaffee" },
+    { id: "basteln", ort: "drinnen", act: `data-act="idee-thema" data-v="Kreativ"`, icon: "pinsel", ton: "senf", titel: "Basteln & Kreatives", text: "Ideen zum Selbermachen, auch zum Verschenken" }, // Blindtest: Bastel-Ideen sichtbar, ohne Umweg über die Stöberkiste
     { id: "vorhaben", ort: "drinnen", act: `data-act="fenster" data-ziel="missionen"`, icon: "stern", ton: "dala", titel: "Kleine Vorhaben", text: "Ein paar Tage dranbleiben" },
     ...(S.spiel && S.spiel.an ? [{ id: "spiel", ort: "drinnen", act: `data-act="fenster" data-ziel="spiel"`, icon: "karten", ton: "petrol", titel: "Wald\u00ADpatience", text: "Eine ruhige Runde Karten" }] : []),
     { id: "timer", ort: "drinnen", act: `data-act="fenster" data-ziel="timer-neu"`, icon: "uhr", ton: "falu", titel: "Timer", text: "Eine Sache für ein paar Minuten" },
     { id: "bingo", ort: "draussen", act: `data-act="fenster" data-ziel="bingo-auf"`, icon: "bingo", ton: "moos", titel: "Forst-Bingo", text: "Hühnchens Karte für diese Woche" },
-    { id: "ausflug", ort: "draussen", act: `data-act="fenster" data-ziel="ausflug"`, icon: "rucksack", ton: "moos", titel: "Ausflug planen", text: "Von nah bis weit, mit Checkliste" },
-    { id: "angebote", ort: "draussen", act: `data-act="fenster" data-ziel="angebote"`, icon: "tassen", ton: "falu", titel: "Angebote in Spandau", text: "Konzerte, Treffs und Feste" },
+    { id: "ausflug", ort: "draussen", act: `data-act="fenster" data-ziel="ausflug"`, icon: "rucksack", ton: "moos", titel: "Ausflug planen", text: "Von nah bis weit, Ziele zum Aussuchen" },
+    { id: "angebote", ort: "draussen", act: `data-act="fenster" data-ziel="angebote"`, icon: "tassen", ton: "falu", titel: typeof angeboteTitel === "function" && angHatFalkensee() ? "Angebote" : "Angebote in Spandau", text: typeof angeboteTitel === "function" && angHatFalkensee() ? "Spandau und Falkensee" : "Konzerte, Treffs und Feste" },
     { id: "binger", ort: "draussen", act: `data-act="ziel" data-id="binger"`, icon: "haus", ton: "dala", titel: "In die Binger", text: "Zu Christiane und Micha" },
     { id: "praktisch", ort: "draussen", act: `data-act="fenster" data-ziel="praktisch"`, icon: "schluessel", ton: "senf", titel: "Prak\u00ADtisches", text: "Taxi, Bus, Fahrdienste" }
   ];
@@ -366,7 +371,7 @@ function viewIdeen() {
   const form = D.tagesformen.find(f => f.id === tf);
   const F = cFunde(), post = F.find(x => x.id === "post" && x.marke), wahl = F.filter(x => x.id !== "timer" && x.id !== "praktisch"), top = post || wahl[cTag() % wahl.length];
   const topTon = top.ton === "senf" || top.ton === "moos" ? "dala" : top.ton; // Drinnen = Senf, Draußen = Moos
-  let html = `<div class="gruss c-kopf"><span class="c-kicker">Schaufenster</span><h1>Ideen</h1><div class="datum">${S.tf[heute()] ? `${A("Passend zu deinem Tag", "Passend zu Ihrem Tag")}: ${esc(form.name)}` : A("Für einen gemächlichen Tag", "Für einen gemächlichen Tag")}</div></div>`;
+  let html = `<div class="gruss c-kopf"><span class="c-kicker">Schaufenster</span><h1>Ideen</h1><div class="datum">${S.tf[heute()] ? `${A("Passend zu deinem Tag", "Passend zu Ihrem Tag")}: ${esc((typeof tmName === "function" && tmName()) || form.name)}` : A("Für einen gemächlichen Tag", "Für einen gemächlichen Tag")}</div></div>`;
   html += `<section class="abschnitt"><button class="c-entdecken c-ton-${topTon}" ${top.act}>${top.marke ? `<span class="ks-marke c-entdecken-marke">Neuer Brief</span>` : ""}
     <span class="c-kicker">Heute entdecken</span>
     <span class="c-teller" aria-hidden="true">${ic(top.icon)}</span>
@@ -376,16 +381,20 @@ function viewIdeen() {
   html += `<section class="abschnitt"><h2>Jetzt vielleicht</h2><div class="liste kurz-liste">${vorschl.map(v => zeileBtn(katIcon(v.kat, v), v.titel, ideeKurz(v), `data-act="idee" data-id="${v.id}"`, "k-geist")).join("")}</div>
     <p class="c-mitte"><button class="knopf leise" data-act="mischen">Andere Ideen zeigen</button></p>${notfallLeiste("ruhe-plan")}</section>`;
   const raster = ort => F.filter(x => x.ort === ort && x !== top).map(cFachHTML).join("");
+  // C3: Im Winter (Nov–Feb) steht „Ich lade ein“ direkt unter „Jetzt vielleicht“, sonst nach „Draußen“
+  const iniWinter = [11, 12, 1, 2].includes(tagDatum(heute()).getMonth() + 1), ini = typeof iniKachel === "function" ? iniKachel() : "";
+  if (iniWinter) html += ini;
   html += `<section class="abschnitt c-raster-drinnen"><h2 class="c-ort c-ort-drinnen">${ic("lampe")}Drinnen</h2><div class="c-fenster">${raster("drinnen")}</div><p class="klein c-wochenplan">${WOCHENPLAN}</p></section>`;
   html += `<section class="abschnitt c-raster-draussen"><h2 class="c-ort c-ort-draussen">${ic("rucksack")}Draußen</h2><div class="c-fenster">${raster("draussen")}</div></section>`;
+  if (!iniWinter) html += ini; // „Ich lade ein“ (initiativ.js)
   const th = ideenThemen(), summe = th.reduce((a, [, n]) => a + n, 0);
-  html += `<section class="abschnitt c-stoeber"><button class="kachel breit c-stoeber-knopf" data-act="stoeberkiste">${ic("kiste")}<span><span class="titel">Stöberkiste</span><br><span class="unter">${summe} kleine Ideen in ${th.length} Themen – einfach reingreifen</span></span>${ic("pfeil", "pfeil")}</button></section>`;
+  html += `<section class="abschnitt c-stoeber"><button class="kachel breit ort-karte c-stoeber-knopf" data-act="stoeberkiste"><span class="ort-bild c-stoeber-bild" aria-hidden="true">${ic("kiste")}</span><span class="ort-text"><span class="titel">Stöberkiste</span><span class="unter">${summe} kleine Ideen in ${th.length} Themen, dazu der Ideen-Würfel</span></span>${ic("pfeil", "pfeil")}</button></section>`;
   return html;
 }
 /* Stöberkiste: die Themen als Setzkasten, eine Ebene tiefer */
 function stoeberkisteSheet() {
   const th = ideenThemen(), summe = th.reduce((a, [, n]) => a + n, 0);
-  sheet({ titel: "Stöberkiste", id: "stoeber", inhalt: `<p class="klein" style="margin-top:0">${summe} kleine Ideen, nach Themen sortiert. Antippen, dann stehen sie da.</p><div class="c-setzkasten">${th.map(([k, n]) => `<button class="c-kasten" data-act="idee-thema" data-v="${esc(k)}">${ic(katIcon(k))}<span class="c-kasten-name">${esc(k)}</span><span class="c-kasten-zahl zahl">${n}</span></button>`).join("")}</div>` });
+  sheet({ titel: "Stöberkiste", id: "stoeber", inhalt: `<p class="klein" style="margin-top:0">${summe} kleine Ideen, nach Themen sortiert. Antippen, dann stehen sie da.</p><div class="c-setzkasten">${th.map(([k, n]) => `<button class="c-kasten" data-act="idee-thema" data-v="${esc(k)}">${ic(katIcon(k))}<span class="c-kasten-name">${esc(k)}</span><span class="c-kasten-zahl zahl">${n}</span></button>`).join("")}</div>${typeof stoeberZusatz === "function" ? stoeberZusatz() : ""}` });
 }
 function tuerSheet(was) {
   const tf = S.tf[heute()] || "B";
@@ -393,9 +402,9 @@ function tuerSheet(was) {
   if (was === "draussen") {
     html += `<div class="liste">
     ${zeileBtn("blatt", "Forst-Bingo", "Hühnchens Karte für diese Woche", `data-act="bingo-auf"`, "k-draussen")}
-    ${zeileBtn("rucksack", "Ausflug planen", "Von nah bis weit, Ziele, Checkliste", `data-act="ausflug"`, "k-draussen")}
+    ${zeileBtn("rucksack", "Ausflug planen", "Von nah bis weit, Ziele zum Aussuchen", `data-act="ausflug"`, "k-draussen")}
     ${zeileBtn("haus", "In die Binger", "Zu Christiane und Micha", `data-act="ziel" data-id="binger"`, "k-menschen")}
-    ${zeileBtn("tassen", "Angebote in Spandau", "Konzerte, Treffs, Feste – mit Terminen", `data-act="angebote"`, "k-menschen")}
+    ${zeileBtn("tassen", typeof angeboteTitel === "function" ? angeboteTitel() : "Angebote in Spandau", "Konzerte, Treffs, Feste – mit Terminen", `data-act="angebote"`, "k-menschen")}
     ${zeileBtn("schluessel", "Praktisches für unterwegs", "Taxi, Bus, Fahrdienste", `data-act="praktisch"`, "k-draussen")}</div>`;
     sheet({ titel: "Draußen", inhalt: html, id: "tuer" }); return;
   }
@@ -420,18 +429,23 @@ function ideeKurz(v) { const t = String(v.text || ""), m = /^(.+?[.!?…])(\s|$)
 const WOCHENPLAN = "Montags neue Bingo-Karte · Dienstags und freitags Post von Karin · Sonntags Christianes Rätsel und Max’ Wochenpost.";
 /* Stöberkiste: 12 Themen statt 19. Max’ 10 Pflicht-Themen (die ersten zehn) bleiben mit Namen und eigenem Fach;
    die kleinen Themen sind zusammengelegt. Die Ideen selbst (v.kat in den Daten) bleiben unverändert. */
-const THEMEN_REIHE = ["Handy", "Kreativ", "Krimi", "Schwedisch", "Geschichte", "Essen", "Tee & Wärme", "Gut geschützt", "Lesen", "Hören", "Körper & Sinne", "Neugier"];
-const THEMEN_GRUPPE = { "Hände": "Kreativ", "Erinnern": "Geschichte", "Musik": "Hören", "Körper": "Körper & Sinne", "Sinne": "Körper & Sinne", "Lernen": "Neugier", "Listen": "Neugier", "Ordnen": "Neugier", "Kontakt": "Neugier" };
+const THEMEN_REIHE = ["Handy", "Kreativ", "Krimi", "Schwedisch", "Geschichte", "Essen", "Tee & Wärme", "Gut geschützt", "Lesen", "Hören", "Körper & Sinne", "Neugier", "Draußen & Wald", "Zum Verschenken", "Mutproben"];
+const THEMEN_GRUPPE = { "Tanz": "Körper & Sinne", "Hände": "Kreativ", "Erinnern": "Geschichte", "Musik": "Hören", "Körper": "Körper & Sinne", "Sinne": "Körper & Sinne", "Lernen": "Neugier", "Listen": "Neugier", "Ordnen": "Neugier", "Kontakt": "Neugier" };
 function themaVon(kat) { return THEMEN_GRUPPE[kat] || kat; }
-function ideenThemen() { const z = {}; sichtbar(D.stattDaddeln).forEach(v => { if (v.kat) { const t = themaVon(v.kat); z[t] = (z[t] || 0) + 1; } }); return Object.entries(z).sort((a, b) => { const ia = THEMEN_REIHE.indexOf(a[0]), ib = THEMEN_REIHE.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); }
+/* Saison (Ideen 2, data-ideen2.js): v.monate = nur in diesen Monaten, v.bis = danach nicht mehr. Ideen ohne Angabe gelten immer. */
+function ideeInSaison(v) { const h = heute(), m = tagDatum(h).getMonth() + 1; return !(v.monate && !v.monate.includes(m)) && !(v.bis && h > v.bis); }
+function ideenPool() { return sichtbar(D.stattDaddeln).filter(ideeInSaison); }
+const KAT_IC2 = { "Draußen & Wald": "blatt", "Zum Verschenken": "geschenk", "Mutproben": "funke", "Tanz": "note" };
+function ideenThemen() { const z = {}; ideenPool().forEach(v => { if (v.kat) { const t = themaVon(v.kat); z[t] = (z[t] || 0) + 1; } }); return Object.entries(z).sort((a, b) => { const ia = THEMEN_REIHE.indexOf(a[0]), ib = THEMEN_REIHE.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }); }
 function ideenThemaSheet(kat) {
   kat = themaVon(kat); // alte Themennamen (z. B. aus älteren Verweisen) landen im neuen Fach
-  const arr = sichtbar(D.stattDaddeln).filter(v => themaVon(v.kat) === kat);
-  sheet({ titel: kat, id: "thema", inhalt: `<p class="klein" style="margin-top:0">${arr.length} Ideen. Antippen, dann steht alles da.</p><div class="liste kurz-liste">${arr.map(v => zeileBtn(katIcon(v.kat, v), v.titel, ideeKurz(v), `data-act="idee" data-id="${v.id}"`, "k-geist")).join("")}</div>` });
+  const arr = ideenPool().filter(v => themaVon(v.kat) === kat);
+  const wuerfel = kat === "Kreativ" && typeof i2WuerfelSheet === "function" ? `<div class="liste" style="margin-bottom:12px">${zeileBtn("funke", "Ideen-Würfel", "Drei Würfel, eine Idee zum Basteln", `data-act="i2-wuerfel"`, "k-geist")}</div>` : "";
+  sheet({ titel: kat, id: "thema", inhalt: `<p class="klein" style="margin-top:0">${arr.length} Ideen. Antippen, dann steht alles da.</p>${wuerfel}<div class="liste kurz-liste">${arr.map(v => zeileBtn(katIcon(v.kat, v), v.titel, ideeKurz(v), `data-act="idee" data-id="${v.id}"`, "k-geist")).join("")}</div>` });
 }
-function katIcon(kat, v) { if (v && v.icon && (ICF[v.icon] || IC[v.icon])) return v.icon; /* eigenes Symbol an der Idee geht vor (z. B. Kartoffeldruck: Pinsel statt Brief) */ { const k0 = (kat || "").toLowerCase(); if (k0.includes("krimi")) return "lupe"; if (k0.includes("körper")) return "matte"; if (k0.includes("hände")) return "pinsel"; if (k0 === "neugier") return "funke"; } if (/list/i.test(kat || "")) return "feder"; if (v && /karte|brief|post/i.test(v.titel + v.text)) return "brief"; const k = (kat || "").toLowerCase(); if (k.includes("handy")) return "handy"; if (k.includes("tee")) return "waerme"; if (k.includes("geschützt")) return "schild"; if (k.includes("essen")) return "topf"; if (k.includes("krimi")) return "maske"; if (k.includes("kreativ")) return "pinsel"; if (k.includes("schwed")) return "sprechen"; if (k.includes("geschicht")) return "lesezeichen"; return k.includes("les") ? "buch" : k.includes("hör") ? "kopfhoerer" : k.includes("hand") || k.includes("händ") ? "pinsel" : k.includes("kontakt") ? "telefon" : k.includes("körper") ? "matte" : k.includes("sinn") ? "blume" : k.includes("erinn") ? "feder" : k.includes("ordn") ? "kiste" : k.includes("lern") ? "funke" : k.includes("musik") || k.includes("tanz") ? "note" : "stern"; }
+function katIcon(kat, v) { if (v && v.icon && (ICF[v.icon] || IC[v.icon])) return v.icon; if (KAT_IC2[kat]) return KAT_IC2[kat]; /* eigenes Symbol an der Idee geht vor (z. B. Kartoffeldruck: Pinsel statt Brief) */ { const k0 = (kat || "").toLowerCase(); if (k0.includes("krimi")) return "lupe"; if (k0.includes("körper")) return "matte"; if (k0.includes("hände")) return "pinsel"; if (k0 === "neugier") return "funke"; } if (/list/i.test(kat || "")) return "feder"; if (v && /karte|brief|post/i.test(v.titel + v.text)) return "brief"; const k = (kat || "").toLowerCase(); if (k.includes("handy")) return "handy"; if (k.includes("tee")) return "waerme"; if (k.includes("geschützt")) return "schild"; if (k.includes("essen")) return "topf"; if (k.includes("krimi")) return "maske"; if (k.includes("kreativ")) return "pinsel"; if (k.includes("schwed")) return "sprechen"; if (k.includes("geschicht")) return "lesezeichen"; return k.includes("les") ? "buch" : k.includes("hör") ? "kopfhoerer" : k.includes("hand") || k.includes("händ") ? "pinsel" : k.includes("kontakt") ? "telefon" : k.includes("körper") ? "matte" : k.includes("sinn") ? "blume" : k.includes("erinn") ? "feder" : k.includes("ordn") ? "kiste" : k.includes("lern") ? "funke" : k.includes("musik") || k.includes("tanz") ? "note" : "stern"; }
 function vorschlaege(tf, n, key) {
-  const pool = sichtbar(D.stattDaddeln).filter(v => (v.tf || "ABCD").includes(tf) && (tf !== "D" || /Hören|Körper|Sinne|Musik|Lesen/.test(v.kat)) && (tf !== "C" || !/Ordnen/.test(v.kat)));
+  const pool = ideenPool().filter(v => (v.tf || "ABCD").includes(tf) && (tf !== "D" || /Hören|Körper|Sinne|Musik|Lesen/.test(v.kat)) && (tf !== "C" || !/Ordnen/.test(v.kat)));
   const r = rnd(key), a = pool.slice();
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   // möglichst verschiedene Kategorien
@@ -451,12 +465,15 @@ function viewLichtung() {
   let html = `<div class="gruss"><h1>Zuhause</h1><div class="datum">${A("Dein Bild. Es wächst mit allem, was du einträgst.", "Ihr Bild. Es wächst mit allem, was Sie eintragen.")}</div></div>`;
   // Unter dem Bild: der Lupen-Tipp, bis zum ersten Fund (danach zählt die Sammlung) – und das Bild in Worten (Barrierefreiheit)
   html += `<section class="abschnitt"><div class="buehne" id="buehne-gross"><canvas id="bild-gross" role="img" aria-label="${esc(bildBeschreibung(M).join(" "))}"></canvas></div>${entdecktZahl() ? "" : `<p class="klein entdeck-hinweis" id="entdeck-hinweis">${esc(A("Tipp aufs Bild, dann erfährst du mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr.", "Tippen Sie aufs Bild, dann erfahren Sie mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr."))}</p>`}<p class="bild-worte"><button class="link-knopf" data-act="bildliste">Das Bild in Worten</button></p></section>`;
-  if (typeof zuhauseZusatz === "function") html += zuhauseZusatz(); // Funkeln, Wetter im Bild, Kleiderschrank (skins.js)
+  // Zuhause-Gliederung (ux-gemeinsam C2): Funkel-Zeile am Bild · „Im Haus“ · „Ladenzeile, gleich um die Ecke“ · Stufe · Wetter im Bild (skins.js)
+  const mitEinstiegen = typeof zuhauseEinstiege === "function";
+  if (mitEinstiegen) html += zuhauseBildUnter() + zuhauseEinstiege();
   html += `<section class="abschnitt"><div class="bogen stufe-karte"><div class="stufe-nr">Stufe ${st + 1} von ${D.stufen.length}</div><h2>${esc(S0.name)}</h2><p>${esc(S0.text)}</p>
     ${naechste ? `<div class="fortschritt" role="img" aria-label="Weg zur nächsten Stufe"><i style="width:${Math.round(anteil * 100)}%"></i></div><p class="klein" style="margin-top:6px">Als Nächstes: ${esc(naechste.name)}</p>` : `<p class="klein">Das Bild wächst weiter mit allem, was du tust.</p>`}</div></section>`;
   // Meine Sammlung (V2): Briefe, Setzkasten, Fundstücke, Gönn-Karten, Entdeckt, Glühwürmchen, Stufen, km – eine Karte statt sechs Zeilen
-  html += sammlungKarteHTML();
-  if (typeof zuhauseZusatz !== "function") html += `<section class="abschnitt"><div class="liste">${zeileBtn("kiste", "Kramladen", `Sachen fürs Bild, Spiele, Klänge · ${talerText(talerStand())}`, `data-act="laden"`, "k-mut")}</div></section>`;
+  if (mitEinstiegen) html += zuhauseWeiter();
+  else html += `<section class="abschnitt"><div class="ort-liste">${sammlungKarteHTML()}</div></section>`;
+  if (!mitEinstiegen) html += `<section class="abschnitt"><div class="liste">${zeileBtn("kiste", "Kramladen", `Sachen fürs Bild, Spiele, Klänge · ${talerText(talerStand())}`, `data-act="laden"`, "k-mut")}</div></section>`;
   const gekauft = gekaufteInhalteZeilen();
   if (gekauft) html += `<section class="abschnitt"><h2>Gekauft im Kramladen</h2><div class="liste">${gekauft}</div></section>`;
   return html;
@@ -482,7 +499,7 @@ function sammlungKarteHTML() {
   if (d.gk) z.push(zahlWort(d.gk, "Gönn-Karte", "Gönn-Karten"));
   if (d.gluehw) z.push(zahlWort(d.gluehw, "Glühwürmchen", "Glühwürmchen"));
   const neu = d.fundNeu;
-  return `<section class="abschnitt"><button class="kachel breit sammlung-kachel" data-act="sammlung">${ic("setzkasten")}<span class="sk-text"><span class="titel">Meine Sammlung</span><span class="unter">Briefe, Andenken, Fundstücke und mehr</span>${z.length ? `<span class="sk-zahlen">${esc(z.join(" · "))}</span>` : ""}</span>${neu ? `<span class="ks-marke sk-neu">Neu</span>` : ""}${ic("pfeil", "pfeil")}</button></section>`;
+  return `<button class="kachel breit ort-karte sammlung-kachel" data-act="sammlung" style="--k:var(--ocker)"><span class="ort-bild sm-bild" aria-hidden="true">${ic("setzkasten")}</span><span class="ort-text sk-text"><span class="titel">Meine Sammlung</span><span class="unter">Briefe, Andenken, Fundstücke und mehr</span>${z.length ? `<span class="sk-zahlen">${esc(z.join(" · "))}</span>` : ""}</span>${ic("pfeil", "pfeil")}${neu ? `<span class="ks-marke ort-marke sk-neu">Neu</span>` : ""}</button>`;
 }
 function sammlungInhalt() {
   const d = sammlungDaten(), sm = sammlungS(), M = d.M, st = stufe();
@@ -631,6 +648,8 @@ function eintragenInhalt() {
   if (t.draussenOpt) zusatz.push(schalter(E.draussen, "Draußen gemacht", `data-act="umschalt" data-f="draussen"`, "Frische Luft zählt im Bild etwas mehr."));
   // Kein Schalter „Hat Mut gebraucht“ mehr (V2): Glühwürmchen kommen von allein („Etwas zum ersten Mal gemacht“, „E-Roller“).
   // Ältere Einträge mit e.mut zählen weiter (core.js modell), beim Ändern bleibt die Markierung im Entwurf erhalten.
+  // Lücken-Team A5: beim Gehen festhalten, dass jemand dabei war – nur zum Erinnern, keine Extra-Taler (Treffen werden nicht belohnt)
+  if (E.t === "gehen") zusatz.push(schalter(!!E.zuzweit, "Zu zweit unterwegs", `data-act="umschalt" data-f="zuzweit"`, "Nur zum Erinnern – schön, wenn jemand mitgeht."));
   if (t.muehOpt) zusatz.push(schalter(E.anstrengend, "War ein bisschen anstrengend", `data-act="umschalt" data-f="anstrengend"`, "Dann zählt es ein Stück mehr."));
   if (zusatz.length) h += `<div class="zusaetze">${zusatz.join("")}</div>`;
   // Bewegung und Mut: „Wie ging’s dir danach?“ – freiwillig, höchstens einmal am Tag
@@ -668,7 +687,7 @@ function alleSheet() {
 function hilftSheet() {
   const tf = S.tf[heute()] || "C";
   let v = vorschlaege(tf === "A" || tf === "B" ? tf : (tf === "D" ? "D" : "C"), 3, "hilft" + Date.now());
-  if (tf === "C" || tf === "D") { const lind = sichtbar(D.stattDaddeln).filter(x => /Körper|Hören/.test(x.kat) && x.tf.includes(tf)); if (lind.length && !v.some(x => lind.includes(x))) v = [lind[Math.floor(Math.random() * lind.length)], ...v.slice(0, 2)]; }
+  if (tf === "C" || tf === "D") { const lind = ideenPool().filter(x => /Körper|Hören/.test(x.kat) && x.tf.includes(tf)); if (lind.length && !v.some(x => lind.includes(x))) v = [lind[Math.floor(Math.random() * lind.length)], ...v.slice(0, 2)]; }
   let html = `${notfallLeiste("ruhe-jetzt")}<p>${A("Drei Ideen für jetzt. Oder keine – auch gut.", "Drei Ideen für jetzt. Oder keine – auch gut.")}</p><div class="liste kurz-liste">${v.map(x => zeileBtn(katIcon(x.kat, x), x.titel, ideeKurz(x), `data-act="idee" data-id="${x.id}"`, "k-geist")).join("")}</div>`;
   if (S.spiel.an && S.gekauft.patience && (tf === "C" || tf === "D")) html += `<div class="bogen mulde" style="margin-top:14px"><p style="margin:0 0 8px">Spiel ruhig eine Runde Patience – nach 10 Minuten ist sie vorbei.</p><button class="knopf zweit voll" data-act="spiel">${ic("karten")} Waldpatience</button></div>`;
   html += `<button class="knopf leise" data-act="hilft-neu">Andere Ideen</button><div class="liste" style="margin-top:12px">${zeileBtn("plaudern", "Kurz plaudern – zum Spaß", "Mit Hühnchen, Christiane, Max und Co.", `data-act="tel-auf"`, "k-menschen")}${zeileBtn("briefkasten", "Post von Karin aus Vimmerby", "Briefwechsel auf Schwedisch", `data-act="bv-auf"`, "k-menschen")}${zeileBtn("fernseher", "Film & Fernsehen", "Krimis und gute Filme aus der Mediathek", `data-act="tv-auf"`, "k-geist")}</div>`;
@@ -677,8 +696,8 @@ function hilftSheet() {
 function ideeSheet(id) {
   const v = (D.stattDaddeln || []).find(x => x.id === id); if (!v) return;
   const t = tat(v.t || "frei");
-  sheet({ titel: v.titel, inhalt: `<p>${esc(v.text)}</p>${v.schritte ? `<ol class="idee-schritte">${v.schritte.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${v.links ? `<div class="stapel" style="margin:10px 0">${v.links.map(l => `<a class="knopf zweit voll" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)} ↗</a>`).join("")}</div>` : ""}${v.gedicht ? `<div class="bogen mulde idee-gedicht"><p style="margin:0 0 6px;font-weight:700">${esc(v.gedicht.titel || "")}${v.gedicht.autor ? ` <span class="klein">· ${esc(v.gedicht.autor)}</span>` : ""}</p><p class="serif" style="white-space:pre-line;margin:0">${esc(v.gedicht.original || "")}</p>${v.gedicht.deutsch ? `<details style="margin-top:8px"><summary class="klein" style="font-weight:700">Auf Deutsch</summary><p class="serif" style="white-space:pre-line;margin:6px 0 0">${esc(v.gedicht.deutsch)}</p></details>` : ""}${v.gedicht.hinweis ? `<p class="klein" style="margin:8px 0 0">${esc(v.gedicht.hinweis)}</p>` : ""}</div>` : ""}${v.hoeren ? `<div class="stapel" style="margin:10px 0">${v.hoeren.map(l => `<a class="knopf haupt voll" href="${esc(l.url)}" target="_blank" rel="noopener">${ic("kopfhoerer")} ${esc(l.text)}</a>${S.spotify && l.spotify ? `<a class="knopf zweit voll" href="https://open.spotify.com/search/${encodeURIComponent(l.spotify)}" target="_blank" rel="noopener">${ic("note")} In Spotify öffnen</a>` : ""}`).join("")}</div>${!S.spotify && v.hoeren.some(l => l.spotify) ? `<p class="klein" style="margin:-2px 0 10px">Mit Spotify ginge das mit einem Tipp. <button class="link-knopf" data-act="spotify-info">Max hätte da ein Angebot …</button></p>` : ""}` : ""}${v.optionen ? `<div class="chips" style="margin:8px 0">${v.optionen.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}${typeof redeBlock === "function" ? redeBlock(v) : ""}<p class="klein">${v.min ? `Etwa ${v.min} Minuten` : "Kurz"}${v.haltung ? ` · ${esc(v.haltung)}` : ""}</p>`,
-    fuss: `<div class="stapel">${v.min >= 5 ? `<button class="knopf haupt voll" data-act="timer-start" data-t="${t.id}" data-min="${v.min}" data-name="${esc(v.titel)}">${ic("uhr")} Mit Timer: ${v.min} Min.</button>` : ""}<button class="knopf zweit voll" data-act="idee-erledigt" data-id="${v.id}">${ic("haken")} Gemacht – eintragen</button></div>` });
+  sheet({ titel: v.titel, inhalt: `<p>${esc(v.text)}</p>${typeof ideeVarianteHTML === "function" ? ideeVarianteHTML(v) : ""}${v.schritte ? `<ol class="idee-schritte">${v.schritte.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${v.links ? `<div class="stapel" style="margin:10px 0">${v.links.map(l => `<a class="knopf zweit voll" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)} ↗</a>`).join("")}</div>` : ""}${v.gedicht ? `<div class="bogen mulde idee-gedicht"><p style="margin:0 0 6px;font-weight:700">${esc(v.gedicht.titel || "")}${v.gedicht.autor ? ` <span class="klein">· ${esc(v.gedicht.autor)}</span>` : ""}</p><p class="serif" style="white-space:pre-line;margin:0">${esc(v.gedicht.original || "")}</p>${v.gedicht.deutsch ? `<details style="margin-top:8px"><summary class="klein" style="font-weight:700">Auf Deutsch</summary><p class="serif" style="white-space:pre-line;margin:6px 0 0">${esc(v.gedicht.deutsch)}</p></details>` : ""}${v.gedicht.hinweis ? `<p class="klein" style="margin:8px 0 0">${esc(v.gedicht.hinweis)}</p>` : ""}</div>` : ""}${v.hoeren ? `<div class="stapel" style="margin:10px 0">${v.hoeren.map(l => `<a class="knopf haupt voll" href="${esc(l.url)}" target="_blank" rel="noopener">${ic("kopfhoerer")} ${esc(l.text)}</a>${S.spotify && l.spotify ? `<a class="knopf zweit voll" href="https://open.spotify.com/search/${encodeURIComponent(l.spotify)}" target="_blank" rel="noopener">${ic("note")} In Spotify öffnen</a>` : ""}`).join("")}</div>${!S.spotify && v.hoeren.some(l => l.spotify) ? `<p class="klein" style="margin:-2px 0 10px">Mit Spotify ginge das mit einem Tipp. <button class="link-knopf" data-act="spotify-info">Max hätte da ein Angebot …</button></p>` : ""}` : ""}${v.optionen ? `<div class="chips" style="margin:8px 0">${v.optionen.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}${typeof redeBlock === "function" ? redeBlock(v) : ""}<p class="klein">${v.min ? `Etwa ${v.min} Minuten` : "Kurz"}${v.haltung ? ` · ${esc(v.haltung)}` : ""}</p>`,
+    fuss: `<div class="stapel">${v.min >= 5 ? `<button class="knopf haupt voll" data-act="timer-start" data-t="${t.id}" data-min="${v.min}" data-name="${esc(v.titel)}">${ic("uhr")} Mit Timer: ${v.min} Min.</button>` : ""}<button class="knopf zweit voll" data-act="idee-erledigt" data-id="${v.id}">${ic("haken")} Gemacht – eintragen</button>${typeof ideeArtFuss === "function" ? ideeArtFuss(v) : ""}</div>` });
 }
 
 /* ---------- Ruhe-Timer ---------- */
@@ -776,6 +795,7 @@ function ausflugSheet() {
   html += `</div><h3 style="margin-top:18px">Schon zurück?</h3><button class="knopf zweit voll" data-act="ausflug-nachtragen">${ic("rucksack")} Ausflug nachträglich eintragen</button>`;
   const geplant = S.plaene.filter(p => p.status === "geplant");
   if (geplant.length) html += `<h3 style="margin-top:18px">Geplant</h3><div class="liste">${geplant.map(p => zeileBtn("karte", p.titel, (D.leiter[p.leiter - 1] || {}).name || "", `data-act="plan" data-id="${p.id}"`, "k-draussen")).join("")}</div>`;
+  if (typeof iniVerweisHTML === "function") html += iniVerweisHTML("Lieber selbst einladen?"); // initiativ.js
   sheet({ titel: "Ausflug planen", inhalt: html, id: "ausflug" });
 }
 function leiterSheet(s) {
@@ -1079,7 +1099,7 @@ function onboardingInhalt() {
     `<div class="liste" style="margin-top:14px">${[[1, "Normal", 18], [2, "Groß", 21], [3, "Sehr groß", 27]].map(([v, l, px]) => `<button class="liste-zeile" data-act="einst" data-k="size" data-v="${v}" aria-pressed="${S.size === v}">${ic(S.size === v ? "boxhaken" : "box")}<span class="text"><span class="titel">${l}</span><br><span style="font-size:${px}px">Heute 3 km gegangen.</span></span></button>`).join("")}</div>
     <h3 style="margin-top:20px">Hell oder dunkel?</h3><div class="chips">${[["auto", "Wie das Handy"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => chip(S.theme === v, l, `data-act="einst" data-k="theme" data-v="${v}"`)).join("")}</div>`;
   return kaestchen + maxZettel(`<p>So funktioniert’s, in drei Schritten:</p>
-      <div class="liste onb-haken">${["Morgens tippst du an, wie viel Energie du hast. Danach richten sich die Ideen.", "Was ansteht, kommt auf deine Liste. Erledigt? Einmal antippen.", "Was du gemacht hast – spazieren, lesen, telefonieren, Tagebuch –, trägst du mit einem Fingertipp ein. Und dein Bild wächst mit."].map((t, i) => `<div class="eintrag" style="--i:${i}"><span class="onb-nr">${i + 1}</span><span class="text">${t}</span></div>`).join("")}</div>
+      <div class="liste onb-haken">${["Morgens tippst du an, was heute ansteht. Danach richten sich die Ideen.", "Was ansteht, kommt auf deine Liste. Erledigt? Einmal antippen.", "Was du gemacht hast – spazieren, lesen, telefonieren, Tagebuch –, trägst du mit einem Fingertipp ein. Und dein Bild wächst mit."].map((t, i) => `<div class="eintrag" style="--i:${i}"><span class="onb-nr">${i + 1}</span><span class="text">${t}</span></div>`).join("")}</div>
       <p style="margin:10px 0 0" class="klein">Falls was klemmt: Ruf mich an. Oder schimpf mit Hühnchen.</p>`);
 }
 function onboardingFuss() { return `<div class="stapel"><button class="knopf haupt voll" data-act="onb-weiter">${ONB < 3 ? "Weiter" : "Los geht’s"}</button>${ONB > 1 ? `<button class="knopf leise" data-act="onb-zurueck">Zurück</button>` : ""}</div>`; }
@@ -1137,7 +1157,7 @@ function erklaerungSheet() {
     <div class="bogen"><h3>Taler</h3><p style="margin:0">Für jeden Eintrag gibt es ein paar Taler. Damit kannst du im Kramladen einkaufen: Gedichte, Rezepte, den Tanz-Taktgeber, Schönes fürs Bild, Outfits im Kleiderschrank. Taler verfallen nie.</p></div>
     <div class="bogen"><h3>Der Stern ✱</h3><p style="margin:0">Ein Stern heißt: ruhiger Tag – und trotzdem was geschafft. Er ist nur am selben Tag zu sehen.</p></div>
     <div class="bogen"><h3>Patience</h3><p style="margin:0">Die Patience gehört dir. Eine Runde dauert 10 Minuten und kostet keine Taler. Wie viele Runden pro Tag drin sind, stellst du in den Einstellungen ein. An ruhigen Tagen gibt’s keine Grenze.</p></div>
-    <div class="bogen"><h3>Hühnchen</h3><p style="margin:0">Hühnchen fragt morgens nach deiner Energie, sagt ab und zu was dazu und steht im Bild immer da, wo du zuletzt etwas getan hast. Wenn’s nervt: oben rechts aufs Zahnrad, unter „Hühnchen und Überraschungen“ „Hühnchen zeigen und sprechen lassen“ ausschalten.</p></div>
+    <div class="bogen"><h3>Hühnchen</h3><p style="margin:0">Hühnchen fragt morgens, was ansteht, sagt ab und zu was dazu und steht im Bild immer da, wo du zuletzt etwas getan hast. Wenn’s nervt: oben rechts aufs Zahnrad, unter „Hühnchen und Überraschungen“ „Hühnchen zeigen und sprechen lassen“ ausschalten.</p></div>
     <div class="bogen"><h3>Notfallplan</h3><p style="margin:0">Unter „Ideen“ und bei „Ablenkung?“ liegt dein Notfallplan: für Momente mit Unruhe, Anspannung und dergleichen. Was drinsteht, bestimmst du. Ab und zu üben, dann sitzt er.</p></div>` });
 }
 
@@ -1214,7 +1234,10 @@ function standHinweis(st, tv) { return standAlt(st) ? `<p class="stand-hinweis" 
 function telNr(t) { const n = String(t || "").replace(/[^\d+]/g, ""); return n.replace(/\D/g, "").length >= 6 ? n : ""; }
 function angebotWann(a) { const d = angebotNaechstes(a); if (!d) return ""; const dt = tagDatum(d), uhr = /(\d{1,2}:\d{2})/.exec(String(a.wann || "")); return `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][dt.getDay()]} ${dt.getDate()}.${dt.getMonth() + 1}.${uhr ? ", " + uhr[1] + " Uhr" : ""}`; }
 function angebotKurz(a) {
-  let n = a.name.replace(/[„“"]/g, "").split(" – ")[0].trim(); if (n.length > 48) n = n.slice(0, 46).replace(/\s+\S*$/, "") + " …"; // am Wortende kürzen
+  // „Titel“ – Art (z. B. „Komm herein“ – Adventskonzert …): die Art gehört dazu, sonst weiß abends keiner mehr, was es war
+  const roh = String(a.name || ""), titelZuerst = /^[„"]/.test(roh.trim()) && roh.includes(" – ");
+  let n = titelZuerst ? roh.replace(/[„“"]/g, "").trim() : roh.replace(/[„“"]/g, "").split(" – ")[0].trim();
+  const max = titelZuerst ? 58 : 48; if (n.length > max) n = n.slice(0, max - 2).replace(/\s+\S*$/, "") + " …"; // am Wortende kürzen
   const d = angebotNaechstes(a); if (!d) return n;
   const dt = tagDatum(d), uhr = /(\d{1,2}:\d{2})/.exec(a.wann || "");
   return `${n} · ${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][dt.getDay()]} ${dt.getDate()}.${dt.getMonth() + 1}.${uhr ? ", " + uhr[1] : ""}`;
@@ -1222,20 +1245,34 @@ function angebotKurz(a) {
 
 /* ---------- Angebote in Spandau, nach Art sortiert, mit „Auf meine Liste“ ---------- */
 let ANG_KAT = "";
-function angeboteSheet() { sheet({ titel: "Angebote in Spandau", inhalt: angeboteInhalt(), id: "angebote" }); }
+/* Ort der Angebote (Falkensee-Erweiterung 28.11.): optionales Feld a.ort, sonst aus „wo“ (Falkensee bzw. PLZ 14612) erkannt.
+   Der Ort-Filter erscheint nur, wenn es Falkensee-Einträge gibt – alte angebote.json-Stände sehen aus wie bisher. */
+let ANG_ORT = "";
+function angebotOrt(a) { if (a && typeof a.ort === "string" && a.ort.trim()) return /falkensee/i.test(a.ort) ? "Falkensee" : a.ort.trim(); return /Falkensee|\b1461\d\b/.test(String((a && a.wo) || "")) ? "Falkensee" : "Spandau & Berlin"; }
+const angHatFalkensee = () => (D.angebote || []).some(a => angebotOrt(a) === "Falkensee" && !angebotVorbei(a));
+const angOrtPasst = a => !ANG_ORT || !angHatFalkensee() || (ANG_ORT === "Falkensee") === (angebotOrt(a) === "Falkensee");
+const angeboteTitel = () => angHatFalkensee() ? "Angebote in Spandau & Falkensee" : "Angebote in Spandau";
+/* Lücken-Team E: Von November bis März steht der Luft-Schalter groß ganz oben, mit einem Satz warum. Standard bleibt aus (Blindtest 3). */
+const angWinter = () => [11, 12, 1, 2, 3].includes(jetzt().getMonth() + 1);
+function angLuftWinterHTML(luft) {
+  if (!angWinter()) return "";
+  return `<div class="bogen mulde ang-luft-winter"><p class="klein" style="margin:0 0 8px">${ic("blatt")} Im Winter lieber luftig: Eine Erkältung hängt dir lange nach. Mit dem Schalter siehst du nur, was draußen ist oder viel Platz hat.</p>${schalter(luft, "Nur draußen oder mit viel Platz", `data-act="ang-luft"`, "Blendet volle Säle aus")}</div>`;
+}
+function angeboteSheet() { sheet({ titel: angeboteTitel(), inhalt: angeboteInhalt(), id: "angebote" }); }
 function angeboteInhalt() {
-  const passt = a => !angebotVorbei(a) && !(S.angLuft !== false && a.luft === "drinnen voll");
+  const luft = S.angLuft === true; // Filter „Nur draußen oder mit viel Platz“: Standard aus (Blindtest 3)
+  const passt = a => !angebotVorbei(a) && !(luft && a.luft === "drinnen voll") && angOrtPasst(a);
   const zahl = k => D.angebote.filter(a => (a.kategorie || "Kultur") === k && passt(a)).length;
   // Rubriken mit Treffern zuerst, leere ans Ende; Start-Rubrik ist die erste mit Treffern
-  const alle = (D.angeboteKat || [...new Set(D.angebote.map(a => a.kategorie))]).filter(k => D.angebote.some(a => a.kategorie === k)).sort((x, y) => (zahl(y) > 0) - (zahl(x) > 0));
-  if (!alle.includes(ANG_KAT)) ANG_KAT = alle[0];
-  const kats = [ANG_KAT];
+  const alle = (D.angeboteKat || [...new Set(D.angebote.map(a => a.kategorie))]).filter(k => D.angebote.some(a => a.kategorie === k) && zahl(k) > 0); // Rubriken ohne Treffer gar nicht zeigen
+  if (!alle.includes(ANG_KAT)) ANG_KAT = alle[0] || "";
+  const kats = ANG_KAT ? [ANG_KAT] : [];
   const zeile = (k, v) => v ? `<p style="margin:0 0 4px"><span style="font-weight:700">${k}:</span> ${esc(v)}</p>` : "";
-  const html = standHinweis(D.angeboteStand) + `<div class="chips" style="margin-bottom:6px">${alle.map(k => chip(k === ANG_KAT, `${k} · ${zahl(k)}`, `data-act="angebot-kat" data-v="${esc(k)}"`)).join("")}</div><label class="schalter-zeile" style="margin:4px 0 2px"><span>Nur draußen oder mit viel Platz</span><input type="checkbox" switch data-act="ang-luft" ${S.angLuft !== false ? "checked" : ""}></label><p class="klein">Stand: ${D.angeboteStand ? datumLang(D.angeboteStand).replace(/^[^,]*, /, "") : "Oktober 2026"}. Die Liste frischt sich jeden Sonntag von selbst auf. Termine und Preise vorher kurz nachfragen – angerufen ist schnell.</p>` + kats.map(k => {
-    const h = heute(), arr = D.angebote.filter(a => (a.kategorie || "Kultur") === k && !angebotVorbei(a) && !(S.angLuft !== false && a.luft === "drinnen voll")).sort((x, y) => (angebotNaechstes(x) || "9") < (angebotNaechstes(y) || "9") ? -1 : 1); if (!arr.length) return `<p class="klein" style="margin-top:14px">Gerade nichts${S.angLuft !== false ? " mit viel Platz" : ""} in dieser Rubrik.${S.angLuft !== false ? " Schalter oben aus, dann siehst du alles." : ""}</p>`;
+  const html = standHinweis(D.angeboteStand) + angLuftWinterHTML(luft) + `${angHatFalkensee() ? `<div class="chips ang-orte" role="group" aria-label="Ort" style="margin-bottom:8px">${[["", "Überall"], ["Spandau", "Spandau & Berlin"], ["Falkensee", "Falkensee"]].map(([v, t]) => chip(ANG_ORT === v, t, `data-act="ang-ort" data-v="${v}"`)).join("")}</div>` : ""}<div class="chips" style="margin-bottom:6px">${alle.map(k => chip(k === ANG_KAT, `${k} · ${zahl(k)}`, `data-act="angebot-kat" data-v="${esc(k)}"`)).join("")}</div>${angWinter() ? "" : schalter(luft, "Nur draußen oder mit viel Platz", `data-act="ang-luft"`, "Blendet volle Säle aus")}${alle.length ? "" : `<p class="klein" style="margin-top:14px">Gerade nichts${luft ? " mit viel Platz" : ""}${ANG_ORT ? " an diesem Ort" : ""}.${luft ? " Schalter oben aus, dann siehst du alles." : ""}</p>`}<p class="klein">Stand: ${D.angeboteStand ? datumLang(D.angeboteStand).replace(/^[^,]*, /, "") : "Oktober 2026"}. Die Liste frischt sich jeden Sonntag von selbst auf. Termine und Preise vorher kurz nachfragen – angerufen ist schnell.</p>` + kats.map(k => {
+    const h = heute(), arr = D.angebote.filter(a => (a.kategorie || "Kultur") === k && passt(a)).sort((x, y) => (angebotNaechstes(x) || "9") < (angebotNaechstes(y) || "9") ? -1 : 1); if (!arr.length) return `<p class="klein" style="margin-top:14px">Gerade nichts${luft ? " mit viel Platz" : ""} in dieser Rubrik.${luft ? " Schalter oben aus, dann siehst du alles." : ""}</p>`;
     return `<h3 style="margin-top:18px">${esc(k)}</h3>` + arr.map(a => {
       const auf = (S.liste || []).some(y => !y.erledigt && (y.angebot === a.id || y.text === angebotKurz(a)));
-      return `<div class="bogen"><h3 style="font-size:1.05rem">${esc(a.name)}</h3>${a.luft ? `<span class="luft-marke luft-${a.luft === "draußen" ? "aussen" : a.luft === "weitläufig" ? "weit" : "voll"}">${a.luft === "draußen" ? "Draußen" : a.luft === "weitläufig" ? "Viel Platz" : "Eher voll"}</span>` : ""}${a.text ? `<p style="margin:0 0 8px">${esc(a.text)}</p>` : ""}${zeile("Wann", a.wann)}${zeile("Wo", a.wo)}${zeile("Kosten", a.kosten)}
+      return `<div class="bogen"><h3 style="font-size:1.05rem">${esc(a.name)}${angebotOrt(a) === "Falkensee" ? `<span class="ang-ort">Falkensee</span>` : ""}</h3>${a.luft ? `<span class="luft-marke luft-${a.luft === "draußen" ? "aussen" : a.luft === "weitläufig" ? "weit" : "voll"}">${a.luft === "draußen" ? "Draußen" : a.luft === "weitläufig" ? "Viel Platz" : "Eher voll"}</span>` : ""}${a.text ? `<p style="margin:0 0 8px">${esc(a.text)}</p>` : ""}${zeile("Wann", a.wann)}${zeile("Wo", a.wo)}${zeile("Kosten", a.kosten)}
         ${a.pruefen ? `<p class="klein" style="margin:4px 0">${telNr(a.tel) ? "Noch nicht ganz sicher – lieber vorher kurz anrufen." : "Noch nicht ganz sicher – lieber vorher kurz nachfragen."}</p>` : ""}
         <div class="zeile" style="margin-top:6px;gap:8px;flex-wrap:wrap">${(() => {
           // Anrufen steht immer direkt vor dem Link; bei ungeprüften Einträgen kommt beides zuerst
@@ -1288,7 +1325,7 @@ function postHeute() {
 const ABEND_IDS = ["gehen", "lesen", "telefon", "tagebuch", "ruhe", "musik", "kochen", "pflanzen", "raetsel", "draussensitzen", "durchgehalten"];
 function abendkarteHTML(tf) {
   const h = heute(); if (jetzt().getHours() < 17 || S.abendWeg === h) return ""; // abends auch ohne Tagesform (die wird ab 16 Uhr nicht mehr gefragt)
-  const ids = [...ABEND_IDS, ...(S.eigeneT || []).filter(x => !x.weg).map(x => x.id)].filter(id => D.taetigkeiten.some(t => t.id === id) && !(id === "tagebuch" && tbZeileHeute())); // Tagebuch hat abends seinen eigenen Weg
+  const ids = [...new Set([...ABEND_IDS, ...(typeof tmAbendExtra === "function" ? tmAbendExtra() : [])])].concat((S.eigeneT || []).filter(x => !x.weg).map(x => x.id)).filter(id => D.taetigkeiten.some(t => t.id === id) && !(id === "tagebuch" && tbZeileHeute())); // Tagebuch hat abends seinen eigenen Weg
   const heuteT = new Set(eintraegeAm(h).map(e => e.t));
   return `<section class="abschnitt"><div class="bogen streifen k-geist"><h3>Was war heute dabei?</h3><p class="klein" style="margin-top:0">Antippen genügt – ungefähre Werte. Ändern geht unter ‚Heute eingetragen‘.</p><div class="chips">${ids.map(id => chip(heuteT.has(id), tat(id).kurz, heuteT.has(id) ? "disabled" : `data-act="abend" data-t="${id}"`)).join("")}</div><button class="knopf klein leise" style="padding-left:0;margin-top:6px" data-act="abend-weg">Fertig für heute</button></div></section>`;
 }

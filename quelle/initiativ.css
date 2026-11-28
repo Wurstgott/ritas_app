@@ -1,0 +1,90 @@
+/* ============================================================
+   Ideen 2 + „Ich lade ein“ (initiativ.js) – Dorfladen-Token aus app.css/design.css, hell/dunkel über Variablen.
+   Bewegung: Würfel kippen einmal (≤ 250 ms je Rad), Laterne (Karte und Kopfbild im Blatt) und Planetarium-Sterne funkeln einmal.
+   REDUCED / „ruhig“: keine Bewegung (Klassen werden gar nicht erst gesetzt, hier zusätzlich per Media-Query aus).
+   ============================================================ */
+
+/* ---------- „Ich lade ein“-Karte im Ideen-Tab: einheitliche .ort-karte (design.css), die Laterne als Bild ---------- */
+.ini-karte { --k: var(--petrol, var(--moos)); }
+.ini-karte .ort-bild { background: color-mix(in srgb, var(--petrol, var(--moos)) 16%, var(--mulde)); }
+.ini-karte .ort-bild svg.ic-f { width: 56px; height: 56px; }
+/* Laterne leuchtet einmal kurz auf, wenn die Karte erscheint; Sterne zwinkern einmal */
+.ini-karte .ini-licht, .ini-karte .ini-sterne, .ini-kopf .ini-licht, .ini-kopf .ini-sterne { transform-box: fill-box; transform-origin: center; }
+.ini-karte.spielt .ini-licht, .ini-kopf.spielt .ini-licht { animation: ini-licht .9s ease-out .1s 1 both; }
+.ini-karte.spielt .ini-sterne, .ini-kopf.spielt .ini-sterne { animation: ini-zwinker .6s ease-in-out .4s 1 both; }
+@keyframes ini-licht { 0% { opacity: .35; transform: scale(.8); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ini-zwinker { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- Kopfbild im Blatt „Ich lade ein“: über dem Text, nie dahinter ---------- */
+.ini-kopf { margin: 0 0 12px; border-radius: 16px; overflow: hidden; line-height: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--petrol, #2F5E6E) 30%, var(--bogen)) 0%, color-mix(in srgb, var(--petrol, #2F5E6E) 10%, var(--bogen)) 100%);
+  box-shadow: inset 0 0 0 1.5px var(--linie-fein); }
+.ini-kopf-svg { display: block; width: 100%; height: auto; max-height: 170px; filter: drop-shadow(1px 1.6px 0 rgba(20, 28, 24, .2)); }
+html[data-size="3"] .ini-kopf-svg { max-height: 130px; }
+
+/* ---------- Übersicht ---------- */
+.ini-liste .ini-zeile > svg:first-child { color: var(--ton); }
+.ini-marke { display: inline-block; margin-top: 4px; padding: 3px 8px 2px; border-radius: 8px; font-size: .78rem; font-weight: 700;
+  background: var(--mulde); color: var(--tinte); }
+.ini-marke.ini-fertig { background: var(--moos); color: var(--auf-moos); }
+.ini-marke.ini-war { background: var(--licht); color: #2A1E05; }
+
+/* ---------- Eine Unternehmung ---------- */
+.ini-fakten p { margin: 0 0 4px; }
+.ini-luft { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--mulde); }
+.ini-luft svg { flex: none; width: 28px; height: 28px; }
+.ini-schritte { display: flex; flex-direction: column; gap: 8px; }
+.ini-schritt { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px;
+  border: 0; border-radius: 14px; cursor: pointer; font: inherit; text-align: left; color: var(--tinte);
+  background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie), var(--kante); }
+.ini-schritt svg { flex: none; width: 28px; height: 28px; color: var(--tinte-2, var(--tinte)); }
+.ini-schritt.an { background: color-mix(in srgb, var(--moos) 14%, var(--bogen)); }
+.ini-schritt.an svg { color: var(--moos); }
+.ini-schritt.an span { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--rand); }
+.ini-stand { margin: 8px 0 0; font-weight: 700; border-radius: 8px; }
+.ini-stand.ini-glanz { animation: ini-glanz 1.1s ease-out 1; }
+@keyframes ini-glanz { 0% { background: transparent; } 30% { background: color-mix(in srgb, var(--licht) 45%, transparent); } 100% { background: transparent; } }
+.ini-ort { margin-top: 6px; }
+.ini-text { width: 100%; min-height: 7.5em; font: inherit; line-height: 1.4; field-sizing: content; max-height: 70vh; } /* wächst mit dem Text (K14) */
+.ini-teilen { gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.ini-teilen .knopf { flex: 1 1 9em; min-height: 52px; }
+.ini-war-text { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 16px 0 0; font-weight: 600; }
+.ini-war-text svg { width: 24px; height: 24px; color: var(--ziegel); }
+
+/* ---------- Ideen-Blatt: Variante, zuletzt gemacht ---------- */
+.i2-variante { margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--licht) 18%, var(--bogen));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--licht) 55%, transparent); }
+.i2-variante p { margin: 0 0 6px; } .i2-variante p:last-child { margin: 0; }
+.i2-variante-kopf { display: block; font-family: var(--f-schild); font-size: .95rem; }
+.i2-variante-tag { color: var(--tinte-2, var(--tinte)); font-size: .85rem; }
+.i2-zuletzt { display: flex; align-items: center; gap: 6px; }
+.i2-zuletzt svg { width: 18px; height: 18px; color: var(--moos); }
+.i2-art-knopf svg { width: 22px; height: 22px; }
+
+/* ---------- Ideen-Würfel ---------- */
+.i2-raeder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 12px; }
+.i2-rad { display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 10px 8px; border-radius: 14px; text-align: center;
+  background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie), var(--kante); }
+.i2-rad-kopf { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2, var(--tinte)); }
+.i2-rad-wert { font-family: var(--f-schild); font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.i2-rad.dreht .i2-rad-wert { animation: i2-kipp .22s ease-out calc(var(--i) * 90ms) 1 both; }
+@keyframes i2-kipp { 0% { opacity: 0; transform: translateY(-40%); } 100% { opacity: 1; transform: none; } }
+.i2-wurf { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: var(--mulde); font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
+
+/* ---------- Planetarium-Karte („Neu für dich“): Sterne funkeln einmal ---------- */
+.ent-ill .ent-sterne { transform-box: fill-box; transform-origin: center; }
+.ent-ill.spielt .ent-sterne { animation: ini-zwinker .5s ease-in-out .6s 1 both; }
+
+/* ---------- Angebote: Ort-Filter und Ortsmarke ---------- */
+.ang-ort { display: inline-block; margin-left: 6px; padding: 2px 7px 1px; border-radius: 7px; font-size: .75rem; font-weight: 700; vertical-align: 2px;
+  background: color-mix(in srgb, var(--moos) 16%, var(--bogen)); color: var(--moos); }
+
+/* ---------- Schriftgröße 3 ---------- */
+html[data-size="3"] .ini-karte .ort-bild svg.ic-f { width: 48px; height: 48px; }
+html[data-size="3"] .i2-raeder { grid-template-columns: 1fr; }
+html[data-size="3"] .i2-rad { min-height: 0; flex-direction: row; flex-wrap: wrap; column-gap: 12px; justify-content: space-between; align-items: baseline; text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ini-karte *, .ini-kopf *, .i2-rad-wert, .ini-stand, .ent-ill .ent-sterne { animation: none !important; }
+}
+.ini-verweis { margin: 16px 0 0; text-align: center; }

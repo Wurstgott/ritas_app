@@ -6,7 +6,7 @@ D.eier2 = [
 { id: "e2-tanzplanen-warteliste", wer: "max", form: "toast", selten: 0.5, wann: {typ:"eintrag", t:"tanzplanen"},
   text: "Du planst die nächste Tanzstunde? Ich trag mich hiermit offiziell auf die Warteliste ein." },
 { id: "e2-kochen-bezirke", wer: "christiane", form: "zettel", selten: 0.5, wann: {typ:"eintrag", t:"kochen"},
-  text: "Du hast gekocht? Dann standen wir heute beide am Herd, nur in verschiedenen Bezirken." },
+  text: "Du hast gekocht? Dann standen wir heute beide am Herd, nur in verschiedenen Bezirken. Was gab’s? Erzähl’s mir am Telefon." },
 { id: "e2-telefon-max-geuebt", wer: "max", form: "toast", selten: 0.5, wann: {typ:"eintrag", t:"telefon", person:"max"},
   text: "Schön telefoniert. Nächstes Mal sag ich zuerst „Ich leg jetzt auf“, das hab ich heimlich vor dem Spiegel geübt." },
 { id: "e2-telefon-christiane-teig", wer: "christiane", form: "toast", selten: 0.6, wann: {typ:"eintrag", t:"telefon", person:"christiane", minMin:45},
@@ -18,7 +18,7 @@ D.eier2 = [
 { id: "e2-hoerbuch-schluss", wer: "huhn", form: "toast", selten: 0.5, wann: {typ:"eintrag", t:"hoerbuch"},
   text: "Ich hab mitgehört. Den Schluss behalt ich für mich. Ich kann schweigen." },
 { id: "e2-besuch-kuchen", wer: "christiane", form: "zettel", selten: 0.5, wann: {typ:"eintrag", t:"besuch"},
-  text: "Besuch gehabt? Hoffentlich gab’s Kuchen dazu, sonst schick ich nächstes Mal welchen mit." },
+  text: "Besuch gehabt? Hoffentlich gab’s Kuchen dazu. Sonst schick ich nächstes Mal welchen mit." },
 { id: "e2-pflanzen-streng", wer: "huhn", form: "sprechblase", selten: 0.5, wann: {typ:"eintrag", t:"pflanzen"},
   text: "Du gießt, ich guck streng. So wachsen sie am besten, hab ich selbst bewiesen." },
 { id: "e2-raetsel-20", wer: "huhn", form: "zettel", selten: 1, wann: {typ:"zaehler", t:"raetsel", n:20},
@@ -48,7 +48,7 @@ D.eier2 = [
 { id: "e2-hak-termin", wer: "huhn", form: "sprechblase", selten: 0.4, wann: {typ:"hak", re:"termin"},
   text: "Termin abgehakt. Ich hätte ihn ja für dich behalten, aber ich hab keinen Kalender." },
 { id: "e2-hak-kaffee", wer: "christiane", form: "toast", selten: 0.5, wann: {typ:"hak", re:"kaffee"},
-  text: "Kaffee abgehakt. Ich hoffe, daneben stand ein Stück Kuchen, sonst muss ich einschreiten." },
+  text: "Kaffee abgehakt, super. Hoffentlich stand ein Stück Kuchen daneben. Sonst muss ich einschreiten." },
 { id: "e2-hak-einkauf", wer: "huhn", form: "toast", selten: 0.5, wann: {typ:"hak", re:"einkauf|einkaufen|markt"},
   text: "Einkauf erledigt. Für mich war wieder nichts dabei. Ich tu so, als wär’s mir egal." },
 { id: "e2-hak-waesche", wer: "huhn", form: "sprechblase", selten: 0.5, wann: {typ:"hak", re:"wäsche|waschen|bügeln"},
@@ -64,7 +64,7 @@ D.eier2 = [
 { id: "e2-johanni", wer: "christiane", form: "zettel", selten: 0.7, wann: {typ:"datum", md:"06-24"},
   text: "Johanni: Ab heute ist die Rhabarberzeit offiziell vorbei. Ich hab vorher schnell noch einen Kuchen gerettet." },
 { id: "e2-erntedank", wer: "christiane", form: "brief", selten: 0.7, wann: {typ:"datum", md:"10-05"},
-  text: "Erntedank! Wenn ich aufzähle, wofür ich dankbar bin, kommst du sehr weit oben. Gleich nach meinem Ofen. Nein, natürlich vor dem Ofen." },
+  text: "Erntedank! Wenn ich aufzähle, wofür ich dankbar bin, kommst du sehr weit oben. Gleich nach meinem Ofen. Nein, natürlich vor dem Ofen 😘" },
 { id: "e2-zeitumstellung", wer: "huhn", form: "toast", selten: 0.3, wann: {typ:"monat", m:10, vorUmstellung: true},
   text: "Diesen Monat wird wieder an der Uhr gedreht. Ich stell mich nicht um. Ich bleib, wie ich bin." },
 { id: "e2-martinstag", wer: "huhn", form: "sprechblase", selten: 0.8, wann: {typ:"datum", md:"11-11"},
@@ -108,7 +108,7 @@ D.eier2 = [
 { id: "e2-form-d-huhn", wer: "huhn", form: "sprechblase", selten: 0.5, wann: {typ:"tagesform", v:"D"},
   text: "Ich bin da. Heute einfach nur da." },
 { id: "e2-form-d-christiane", wer: "christiane", form: "zettel", selten: 0.5, wann: {typ:"tagesform", v:"D"},
-  text: "Ich denk an dich. Hier steht ein Stück Kuchen mit deinem Namen drauf, für wann immer du magst." },
+  text: "Ich denk an Dich. Hier steht ein Stück Kuchen mit Deinem Namen drauf, für wann immer Du magst 😘" },
 
 /* ---------- Zufall ---------- */
 { id: "e2-zufall-ein-bein", wer: "huhn", form: "sprechblase", selten: 0.1, wann: {typ:"zufall"},
@@ -130,7 +130,13 @@ D.eier2 = [
 { id: "e2-zufall-micha-gruss", wer: "micha", form: "zettel", selten: 0.05, wann: {typ:"zufall"},
   text: "Schönen Gruß aus der Binger. Christiane sagt, ich soll mehr schreiben, aber der Kuchen ist gerade angeschnitten." },
 { id: "e2-zufall-micha-kurz", wer: "micha", form: "toast", selten: 0.05, wann: {typ:"zufall"},
-  text: "Gruß von Micha. Mehr steht hier nicht, das reicht ja auch." }
+  text: "Gruß von Micha. Mehr steht hier nicht, das reicht ja auch." },
+{ id: "e2-licht-christiane-mond", wer: "christiane", form: "zettel", selten: 0.4, wann: {typ:"eintrag", t:"licht"},
+  text: "Du hast in den Himmel geguckt? Ich auch, vom Balkon. Der Mond war heute schön. Ruf an, wenn Du magst 😘" },
+{ id: "e2-gymnastik-greta", wer: "greta", form: "toast", selten: 0.3, wann: {typ:"eintrag", t:"gymnastik"},
+  text: "Gymnastik gemacht?? Wie toll! Ich war heute früh auf der Yogamatte. Das Wackeln zählt auch, oder? 😊" },
+{ id: "e2-musik-pauli", wer: "pauli", form: "zettel", selten: 0.4, wann: {typ:"eintrag", t:"musik"},
+  text: "yo rita, was hörst du grad? ich hör seit tagen dasselbe lied in dauerschleife, haha <3" }
 ];
 
 /* Forst-Bingo von Hühnchen */

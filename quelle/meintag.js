@@ -48,6 +48,9 @@ function mtMigrieren() {
   if (!obj(S.meinTag.lohn)) S.meinTag.lohn = {};
   // Ort-Fix (15.11.): alte Listenpunkte aus den Angeboten bekommen den Ort nach, solange das Angebot noch bekannt ist
   try { (S.liste || []).forEach(x => { if (x.angebot && !x.ort) { const a = (D.angebote || []).find(y => y.id === x.angebot); if (a) listeAngebotFelder(x, a); } }); } catch (e) { }
+  // Titel-Fix (28.11.): „Komm herein · So 29.11.“ → „Komm herein – Adventskonzert … · So 29.11.“ (nur der Name, Datum bleibt)
+  try { (S.liste || []).forEach(x => { if (!x.angebot || x.erledigt || typeof x.text !== "string") return; const a = (D.angebote || []).find(y => y.id === x.angebot); if (!a || !/^[„"]/.test(String(a.name).trim()) || !a.name.includes(" – ")) return;
+    const alt = a.name.replace(/[„“"]/g, "").split(" – ")[0].trim(); if (x.text.startsWith(alt + " ·") || x.text === alt) { const neu = angebotKurz(a).split(" · ")[0]; x.text = neu + x.text.slice(alt.length); } }); } catch (e) { }
 }
 /* Felder, die ein Angebot auf die To-do-Liste mitnimmt (main.js angebot-liste) – nur Vorhandenes, alles Text */
 function listeAngebotFelder(x, a) {
@@ -93,6 +96,14 @@ function mtTageText(tage) {
   if (t.join() === "0,6") return "am Wochenende";
   return MT_WT.filter(([, n]) => t.includes(n)).map(([k]) => k).join(", ");
 }
+/* Uhrzeit immer 24 Stunden: „18“, „1800“, „18.00“, „18 Uhr“, „6:30“ → „18:00“ / „06:30“; Unlesbares → "" */
+function mtZeitNorm(v) {
+  const t = String(v || "").trim().toLowerCase().replace(/\s*uhr$/, "").replace(/[.,h ]/g, ":");
+  let m = /^(\d{1,2})(?::(\d{1,2}))?$/.exec(t) || /^(\d{1,2})(\d{2})$/.exec(t); if (!m) return "";
+  const h = Number(m[1]), mi = Number(m[2] || 0); if (h > 23 || mi > 59) return "";
+  return String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0");
+}
+var MT_SCHNELL = [["Täglich", [0, 1, 2, 3, 4, 5, 6]], ["Mo–Fr", [1, 2, 3, 4, 5]], ["Mo · Mi · Fr", [1, 3, 5]]];
 function mtZeitText(z) { return z ? z.replace(/^0(\d)/, "$1") + " Uhr" : ""; }
 function mtLohnSatz() {
   const v = ["Alles abgehakt. Ich hab mitgezählt, ehrlich.", "Fertig für heute. Da kann ich nur nicken.", "Alles erledigt. Jetzt darfst du offiziell die Füße hochlegen.",
@@ -176,9 +187,11 @@ function mtInhalt() {
   return `${neu ? `<label class="feld">Vorschläge</label><div class="chips">${MT_VORSCHLAEGE.map((v, i) => chip(E0.name === v.name, v.name, `data-act="mt-vorschlag" data-i="${i}"`)).join("")}</div>` : ""}
     <label class="feld" for="mt-name">Name</label><input id="mt-name" class="text" maxlength="40" autocomplete="off" placeholder="z. B. Laufen" value="${esc(E0.name || "")}">
     <label class="feld">Symbol</label><div class="mt-symbole">${MT_ICONS.map(n => `<button class="chip mt-symbol" aria-pressed="${E0.icon === n}" data-act="mt-setz" data-f="icon" data-v="${n}" aria-label="Symbol: ${MT_ICON_NAMEN[n] || n}">${ic(n)}</button>`).join("")}</div>
-    <label class="feld">An welchen Tagen?</label><div class="chips mt-tage">${MT_WT.map(([k, n]) => chip(E0.tage.includes(n), k, `data-act="mt-tag" data-v="${n}"`)).join("")}</div>
-    ${E0.tage.length < 7 ? `<button class="knopf klein leise" data-act="mt-taeglich">Jeden Tag</button>` : `<p class="klein" style="margin:6px 0 0">Jeden Tag. Tipp einen Tag an, um ihn auszulassen.</p>`}
-    <label class="feld" for="mt-zeit">Uhrzeit (wenn du magst)</label><div class="zeile" style="gap:8px"><input id="mt-zeit" class="text" type="time" value="${esc(E0.zeit || "")}" style="flex:1;min-width:0">${E0.zeit ? `<button class="knopf zweit" data-act="mt-ohnezeit">Ohne</button>` : ""}</div>
+    <label class="feld">An welchen Tagen?</label><div class="chips mt-schnell" role="group" aria-label="Schnellwahl">${MT_SCHNELL.map(([k, t], i) => chip(E0.tage.slice().sort().join() === t.slice().sort().join(), k, `data-act="mt-tage-schnell" data-i="${i}"`)).join("")}</div>
+    <div class="chips mt-tage" role="group" aria-label="Wochentage">${MT_WT.map(([k, n]) => chip(E0.tage.includes(n), k, `data-act="mt-tag" data-v="${n}"`)).join("")}</div>
+    <p class="klein" style="margin:6px 0 0">${E0.tage.length ? `Dran: ${esc(mtTageText(E0.tage))}. Antippen wählt einen Tag aus oder wieder ab.` : "Tipp die Tage an, an denen es dran ist. Ohne Auswahl: jeden Tag."}</p>
+    <label class="feld" for="mt-zeit">Uhrzeit (wenn du magst)</label><div class="zeile" style="gap:8px"><input id="mt-zeit" class="text" type="text" inputmode="numeric" lang="de" maxlength="8" autocomplete="off" placeholder="z. B. 18:00" value="${esc(E0.zeit || "")}" style="flex:1;min-width:0">${E0.zeit ? `<button class="knopf zweit" data-act="mt-ohnezeit">Ohne</button>` : ""}</div>
+    <div class="chips mt-zeiten" role="group" aria-label="Uhrzeit schnell wählen">${["08:00", "10:00", "12:00", "15:00", "17:00", "18:00", "19:00"].map(z => chip(E0.zeit === z, mtZeitText(z), `data-act="mt-zeitwahl" data-v="${z}"`)).join("")}</div>
     <label class="feld">Zählt auch als Eintrag?</label><p class="klein" style="margin:0 0 6px">Dann bringt der Haken Taler wie normales Eintragen. Trägst du dasselbe noch extra ein, zählt es trotzdem nur einmal.</p>
     <div class="chips">${chip(!E0.t, "Nein, nur abhaken", `data-act="mt-setz" data-f="t" data-v=""`)}${MT_TAT.filter(id => D.taetigkeiten.some(t => t.id === id)).map(id => chip(E0.t === id, tat(id).kurz, `data-act="mt-setz" data-f="t" data-v="${id}"`)).join("")}</div>`;
 }
@@ -191,26 +204,29 @@ function mtAktion(a, d, el) {
     case "mt-sheet": mtSheet(); return true;
     case "mt-einladung-weg": S.meinTag.weg = heute(); speichern(); render({ halteScroll: true, ohneAnim: true }); toast("Ausgeblendet. Unter Einstellungen › Mein Tag geht’s jederzeit.", { dauer: 5000 }); return true;
     case "mt-hak": mtHak(d.id); return true;
-    case "mt-neu": MT_E = { name: "", icon: "stern", tage: [0, 1, 2, 3, 4, 5, 6], zeit: "", t: "" }; mtNeuZeichnen(); return true;
+    case "mt-neu": MT_E = { name: "", icon: "stern", tage: [], zeit: "", t: "" }; mtNeuZeichnen(); return true; // kein Tag vorgewählt: Antippen wählt aus
     case "mt-bearb": { const g = mtAktiv().find(x => x.id === d.id); if (!g) return true; MT_E = { id: g.id, name: g.name, icon: g.icon, tage: g.tage.slice(), zeit: g.zeit || "", t: g.t || "" }; mtNeuZeichnen(); return true; }
     case "mt-zurueck": MT_E = null; mtNeuZeichnen(); return true;
     case "mt-vorschlag": { const v = MT_VORSCHLAEGE[Number(d.i)]; if (!v || !MT_E) return true; Object.assign(MT_E, { name: v.name, icon: v.icon, t: v.t, zeit: v.zeit || MT_E.zeit || "" }); mtNeuZeichnen(); return true; }
     case "mt-setz": if (MT_E) { MT_E[d.f] = d.v; mtNeuZeichnen(); } return true;
     case "mt-tag": { if (!MT_E) return true; const n = Number(d.v), i = MT_E.tage.indexOf(n);
-      if (i >= 0) { if (MT_E.tage.length > 1) MT_E.tage.splice(i, 1); else { toast("Mindestens ein Tag bleibt."); return true; } } else MT_E.tage.push(n);
+      if (i >= 0) MT_E.tage.splice(i, 1); else MT_E.tage.push(n);
       MT_E.tage.sort(); mtNeuZeichnen(); return true; }
     case "mt-taeglich": if (MT_E) { MT_E.tage = [0, 1, 2, 3, 4, 5, 6]; mtNeuZeichnen(); } return true;
+    case "mt-tage-schnell": { const v = MT_SCHNELL[Number(d.i)]; if (MT_E && v) { MT_E.tage = v[1].slice(); mtNeuZeichnen(); } return true; }
+    case "mt-zeitwahl": if (MT_E && mtZeitNorm(d.v)) { const inp = document.getElementById("mt-name"); if (inp) MT_E.name = inp.value; MT_E.zeit = mtZeitNorm(d.v); mtNeuZeichnen(); } return true;
     case "mt-ohnezeit": if (MT_E) { MT_E.zeit = ""; mtNeuZeichnen(); } return true;
     case "mt-speichern": {
       if (!MT_E) return true;
       const inp = document.getElementById("mt-name"); if (inp) MT_E.name = inp.value;
-      const z = document.getElementById("mt-zeit"); if (z) MT_E.zeit = /^([01]\d|2[0-3]):[0-5]\d$/.test(z.value) ? z.value : "";
+      const z = document.getElementById("mt-zeit"); if (z) MT_E.zeit = mtZeitNorm(z.value);
       const name = (MT_E.name || "").trim().slice(0, 40); if (!name) { if (inp) inp.focus(); toast("Wie soll die Gewohnheit heißen?"); return true; }
-      const fertig = { name, icon: MT_E.icon || "stern", tage: MT_E.tage.slice().sort(), zeit: MT_E.zeit || "", t: MT_E.t || "" };
+      const ohneTag = !MT_E.tage.length; // nichts gewählt: freundlich jeden Tag
+      const fertig = { name, icon: MT_E.icon || "stern", tage: ohneTag ? [0, 1, 2, 3, 4, 5, 6] : MT_E.tage.slice().sort(), zeit: MT_E.zeit || "", t: MT_E.t || "" };
       if (MT_E.id) { const g = S.gewohnheiten.find(x => x.id === MT_E.id); if (g) Object.assign(g, fertig); }
       else S.gewohnheiten.push({ id: "g" + Date.now().toString(36), ...fertig, neu: heute() });
       const war = MT_E.id; MT_E = null; speichern(); haptik("erfolg"); mtNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
-      sag(war ? `${name} geändert.` : `${name} angelegt.`); return true; }
+      if (ohneTag) toast(`${name}: jeden Tag. Ändern geht jederzeit unter „Mein Tag“.`, { dauer: 4000 }); else sag(war ? `${name} geändert.` : `${name} angelegt.`); return true; }
     case "mt-entfernen": {
       const g = MT_E && S.gewohnheiten.find(x => x.id === MT_E.id); if (!g) return true;
       g.aus = true; MT_E = null; speichern(); haptik("auswahl"); mtNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
@@ -223,7 +239,7 @@ document.addEventListener("input", ev => {
   if (el.id === "mt-name") MT_E.name = el.value;
   if (el.id === "mt-zeit") MT_E.zeit = el.value;
 });
-document.addEventListener("change", ev => { const el = ev.target; if (MT_E && el && el.id === "mt-zeit") { MT_E.zeit = el.value; mtNeuZeichnen(); } });
+document.addEventListener("change", ev => { const el = ev.target; if (MT_E && el && el.id === "mt-zeit") { const n = document.getElementById("mt-name"); if (n) MT_E.name = n.value; MT_E.zeit = mtZeitNorm(el.value); mtNeuZeichnen(); } });
 
 /* ---------- In die zentralen Wege einhängen ---------- */
 (function () {
@@ -248,6 +264,8 @@ document.addEventListener("change", ev => { const el = ev.target; if (MT_E && el
     if (platz) {
       if (!r) { S.eintraege.splice(idx, 0, platz); S.taler += (platz.taler || 0); speichern(); return r; } // Doppelschutz: alles wie vorher
       const H = mtHaken(platz.tag, true); if (H[platz.gw] === platz.id) H[platz.gw] = r.e.id;
+      // S4: Platzhalter am echten Eintrag merken – wird der wieder gelöscht (Rückgängig), kommt der Platzhalter samt Taler und Haken zurück
+      const kopie = { ...platz }; delete kopie.platz; delete kopie.talerAb; r.e.platz = kopie;
       speichern();
     }
     return r;
@@ -257,13 +275,29 @@ document.addEventListener("change", ev => { const el = ev.target; if (MT_E && el
   eintragLoeschen = function (id, still) {
     const e = S.eintraege.find(x => x.id === id);
     if (e && e.gw) { const H = mtHaken(e.tag); if (H[e.gw] === id) delete H[e.gw]; }
-    return loe(id, still);
+    const p = e && e.platz && typeof e.platz === "object" && e.platz.id && e.platz.gw ? e.platz : null;
+    const r = loe(id, still);
+    if (p && !S.eintraege.some(x => x.id === p.id)) { // S4: Platzhalter, Taler und Haken wie vor dem Ersetzen
+      const zurueck = { ...p }; S.eintraege.push(zurueck); S.eintraege.sort((a, b) => a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.ts - b.ts);
+      S.taler += (zurueck.taler || 0);
+      const H = mtHaken(p.tag, true); if (!H[p.gw] || H[p.gw] === id) H[p.gw] = p.id;
+      speichern(); render({ halteScroll: true, ohneAnim: true });
+    }
+    return r;
   };
   const wie = eintragWiederher;
   eintragWiederher = function (id) {
     const e = (S.geloescht || []).find(x => x.id === id);
     if (e && e.gw && mtAktiv().some(g => g.id === e.gw)) { const H = mtHaken(e.tag, true); if (!H[e.gw]) H[e.gw] = id; }
-    return wie(id);
+    const p = e && e.platz && e.platz.id ? e.platz : null;
+    const r = wie(id);
+    if (p) { // S4: der echte Eintrag ist zurück – der Platzhalter geht wieder, der Haken zeigt auf den echten
+      const i = S.eintraege.findIndex(x => x.id === p.id && x.gwp);
+      if (i >= 0) { const x = S.eintraege.splice(i, 1)[0]; S.taler -= Math.min(S.taler, x.taler || 0); }
+      const H = mtHaken(p.tag, true); if (!H[p.gw] || H[p.gw] === p.id) H[p.gw] = id;
+      speichern(); render({ halteScroll: true, ohneAnim: true });
+    }
+    return r;
   };
 })();
 

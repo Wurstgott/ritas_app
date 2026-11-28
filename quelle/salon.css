@@ -1,0 +1,118 @@
+/* ============================================================
+   Ladenzeile (Salon Hahnenkamm, Tattoo-Studio Abziehbild) und „Meine Sachen“ im Kleiderschrank
+   Nur Dorfladen-Tokens. Alles Klickbare benutzt Klassen aus HAPSEL (.laden-tuer, .ks-teil, .knopf, .muenze-knopf) → position: relative.
+   Bewegung: einmal, kurz, dann still; bei „ruhig“ (REDUCED) setzt salon.js die Klassen gar nicht erst.
+   ============================================================ */
+
+/* Ladenzeile: seit der Reparaturrunde .ort-karte (design.css 13a), Abschnitt .zuhause-ecke in skins.css */
+
+/* ---------- Kleiderschrank: Meine Sachen ---------- */
+.ms-block { margin-top: 4px; }
+.ms-titel { margin-top: 14px !important; }
+.ms-tipp { margin: -8px 0 6px; }
+.ms-art { margin: 14px 2px 8px; font: 700 .95rem/1.2 var(--f-text); color: var(--tinte-2); }
+.ms-leer { margin: 0 0 6px; }
+.ms-hinweis { position: relative; display: flex; gap: 10px; align-items: center; margin: -6px 0 10px; padding: 10px 12px; border-radius: 14px; background: var(--mulde); }
+.ms-hinweis .huhn { flex: none; }
+.ms-hinweis p { margin: 0; }
+.ms-raster { margin-bottom: 4px; }
+.ms-status { font-size: .8rem; font-weight: 700; line-height: 1.2; color: var(--tinte-2); text-align: center; }
+.ms-status.an { display: inline-flex; align-items: center; gap: 3px; color: var(--moos); }
+.ms-status .icon { width: 16px; height: 16px; }
+.ks-teil.ms-teil[aria-pressed="true"] { box-shadow: var(--schatten-1), inset 0 0 0 3px var(--moos); }
+.ks-frage .ks-fuss-text .klein { -webkit-line-clamp: unset; display: block; }
+
+/* ---------- Salon und Studio ---------- */
+.laden-front.sa-front { padding-top: 26px; }
+.sa-front .markise.sa-markise { background: repeating-linear-gradient(90deg, var(--m1) 0 22px, var(--m2) 22px 44px); }
+.sa-front .markise.sa-markise::after { background: radial-gradient(circle at 11px 0, var(--m1) 10px, transparent 10.5px) 0 0 / 44px 8px repeat-x; }
+.sa-schild { position: relative; margin: 6px 0 10px; text-align: center; font: 400 1.18rem/1.2 var(--f-schild); color: var(--tinte); }
+.sa-schild::before, .sa-schild::after { content: "✱"; margin: 0 8px; font-size: .7em; vertical-align: middle; color: var(--m1); }
+:root[data-theme="dark"] .sa-schild::before, :root[data-theme="dark"] .sa-schild::after { color: var(--licht); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sa-schild::before, :root:not([data-theme="light"]) .sa-schild::after { color: var(--licht); } }
+
+.sa-spiegel-rahmen { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 6px; }
+.sa-spiegel { position: relative; display: grid; place-items: center; width: 156px; height: 176px; border-radius: 50% / 46%; padding: 8px;
+  background: radial-gradient(ellipse at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), #D9E6EA;
+  box-shadow: inset 0 0 0 5px #C9A24A, inset 0 0 0 7px #9A7A2E, var(--schatten-2); }
+.sa-spiegel .portrait { border-radius: 50%; box-shadow: 0 2px 0 rgba(28,38,32,.2); }
+.sa-lupe { position: absolute; right: -58px; bottom: -6px; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--bogen); box-shadow: inset 0 0 0 3px var(--tinte-2), var(--schatten-1); overflow: hidden; }
+.sa-lupe .portrait { border-radius: 50%; box-shadow: none; }
+.sa-lupe::after { content: ""; position: absolute; right: -10px; bottom: 2px; width: 18px; height: 6px; border-radius: 3px; background: var(--tinte-2); transform: rotate(45deg); }
+.sa-spiegel-text { margin: 0; text-align: center; max-width: 30ch; }
+.sa-spiegel-text .ks-probe-marke { display: inline-block; vertical-align: 1px; }
+.sa-eigen-knopf { margin-top: 2px; }
+.sa-teil .ks-teil-bild .sa-bogen, .ms-teil .ks-teil-bild .sa-bogen { filter: drop-shadow(0 1px 0 rgba(28,38,32,.18)); }
+.sa-bald .bald-kachel .portrait { border-radius: 50%; opacity: .85; }
+.sa-fusszeile { margin: 14px 2px 4px; text-align: center; }
+.sa-eigen .ks-teil-bild .portrait { border-radius: 50%; }
+
+/* Anprobe: kurzer Wackler (200 ms) · Kauf: einmal „frisch gemacht“ (Spiegel glänzt, drei Funken, 0,9 s), dann still */
+.sa-spiegel.probe > .portrait { animation: sa-probe .22s ease-out 1; }
+@keyframes sa-probe { 0% { transform: scale(.96); } 100% { transform: none; } }
+.sa-spiegel.frisch > .portrait { animation: sa-frisch .55s cubic-bezier(.3,1.5,.5,1) 1; }
+@keyframes sa-frisch { 0% { transform: scale(.92) rotate(-3deg); } 60% { transform: scale(1.04) rotate(1deg); } 100% { transform: none; } }
+.sa-funkel { position: absolute; inset: 0; pointer-events: none; }
+.sa-funkel i { position: absolute; width: 14px; height: 14px; background: #F2C33A; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: sa-funke .9s ease-out 1 forwards; }
+.sa-funkel i:nth-child(1) { left: 6px; top: 22px; }
+.sa-funkel i:nth-child(2) { right: 4px; top: 8px; width: 18px; height: 18px; animation-delay: .12s; }
+.sa-funkel i:nth-child(3) { right: 14px; bottom: 26px; width: 11px; height: 11px; animation-delay: .24s; }
+@keyframes sa-funke { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(.8); } }
+:root[data-motion="ruhig"] .sa-spiegel > .portrait, :root[data-motion="ruhig"] .sa-funkel i { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .sa-spiegel > .portrait, .sa-funkel i { animation: none !important; } }
+
+@media (max-width: 380px) { .sa-lupe { right: -44px; width: 72px; height: 72px; } }
+html[data-size="3"] .sa-spiegel { width: 140px; height: 160px; }
+html[data-size="3"] .sa-lupe { right: -40px; width: 72px; height: 72px; }
+
+/* ===== Reparaturrunde 28.11. ===== */
+.sa-rueck { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.sa-rueck .knopf { min-height: 44px; }
+.sa-versteckt { display: flex; align-items: flex-start; gap: 6px; margin: 0; max-width: 34ch; text-align: left; color: var(--tinte-2); }
+.sa-versteckt .icon { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.sa-vorschau .portrait { box-shadow: inset 0 0 0 4px #C9A24A, 0 2px 0 rgba(28,38,32,.2); }
+.sa-vorschau { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(ellipse at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), #D9E6EA; box-shadow: inset 0 0 0 4px #C9A24A, inset 0 0 0 5.5px #9A7A2E; }
+.sa-fuss-hinweis { margin-top: 4px; }
+/* Blindtest 3: Kaufknopf mit Abstand zum Text (≥ 12 px) und kurzem Bestätigungsschritt */
+.sheet[data-id="salon"] .ks-fuss, .sheet[data-id="tattoo"] .ks-fuss { row-gap: 14px; gap: 14px; }
+.sa-sicher { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--mulde); }
+.sa-sicher-frage { margin: 0; font-weight: 800; text-align: center; }
+.sa-sicher-knoepfe { gap: 10px; }
+.sa-sicher-knoepfe .knopf { flex: 1; min-width: 0; }
+.ks-fuss.mit-vorschau > .sa-sicher { grid-column: 1 / -1; }
+
+/* ---------- Tattoo zeigen (Tipp aufs Logo): einmal, kurz, dann still ---------- */
+.tz-gross { animation: tz-auf .2s ease-out both; }
+@keyframes tz-auf { from { opacity: 0; } }
+.tz-gross.zu { animation: tz-ab .2s ease-in forwards; }
+@keyframes tz-ab { to { opacity: 0; } }
+.tz-gross .auge-l, .tz-gross .auge-r, .tz-gross svg > path { animation: none !important; }
+.tz-gross svg > g { transform-box: view-box; transform-origin: 50px 50px; }
+.tz-gross .tz-funke { transform-box: fill-box; transform-origin: center; opacity: 0; }
+/* Hals unterm Schal: Kopf neigt sich (0–300 ms), Schal rutscht beiseite, Tattoo liegt obenauf (300–500 ms) – bleibt so bis zum Ausblenden */
+.tz-hals-verdeckt svg > g { animation: tz-neig .3s ease-out both; }
+@keyframes tz-neig { to { transform: rotate(8deg); } }
+.tz-hals-verdeckt .skp-deckt { transform-box: view-box; animation: tz-schal .2s ease-out .3s both; }
+@keyframes tz-schal { to { transform: translate(6px, 6px); opacity: .55; } }
+.tz-hals-verdeckt .tz-kopie { opacity: 0; animation: tz-da .2s ease-out .3s both; }
+@keyframes tz-da { to { opacity: 1; } }
+/* Hals frei: kurze Kopfdrehung und zurück (bis 1200 ms), ein Funkeln */
+.tz-hals svg > g { animation: tz-dreh 1.2s ease-in-out both; }
+@keyframes tz-dreh { 0% { transform: none; } 30%, 70% { transform: rotate(-10deg); } 100% { transform: none; } }
+/* Wange: breites Lächeln, Wange 6° zur Kamera (bis 1200 ms), ein Funkeln */
+.tz-wange svg > g { animation: tz-wange 1.2s ease-in-out both; }
+@keyframes tz-wange { 0% { transform: none; } 30%, 70% { transform: rotate(-6deg); } 100% { transform: none; } }
+.tz-wange .tz-lach { opacity: 0; animation: tz-lach 1.2s ease-in-out both; }
+@keyframes tz-lach { 0%, 15% { opacity: 0; } 25%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.tz-hals .tz-funke, .tz-wange .tz-funke { animation: tz-funke .7s ease-out .35s 1 both; }
+@keyframes tz-funke { 0% { opacity: 0; transform: scale(.3); } 40% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.8); } }
+/* ruhig: sofort das Endbild, ohne jede Bewegung */
+.tz-gross.tz-still, .tz-gross.tz-still * { animation: none !important; }
+.tz-gross.tz-still.tz-hals-verdeckt svg > g { transform: rotate(8deg); }
+.tz-gross.tz-still.tz-hals-verdeckt .skp-deckt { transform: translate(6px, 6px); opacity: .55; }
+.tz-gross.tz-still .tz-kopie, .tz-gross.tz-still .tz-lach { opacity: 1; }
+.tz-gross.tz-still .tz-funke { opacity: 0; }
+:root[data-motion="ruhig"] .tz-gross, :root[data-motion="ruhig"] .tz-gross * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .tz-gross, .tz-gross * { animation: none !important; } }
+.tz-gross .mund, .tz-gross .mund *, .tz-gross .augen, .tz-gross .augen * { animation: none !important; }
+.sa-spiegel-text, .ks-traegt, .ks-probe-zeile { hyphens: manual; -webkit-hyphens: manual; }

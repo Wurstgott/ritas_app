@@ -34,7 +34,9 @@ const TEILEN_BLAETTER = {
   "jf-tag": "Tagesfarbe", "hp-pinnwand": "Akte Pinnwand", funde: "Fundstücke", rede: "Redensarten", einst: "Einstellungen",
   helfer: "Technik & Sicherung", wunsch: "Wunsch an Max", eigenes: "Eigene Tätigkeit", tuer: "Ideen-Tür", thema: "Ideen-Thema",
   fenster: "Schaufenster", takt: "Takt", spotify: "Spotify-Info", teilen: "Nutzung teilen",
-  sammlung: "Meine Sammlung", stoeber: "Stöberkiste", kurse: "Kurse", kurs: "Kurs", lektion: "Kurs-Lektion"
+  sammlung: "Meine Sammlung", stoeber: "Stöberkiste", kurse: "Kurse", kurs: "Kurs", lektion: "Kurs-Lektion", sterne: "Sternbilder", "st-himmel": "Sternbilder: Himmel", "st-finde": "Sternbilder: Finde", "st-wege": "Sternbilder: Wegweiser", "st-weg": "Sternbilder: Lektion", "st-heft": "Sternbilder: Sternenheft", "st-bild": "Sternbild",
+  "idee-art": "Idee in der Art", wuerfel: "Ideen-Würfel", ini: "Ich lade ein", "ini-idee": "Ich lade ein: Unternehmung", salon: "Salon", tattoo: "Tattoo-Studio",
+  keller: "Fitnessraum", "fit-uebung": "Fitness-Übung"
 };
 const TEILEN_TABS = { heute: "Heute", ideen: "Ideen", lichtung: "Zuhause", tagebuch: "Rückblick" };
 
@@ -100,7 +102,7 @@ function teilenDaten() {
   const kats = Object.entries(kat).sort((a, b) => b[1].g - a[1].g);
   const dunkel = S.theme === "dark" || (S.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
   const B = {}; // Bereiche: { label, ja, info, kurz }
-  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch-Frage", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", plaudern: "Plaudern", goennen: "Gönn-Karten", sammlung: "Sammlung", tagesfarben: "Tagesfarben", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch", meintag: "Mein Tag", kurse: "Kurse" };
+  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch-Frage", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", plaudern: "Plaudern", goennen: "Gönn-Karten", sammlung: "Sammlung", tagesfarben: "Tagesfarben", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch", meintag: "Mein Tag", kurse: "Kurse", sterne: "Sternbilder", ideenart: "Ideen in der Art", initiativ: "Ich lade ein", salon: "Salon", tattoo: "Tattoo", fitness: "Fitnessraum" };
   const add = (k, label, ja, info, kurz) => { B[k] = { label, kl: KL[k], ja: !!ja, info: info || "", kurz: kurz == null ? (ja ? 1 : 0) : kurz }; };
   const ent = tlObj(S.entdeckt), off = T.offen, z = T.z;
   // Kurz plaudern: Anrufe pro Figur (gezählt) und verschiedene Gespräche (aus dem Telefon-Zähler)
@@ -135,9 +137,13 @@ function teilenDaten() {
   try {
     const sk = S.skins || {}, map = typeof SKIN_MAP === "object" ? SKIN_MAP : {}, ge = tlObj(sk.geschenkt);
     const bes = Object.keys(tlObj(sk.besitz)).filter(id => map[id]), gek = bes.filter(id => !ge[id]);
-    const traegt = ["rita", "huhn"].map(f => sk[f] && map[sk[f]] ? `${f === "rita" ? "Rita" : "Hühnchen"}: ${map[sk[f]].name}` : "").filter(Boolean);
-    add("kleiderschrank", "Kleiderschrank", gek.length || ent.kleiderschrank || off.schrank, `${gek.length} gekauft, ${bes.length - gek.length} geschenkt${traegt.length ? " · trägt gerade " + traegt.join(", ") : ""}`, gek.length);
-    T._sk = `${gek.length}/${bes.length}`;
+    const anL = f => { const a = sk.an && Array.isArray(sk.an[f]) ? sk.an[f] : sk[f] ? [sk[f]] : []; return a.filter(id => map[id]); };
+    const traegt = ["rita", "huhn"].map(f => anL(f).length ? `${f === "rita" ? "Rita" : "Hühnchen"}: ${anL(f).map(id => map[id].name).join(" + ")}` : "").filter(Boolean);
+    const schrank = gek.filter(id => !map[id].laden), sa = gek.filter(id => map[id].laden === "salon"), ta = gek.filter(id => map[id].laden === "tattoo");
+    add("kleiderschrank", "Kleiderschrank", schrank.length || ent.kleiderschrank || off.schrank, `${schrank.length} gekauft, ${bes.length - gek.length} geschenkt${traegt.length ? " · trägt gerade " + traegt.join(", ") : ""}`, schrank.length);
+    add("salon", "Salon Hahnenkamm", sa.length || off.salon, `${sa.length} gekauft · ${tlN(off.salon)}× geöffnet`, sa.length);
+    add("tattoo", "Tattoo-Studio", ta.length || off.tattoo, `${ta.length} gekauft · ${tlN(off.tattoo)}× geöffnet`, ta.length);
+    T._sk = `${schrank.length}/${bes.length}`; T._sa = `${sa.length}/${ta.length}/${anL("rita").length}`;
   } catch (e) { add("kleiderschrank", "Kleiderschrank", ent.kleiderschrank); }
   try {
     const fh = S.fuerHuhn || {}, sum = o => Object.values(tlObj(o)).reduce((s, v) => s + tlN(v), 0), g = sum(fh.gekauft), gg = sum(fh.gegeben);
@@ -175,9 +181,36 @@ function teilenDaten() {
     add("kurse", "Kurse ChatGPT & Claude", a + c || off.kurse, `ChatGPT ${a} Lektionen, Claude ${c} Lektionen · ${tlN(off.lektion)}× eine Lektion geöffnet`, a + c);
     T._ku = `${a}/${c}`;
   } catch (e) { add("kurse", "Kurse ChatGPT & Claude", false); }
+  try { // Sternbilder lernen (sterne.js): nur Zahlen – angeschaut, gefunden, am echten Himmel gesehen, Wegweiser geschafft, Stufe
+    const st = tlObj(S.sterne), n = k => Object.keys(tlObj(st[k])).length, ke = n("kennen"), ge = n("gefunden"), ec = n("echt"), we = n("wege");
+    add("sterne", "Sternbilder lernen", ke || ge || off.sterne, `${tlN(off.sterne)}× geöffnet, ${ke} angeschaut, ${ge} gefunden, ${ec} echt gesehen, ${we} Wegweiser`, ge);
+    T._sn = `${ke}/${ge}/${ec}/${we}/${tlN(st.stufe) || 1}`;
+  } catch (e) { add("sterne", "Sternbilder lernen", false); }
+  try { // Ideen 2 und „Ich lade ein“ (initiativ.js): nur Zahlen, keine Notizen, keine Namen
+    const i2 = tlObj(S.ideen2), art = Object.values(tlObj(i2.art)).reduce((n, l) => n + (Array.isArray(l) ? l.length : 0), 0), gem = Object.keys(tlObj(i2.gemacht)).length, wu = tlN(i2.wuerfel);
+    add("ideenart", "Ideen „in der Art“ und Würfel", art || wu || off["idee-art"] || off.wuerfel, `${gem} Ideen gemacht, ${art}× in der Art, ${wu}× gewürfelt`, art + gem);
+    const pl = Object.values(tlObj(tlObj(S.initiativ).plaene)), ini = pl.filter(p => p && Object.keys(tlObj(p.haken)).length).length, org = pl.filter(p => p && p.fertig).length, war = pl.filter(p => p && p.war).length;
+    add("initiativ", "Ich lade ein", ini || off.ini, `${tlN(off.ini)}× geöffnet, ${ini} angefangen, ${org} ganz organisiert, ${war} stattgefunden`, org);
+  } catch (e) { add("initiativ", "Ich lade ein", false); }
   // Mein Tag (meintag.js): nur Zahlen – wie viele Gewohnheiten, wie viele Haken insgesamt; keine Namen
   const mtN = (S.gewohnheiten || []).filter(g => g && !g.aus).length, mtH = Object.values(tlObj(S.gewohnheitHaken)).reduce((s, t) => s + Object.keys(tlObj(t)).length, 0);
   add("meintag", "Mein Tag", mtN || mtH, `${mtN} Gewohnheiten, ${mtH} Haken`, mtH);
+  try { // Fitnessraum im Keller (fitness.js): nur Zahlen – Öffnungen, Übungen angesehen, Kümmer-Haken, Trainings, Flaschen-Tage
+    const fk = Object.keys(tlObj(S.fitness && S.fitness.k)).length, E0 = Array.isArray(S.eintraege) ? S.eintraege : [], kt = E0.filter(e => e && e.t === "krafttraining").length, fl = E0.filter(e => e && e.t === "flaschen").length;
+    add("fitness", "Fitnessraum im Keller", tlN(off.keller) || kt || fl, `${tlN(off.keller)}× geöffnet, ${tlN(off["fit-uebung"])}× eine Übung angesehen · Kümmer-Liste ${fk} von 7 · ${kt} Trainings · Flaschen ${fl}×`, kt + fl);
+    T._fit = `${tlN(off.keller)}/${fk}/${kt}/${fl}`;
+  } catch (e) { add("fitness", "Fitnessraum im Keller", false); }
+  try { // Tagesmodus (essen.js): Tage je Wahl, nur Zahlen. s = Sport obendrauf, p = mit Pausen, a–d = Tagesform (b = alte Mitte ohne Unterscheidung)
+    const tf = tlObj(S.tf), tm = tlObj(S.tm), n = { s: 0, p: 0, a: 0, b: 0, c: 0, d: 0 };
+    for (const t in tf) { const v = tf[t]; if (v === "B" && tm[t] === "sport") n.s++; else if (v === "B" && tm[t] === "pause") n.p++; else if (/^[ABCD]$/.test(v)) n[v.toLowerCase()]++; }
+    T._tm = Object.entries(n).map(([k, v]) => `${k}:${v}`).join(",");
+    // Essensplan und Einkauf: geplante Tage, eigene Gerichte, Wochen mit Plan; Einkaufsliste: Einträge (davon frei), abgehakt, erledigte Einkäufe
+    const es = tlObj(S.essen), esT = Object.values(tlObj(es.tage)).filter(a => Array.isArray(a) && a.length).length, esG = Array.isArray(es.gemerkt) ? es.gemerkt.length : 0, esW = Object.keys(tlObj(es.lohn)).length;
+    const ekL = Array.isArray(tlObj(S.einkauf).liste) ? S.einkauf.liste : [], ekF = ekL.filter(x => x && x.frei).length, ekA = ekL.filter(x => x && x.an).length, ekE = Object.keys(tlObj(tlObj(S.einkauf).lohn)).length;
+    add("essensplan", "Essensplan", esT, `${esT} Tage geplant, ${esG} eigene Gerichte, ${esW} Wochen mit Plan${es.an === false ? " (Frage aus)" : ""}`, esT);
+    add("einkauf", "Einkaufsliste", ekL.length, `${ekL.length} Sachen (${ekF} frei), ${ekA} abgehakt, ${ekE}× Einkauf erledigt`, ekA);
+    T._es = `${esT}/${esG}/${esW}/${ekL.length}/${ekA}/${ekE}`;
+  } catch (e) { }
   const zahlen = {
     tschuess: tlN(S.tschuessSiege), daumen: tlN(S.daumen), menschen: (S.menschen || []).length,
     liste: (S.liste || []).length, listeErl: (S.liste || []).filter(x => x && x.erledigt).length,
@@ -229,7 +262,7 @@ function teilenMaschine(d) {
   kv("e", d.kats.map(([k, v]) => `${k}:${v.g}${v.m ? "/" + v.m : ""}`).join(","));
   kv("t", Object.entries(T.tabs).filter(([k]) => TEILEN_TABS[k]).map(([k, n]) => `${k}:${tlN(n)}`).join(","));
   kv("o", Object.entries(T.offen).filter(([k]) => TEILEN_BLAETTER[k]).map(([k, n]) => `${k}:${tlN(n)}`).join(","));
-  kv("tel", T._tel || ""); kv("hp", T._hp || ""); kv("lb", T._lb || ""); kv("ka", T._ka || ""); kv("sk", T._sk || ""); kv("fh", T._fh || ""); kv("ku", T._ku || "");
+  kv("tel", T._tel || ""); kv("hp", T._hp || ""); kv("lb", T._lb || ""); kv("ka", T._ka || ""); kv("sk", T._sk || ""); kv("sa", T._sa || ""); kv("fh", T._fh || ""); kv("ku", T._ku || ""); kv("sn", T._sn || ""); kv("tm", T._tm || ""); kv("es", T._es || ""); kv("fit", T._fit || "");
   kv("u", Object.entries(d.B).filter(([, b]) => b.ja).map(([k, b]) => `${k}:${tlN(b.kurz) || 1}`).join(",")); // fehlt ein Bereich, wurde er nie genutzt
   kv("tl", `${tlN(S.taler)}/${tlN(S.talerAusgegeben)}`); kv("gs", T.gesendet.length);
   return `[RA-NUTZUNG ${q.join(";")}]`;

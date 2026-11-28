@@ -1,0 +1,161 @@
+/* ============================================================
+   Fitnessraum im Keller (fitness.js) – nur Dorfladen-Tokens, hell/dunkel, Schriftgröße 3.
+   Tippbar: .kachel, .liste-zeile, .knopf, .chip (HAPSEL) → position:relative; .fit-hit/.fit-fig eigene Fläche.
+   Bewegung: Geräte einmal (≤ 1,4 s), Flaschen hüpfen einmal (≤ 1,2 s), Figur per JS einmal. Unter „ruhig“ nichts.
+   ============================================================ */
+.fit-karte, .fit-zeile, .fit-k-zeile .liste-zeile, .fit-fig, .fit-seb .knopf, .fit-info .knopf { position: relative; }
+
+/* Zuhause: Karte */
+.kachel.breit.fit-karte { flex-direction: row; text-align: left; gap: 14px; padding: 14px 14px 14px 12px; min-height: 96px; --k: var(--moos); }
+.fit-karte > span:nth-child(2) { flex: 1; min-width: 0; }
+.fit-karte .ort-text { display: flex; flex-direction: column; gap: 2px; } /* Grundform, falls .ort-karte (design.css) fehlt */
+.fit-karte .unter { overflow-wrap: break-word; }
+.fit-karte .titel { font-family: var(--f-schild); font-weight: 400; font-size: 1.22rem; }
+.fit-karte br { display: inline; }
+.fit-karte .unter { color: var(--tinte-2); }
+.fit-karte > .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
+.fit-karte-bild { flex: none; display: block; width: 92px; height: 70px; border-radius: 12px; overflow: hidden; line-height: 0;
+  box-shadow: inset 0 0 0 1.5px var(--linie-fein), 2px 3px 0 rgba(20, 28, 24, .14); }
+.fit-raum-mini { width: 100%; height: 100%; display: block; }
+
+/* Raumansicht */
+.fit-raum { position: relative; margin: 0 0 10px; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); line-height: 0; }
+.fit-raum-svg { display: block; width: 100%; height: auto; }
+.fit-hit { position: absolute; min-width: 44px; min-height: 44px; padding: 0; margin: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; transform: translate(0, 0); }
+.fit-hit:focus-visible { outline: 3px solid var(--ziegel); outline-offset: -3px; }
+.fit-info { padding: 12px 14px; margin: 0 0 6px; border-radius: 14px; background: var(--mulde); min-height: 64px; }
+.fit-info-kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fit-info-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fit-info-knoepfe .knopf { min-height: 48px; }
+.fit-ok { font: 700 .74rem/1.2 var(--f-text); letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--moos) 16%, var(--bogen)); color: var(--moos); }
+.fit-ok-halt, .fit-ok-hilfe { background: color-mix(in srgb, var(--ocker) 18%, var(--bogen)); color: var(--ocker); }
+.fit-ok-nein { background: color-mix(in srgb, var(--ziegel) 14%, var(--bogen)); color: var(--ziegel); }
+
+/* Geräte bewegen sich einmal */
+.fit-g * { transform-box: fill-box; transform-origin: center; }
+.fit-g.spielt .fit-rad { animation: fit-drehen 1.2s cubic-bezier(.3,.7,.4,1); }
+.fit-g.spielt .fit-hantel { animation: fit-wippen .9s ease-in-out; }
+.fit-g.spielt .fit-hantel + .fit-hantel { animation-delay: .12s; }
+.fit-g.spielt .fit-scheiben { animation: fit-wackeln .8s ease-in-out; }
+.fit-g.spielt .fit-rsitz { animation: fit-rollen 1.3s ease-in-out; }
+.fit-g.spielt .fit-ped1 { animation: fit-treten .7s ease-in-out 2 alternate; }
+.fit-g.spielt .fit-ped2 { animation: fit-treten .7s ease-in-out 2 alternate-reverse; }
+.fit-g.spielt .fit-matte { animation: fit-federn .8s ease-out; }
+.fit-g.spielt .fit-hops1 { animation: fit-klirr .6s ease-out; }
+.fit-g.spielt .fit-hops2 { animation: fit-klirr .6s ease-out .15s; }
+.fit-g.spielt .fit-ball { animation: fit-ball 1.1s ease-in-out; }
+.fit-g.spielt path[fill^="url(#fit-band)"] { animation: fit-blink 1s ease-in-out; }
+@keyframes fit-drehen { to { transform: rotate(360deg); } }
+@keyframes fit-wippen { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-12deg) translateY(-2px); } 65% { transform: rotate(8deg); } }
+@keyframes fit-wackeln { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(4deg); } 65% { transform: rotate(-3deg); } }
+@keyframes fit-rollen { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(22px); } }
+@keyframes fit-treten { from { transform: translateY(0); } to { transform: translateY(4px); } }
+@keyframes fit-federn { 0%, 100% { transform: scaleY(1); } 35% { transform: scaleY(.55) translateY(2px); } 70% { transform: scaleY(1.1); } }
+@keyframes fit-klirr { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
+@keyframes fit-ball { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, -10px); } 100% { transform: translate(28px, 0); } }
+@keyframes fit-blink { 0%, 100% { opacity: 1; } 40% { opacity: .45; } }
+
+/* Abschnitte im Blatt */
+.fit-abschnitt { margin-top: 22px; }
+.fit-h { display: flex; align-items: center; gap: 12px; justify-content: center; text-align: center; margin: 0 0 12px; }
+.fit-h::before, .fit-h::after { content: ""; flex: 1 1 0; min-width: 10px; height: 5px; border-block: 1.5px solid var(--linie); }
+.fit-teil { margin: 16px 0 8px; font: 700 .74rem/1.2 var(--f-text); letter-spacing: .16em; text-transform: uppercase; color: var(--ziegel); }
+
+/* Sebastian */
+.fit-seb { padding: 14px; }
+.fit-seb-kopf { display: flex; align-items: center; gap: 12px; }
+.fit-seb-kopf > div { flex: 1; min-width: 0; }
+.fit-seb-bild { flex: none; line-height: 0; transform-origin: 50% 100%; }
+.fit-regel { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px; font-weight: 700; color: var(--tinte); }
+.fit-regel .icon { width: 22px; height: 22px; color: var(--havel, var(--moos)); }
+.fit-seb .knopf.leise { margin-top: 6px; }
+.fit-schon { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-weight: 700; color: var(--moos); }
+.fit-schon .icon { width: 24px; height: 24px; flex: none; }
+
+/* Plan */
+.fit-plan-wahl { justify-content: center; }
+.fit-plan-wahl .chip { min-height: 48px; }
+.fit-mini-rund { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+  background: color-mix(in srgb, var(--moos) var(--tmix), var(--bogen)); }
+.fit-mini { display: block; }
+.fit-plan-knoepfe { margin-top: 16px; }
+
+/* Kümmer-Liste */
+.fit-kuemmer { gap: 10px; }
+.fit-k-zeile { display: flex; flex-direction: column; gap: 6px; }
+.fit-k-zeile .fit-box { width: 30px; height: 30px; flex: none; color: var(--moos); }
+.fit-k-an .liste-zeile .titel { color: var(--tinte-2); }
+.fit-k-an .liste-zeile .fit-box { color: var(--moos); }
+.fit-k-extra { align-self: flex-start; min-height: 48px; margin-left: 8px; }
+.fit-zeit { margin: 0 0 0 8px; }
+.fit-zeit .chip { min-height: 48px; }
+
+/* Spielregeln */
+.fit-regeln { padding: 14px 16px; }
+.fit-regeln ul { margin: 0; padding-left: 20px; }
+.fit-regeln li { margin: 4px 0; }
+
+/* Übung: Figur */
+.fit-fig { display: block; width: 100%; max-width: 340px; margin: 0 auto; padding: 6px 6px 4px; border: 0; border-radius: 16px; cursor: pointer;
+  background: color-mix(in srgb, var(--moos) calc(var(--tmix) - 4%), var(--bogen)); box-shadow: inset 0 0 0 1.5px var(--linie-fein); color: var(--tinte-2); }
+.fit-fig svg { display: block; width: 100%; height: auto; max-height: 46vh; filter: drop-shadow(1px 1.6px 0 rgba(20, 28, 24, .2)); }
+.fit-fig-tipp { display: block; font: 600 .8rem/1.4 var(--f-text); text-align: center; opacity: .8; }
+.fit-fig.laeuft .fit-fig-tipp { visibility: hidden; }
+.fit-ruhig { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; cursor: default; }
+.fit-ruhig figure { margin: 0; text-align: center; }
+.fit-ruhig figcaption { font: 600 .8rem/1.3 var(--f-text); color: var(--tinte-2); }
+.fit-pfeil { font-size: 1.6rem; color: var(--tinte-2); }
+.fit-dosis { margin: 0; padding-left: 20px; }
+.fit-dosis li { margin: 3px 0; }
+.fit-achte { margin: 14px 0 8px; padding: 12px 14px; }
+
+/* Flaschen wippen einmal im Toast, vor dem Text (Belohnung ≤ 1 s, nichts fliegt über die Seite) */
+.fit-toast-fl { display: inline-flex; gap: 2px; margin-right: 8px; vertical-align: -4px; line-height: 0; }
+.fit-toast-fl svg { display: block; transform-origin: 50% 100%; }
+.fit-toast-fl.wippt svg { animation: fit-fl-wipp .45s ease-in-out 2 alternate; }
+.fit-toast-fl.wippt svg + svg { animation-delay: .1s; }
+@keyframes fit-fl-wipp { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* Hühnchen im Raum, auf dem Stepper (mit Stirnband) – hüpft beim Öffnen einmal, danach nur das Figuren-Idle */
+.fit-huhn { position: absolute; left: 57%; top: 70.6%; width: 12.4%; line-height: 0; pointer-events: none; transform-origin: 50% 100%; }
+.fit-huhn svg.huhn { width: 100% !important; height: auto !important; display: block; overflow: visible; }
+.fit-huhn svg.huhn > rect, .fit-huhn svg.huhn > ellipse { display: none; }
+.fit-huhn.hopst { animation: fit-huhn-hops .8s cubic-bezier(.3,1.3,.5,1); }
+@keyframes fit-huhn-hops { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-14%) rotate(-4deg); } 60% { transform: translateY(0) rotate(2deg); } }
+
+/* Als Nächstes (unter dem Raumbild) */
+.fit-naechst { padding: 12px 14px; margin: 0 0 6px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--moos) 45%, transparent), var(--kante); }
+.fit-naechst-titel { margin: 2px 0 0; font-weight: 700; hyphens: manual; }
+.fit-naechst-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.fit-naechst-knoepfe .fit-k-extra, .fit-naechst .fit-zeit { margin-left: 0; }
+.fit-naechst .fit-zeit { width: 100%; }
+
+/* Neu für dich */
+.fit-nfd-bild { display: inline-grid; place-items: center; line-height: 0; }
+.fit-nfd-bild .icon { width: 34px; height: 34px; color: var(--moos); }
+
+/* Dunkel: die Raumansicht bleibt ein Papierbild, aber deutlich gedämpft – kein heller Block im Blatt (UX Muss 15) */
+:root[data-theme="dark"] .fit-raum-svg, :root[data-theme="dark"] .fit-raum-mini, :root[data-theme="dark"] .fit-huhn { filter: brightness(.68) saturate(.85) contrast(1.04); }
+:root[data-theme="dark"] .fit-fig svg { filter: brightness(.8) saturate(.9) drop-shadow(1px 1.6px 0 rgba(0, 0, 0, .3)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fit-raum-svg, :root:not([data-theme="light"]) .fit-raum-mini, :root:not([data-theme="light"]) .fit-huhn { filter: brightness(.68) saturate(.85) contrast(1.04); }
+  :root:not([data-theme="light"]) .fit-fig svg { filter: brightness(.8) saturate(.9) drop-shadow(1px 1.6px 0 rgba(0, 0, 0, .3)); } }
+
+/* Schriftgröße 3 */
+html[data-size="3"] .fit-karte-bild { width: 72px; height: 56px; }
+html[data-size="3"] .fit-mini-rund { width: 46px; height: 46px; }
+html[data-size="3"] .fit-mini-rund svg { width: 44px; height: 44px; }
+html[data-size="3"] .fit-seb-bild svg { width: 52px !important; height: 52px !important; }
+html[data-size="3"] .fit-ok { font-size: .62rem; }
+html[data-size="3"] .fit-teil { font-size: .62rem; }
+html[data-size="3"] .fit-k-extra, html[data-size="3"] .fit-zeit { margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) { .fit-g.spielt *, .fit-toast-fl svg, .fit-huhn { animation: none !important; } }
+:root[data-motion="ruhig"] .fit-g.spielt *, :root[data-motion="ruhig"] .fit-toast-fl svg, :root[data-motion="ruhig"] .fit-huhn { animation: none !important; }
+.fit-karte .unter, .fit-karte .titel { hyphens: manual; }
+
+/* Lücken-Team: „Geht auch zu Hause“ und „Meiner“ */
+.fit-daheim { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; }
+.fit-daheim .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--moos); }
+.fit-mein-wahl { margin-top: 10px; }
+.fit-mein-knopf { margin-top: 12px; }

@@ -362,3 +362,57 @@ html .laden-teil .halle-block .regal, html .laden-teil #abt-bald .regal { grid-t
 .laden-teil .halle-block .ware-name, .laden-teil #abt-bald .ware-name { align-self: end; }
 .laden-teil #abt-bald .bald-kachel .klein { max-width: none; text-align: left; align-self: start; }
 .laden-teil .halle-block .ware-kachel > :nth-child(3) { align-self: start; }
+
+/* Raumfahrt-Huhn: beim Anziehen klappt das Visier einmal zu (0,4 s), dann still. Bei „ruhig“ setzt ksNeu die Klasse gar nicht. */
+.ks-fig.aufsetzen .skin-visier { transform-box: fill-box; transform-origin: 50% 100%; animation: ks-visier .42s ease-out .1s 1 both; }
+@keyframes ks-visier { 0% { transform: translateY(-55%) scaleY(.35); opacity: .2; } 100% { transform: none; opacity: 1; } }
+
+/* ===== Reparaturrunde 28.11.: Zuhause als .ort-karte (design.css 13a) ===== */
+.zuhause-haus h2, .zuhause-ecke h2 { margin-bottom: 10px; }
+.ort-karte.ort-schrank .ort-bild { display: flex; align-items: flex-end; justify-content: center; padding-top: 6px; }
+.ort-karte.ort-schrank .ort-bild .portrait { border-radius: 50%; flex: none; }
+.ort-karte.ort-schrank .ort-bild .huhn { flex: none; margin-left: -14px; }
+.ort-karte .ort-bild .laden-front-svg, .ort-karte .ort-bild .lz-front-svg { width: 84px; height: 56px; margin-top: 8px; }
+html[data-size="3"] .ort-karte .ort-bild .laden-front-svg, html[data-size="3"] .ort-karte .ort-bild .lz-front-svg { width: 72px; height: 48px; }
+html[data-size="3"] .ort-karte.ort-schrank .ort-bild .portrait { width: 42px !important; height: 42px !important; }
+html[data-size="3"] .ort-karte.ort-schrank .ort-bild .huhn { width: 44px !important; height: 44px !important; }
+.zuhause-ecke .tueren-naechst { margin: 10px 2px 0; }
+
+/* ===== Reparaturrunde 28.11.: Kleiderschrank-Kopf groß und NICHT angeheftet, Vorschau im Fuß, Raster ohne Lücken ===== */
+.ks-kopf { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; padding: 10px 12px; border-radius: 16px; background: var(--mulde); }
+.ks-gross { flex: none; line-height: 0; }
+.ks-gross > svg { overflow: visible; }
+.ks-gross .portrait { border-radius: 50%; box-shadow: 0 2px 0 rgba(28,38,32,.2); }
+.ks-kopf-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ks-traegt { margin: 0; font-size: .92rem; line-height: 1.35; hyphens: manual; -webkit-hyphens: manual; }
+.ks-probe-zeile { hyphens: manual; -webkit-hyphens: manual; }
+.ks-probe-zeile { margin: 0; font-size: .9rem; line-height: 1.35; font-weight: 700; }
+.ks-probe-zeile .ks-probe-marke { display: inline-block; margin: 0 4px 0 0; vertical-align: 1px; }
+.ks-wechsel-reihe { display: flex; flex-wrap: wrap; gap: 6px; }
+.ks-wechsel { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 12px 3px 4px; border: 0; border-radius: 22px; background: var(--bogen); color: var(--tinte); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--linie-fein); }
+.ks-wechsel.an { box-shadow: inset 0 0 0 2.5px var(--moos); color: var(--moos); }
+.ks-wechsel .portrait { border-radius: 50%; }
+.ks-wechsel:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.ks-gross.hops > svg { animation: ks-hops .6s cubic-bezier(.3,1.6,.5,1); }
+.ks-gross.aufsetzen > svg { animation: ks-stauch .36s ease-out; transform-origin: 50% 100%; }
+.ks-gross.aufsetzen .skin-teil { transform-box: view-box; transform-origin: 50px 30px; animation: ks-aufsetzen .36s cubic-bezier(.3,.7,.4,1); }
+.ks-gross.aufsetzen .skin-visier { transform-box: fill-box; transform-origin: 50% 100%; animation: ks-visier .42s ease-out .1s 1 both; }
+:root[data-motion="ruhig"] .ks-gross > svg, :root[data-motion="ruhig"] .ks-gross .skin-teil { animation: none !important; }
+html[data-size="3"] .ks-kopf { flex-wrap: wrap; justify-content: center; }
+html[data-size="3"] .ks-kopf-text { flex-basis: 100%; }
+/* Überschriften nie unter etwas Festem verstecken */
+.sheet[data-id="schrank"] .ks-fach, .sheet[data-id="schrank"] .ms-art, .sa-spiegel-rahmen, .sheet .ks-fach { scroll-margin-top: 12px; }
+/* Raster: ein einzelnes Teil im Fach steht als Querkachel über die ganze Breite (keine leere Hälfte daneben) */
+.ks-raster > .ks-teil:only-child { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px; padding: 10px 14px; }
+.ks-raster > .ks-teil:only-child .ks-teil-bild { height: auto; flex: none; }
+.ks-raster > .ks-teil:only-child .ks-teil-name { flex: 1; }
+/* Fuß mit Vorschau: Bild links (120 px), Text daneben, Knopf darunter */
+.ks-fuss.mit-vorschau { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: start; }
+.ks-fuss.mit-vorschau > .knopf, .ks-fuss.mit-vorschau > .stapel, .ks-fuss.mit-vorschau > p { grid-column: 1 / -1; }
+.ks-vorschau { line-height: 0; }
+.ks-vorschau .portrait { border-radius: 50%; box-shadow: 0 2px 0 rgba(28,38,32,.2); }
+.ks-probe-aus { align-self: flex-start; margin-top: 4px; min-height: 44px; }
+.ks-fuss.mit-vorschau .ks-fuss-text .klein { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-size="3"] .ks-fuss.mit-vorschau .ks-fuss-text .klein { -webkit-line-clamp: 2; }
+html[data-size="3"] .ks-fuss.mit-vorschau .ks-fuss-text > span.klein:not(.sa-fuss-hinweis) { display: none; }
+html[data-size="3"] .ks-fuss.mit-vorschau { row-gap: 6px; }

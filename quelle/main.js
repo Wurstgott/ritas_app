@@ -215,6 +215,9 @@ function aktion(a, d, el, ev) {
   switch (a) {
     /* Allgemein */
     case "sheet-zu": {
+      // Schnelles Mehrfach-Tippen schließt nicht mehr Fenster als gemeint (das nächste liegt sonst gleich unter dem Finger)
+      if (performance.now() - (window._sheetZuT || -1e9) < 350) break; window._sheetZuT = performance.now();
+      if (d && d.alle) { alleSheetsZu(); break; } // „Schließen“ im gestapelten Blatt: alle zu (core.js sheet())
       // Tipp auf den Schleier genau über der Wortmarke „Ritas App“: zur Startseite statt nur ein Fenster zu
       const wm = el.classList.contains("schleier") && ev && ev.clientX != null && $(".wm-text"), r = wm && wm.getBoundingClientRect();
       if (r && r.width && ev.clientX >= r.left - 4 && ev.clientX <= r.right + 4 && ev.clientY >= r.top - 6 && ev.clientY <= r.bottom + 6) { aktion("heim", {}, wm, ev); break; }
@@ -244,7 +247,7 @@ function aktion(a, d, el, ev) {
     /* Tagesform */
     case "tf": S.tf[heute()] = d.v; TF_NEU_WAEHLEN = false; if (S.huhn) S.huhnSagt = { tag: heute(), text: { A: "Mehr Energie? Dann halt ich hier die Stellung, und du ziehst los.", B: "Gemächlich? Mein Tempo. Ich hab ja nur das eine.", C: "Ruhig angehen. Da bin ich Profi, ich steh seit Jahren still.", D: "Sparflamme. Dann halt ich heute auch mal den Schnabel." }[d.v] }; try { eierTagesform(d.v); } catch (e) { } speichern(); haptik("auswahl"); el.setAttribute("aria-pressed", "true");
       setTimeout(() => { try { ereignisPruefen("tf"); } catch (e) { } }, 2000); // Besuch erst, wenn die Morgenfrage beantwortet ist
-      setTimeout(() => { render({ halteScroll: true, ohneAnim: true }); const f = D.tagesformen.find(x => x.id === d.v); sag(`${f.name} gewählt.`); }, REDUCED() ? 0 : 320); break;
+      setTimeout(() => { render({ halteScroll: true, ohneAnim: true }); const f = D.tagesformen.find(x => x.id === d.v); sag(`${(typeof tmName === "function" && tmName()) || f.name} gewählt.`); }, REDUCED() ? 0 : 320); break;
     case "tf-onb": S.tf[heute()] = d.v; speichern(); haptik("auswahl"); sheetInhalt(onboardingInhalt()); break;
     case "tf-aendern": delete S.tf[heute()]; TF_NEU_WAEHLEN = true; speichern(); render({ halteScroll: true, ohneAnim: true }); break;
 
@@ -453,7 +456,7 @@ function aktion(a, d, el, ev) {
     case "spotify-an-info": S.spotify = true; speichern(); sheetZu(); toast("Spotify eingeschaltet. Bei Hörtipps gibt’s jetzt einen Spotify-Knopf.", { erfolg: true }); break;
     case "spotify-info": spotifyInfoSheet(); break;
     case "wetter": wetterSheet(); break;
-    case "ang-luft": S.angLuft = !!el.checked; speichern(); sheetInhalt(angeboteInhalt()); break;
+    case "ang-luft": S.angLuft = !(S.angLuft === true); speichern(); haptik("auswahl"); sheetInhalt(angeboteInhalt()); break; // Schalter (role=switch), Standard aus
     case "angebot-kat": ANG_KAT = d.v; haptik("auswahl"); sheetInhalt(angeboteInhalt()); aktuellesSheet().querySelector(".sheet-inhalt").scrollTop = 0; break;
     case "angebot-liste": { const x = D.angebote.find(y => y.id === d.id); if (!x) break; S.liste = S.liste || []; const text = angebotKurz(x); if (!S.liste.some(y => !y.erledigt && (y.angebot === x.id || y.text === text))) S.liste.push(listeAngebotFelder({ id: "l" + Date.now().toString(36), text, angebot: x.id, neu: heute() }, x)); /* Ort, Zeit, Telefon, Quelle kommen mit (meintag.js) */ speichern(); haptik("auswahl"); toast(`Steht auf ${A("deiner", "Ihrer")} Liste.`, { erfolg: true, dauer: 4000 }); el.outerHTML = `<p class="klein" style="margin:6px 0 0">${ic("haken")} Steht auf ${A("deiner", "Ihrer")} Liste.</p>`; render({ halteScroll: true, ohneAnim: true }); break; }
     default: if (a && a.startsWith("ruhe-") && typeof ruheAktion === "function") ruheAktion(a, d, el); else if (a && (a.startsWith("eigen") || a.startsWith("eig-"))) eigenAktion(a, d); else if (a === "bingo" || a === "bingo-drinnen") bingoAktion(a, d); else if (a === "bingo-auf") bingoSheet(); else if (a === "raetsel") raetselAktion(d); else if (a === "gutschein") gutscheinSheet(d.id); else if (a && a.startsWith("tel-")) telAktion(a, d); else if (a && a.startsWith("tb-")) tbAktion(a, d); else if (a && a.startsWith("bv-")) bvAktion(a, d, el); else if (a && (a.startsWith("buch-") || a.startsWith("bn-"))) buchAktion(a, d); else if (a && a.startsWith("tv-")) tvAktion(a, d); else if (a && a.startsWith("wi-")) winterAktion(a, d); else if (a && a.startsWith("wunsch-")) wunschAktion(a, d); else if (a && a.startsWith("av-") && typeof avAktion === "function") avAktion(a, d, el); else if (a && a.startsWith("hp-") && typeof hpAktion === "function") hpAktion(a, d, el); else if (a && a.startsWith("teilen-") && typeof teilenAktion === "function") teilenAktion(a, d, el);
@@ -534,8 +537,11 @@ function start() {
   catch (err) { LADEFEHLER = err; try { themaAnwenden(); } catch (e) { } notfall(err); return; }
   themaAnwenden();
   // Testzugang ?zeit=… wird schon ganz oben in core.js gesetzt (vor laden/migrieren)
+  // Update Dezember 2026 (update2.js): Tag zählen, vor dem ersten Bild still schalten; Rundgang startet nach dem Laden aller Dateien
+  try { if (typeof u2Vorbereiten === "function") u2Vorbereiten(); } catch (e) { }
   try { eierTag(); render(); } catch (err) { notfall(err); return; }
   try { ereignisPruefen(); } catch (e) { }
+  setTimeout(() => { try { if (typeof u2Start === "function") u2Start(); } catch (e) { } }, 0);
   ["gesturestart", "gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
   postLaden(); try { angeboteAnwenden(); } catch (e) { } angeboteLaden(); tvLaden(); wetterLaden().then(W => { if (W) render({ halteScroll: true, ohneAnim: true }); });
   if (!S.onboard) setTimeout(onboardingSheet, 300);

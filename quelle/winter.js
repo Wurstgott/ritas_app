@@ -16,7 +16,7 @@ function winterInhalt() {
   else if (WI_TAB === "besuch") h += `<p>${esc(W.besuch.intro)}</p>` + W.besuch.nachrichten.map((n, i) => `<div class="bogen"><p style="margin:0 0 10px" class="serif">${esc(n)}</p><button class="knopf klein zweit" data-act="wi-kopie" data-i="${i}">${ic("brief")} Verschicken</button></div>`).join("");
   return h;
 }
-function winterSheet() { sheet({ titel: "Gut durch den Winter", id: "winter", inhalt: winterInhalt() }); }
+function winterSheet() { sheet({ titel: "Gut durch den Winter", id: "winter", inhalt: winterInhalt() + (typeof iniVerweisHTML === "function" ? iniVerweisHTML("Lieber selbst einladen?") : "") }); }
 function winterAktion(a, d) {
   if (a === "wi-auf") { winterSheet(); return; }
   if (a === "wi-tab") { WI_TAB = d.v; sheetInhalt(winterInhalt()); return; }

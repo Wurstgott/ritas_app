@@ -485,3 +485,41 @@ html[data-size="3"] .c-fach.c-fach-klein .c-fach-titel { font-size: 1rem; }
 html[data-size="3"] .sammlung-kachel .titel, html[data-size="3"] .c-stoeber-knopf .titel { font-size: 1.1rem; }
 html[data-size="3"] .sm-kasten { grid-template-columns: 1fr; }
 .sm-kasten .c-kasten svg.ic-f { width: 38px; height: 38px; }
+/* ---------- 13a  Einheitliche Ort-Karte (ux-gemeinsam D): alle Einstiege auf Zuhause, „Ich lade ein“, Stöberkiste ----------
+   Aufbau: .ort-bild (84×64) · .ort-text (.titel, .unter) · Pfeil · optional .ort-marke. Bei jeder Schriftgröße eine Zeile. */
+button.kachel.breit.ort-karte { position: relative; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 14px;
+  width: 100%; min-height: 88px; padding: 14px 14px 14px 12px; border-radius: 14px; background: var(--bogen);
+  box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+button.kachel.breit.ort-karte::before { display: none; }
+.ort-karte .ort-bild { flex: none; display: grid; place-items: center; width: 84px; height: 64px; border-radius: 12px; overflow: hidden; line-height: 0;
+  background: color-mix(in srgb, var(--k, var(--moos)) 12%, var(--mulde)); }
+.ort-karte .ort-bild > svg { max-width: 100%; max-height: 100%; }
+.ort-karte .ort-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ort-karte .titel { font-family: var(--f-schild); font-weight: 400; font-size: 1.2rem; line-height: 1.2; color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
+.ort-karte .unter { margin-top: 2px; color: var(--tinte-2); font-size: .9rem; line-height: 1.3; hyphens: manual; -webkit-hyphens: manual; }
+.ort-karte > .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
+.ort-karte .ort-marke { position: absolute; top: -9px; right: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+button.kachel.breit.ort-karte.ort-laden .titel { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
+.ort-liste { display: flex; flex-direction: column; gap: 10px; }
+html[data-size="3"] button.kachel.breit.ort-karte { gap: 10px; padding: 12px 10px 12px 10px; }
+html[data-size="3"] .ort-karte .ort-bild { width: 72px; height: 56px; }
+html[data-size="3"] .ort-karte .titel { font-size: 1rem; }
+html[data-size="3"] .ort-karte > .pfeil { width: 18px; height: 18px; }
+.ort-karte .ort-bild svg.ic-f { width: 58px; height: 58px; padding: 0; border-radius: 0; background: none; }
+/* ---------- 13b  Keine Silbentrennung in Titeln (ux-gemeinsam D, Muss 16) ----------
+   Titel, Kachelnamen, Überschriften und Sprechblasen trennen nur noch an weichen Trennstellen (&shy;), Fließtext (p) trennt weiter.
+   !important, weil einzelne Bereiche (Läden, Kacheln, Blatt-Köpfe) hyphens:auto mit höherer Spezifität setzen.
+   Notnagel gegen Überlauf bei Schriftgröße 3: overflow-wrap bricht ein Wort nur, wenn es allein nicht in die Zeile passt. */
+h1, h2, h3, h4, .titel, .lt-titel, .c-titel, .c-fach-titel, .c-kasten-name, .ware-name, .ks-fig-name, .ks-teil-name, .er-name,
+.sprechblase, .fit-h, .tuer-gross .titel, .sheet .sheet-kopf h2, .c-kicker, .es-knopf .titel,
+button, button *, .knopf, .knopf *, .chip, .chip *, .rg-titel, .rg-name {
+  hyphens: manual !important; -webkit-hyphens: manual !important; }
+/* Blindtest final S3: auch Knöpfe, Chips und Rundgang-Titel trennen nie automatisch; passt ein Wort allein nicht, bricht es (statt überzulaufen) */
+button, .knopf, .chip { overflow-wrap: break-word; }
+h1, h2, h3, .titel, .lt-titel, .c-titel, .c-fach-titel, .c-kasten-name { overflow-wrap: break-word; text-wrap: balance; }
+
+/* Lücken-Team E: Luft-Schalter im Winter groß und oben */
+.ang-luft-winter { margin: 0 0 12px; }
+.ang-luft-winter > p { display: flex; gap: 8px; align-items: flex-start; }
+.ang-luft-winter > p .icon { flex: none; width: 20px; height: 20px; color: var(--moos); }
+.ang-luft-winter .schalter-zeile { min-height: 60px; font-size: 1.06rem; }

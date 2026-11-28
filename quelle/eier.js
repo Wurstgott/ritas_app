@@ -22,7 +22,7 @@ function eiErlaubt(id, art) {
   if (art === "extra" && S.eierTag.extra >= 2) return false;
   return eiWuerfel(id) < (e.selten ?? 1);
 }
-const EI_WER = { huhn: "Hühnchen", max: "Max", christiane: "Christiane", micha: "Micha" };
+const EI_WER = { huhn: "Hühnchen", max: "Max", christiane: "Christiane", micha: "Micha", greta: "Greta", pauli: "Pauli" };
 function eiZeigen(id, art) {
   const e = D.eier[id]; eiZustand()[id] = heute();
   if (art === "tag") S.eierTag.tages++; else S.eierTag.extra++;
@@ -59,9 +59,15 @@ function eierTag() {
   if (heute() === osterSonntag(j)) kandidaten.push("huhn-ostern");
   if (m === 12 && t <= 26) kandidaten.push("huhn-muetze");
   if (zuletzt >= 14) kandidaten.push("huhn-lange-weg"); else if (zuletzt >= 7) kandidaten.push("max-wieder-da");
-  if (n >= 500) kandidaten.push("christiane-500"); if (n >= 250) kandidaten.push("max-250"); if (n >= 100) kandidaten.push("huhn-100");
-  if (km > 100) kandidaten.push("max-100km"); if (km > 42.2) kandidaten.push("huhn-marathon");
-  if (S.eintraege.filter(e => e.t === "tanzstunde").length >= 10) kandidaten.push("huhn-tanz-10");
+  // Zähl-Meilensteine nur, wenn sie frisch erreicht sind (letzte 7 Tage). Länger her: still als gefeiert merken, nichts nachholen.
+  const ES = S.eintraege.slice().sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : (a.ts || 0) - (b.ts || 0)));
+  const erreicht = (liste, wert, ziel) => { let s = 0; for (const e of liste) { s += wert(e); if (s >= ziel) return e.tag || ""; } return null; };
+  const frisch = (id, tag) => { if (tag === null || eiZustand()[id]) return false; if (tag && (tagDatum(heute()) - tagDatum(tag)) / 864e5 > 7) { eiZustand()[id] = tag; return false; } return true; };
+  for (const [id, ziel] of [["christiane-500", 500], ["max-250", 250], ["huhn-100", 100]]) if (n >= ziel && frisch(id, erreicht(ES, () => 1, ziel))) kandidaten.push(id);
+  const kmL = ES.filter(e => tat(e.t).art === "km");
+  if (km > 100 && frisch("max-100km", erreicht(kmL, e => e.km || 0, 100.0001))) kandidaten.push("max-100km");
+  if (km > 42.2 && frisch("huhn-marathon", erreicht(kmL, e => e.km || 0, 42.2001))) kandidaten.push("huhn-marathon");
+  { const tz = ES.filter(e => e.t === "tanzstunde"); if (tz.length >= 10 && frisch("huhn-tanz-10", tz[9].tag || "")) kandidaten.push("huhn-tanz-10"); }
   if ((S.tschuessSiege || 0) >= 10) kandidaten.push("max-tschuess-zehn");
   if (so && m === 11 && t <= 7 && h >= 11 && h < 15) kandidaten.push("christiane-braeter");
   if (so && (m >= 4 && m <= 5 || (m === 6 && t <= 24)) && h >= 11 && h < 16) kandidaten.push("christiane-rhabarber");
@@ -108,6 +114,6 @@ setInterval(() => { if (!document.hidden && Date.now() - EI_SITZUNG > 600000 && 
 /* Zettel auf „Heute“ */
 function zettelHTML() {
   const z = S.zettel; if (!z || z.tag !== heute() || z.weg) return "";
-  const kopf = z.wer === "max" ? maxSVG(40) : z.wer === "huhn" ? huhnSVG({ gr: 40, kopf: true }) : z.wer === "christiane" ? janeSVG(40) : z.wer === "micha" ? michaSVG(40) : `<span class="zettel-initial">${(EI_WER[z.wer] || "?")[0]}</span>`;
+  const kopf = z.wer === "max" ? maxSVG(40) : z.wer === "huhn" ? huhnSVG({ gr: 40, kopf: true }) : z.wer === "christiane" ? janeSVG(40) : z.wer === "micha" ? michaSVG(40) : z.wer === "greta" && typeof gretaSVG === "function" ? gretaSVG(40) : z.wer === "pauli" && typeof pauliSVG === "function" ? pauliSVG(40) : `<span class="zettel-initial">${(EI_WER[z.wer] || "?")[0]}</span>`;
   return `<section class="abschnitt"><div class="zettel-notiz"><span class="zettel-nadel" aria-hidden="true"></span><div class="zeile" style="gap:10px;align-items:flex-start">${kopf}<div style="flex:1;min-width:0"><span class="klein" style="font-weight:700">${esc(EI_WER[z.wer] || "")}</span><p style="margin:2px 0 0">${esc(z.text)}</p></div></div><button class="knopf klein leise" data-act="zettel-weg" style="margin-top:6px">Schön, danke</button></div></section>`;
 }

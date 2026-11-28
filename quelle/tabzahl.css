@@ -10,14 +10,16 @@ nav.tabs button > .tab-zahl {
   border: 2px solid var(--tz-rand);
   font-family: var(--f-text, system-ui, sans-serif); font-size: 12px; font-weight: 800; line-height: 16px;
   text-align: center; font-variant-numeric: tabular-nums; pointer-events: none;
-  animation: tz-puls 2.8s ease-in-out 3;
 }
+/* Muss 1 (28.11.): Puls nur mit .tz-neu (neue oder gestiegene Zahl), genau einmal, 1,2 s. Neu gebaute Tabs bleiben still. */
+nav.tabs button > .tab-zahl.tz-neu { animation: tz-puls 1.2s ease-in-out 1; }
 :root[data-size="2"] nav.tabs button > .tab-zahl, :root[data-size="3"] nav.tabs button > .tab-zahl { min-width: 22px; height: 22px; border-radius: 11px; font-size: 13px; line-height: 18px; }
-/* V1 (8.11.): höchstens 3 Durchläufe, dann steht das Badge (ux80: Pulsieren ≤ 3 Zyklen). Ring nur über transform/opacity. */
-nav.tabs button > .tab-zahl::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--tz-rot); opacity: 0; pointer-events: none; animation: tz-ring 2.8s ease-out 3; }
-@keyframes tz-puls { 0%, 60%, 100% { transform: scale(1); } 75% { transform: scale(1.1); } }
-@keyframes tz-ring { 0%, 60% { transform: scale(1); opacity: .45; } 90%, 100% { transform: scale(1.5); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { nav.tabs button > .tab-zahl, nav.tabs button > .tab-zahl::after { animation: none; } }
-:root[data-motion="ruhig"] nav.tabs button > .tab-zahl, :root[data-motion="ruhig"] nav.tabs button > .tab-zahl::after { animation: none; }
+/* Ring nur über transform/opacity, nur beim Puls */
+nav.tabs button > .tab-zahl::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--tz-rot); opacity: 0; pointer-events: none; }
+nav.tabs button > .tab-zahl.tz-neu::after { animation: tz-ring 1.2s ease-out 1; animation-delay: inherit; }
+@keyframes tz-puls { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.14); } 70% { transform: scale(1); } }
+@keyframes tz-ring { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { nav.tabs button > .tab-zahl.tz-neu, nav.tabs button > .tab-zahl.tz-neu::after { animation: none; } }
+:root[data-motion="ruhig"] nav.tabs button > .tab-zahl.tz-neu, :root[data-motion="ruhig"] nav.tabs button > .tab-zahl.tz-neu::after { animation: none; }
 /* Wortmarke „Ritas App“ ist antippbar (→ Heute) und steht in HAPSEL: Bezugssystem fürs iOS-label.hap */
 .wm-text { position: relative; cursor: pointer; }

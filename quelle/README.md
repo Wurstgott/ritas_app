@@ -59,7 +59,7 @@ Stand 2.11.2026, Reihenfolge wie in `DATA` (build.py). Pfeil = spätere Datei ü
 | Schlüssel | Kette |
 |---|---|
 | `tagesformen` | data.js → data-sprache.js → **data-lektorat.js** |
-| `taetigkeiten` | data.js → **data-sprache.js** (eigenes.js und ruheplan.js hängen zur Laufzeit an) |
+| `taetigkeiten` | data.js → **data-sprache.js** (data-essen.js hängt „einkauf“ an; eigenes.js, ruheplan.js und fitness.js hängen zur Laufzeit an) |
 | `gruppen`, `stufen` | data.js → data-sprache.js → **data-feinschliff.js** |
 | `orte`, `timerVorlagen` | data.js → **data-feinschliff.js** |
 | `laden` | data.js → **data-eier2.js** |

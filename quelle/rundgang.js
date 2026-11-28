@@ -40,11 +40,11 @@
       max: () => `Hallo ${name()}! Ich bin’s, Max. Ich zeig dir einmal, was wo ist. Du tippst nur auf „Weiter“ – dauert keine zwei Minuten.`,
       huhn: "Ich komm mit. Gefragt hat mich keiner." },
     { id: "huhn", titel: "Deine Tagesform", tab: "heute",
-      ziel: () => huhnAn() ? [["[data-act=huhn-tap]"], [".huhn-karte"], ["[data-act=tf]"]] : [["[data-act=tf]"]],
+      ziel: () => huhnAn() ? [["[data-act=huhn-tap]"], [".huhn-karte"], [".tm-wahl"], ["[data-act=tf]"]] : [[".tm-wahl"], ["[data-act=tf]"]],
       alle: () => !huhnAn() || !q("[data-act=huhn-tap], .huhn-karte"),
       mitmach: () => huhnAn() && q("[data-act=huhn-tap], .huhn-karte") ? "huhn" : null,
-      max: () => huhnAn() ? "Und das ist Hühnchen. Morgens fragt es nach deiner Energie. Tipp mal drauf oder halt den Finger länger drauf."
-        : "Morgens tippst du hier an, wie viel Energie du hast. Danach richten sich die Ideen.",
+      max: () => huhnAn() ? "Und das ist Hühnchen. Morgens fragt es, was ansteht. Tipp mal drauf oder halt den Finger länger drauf."
+        : "Morgens tippst du hier an, was heute ansteht. Danach richten sich die Ideen.",
       huhn: "Na los. Ich beiß nicht. Meistens." },
     { id: "eintragen", titel: "Eintragen", tab: "heute", ziel: [["[data-act=eintragen]", "[data-act=alles]"]], alle: true,
       max: "Was du gemacht hast, trägst du hier ein: spazieren, lesen, telefonieren, Tagebuch. Ein Tipp reicht – und dein Bild wächst jedes Mal ein Stück." },
@@ -83,8 +83,11 @@
   const HUHN_HALT = "Na? Von nahem noch hübscher, oder?";
 
   /* ---------- Zustand ---------- */
+  /* ST: die gerade laufende Stationsliste (erster Rundgang oder Update-Rundgang aus update2.js), OPT: Startoptionen */
+  let ST = STATIONEN, OPT = {};
+  const erst = () => !OPT.stationen;
   const RG = { an: false, i: 0, el: null, gen: 0, histEigen: false, selbstZurueck: false, tippN: 0, timer: [], orig: {}, rahmen: null, scrollSperre: null };
-  window.RUNDGANG = { start: starten, stop: () => beenden("weg"), stationen: STATIONEN, get aktiv() { return RG.an; }, get station() { return RG.i; } };
+  window.RUNDGANG = { start: starten, stop: () => beenden("weg"), stationen: STATIONEN, get aktiv() { return RG.an; }, get station() { return RG.i; }, get art() { return RG.an ? (erst() ? "erst" : OPT.art || "update") : null; } };
 
   /* ---------- Aufbau ---------- */
   const SCHERE = `<svg class="rg-schere" viewBox="0 0 32 32" aria-hidden="true"><g class="rg-blatt-a"><path d="M15 16 L30 9.5 L30.8 11 L16.6 17.6Z" fill="#9AA3A8"/><circle cx="8" cy="10" r="4.6" fill="none" stroke="#C0472F" stroke-width="2.6"/><path d="M11.6 12.4 L16.4 16" stroke="#C0472F" stroke-width="2.6" stroke-linecap="round"/></g><g class="rg-blatt-b"><path d="M15 16 L30 22.5 L30.8 21 L16.6 14.4Z" fill="#B7BEC2"/><circle cx="8" cy="22" r="4.6" fill="none" stroke="#C0472F" stroke-width="2.6"/><path d="M11.6 19.6 L16.4 16" stroke="#C0472F" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="16" cy="16" r="1.3" fill="#5A6066"/></svg>`;
@@ -124,7 +127,7 @@
       </div>`;
     document.body.appendChild(el);
     el.classList.toggle("ohne-huhn", !huhnAn());
-    el.querySelector(".rg-spuren").innerHTML = STATIONEN.map((s, i) => `<span class="rg-spur" style="--k:${i % 2 ? 1 : -1}">${SPUR}</span>`).join("");
+    el.querySelector(".rg-spuren").innerHTML = ST.map((s, i) => `<span class="rg-spur" style="--k:${i % 2 ? 1 : -1}">${SPUR}</span>`).join("");
 
     el.addEventListener("click", klick);
     const fang = el.querySelector(".rg-fang");
@@ -142,6 +145,8 @@
   async function starten(opt = {}) {
     if (RG.an) return;
     const s = zustand(); if (!s) return;
+    // opt.stationen: eigene Liste (Update-Rundgang), opt.beiStart/beiEnde(wie): eigene Merker statt S.rundgang
+    OPT = opt && opt.stationen ? opt : {}; ST = OPT.stationen || STATIONEN;
     RG.an = true; RG.i = 0; RG.tippN = 0; RG.gen++;
     // offene Fenster, Hinweise und Besuche weg – der Rundgang hat jetzt die Bühne
     try { if (typeof SHEETS !== "undefined" && SHEETS.length) { alleSheetsZu(); await warte(380); } } catch (e) { }
@@ -156,9 +161,12 @@
     // Platz unter der Seite, damit auch Ziele ganz unten über die Karte gescrollt werden können
     RG.platz = document.createElement("div"); RG.platz.className = "rg-platz"; RG.platz.setAttribute("aria-hidden", "true");
     document.body.insertBefore(RG.platz, RG.el);
-    // Zurück-Taste: eigener Verlaufseintrag
+    // Zurück-Taste: eigener Verlaufseintrag. Verlaufssprünge (ein Blatt geht zu) sollen die Seite nicht zurückscrollen
+    try { RG.scrollRest = history.scrollRestoration; history.scrollRestoration = "manual"; } catch (e) { }
     try { history.pushState({ rg: 1, sheet: 0 }, ""); RG.histEigen = true; } catch (e) { RG.histEigen = false; }
-    s.rundgang = Object.assign({}, s.rundgang, { gesehen: tag() }); merken();
+    if (erst()) s.rundgang = Object.assign({}, s.rundgang, { gesehen: tag() });
+    else try { OPT.beiStart && OPT.beiStart(); } catch (e) { }
+    merken();
     requestAnimationFrame(() => RG.el && RG.el.classList.add("da"));
     addEventListener("resize", neuLegen);
     document.addEventListener("keydown", taste, true);
@@ -168,8 +176,10 @@
   function beenden(wie, ohneHistory) {
     if (!RG.an) return;
     const s = zustand();
-    if (wie === "fertig" && s) { s.rundgang = Object.assign({}, s.rundgang, { fertig: tag() }); }
-    const neuBelohnt = wie === "fertig" && (gutschreiben(q(".rg-weiter", RG.el)) || RG.belohntJetzt);
+    const istErst = erst(), opt = OPT;
+    stationVerlassen();
+    if (wie === "fertig" && s && istErst) { s.rundgang = Object.assign({}, s.rundgang, { fertig: tag() }); }
+    const neuBelohnt = istErst && wie === "fertig" && (gutschreiben(q(".rg-weiter", RG.el)) || RG.belohntJetzt);
     RG.belohntJetzt = false;
     merken();
     RG.an = false; RG.gen++;
@@ -187,16 +197,21 @@
     } else document.documentElement.classList.remove("rg-an");
     if (RG.histEigen && !ohneHistory) { RG.selbstZurueck = true; try { history.back(); } catch (e) { RG.selbstZurueck = false; } }
     RG.histEigen = false;
-    if (wie === "skip") { try { toast("Den Rundgang mit Max findest du jederzeit in den Einstellungen."); } catch (e) { } }
+    if (RG.scrollRest) { const sr = RG.scrollRest; RG.scrollRest = null; setTimeout(() => { try { history.scrollRestoration = sr; } catch (e) { } }, 800); }
+    OPT = {}; ST = STATIONEN;
+    if (!istErst) { try { opt.beiEnde && opt.beiEnde(wie); } catch (e) { } }
+    if (wie === "skip") { try { toast(istErst ? "Den Rundgang mit Max findest du jederzeit in den Einstellungen." : (opt.skipText || "Den Rundgang findest du jederzeit in den Einstellungen.")); } catch (e) { } }
     if (neuBelohnt) nachklapp();
-    if (s && s.rundgang && !s.rundgang.bildHinweis) { s.rundgang.bildHinweis = "offen"; merken(); }
+    if (istErst && s && s.rundgang && !s.rundgang.bildHinweis) { s.rundgang.bildHinweis = "offen"; merken(); }
+    window._rgEnde = Date.now(); // Meldungen, die jetzt von selbst kommen, zählen nicht als Antwort auf den letzten Tipp (update2.js)
     // Fokus zurück an einen sinnvollen Ort
     try { const m = q("#main"); (m || document.body).focus({ preventScroll: true }); } catch (e) { }
   }
 
   addEventListener("popstate", () => {
     if (RG.selbstZurueck) { RG.selbstZurueck = false; return; }
-    if (RG.an && RG.histEigen) { RG.histEigen = false; beenden("zurueck", true); }
+    // Ein Blatt, das eine Station kurz öffnet und wieder schließt, landet wieder auf unserem Eintrag: kein Ende
+    if (RG.an && RG.histEigen && !(history.state && history.state.rg)) { RG.histEigen = false; beenden("zurueck", true); }
   });
 
   /* ---------- Bedienung ---------- */
@@ -206,7 +221,7 @@
     if (b.classList.contains("rg-huhn")) { if (huhnAn()) huhnReagiert(false, b); return; }
     if (b.classList.contains("rg-muenze")) { muenzeTippen(b); return; }
     const a = b.dataset.rg;
-    if (a === "weiter") { if (RG.i >= STATIONEN.length - 1) beenden("fertig"); else zeige(RG.i + 1, 1); }
+    if (a === "weiter") { if (RG.i >= ST.length - 1) beenden("fertig"); else zeige(RG.i + 1, 1); }
     else if (a === "zurueck") { if (RG.i > 0) zeige(RG.i - 1, -1); }
     else if (a === "skip") beenden("skip");
   }
@@ -224,12 +239,16 @@
 
   /* ---------- Eine Station zeigen ---------- */
   async function zeige(i, richtung) {
-    const gen = ++RG.gen, st = STATIONEN[i], el = RG.el; if (!el) return;
+    const gen = ++RG.gen, el = RG.el; if (!el) return;
+    stationVerlassen();
+    if (i < 0) { i = 0; richtung = 1; }
+    if (i >= ST.length) { beenden("fertig"); return; }
+    const st = ST[i];
     RG.i = i; RG.timer.forEach(clearTimeout); RG.timer = []; clearTimeout(RG.halt);
     el.dataset.station = st.id;
     RG.mitmach = wert(st.mitmach);
     el.classList.toggle("mitmach-huhn", RG.mitmach === "huhn");
-    el.classList.remove("mitte", "geklappt"); delete el.dataset.ohneZiel;
+    el.classList.remove("mitte", "geklappt", "knapp"); delete el.dataset.ohneZiel;
     karteFuellen(st, i);
     RG.reiter = null;
 
@@ -248,12 +267,35 @@
         await warte(ruhig() ? 60 : 260); if (gen !== RG.gen) return;
       }
     }
-    if (st.mitte) { el.classList.add("mitte"); rahmenZu(); nebenZu(); sprechen(st); return; }
+    // Station mit eigenem Auftritt (z. B. ein Blatt kurz öffnen). Klemmt etwas, geht es ohne weiter – nie hängen.
+    if (st.vor) {
+      RG.nach = st.nach || null;
+      try { await Promise.race([Promise.resolve(st.vor()), warte(1500)]); } catch (e) { }
+      if (gen !== RG.gen) return;
+    }
+    // Fehlt das Ziel ganz und soll die Station dann wegfallen: still zur nächsten (bzw. vorigen)
+    if (st.ueberspringen && !st.mitte && !zielFinden(st)) { stationVerlassen(); zeige(i + (richtung < 0 ? -1 : 1), richtung < 0 ? -1 : 1); return; }
+    if (st.mitte) { el.classList.add("mitte"); rahmenZu(); nebenZu(); sprechen(st); maxLachen(st); return; }
     if (RG.reiter && !q(`nav [data-tab="${st.tab}"]`)) RG.reiter = null;
     legen(st);
     sprechen(st);
+    maxLachen(st);
+    // Ein gerade geöffnetes Blatt kann noch rutschen: Rahmen kurz danach noch einmal anlegen, wenn er nicht mehr passt
+    if (st.vor) [450, 1000].forEach(ms => RG.timer.push(setTimeout(() => {
+      if (gen !== RG.gen || !RG.el) return;
+      const els = zielFinden(st), R = RG.rahmen; if (!els) return;
+      const r = vereinige(els);
+      if (!R || r.top - 10 > R.top + 6 || r.bottom < R.top + 20 || r.left - 10 > R.left + 6 || r.right + 10 < R.left + R.w - 6) legen(st);
+    }, ms)));
   }
-  function neuLegen() { if (!RG.an) return; const st = STATIONEN[RG.i]; if (st.mitte) return; legen(st); }
+  function stationVerlassen() { const n = RG.nach; RG.nach = null; if (n) try { n(); } catch (e) { } }
+  // Max lacht einmal (figuren.js), wenn die Station es will: lacht: true | "ha" (mit „Ha ha ha“)
+  function maxLachen(st) {
+    const l = wert(st.lacht); if (!l || ruhig() || typeof maxLacht !== "function" || !RG.el) return;
+    const gen = RG.gen;
+    RG.timer.push(setTimeout(() => { if (gen === RG.gen && RG.el) try { maxLacht(q(".rg-max", RG.el), { ha: l === "ha", dauer: 1400 }); } catch (e) { } }, 250));
+  }
+  function neuLegen() { if (!RG.an) return; const st = ST[RG.i]; if (!st || st.mitte) return; legen(st); }
 
   function zielFinden(st) {
     const sichtbar = s => qa(s).filter(x => x.getClientRects().length && !x.closest("#rundgang"));
@@ -269,18 +311,20 @@
   const vereinige = els => els.map(e => e.getBoundingClientRect()).reduce((a, r) => ({ left: Math.min(a.left, r.left), top: Math.min(a.top, r.top), right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom) }), { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 });
   const istFest = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed" || p === "sticky") return true; } return false; };
 
-  function legen(st) {
+  function legen(st, knapp) {
     const el = RG.el; if (!el) return;
+    if (!knapp) el.classList.remove("knapp");
     const els = zielFinden(st);
     if (!els) { el.classList.add("mitte"); el.dataset.ohneZiel = st.id; rahmenZu(); nebenZu(); return; }
     const vh = innerHeight, pad = st.pad != null ? st.pad : 10;
-    el.classList.toggle("durch", !!st.durch);
+    const offenDurch = !!st.durch || !!wert(st.frei); el.classList.toggle("durch", offenDurch);
     q(".rg-loch", el).classList.toggle("rund", !!st.rund);
     const karte = q(".rg-karte", el);
     // Erst unten versuchen, sonst oben
+    let geklemmt = false;
     for (const seite of ["unten", "oben"]) {
       kartenSeite(seite);
-      const kh = karte.offsetHeight + 46; // + Max-Kopf über der Kartenkante
+      const mx = q(".rg-max", el), kh = karte.offsetHeight + Math.max(10, -(mx ? mx.offsetTop : -44)) + 2; // + Max-Kopf über der Kartenkante
       const oben = seite === "unten" ? 10 : kh + 8, unten = seite === "unten" ? vh - kh - 8 : vh - 10;
       const frei = unten - oben;
       if (!els.some(istFest)) {
@@ -292,12 +336,15 @@
       }
       const r = vereinige(els);
       if (seite === "unten" && r.bottom + pad > unten + 4 && (r.bottom - r.top) + 2 * pad <= (vh - kh - 20) && !els.some(istFest)) continue; // passt nicht → Karte nach oben
+      geklemmt = r.top - pad < oben - 6 || r.bottom + pad > unten + 6;
       const t = Math.max(r.top - pad, oben - 4), b = Math.min(r.bottom + pad, unten + 4);
       rahmenAuf({ left: r.left - pad, top: t, right: r.right + pad, bottom: Math.max(b, t + 24) }, 0);
       break;
     }
+    // Ziel bliebe teils unter der Karte (Schrift 3, große Ziele): Karte kompakter und noch einmal legen
+    if (geklemmt && !knapp) { el.classList.add("knapp"); legen(st, true); return; }
     const fang = q(".rg-fang", el), R0 = RG.rahmen;
-    if (st.durch && R0) { const l = R0.left, t = R0.top, r = l + R0.w, b = t + R0.h; fang.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${l}px ${t}px, ${l}px ${b}px, ${r}px ${b}px, ${r}px ${t}px, ${l}px ${t}px)`; }
+    if (offenDurch && R0) { const l = R0.left, t = R0.top, r = l + R0.w, b = t + R0.h; fang.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${l}px ${t}px, ${l}px ${b}px, ${r}px ${b}px, ${r}px ${t}px, ${l}px ${t}px)`; }
     else fang.style.clipPath = "";
     // Ring um den Reiter, auf den gerade gewechselt wurde (auch ohne Bewegung)
     if (RG.reiter && RG.reiter.isConnected) nebenAuf(RG.reiter.getBoundingClientRect()); else nebenZu();
@@ -327,7 +374,7 @@
 
   /* ---------- Karte füllen und sprechen ---------- */
   function karteFuellen(st, i) {
-    const el = RG.el, n = STATIONEN.length;
+    const el = RG.el, n = ST.length;
     q(".rg-titel", el).textContent = st.titel;
     q(".rg-zaehler", el).textContent = `${i + 1} von ${n}`;
     q(".rg-karte", el).setAttribute("aria-label", `Station ${i + 1} von ${n}: ${st.titel}`);
@@ -455,7 +502,7 @@
      Die Fangfläche hat dort ein Loch, das Bild bekommt Tipps und Lupe direkt. Ein kurzer Tipp öffnet aber kein
      Blatt unter dem Rundgang, sondern erzählt in der kleinen Blase, was da ist. Funkeln (scene.js) darf wie immer. */
   document.addEventListener("click", ev => {
-    if (!RG.an || !RG.el) return; const st = STATIONEN[RG.i]; if (!st.durch) return;
+    if (!RG.an || !RG.el) return; const st = ST[RG.i]; if (!st || !st.durch) return;
     const c = ev.target && ev.target.closest ? ev.target.closest(st.durch) : null; if (!c) return;
     ev.stopImmediatePropagation(); ev.preventDefault();
     let titel = "Im Bild", text = "Hier ist nichts Besonderes. Probier eine andere Stelle – oder halt den Finger drauf.";

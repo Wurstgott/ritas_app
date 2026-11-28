@@ -1,0 +1,190 @@
+/* ============================================================
+   Sternbilder lernen (sterne.js) – nur Dorfladen-Tokens.
+   Hell: „Sternkarte auf Papier“ (Tinte auf Pergament, Linien in Ziegelrot). Dunkel: Nachthimmel mit cremeweißen Sternen.
+   Tippbar: .kachel, .liste-zeile, .chip, .knopf (HAPSEL) und .st-heft-karte → position:relative.
+   Bewegung: Linien zeichnen sich einmal (Staffel gedeckelt, ≤ 1,2 s), Namen und Text blenden danach ein (nur Deckkraft). Nichts funkelt.
+   Himmel und Suchspiel (.st-abend) zeigen den Abendhimmel: hell dämmerblau, dunkel Nachthimmel. Karten bleiben „Papier“.
+   Unter „ruhig“ und prefers-reduced-motion: sofort das Endbild.
+   ============================================================ */
+:root {
+  --st-grund: #EDE3CC; --st-grund-2: #E4D8BC; --st-stern: #1D2433; --st-linie: #9A3324; --st-netz: rgba(29,36,51,.12);
+  --st-boden: #C9BC98; --st-wald: #5D7A5C; --st-text: #1D2433; --st-text-2: rgba(29,36,51,.62); --st-ring: #24507A; --st-nebel: rgba(29,36,51,.5);
+  --st-halo: #EDE3CC;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --st-grund: #0F1828; --st-grund-2: #16223A; --st-stern: #FFF4DC; --st-linie: #F2C36B; --st-netz: rgba(255,244,220,.10);
+    --st-boden: #17231C; --st-wald: #0C140F; --st-text: #F1EBDC; --st-text-2: rgba(241,235,220,.62); --st-ring: #9CC8FF; --st-nebel: rgba(255,244,220,.55);
+    --st-halo: #0F1828;
+  }
+}
+.st-abend {
+  --st-grund: #34476B; --st-grund-2: #3D5279; --st-stern: #FFF6E2; --st-linie: #F4C978; --st-netz: rgba(255,246,226,.14);
+  --st-boden: #2C3A33; --st-wald: #1A2620; --st-text: #F6F0E2; --st-text-2: rgba(246,240,226,.74); --st-ring: #A9D0FF; --st-nebel: rgba(255,246,226,.6);
+  --st-halo: #34476B;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .st-abend {
+    --st-grund: #0F1828; --st-grund-2: #16223A; --st-stern: #FFF4DC; --st-linie: #F2C36B; --st-netz: rgba(255,244,220,.10);
+    --st-boden: #17231C; --st-wald: #0C140F; --st-text: #F1EBDC; --st-text-2: rgba(241,235,220,.62); --st-ring: #9CC8FF; --st-nebel: rgba(255,244,220,.55);
+    --st-halo: #0F1828;
+  }
+}
+:root[data-theme="dark"], :root[data-theme="dark"] .st-abend {
+  --st-grund: #0F1828; --st-grund-2: #16223A; --st-stern: #FFF4DC; --st-linie: #F2C36B; --st-netz: rgba(255,244,220,.10);
+  --st-boden: #17231C; --st-wald: #0C140F; --st-text: #F1EBDC; --st-text-2: rgba(241,235,220,.62); --st-ring: #9CC8FF; --st-nebel: rgba(255,244,220,.55);
+  --st-halo: #0F1828;
+}
+
+.st-heft-karte, .st-heute-zeile, .st-kachel, .st-weg-zeile, .st-echt-knopf, .st-blick { position: relative; }
+
+/* ---------- Himmelsbild ---------- */
+.st-rahmen { margin: 0 -2px 12px; border-radius: 16px; overflow: hidden; background: var(--st-grund);
+  box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+.st-svg { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.st-svg[data-act] { cursor: pointer; }
+.st-grund { fill: var(--st-grund); }
+.st-netz { fill: none; stroke: var(--st-netz); stroke-width: 1; stroke-dasharray: 2 5; }
+.st-s { fill: var(--st-stern); }
+.st-nebel { fill: var(--st-nebel); }
+.st-boden { fill: var(--st-boden); }
+.st-wald { fill: var(--st-wald); }
+.st-kompass { fill: var(--st-text-2); font: 700 11px/1 var(--f-text); text-anchor: middle; letter-spacing: .04em; }
+.st-kompass.st-haupt { fill: var(--st-text); font-size: 13px; }
+.st-linien path, .st-zug path, .st-pfeil path { fill: none; stroke: var(--st-linie); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-zug path { stroke: var(--st-ring); stroke-width: 2.2; stroke-dasharray: 5 4; }
+.st-zug.st-zeichnet path { stroke-dasharray: 1 0; }
+.st-pfeil path { stroke: var(--st-ring); stroke-width: 2.4; }
+.st-spitze { fill: var(--st-ring); }
+.st-ring { fill: none; stroke: var(--st-ring); stroke-width: 2; }
+.st-such { fill: none; stroke: var(--st-ring); stroke-width: 2; stroke-dasharray: 6 5; opacity: .85; }
+.st-sname, .st-bname { paint-order: stroke; stroke: var(--st-halo); stroke-width: 3.2px; stroke-linejoin: round; }
+.st-sname { fill: var(--st-text-2); font: 600 10.5px/1 var(--f-text); }
+.st-bname { fill: var(--st-linie); font: 400 15px/1 var(--f-schild); }
+.st-bname.st-leise { fill: var(--st-text-2); font-size: 12.5px; }
+html[data-size="3"] .st-sname { font-size: 12.5px; }
+html[data-size="3"] .st-bname { font-size: 17px; }
+html[data-size="3"] .st-bname.st-leise { font-size: 14px; }
+
+/* Einmal zeichnen: pathLength=1, Strich läuft von 0 bis 1 */
+.st-zeichnet path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: st-zug .7s cubic-bezier(.3,.6,.4,1) var(--st-v, 0s) 1 forwards; }
+@keyframes st-zug { to { stroke-dashoffset: 0; } }
+.st-erscheint { opacity: 0; animation: st-ein .3s ease-out .75s 1 forwards; }
+.st-spaeter { animation: st-ein .3s ease-out .8s 1 both; }
+@keyframes st-ein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-zeichnet path { animation: none; stroke-dashoffset: 0; } .st-erscheint, .st-spaeter { animation: none; opacity: 1; }
+}
+html[data-motion="ruhig"] .st-zeichnet path { animation: none; stroke-dashoffset: 0; }
+html[data-motion="ruhig"] .st-erscheint, html[data-motion="ruhig"] .st-spaeter { animation: none; opacity: 1; }
+
+/* ---------- Kopf: Hühnchen mit Fernrohr ---------- */
+.st-kopf-bild { position: relative; height: 128px; margin: 0 -2px 12px; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+.st-kopf-himmel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-mini-linie { fill: none; stroke: var(--st-linie); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-huhn-figur { position: absolute; left: 12%; bottom: 4px; line-height: 0; }
+.st-fernrohr { position: absolute; left: calc(12% + 52px); bottom: 6px; width: 80px; height: 100px; overflow: visible; }
+.st-kopf-mond { position: absolute; left: 14px; top: 12px; line-height: 0; }
+.st-kopf-himmel .st-mini-linie { stroke-width: 1.8; }
+.st-fr-rohr { fill: var(--i-b); } .st-fr-ring { fill: var(--i-B); } .st-fr-band { fill: var(--i-y); }
+.st-fr-bein { stroke: var(--i-H); } .st-fr-knopf { fill: var(--i-Y); }
+.st-intro { margin: 0 0 14px; }
+
+/* ---------- Heute Abend ---------- */
+.st-heute { padding: 14px; margin-bottom: 16px; background: var(--bogen); }
+.st-heute-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.st-heute-kopf h3 { margin: 2px 0 0; font-family: var(--f-schild); font-weight: 400; font-size: 1.2rem; }
+.st-mond { flex: none; }
+.st-mond-dunkel { fill: var(--mulde); stroke: var(--linie); stroke-width: 1; }
+.st-mond-hell { fill: var(--licht); }
+.st-heute-liste { gap: 8px; }
+.st-heute-zeile .st-glyphe, .st-weg-zeile .st-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--st-grund); }
+.st-tipp { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 4px; }
+.st-tipp .icon { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--havel); }
+.st-mondtext { margin: 6px 0 0 32px; color: var(--tinte-2); }
+
+/* ---------- Kacheln ---------- */
+.st-kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.st-kachel { --k: var(--havel); min-height: 150px; }
+.kachel .st-icon, .st-icon { width: 66px; height: 66px; flex: none; }
+.st-i-grund { fill: var(--st-grund); } .st-i-stern, .st-i-polar { fill: var(--st-stern); }
+.st-i-linie { fill: none; stroke: var(--st-linie); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.st-i-lupe { stroke: var(--i-H); } .st-i-pfeil { stroke: var(--st-ring); } .st-i-spitze { fill: var(--st-ring); }
+.st-i-heft { fill: var(--i-b); } .st-i-heft2 { fill: var(--i-B); } .st-i-stern1 { fill: var(--i-y); } .st-i-zeile { stroke: var(--i-w); fill: none; stroke-linecap: round; }
+.st-fuss { color: var(--tinte-2); margin: 10px 0 0; }
+.st-fuss .icon { width: 16px; height: 16px; vertical-align: -3px; }
+
+/* ---------- Himmel, Finde, Wegweiser ---------- */
+.st-chips { gap: 8px; margin-bottom: 8px; }
+.st-chips .chip { min-height: 44px; padding-block: 6px; font-size: .95rem; }
+.st-zeit { margin: 2px 0 8px; color: var(--tinte-2); }
+.st-blicke { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.st-blicke .chip { justify-content: center; padding-inline: 4px; min-height: 48px; }
+.st-hinweis { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--mulde); }
+.st-liste-kopf { margin: 14px 0 6px; font-weight: 700; }
+.st-info { margin-top: 2px; }
+.st-info h3 { margin: 0 0 4px; font-family: var(--f-schild); font-weight: 400; font-size: 1.3rem; }
+.st-zusatz { font-family: var(--f-text); font-size: .9rem; color: var(--tinte-2); }
+.st-namen { margin: 0 0 8px; }
+.st-namen { line-height: 1.6; }
+.st-namen [lang="sv"] { color: var(--havel); font-weight: 700; }
+.st-sprache { display: inline-block; min-width: 6.4em; font: 700 .72rem/1.2 var(--f-text); letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); }
+.st-wo, .st-jetzt { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; font-weight: 700; color: var(--moos); }
+.st-wo .icon, .st-jetzt .icon { flex: none; width: 22px; height: 22px; }
+.st-sage { font-family: var(--f-stimme); font-weight: 450; line-height: 1.55; }
+.st-info h3 + p { margin-top: 0; }
+.st-karte-rahmen + .st-info h3 { font-family: var(--f-text); font-weight: 700; font-size: 1rem; margin: 16px 0 4px; }
+.st-sv-zu { margin: -4px 0 4px; color: var(--tinte-2); }
+.st-frage, .st-richtig { padding: 14px; border-radius: 14px; background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+.st-gross { margin: 0 0 4px; font-family: var(--f-schild); font-size: 1.3rem; line-height: 1.25; }
+.st-richtig .st-gross { font-family: var(--f-stimme); font-weight: 450; font-size: 1.08rem; }
+.st-f-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.st-f-knoepfe .knopf { min-height: 48px; }
+.st-f-wahl { margin-top: 4px; }
+.st-namen-schalter { margin: -4px 0 8px; }
+.st-hilfe { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--havel) 10%, var(--bogen)); }
+.st-richtig-kopf { display: flex; gap: 10px; align-items: flex-start; }
+.st-richtig-huhn { flex: none; line-height: 0; margin-top: 2px; }
+.st-lohn { margin: 6px 0 12px; font-weight: 700; color: var(--moos); }
+.st-weg-text { min-height: 3.2em; margin: 0 0 10px; font-size: 1.05rem; line-height: 1.5; }
+.st-punkte { display: flex; gap: 8px; justify-content: center; margin: 0 0 12px; }
+.st-punkte i { width: 10px; height: 10px; border-radius: 50%; background: var(--mulde); box-shadow: inset 0 0 0 1.5px var(--linie); }
+.st-punkte i.an { background: var(--havel); box-shadow: none; }
+.st-weg-knoepfe { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.st-weg-knoepfe .knopf { min-height: 56px; }
+.st-weg-zeile.st-ok .unter { color: var(--moos); }
+.st-bild-knoepfe { margin-top: 16px; }
+.st-echt-knopf { min-height: 60px; gap: 10px; }
+.st-echt-knopf .icon { width: 26px; height: 26px; flex: none; }
+.st-echt-knopf[aria-pressed="false"] .icon { opacity: .35; }
+.st-link { margin-top: 14px; }
+
+/* ---------- Sternenheft ---------- */
+.st-heft { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.st-heft-karte { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px 10px; min-height: 132px; border: 0; border-radius: 14px;
+  background: var(--bogen); color: var(--tinte); font: inherit; box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); }
+.st-heft-karte .st-glyphe { width: 58px; height: 58px; border-radius: 12px; background: var(--st-grund); padding: 2px; opacity: .45; }
+.st-heft-karte.st-kennt .st-glyphe { opacity: .8; }
+.st-heft-karte.st-gef .st-glyphe { opacity: 1; }
+.st-heft-karte.st-gef { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--licht) 70%, transparent), var(--kante); }
+.st-heft-name { font-weight: 700; text-align: center; line-height: 1.2; margin-top: 4px; }
+.st-heft-sv { font-size: .82rem; color: var(--havel); text-align: center; }
+.st-stempel { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; }
+.st-stempel svg { width: 28px; height: 28px; }
+.st-echt { position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; color: var(--moos); }
+.st-echt svg { width: 24px; height: 24px; }
+.st-g-linie { fill: none; stroke: var(--st-linie); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.st-g-stern { fill: var(--st-stern); }
+
+/* ---------- Schriftgröße 3 ---------- */
+html[data-size="3"] .st-kacheln { grid-template-columns: 1fr; }
+html[data-size="3"] .st-kachel { min-height: 0; display: grid; grid-template-columns: 66px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; }
+html[data-size="3"] .st-kachel .st-icon { grid-row: 1 / span 2; }
+html[data-size="3"] .st-kachel .titel { grid-column: 2; align-self: end; }
+html[data-size="3"] .st-kachel .unter { grid-column: 2; align-self: start; }
+html[data-size="3"] .st-kachel .titel, html[data-size="3"] .st-kachel .unter { margin: 0; }
+html[data-size="3"] .st-blicke { grid-template-columns: 1fr 1fr; }
+html[data-size="3"] .st-heft { grid-template-columns: 1fr 1fr; }
+html[data-size="3"] .st-weg-knoepfe { grid-template-columns: 1fr; }
+html[data-size="3"] .st-heft-sv { overflow-wrap: anywhere; }
+.st-huhn-sagt { margin: 6px 0 0; font-family: var(--f-stimme); font-weight: 450; line-height: 1.45; color: var(--tinte-2); }

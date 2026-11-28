@@ -15,6 +15,7 @@ from datetime import date, datetime
 from urllib.parse import urlsplit
 
 LUFT = {"draußen", "weitläufig", "drinnen voll"}
+ORTE = {"Spandau", "Falkensee", "Berlin", "online"}  # optionales Feld „ort“; ohne Feld erkennt die App Falkensee an „wo“ (Falkensee/PLZ 14612)
 MINDEST = {"angebote": 40, "mediathek": 15, "fernsehen": 8}
 STAND_TAGE = 10
 TAGE = r"montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|sonnabend|wochenende"
@@ -99,6 +100,12 @@ def angebote_pruefen(name, d, heute, links):
                         "wc": "wc", "tel": "str", "quelle": "str", "pruefen": "bool", "luft": "text"})
         if kat and isinstance(x.get("kategorie"), str) and x["kategorie"] not in kat: fehler.append(f"{wo}: Kategorie „{x['kategorie']}“ steht nicht in „kategorien“")
         if "luft" in x and x["luft"] not in LUFT: fehler.append(f"{wo}: „luft“ muss draußen, weitläufig oder drinnen voll sein: {x['luft']!r}")
+        if "ort" in x and not (isinstance(x["ort"], str) and x["ort"].strip()):
+            fehler.append(f"{wo}: „ort“ (optional, z. B. Spandau oder Falkensee) muss Text sein, wenn es da ist")
+        elif isinstance(x.get("ort"), str) and x["ort"].strip() not in ORTE:
+            warnungen.append(f"{wo}: Ort „{x['ort']}“ ist ungewohnt (erwartet: {', '.join(sorted(ORTE))}) – die App zeigt ihn unter „Spandau & Berlin“")
+        if isinstance(x.get("wo"), str) and re.search(r"Falkensee|\b1461\d\b", x["wo"]) and isinstance(x.get("ort"), str) and x["ort"].strip() not in ("Falkensee",):
+            warnungen.append(f"{wo}: „wo“ nennt Falkensee, „ort“ aber „{x['ort']}“")
         if "quelle" in x: pruef_url(wo, x["quelle"], links)
         lt = x.get("letzter_termin")
         vorbei = False

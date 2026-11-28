@@ -14,7 +14,7 @@ D.eier = {
 },
 "christiane-sonntag": {
 "wer": "christiane",
-"text": "Sonntag! Bei mir schmort was im Ofen, und auf der Fensterbank kühlt ein Kuchen ab. Micha schleicht schon verdächtig drumherum.",
+"text": "Sonntag! Im Ofen schmort was, auf der Fensterbank kühlt ein Kuchen ab. Micha schleicht schon drumherum 👀",
 "form": "zettel",
 "selten": 0.5
 },
@@ -224,7 +224,7 @@ D.eier = {
 },
 "christiane-weihnachten": {
 "wer": "christiane",
-"text": "Frohe Weihnachten, liebe Rita! Die Plätzchendose ist schon halb leer, und ich weiß genau, wer’s war. (Micha.)",
+"text": "Frohe Weihnachten, liebe Rita! Die Plätzchendose ist schon halb leer, und ich weiß genau, wer’s war. (Micha.) Ruf an, wenn Du magst 😘",
 "form": "brief",
 "selten": 1
 },

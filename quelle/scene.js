@@ -502,6 +502,7 @@ function zeichneSzene(canvas, opt = {}) {
     { const t = new Path2D(), t2 = new Path2D(), mx0 = fx0 + W * .52; rr(t, mx0 - 19, fy1 - 25, 17, 24, 2); rr(t2, mx0, fy1 - 23, 16, 22, 2);
       papier(ctx, t, "#6E7470", 1.5); papier(ctx, t2, "#3E5A78", 1.5); ctx.fillStyle = "rgba(20,20,20,.3)"; ctx.fillRect(mx0 - 20, fy1 - 26, 19, 3); ctx.fillRect(mx0 - 1, fy1 - 24, 18, 3);
       SZ.anker.muell = [mx0, fy1 - 14]; }
+    kellerFenster(ctx, fx0, fy1, W, stirnF, unten, nacht, gold, schnee, fy0); // Fitnessraum im Keller (fitness.js), Team A 28.11.
     SZ.regionen.push({ ort: "fenster", x: hl - 10, y: top - 60, w: fx1 - hl + 20, h: PARK.vorn - top + 60 });
 
     // Vorgarten: niedrige Hecke an der ganzen Front
@@ -792,6 +793,38 @@ function gluehen(ctx, x, y, r, k) {
   ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
 }
 function fensterLicht(ctx, x, y, k) { if (k > .1) gluehen(ctx, x, y, 34, k); }
+/* ---------- Fitnessraum im Keller (Team A, 28.11.) – eigene Ergänzung, ändert keine bestehende Geometrie ----------
+   Ein halb versenktes Kellerfenster mit Lichtschacht links unten an der Stirnseite des eingeschossigen Flügels.
+   Abends (oder wenn heute im Keller trainiert wurde) leuchtet es warm; drinnen ahnt man das Rad vom Ergometer.
+   Treffer-Region „keller“ (großzügig, ≥ 44 px auf dem Handy), die kleinste Region gewinnt (bildRegion). */
+function kellerFenster(ctx, fx0, fy1, W, wand, unten, nacht, gold, schnee, fy0) {
+  // Reparatur 28.11.: etwas größer (16 statt 11 hoch, breiter), die Unterkante bleibt, wo sie war
+  const x0 = fx0 + W * .035, w = Math.max(26, W * .52 - 23 - W * .035), h = 16, y0 = fy1 - 4 - h;
+  const heuteDrin = typeof fitHeuteTrainiert === "function" && fitHeuteTrainiert();
+  const an = nacht > .3 || heuteDrin, k = Math.max(nacht, heuteDrin ? .55 : 0);
+  // Lichtschacht: Betonkante, darunter dunkler Schacht
+  const schacht = new Path2D(); rr(schacht, x0 - 4, y0 - 3, w + 8, h + 9, 2); papier(ctx, schacht, mix("#9C968A", unten, .12), 1.5);
+  ctx.fillStyle = "rgba(40,36,30,.45)"; ctx.fillRect(x0 - 2, y0 + h + 1, w + 4, 4);
+  // Scheibe(n)
+  const f = new Path2D(); rr(f, x0, y0, w, h, 1.5);
+  ctx.fillStyle = an ? (gold > .5 && !nacht ? "#F0CF86" : "#EBC97F") : mix("#4A5260", unten, .1); ctx.fill(f);
+  if (an) { ctx.save(); ctx.clip(f);
+    // drinnen: Rad vom Ergometer und eine Bank als Scherenschnitt
+    ctx.fillStyle = "rgba(74,58,46,.75)"; ctx.beginPath(); ctx.arc(x0 + w * .28, y0 + h * .78, h * .42, 0, TAU); ctx.fill();
+    ctx.fillStyle = an ? "#EBC97F" : "#000"; ctx.beginPath(); ctx.arc(x0 + w * .28, y0 + h * .78, h * .24, 0, TAU); ctx.fill();
+    ctx.fillStyle = "rgba(74,58,46,.75)"; ctx.fillRect(x0 + w * .58, y0 + h * .62, w * .34, 2); ctx.fillRect(x0 + w * .62, y0 + h * .62, 1.6, h * .4); ctx.fillRect(x0 + w * .86, y0 + h * .62, 1.6, h * .4);
+    ctx.restore(); fensterLicht(ctx, x0 + w / 2, y0 + h / 2, k * .55); }
+  ctx.fillStyle = wand; ctx.fillRect(x0 + w / 2 - 1, y0, 2, h); // Sprosse
+  ctx.fillStyle = "rgba(90,80,60,.35)"; ctx.fillRect(x0 - 2, y0 - 3, w + 4, 2); // Sturz
+  if (schnee) { const s = new Path2D(); rr(s, x0 - 5, y0 - 6, w + 10, 4, 2); papier(ctx, s, "#EEEEE8", 1); }
+  // kleines Emaille-Schild mit Hantel über dem Fenster
+  const sx = x0 + w / 2, sy = y0 - 12, sch = new Path2D(); rr(sch, sx - 8, sy - 4.5, 16, 9, 2); papier(ctx, sch, "#2F5E6E", 1);
+  ctx.fillStyle = "#F4EDD6"; ctx.fillRect(sx - 4.5, sy - .6, 9, 1.2); ctx.fillRect(sx - 5.5, sy - 2.6, 2, 5.2); ctx.fillRect(sx + 3.5, sy - 2.6, 2, 5.2);
+  SZ.anker.keller = [x0 + w / 2, y0 + h / 2];
+  // Treffer: seitlich breit, nach oben nur bis knapp unter das Flügel-Fenster darüber (Fenster-Unterkante + Sims, siehe Aufruf)
+  const fensterUnten = Number.isFinite(fy0) ? fy0 + (fy1 - fy0) * .56 + 4 : y0 - 40, oben = Math.max(y0 - 40, fensterUnten);
+  SZ.regionen.push({ ort: "keller", x: x0 + w / 2 - 80, y: oben, w: 160, h: Math.max(y0 + h + 14 - oben, 124) }); // ≥ 44 px auf dem Handy: reicht dafür nach unten in den Vorgarten
+}
 function bank(ctx, x, y, s) {
   const p = new Path2D();
   poly(p, [[x - 34 * s, y - 14 * s], [x + 34 * s, y - 14 * s], [x + 34 * s, y - 8 * s], [x - 34 * s, y - 8 * s]], null);
@@ -1496,6 +1529,8 @@ document.addEventListener("click", ev => {
   let best = null, bd = 1e9;
   for (const s of spieleAktiv()) { const a = s.anker(); if (!a) continue; const [px, py] = fxP(a), dd = Math.hypot(x - px, y - py); if (dd < FUNKEL_TREFFER() && dd < bd) { best = s; bd = dd; } }
   if (!best) return;
+  // Kellerfenster (Fitnessraum, Team A) liegt dicht neben den Mülltonnen: wer näher am Fenster tippt, meint das Fenster
+  if (SZ.anker.keller) { const [kx, ky] = fxP(SZ.anker.keller); if (Math.hypot(x - kx, y - ky) < bd) return; }
   ev.stopImmediatePropagation(); ev.preventDefault(); lupeWeg();
   spielAusloesen(best, ev.clientX, ev.clientY);
 }, true);

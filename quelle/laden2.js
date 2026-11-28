@@ -235,7 +235,7 @@ const SF_MAL = {
    Bald im Laden: was als Nächstes kommt (Vorfreude, kein Druck)
    ============================================================ */
 function baldRegal() {
-  const bald = D_SKINS.filter(s => s.preis && !skinDa(s)).sort((a, b) => a.ab < b.ab ? -1 : a.ab > b.ab ? 1 : 0).slice(0, 4);
+  const bald = D_SKINS.filter(s => s.preis && !s.laden && !skinDa(s)).sort((a, b) => a.ab < b.ab ? -1 : a.ab > b.ab ? 1 : 0).slice(0, 4);
   if (!bald.length) return "";
   return `<section class="laden-abt" id="abt-bald"><h3 class="abt-schild">${ic("uhr")} Bald im Laden</h3>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> Hinten im Lager rumpelt’s. Mehr darf ich nicht verraten.</span></p>` : ""}
     <div class="regal">${bald.map(s => `<div class="ware-kachel bald-kachel"><span class="ware-bild">${figurMini(s.fuer, s.id, 64)}</span><span class="ware-name">${esc(s.name)}</span><span class="klein">${s.fuer === "huhn" ? "für Hühnchen · " : ""}ab ${MONAT[Number(s.ab.slice(5)) - 1]}${s.ab.slice(0, 4) !== String(jetzt().getFullYear()) ? " " + s.ab.slice(0, 4) : ""}</span></div>`).join("")}</div><div class="regal-brett" aria-hidden="true"></div></section>`;

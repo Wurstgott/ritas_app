@@ -37,18 +37,19 @@ function huhnSVG(opt = {}) {
 /* Porträt Rita (Logo): blond mit Silbertouch, Bob, fröhliches Lachen, kleine Creolen. Die Grundfigur bleibt ohne Hut –
    Hüte, Brillen und Kostüme kommen nur als Zusatz aus dem Kleiderschrank (skins.js), opt.skin wie bei huhnSVG. */
 function ritaSVG(gr = 40, opt = {}) {
-  const L = typeof skinSchichten === "function" ? skinSchichten("rita", "rita", opt.skin) : null;
+  const L = typeof skinSchichten === "function" ? skinSchichten("rita", "rita", opt.skin, gr) : null;
+  const H = L && L.haar; // Frisur und Haarfarbe aus dem Salon (salon.js); ohne: Ritas eigener Bob
   const kid = "rk" + (ritaSVG.n = (ritaSVG.n || 0) + 1); // Körper und Zusätze bleiben im runden Rahmen
   return `<svg class="portrait rita${L ? " mit-skin" : ""}" viewBox="0 0 100 100" style="width:${gr}px;height:${gr}px" aria-hidden="true"><defs><clipPath id="${kid}"><circle cx="50" cy="50" r="49.2"/></clipPath></defs><g clip-path="url(#${kid})">
   <circle cx="50" cy="50" r="48" fill="#F3E3C0"/>
   <path d="M14 100 Q16 78 50 76 Q84 78 86 100Z" fill="#22304A"/>${L ? `<g class="skin-teil">${L.hinten}</g>` : ""}
   <path d="M42 70 L58 70 L57 80 Q50 84 43 80Z" fill="#EBBC9C"/>
-  <path d="M22 56 Q17 20 50 15 Q83 20 78 56 Q78 68 71 72 L66 71 Q70 42 50 37 Q30 42 34 71 L29 72 Q22 68 22 56Z" fill="#AFA184"/>
+  ${H ? H.hinten : `<path d="M22 56 Q17 20 50 15 Q83 20 78 56 Q78 68 71 72 L66 71 Q70 42 50 37 Q30 42 34 71 L29 72 Q22 68 22 56Z" fill="#AFA184"/>`}
   <path d="M50 28.5 C61.5 28.5 68.3 37.5 68.3 48.5 C68.3 61 64 72 50 75.4 C36 72 31.7 61 31.7 48.5 C31.7 37.5 38.5 28.5 50 28.5Z" fill="#F0C9AA"/>
-  <path d="M29 44 Q31 19 54 19 Q74 22 73 45 Q66 31 50 32 Q40 33 34 40 Q31 43 29 46Z" fill="#C6B999"/>
+  ${L && L.haut || ""}${H ? H.vorn : `<path d="M29 44 Q31 19 54 19 Q74 22 73 45 Q66 31 50 32 Q40 33 34 40 Q31 43 29 46Z" fill="#C6B999"/>
   <path d="M33 38 Q40 27 56 26 Q46 31 41 39Z" fill="#D8CFBA"/>
   <path d="M44 23 Q55 20 66 27" stroke="#E6E2D8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
-  <path d="M27 50 Q26 60 30 68" stroke="#DCD6C8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M27 50 Q26 60 30 68" stroke="#DCD6C8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>`}
   <path d="M39.8 42.8 Q43.5 41.6 47 43 M53 43 Q56.5 41.6 60.2 42.8" stroke="#A89274" stroke-width="1.1" fill="none" stroke-linecap="round"/>
   <g class="augen"><g class="auge-l"><ellipse cx="43.5" cy="47.6" rx="3.2" ry="1.9" fill="#FFFDF5"/><circle cx="43.8" cy="47.800000000000004" r="1.75" fill="#7C9DB4"/><circle cx="43.8" cy="47.800000000000004" r=".8" fill="#1C2620"/><circle cx="44.4" cy="47.2" r=".45" fill="#fff"/><path d="M39.9 47.800000000000004 Q43.5 44.4 47.1 47.800000000000004" stroke="#3A2A22" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M40.9 50.1 Q43.5 51.2 46.1 50.1" stroke="#D59F82" stroke-width=".7" fill="none" stroke-linecap="round"/></g><g class="auge-r"><ellipse cx="56.5" cy="47.6" rx="3.2" ry="1.9" fill="#FFFDF5"/><circle cx="56.8" cy="47.800000000000004" r="1.75" fill="#7C9DB4"/><circle cx="56.8" cy="47.800000000000004" r=".8" fill="#1C2620"/><circle cx="57.4" cy="47.2" r=".45" fill="#fff"/><path d="M52.9 47.800000000000004 Q56.5 44.4 60.1 47.800000000000004" stroke="#3A2A22" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M53.9 50.1 Q56.5 51.2 59.1 50.1" stroke="#D59F82" stroke-width=".7" fill="none" stroke-linecap="round"/></g><path class="zwinker" d="M52.8 48 Q56.5 50.6 60.2 48" stroke="#3A2A22" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0"/></g>
   <path d="M37.6 47 L35.9 46.2 M62.4 47 L64.1 46.2" stroke="#D9A588" stroke-width=".7" stroke-linecap="round"/>
@@ -393,6 +394,41 @@ function pauliSVG(gr = 64) {
 </svg>`;
 }
 
+/* Sebastian (Getränkehändler, liefert die Kisten in den Keller) – Team A, 28.11.: sehr lang (der Kopf stößt fast oben an den Rahmen),
+   kurz geschoren, oben schon licht, praktisch bartlos, freundliches Lachen, grüne Schürze, eine Kiste vor dem Bauch. */
+function sebastianSVG(gr = 64) {
+  const id = "sb" + (sebastianSVG.n = (sebastianSVG.n || 0) + 1);
+  const T = sebastianSVG.t || (sebastianSVG.t = {
+    // Stoppeln: dicht an den Seiten, oben nur noch ein Hauch
+    seite: figStriche(41, 90, (x, y) => { const dx = Math.abs(x - 50); return y > 21 && y < 44 && dx > 14.4 && dx < 18 && ((x - 50) / 18) ** 2 + ((y - 38) / 25) ** 2 < 1; }, "#6E5A44", ".4", ".55", .22, [31, 18, 38, 28]),
+    oben: figStriche(43, 46, (x, y) => ((x - 50) / 16.5) ** 2 + ((y - 23) / 9) ** 2 < 1 && y < 22, "#7A6650", ".35", ".28", .2, [33, 12, 34, 12])
+  });
+  return `<svg class="portrait sebastian" viewBox="0 0 100 100" style="width:${gr}px;height:${gr}px" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="49.2"/></clipPath></defs><g clip-path="url(#${id})">
+  <circle cx="50" cy="50" r="48" fill="#E2EBE3"/>
+  <path d="M8 100 Q10 80 50 76.6 Q90 80 92 100Z" fill="#5C6F86"/>
+  <path d="M32.6 79.4 Q50 82.4 67.4 79.4 L71 100 L29 100Z" fill="#2F5E4A"/><path d="M36.4 79.6 L43.2 69.6 M63.6 79.6 L56.8 69.6" stroke="#2F5E4A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M33.6 85.4 Q50 87.6 66.4 85.4" stroke="#F4EDD6" stroke-width=".7" fill="none" stroke-dasharray="1.6 1.4" opacity=".55"/>
+  <path d="M43 60 L57 60 L57.6 77.6 Q50 81 42.4 77.6Z" fill="#E7BA98"/><path d="M43 64 Q50 69 57 64 L57 67.6 Q50 71.6 43 67.6Z" fill="#C99878" opacity=".35"/>
+  <ellipse cx="31.8" cy="43.4" rx="2.8" ry="4.8" fill="#EDC2A2"/><ellipse cx="68.2" cy="43.4" rx="2.8" ry="4.8" fill="#EDC2A2"/><path d="M31.4 41 Q30.2 43.4 31.6 46 M68.6 41 Q69.8 43.4 68.4 46" stroke="#C88A68" stroke-width=".6" fill="none"/>
+  <path d="M50 11.6 C61.6 11.6 67.6 21 67.6 35.6 C67.6 48 66.6 55.4 63.8 60.6 C61 66.2 56 69.4 50 70 C44 69.4 39 66.2 36.2 60.6 C33.4 55.4 32.4 48 32.4 35.6 C32.4 21 38.4 11.6 50 11.6Z" fill="#F3CFB2"/>
+  <path d="M32.5 41 C32 30 34.2 21.6 38.8 17.2 L41 21.4 C37.4 24.6 35.4 30 35 39.6Z M67.5 41 C68 30 65.8 21.6 61.2 17.2 L59 21.4 C62.6 24.6 64.6 30 65 39.6Z" fill="#6E5A44" opacity=".62"/>
+  <path d="M38 19.4 C42 13 58 13 62 19.4 C57.6 16.4 42.4 16.4 38 19.4Z" fill="#6E5A44" opacity=".3"/>${T.seite}${T.oben}
+  <path d="M43.6 15.6 Q50 13.4 56.4 15.6" stroke="#FCE6D4" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="M39.4 36.4 Q43.2 34.8 47 36 M53 36 Q56.8 34.8 60.6 36.4" stroke="#8A7258" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+  <g class="augen"><g class="auge-l"><ellipse cx="43.4" cy="41" rx="3" ry="1.8" fill="#FFFDF5"/><circle cx="43.7" cy="41.1" r="1.6" fill="#6F8A96"/><circle cx="43.7" cy="41.1" r=".74" fill="#1C2620"/><circle cx="44.2" cy="40.6" r=".4" fill="#fff"/><path d="M40 41 Q43.4 38 46.8 41" stroke="#4A3A2E" stroke-width="1" fill="none" stroke-linecap="round"/></g><g class="auge-r"><ellipse cx="56.6" cy="41" rx="3" ry="1.8" fill="#FFFDF5"/><circle cx="56.9" cy="41.1" r="1.6" fill="#6F8A96"/><circle cx="56.9" cy="41.1" r=".74" fill="#1C2620"/><circle cx="57.4" cy="40.6" r=".4" fill="#fff"/><path d="M53.2 41 Q56.6 38 60 41" stroke="#4A3A2E" stroke-width="1" fill="none" stroke-linecap="round"/></g></g>
+  <path d="M38.6 42.2 L37.2 42.8 M61.4 42.2 L62.8 42.8" stroke="#D9A588" stroke-width=".5" stroke-linecap="round"/>
+  <path d="M50.4 41.6 Q48.6 50.4 51.6 51.6 Q50.2 52.8 48.4 52.2" stroke="#D39C80" stroke-width="1.05" fill="none" stroke-linecap="round"/>
+  <path d="M41.6 56 Q41 59.6 43 62 M58.4 56 Q59 59.6 57 62" stroke="#E2AE92" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <g class="mund"><path d="M43 56.6 Q50 63.4 57 56.6 Q50 58.4 43 56.6Z" fill="#9A3A2E"/><path d="M44.3 57 Q50 58.8 55.7 57 L55 58.2 Q50 59.7 45 58.2Z" fill="#FFFDF5"/></g>
+  <ellipse cx="50" cy="65.6" rx="6" ry="2.2" fill="#D8A58A" opacity=".16"/>
+  <ellipse cx="38.6" cy="50.6" rx="3.2" ry="1.9" fill="#E98B6E" opacity=".32"/><ellipse cx="61.4" cy="50.6" rx="3.2" ry="1.9" fill="#E98B6E" opacity=".32"/>
+  <g class="sb-kiste" transform="translate(0 7)"><g fill="#3E7A4F"><rect x="24.6" y="78.4" width="3.2" height="6" rx="1"/><rect x="34.6" y="78.4" width="3.2" height="6" rx="1"/><rect x="44.6" y="78.4" width="3.2" height="6" rx="1"/><rect x="54.6" y="78.4" width="3.2" height="6" rx="1"/><rect x="64.6" y="78.4" width="3.2" height="6" rx="1"/><rect x="74.2" y="78.4" width="3.2" height="6" rx="1"/></g>
+    <g fill="#E2A93B"><circle cx="26.2" cy="78.2" r="2"/><circle cx="36.2" cy="78.2" r="2"/><circle cx="46.2" cy="78.2" r="2"/><circle cx="56.2" cy="78.2" r="2"/><circle cx="66.2" cy="78.2" r="2"/><circle cx="75.8" cy="78.2" r="2"/></g>
+    <rect x="18" y="83" width="64" height="20" rx="2.4" fill="#C8462F"/><rect x="42" y="86.4" width="16" height="4.2" rx="2.1" fill="#8E2A1E"/><path d="M18 95.6 H82" stroke="#F4EDD6" stroke-width="1" opacity=".35"/>
+    <ellipse cx="18.6" cy="88.6" rx="3.6" ry="4.4" fill="#EDC2A2"/><ellipse cx="81.4" cy="88.6" rx="3.6" ry="4.4" fill="#EDC2A2"/></g></g>
+</svg>`;
+}
+
 /* ============================================================
    Kleine Lebenszeichen der Figuren
    ============================================================ */
@@ -432,7 +468,7 @@ function maxLacht(el, opt = {}) {
    Christiane rückt die Brille zurecht, Micha nickt, Greta zwinkert, Max und Dani ziehen kurz die Brauen hoch.
    Selten (alle 8–16 s eine Figur, Eigenheiten je höchstens alle 40 s), nie bei „ruhiger Bewegung“. */
 (function figSchelm() {
-  const EIGEN = { jane: "fig-brille", micha: "fig-nickt", greta: "fig-zwinkert", max: "fig-braue", dani: "fig-braue" }, zuletzt = {};
+  const EIGEN = { jane: "fig-brille", micha: "fig-nickt", sebastian: "fig-nickt", greta: "fig-zwinkert", max: "fig-braue", dani: "fig-braue" }, zuletzt = {};
   const tick = () => {
     setTimeout(tick, 8000 + Math.random() * 8000);
     try {

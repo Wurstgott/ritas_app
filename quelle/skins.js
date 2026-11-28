@@ -217,12 +217,13 @@ const D_SKINS = [
       SL("M63.4 10.4 L72.6 18.4 M72.6 10.4 L63.4 18.4", "#F3EDE0", 1.2), SC(68, 14.4, 3.3, "#E0B070"), SC(67, 13.6, .5, "#8A5A2B"), SC(69.2, 15.2, .5, "#8A5A2B"),
       SP("M56 50.6 Q68 56.4 80 50.6 L78.6 55.6 Q68 60 57.4 55.6Z", "#D9473A"), SL("M57.6 52.6 Q68 57.6 78.6 52.6", "#FBF6EA", .9)],
       }, vbKopf: "36 2 62 60", vbFront: "40 2 56 56" },
-  { id: "h-astronaut", fuer: "huhn", fach: "ganz", name: "Raumfahrt-Huhn", naechst: "das Raumfahrt-Kostüm", preis: 250, reihe: "welt", text: "Helmkugel, Antenne, Abzeichen mit Stern. Kleiner Schritt für ein Huhn, großer Schritt für die Hühnheit.",
-    s: { koerper: [SP("M43.6 52 Q63 61 83 49.6 L83.4 55 Q63 66.6 43.6 57.6Z", "#E8ECEF"), SL("M44 54.6 Q63 63.4 83 52.2", "#B9C2CA", .8), SC(57.4, 66, 4.4, "#3E5F9E"),
+  { id: "h-astronaut", fuer: "huhn", fach: "ganz", name: "Raumfahrt-Huhn", naechst: "das Raumfahrt-Kostüm", preis: 250, reihe: "welt", text: "Helmkugel mit goldenem Visier, Antenne, Sauerstoff-Rucksack und Abzeichen mit Stern. Kleiner Schritt für ein Huhn, großer Schritt für die Hühnheit.",
+    s: { koerper: [SP("M31.4 45 H39.6 Q41 45 41 46.4 V62.6 Q41 64 39.6 64 H31.4 Q30 64 30 62.6 V46.4 Q30 45 31.4 45Z", "#D4DBE1"), SP("M30 50 H41 V53 H30Z", "#9AA6B0"), SC(35.5, 44, 1.8, "#D9473A"), SL("M33 57 V61 M36 57 V61", "#B9C2CA", 1),
+        SL("M41 50 Q50 54.6 58 52.6", "#8E959A", 1.4), SP("M43.6 52 Q63 61 83 49.6 L83.4 55 Q63 66.6 43.6 57.6Z", "#E8ECEF"), SL("M44 54.6 Q63 63.4 83 52.2", "#B9C2CA", .8), SC(57.4, 66, 4.4, "#3E5F9E"),
         SP("M57.4 62.8 L58.3 65 L60.6 65.1 L58.8 66.6 L59.4 68.8 L57.4 67.6 L55.4 68.8 L56 66.6 L54.2 65.1 L56.5 65Z", "#F2D27A")],
       kopf: [SL("M70 7.4 L74.4 -1", "#8E959A", 1.3), SC(74.8, -1.8, 1.8, "#D9473A"),
-        SE(66, 32, 26.4, 25.6, "rgba(220,236,246,.2)", { s: "#C9D2DA", w: 2.4 }), SL("M45 25.6 Q49.6 13.4 61.4 9.6", "#FFFFFF", 2.2, { op: .75 }), SL("M48.2 34 Q48 30.4 49.4 27.6", "#FFFFFF", 1.4, { op: .5 })] },
-    f: { kopf: [SL("M72 9.6 L76.4 1.4", "#8E959A", 1.3), SC(76.8, .6, 1.8, "#D9473A"), SC(68, 33, 24.4, "rgba(220,236,246,.2)", { s: "#C9D2DA", w: 2.4 }),
+        SE(66, 32, 26.4, 25.6, "rgba(220,236,246,.2)", { s: "#C9D2DA", w: 2.4 }), SP("M46 22.6 Q55 8.4 72 7.8 Q87.4 10 91 26 Q79 20.4 66 20.6 Q55 21 46 22.6Z", "rgba(232,178,62,.42)", { s: "#C9A24A", w: .8, cls: "skin-visier" }), SL("M45 25.6 Q49.6 13.4 61.4 9.6", "#FFFFFF", 2.2, { op: .75 }), SL("M48.2 34 Q48 30.4 49.4 27.6", "#FFFFFF", 1.4, { op: .5 })] },
+    f: { kopf: [SL("M72 9.6 L76.4 1.4", "#8E959A", 1.3), SC(76.8, .6, 1.8, "#D9473A"), SC(68, 33, 24.4, "rgba(220,236,246,.2)", { s: "#C9D2DA", w: 2.4 }), SP("M47.4 24 Q55 10.6 68 10 Q81 10.6 88.6 24 Q78 20.4 68 20.4 Q58 20.4 47.4 24Z", "rgba(232,178,62,.42)", { s: "#C9A24A", w: .8, cls: "skin-visier" }),
       SL("M47.6 26.6 Q52 14.4 63.4 10.8", "#FFFFFF", 2.2, { op: .75 }), SP("M50 52 Q68 59 86 52 L85.2 57.6 Q68 64 50.8 57.6Z", "#E8ECEF")] },
     hoch: 6, vbKopf: "38 -4 62 62", vbFront: "38 -4 62 62" },
   { id: "h-cape", fuer: "huhn", fach: "hals", name: "Super-Huhn", naechst: "das Super-Cape", preis: 130, reihe: "buehne", text: "Rotes Cape, gelbes Blitz-Abzeichen. Hühnchen rettet heute … den Keks.",
@@ -326,6 +327,17 @@ const SKIN_VARIANTEN = [
   for (const [von, id, name, ab, m, text] of SKIN_VARIANTEN) { const b = D_SKINS.find(s => s.id === von); if (!b || D_SKINS.some(s => s.id === id)) continue;
     const { reihe, geschenk, naechst, ...rest } = b; D_SKINS.push({ ...tausch(rest, m), id, name, ab, text, preis: b.preis || 60, variante: von }); } }
 const SKIN_MAP = Object.fromEntries(D_SKINS.map(s => [s.id, s]));
+/* ---------- Plätze: was gleichzeitig getragen werden kann (Interview 28.11.: „Ich will selbst bestimmen, was ich trage“) ----------
+   Jedes Teil belegt einen oder mehrere Plätze, pro Platz höchstens ein Teil. Alles andere lässt sich frei kombinieren:
+   Mütze + Schal + Perlen (Kette und Ohrringe) + Brille + Brosche + Blume im Haar + Frisur + Tattoos.
+   Nur wer sich wirklich in die Quere kommt, teilt sich einen Platz (zwei Hüte, zwei Brillen, Kostüm mit eigenem Hut).
+   Ohne Eintrag hier gilt der Platz = fach. Neue Teile können ein eigenes Feld plaetze: [...] mitbringen (salon.js). */
+const SK_PLATZ_ID = { "r-perlen": ["kette", "ohrringe"], "r-dalapferd": ["brosche"], "r-tangorose": ["haar"], "r-blumen": ["haar"], "r-kommissarin": ["ganz", "kopf"], "r-forscherin": ["ganz", "kopf"],
+  "h-pirat": ["ganz", "kopf", "hals"], "h-detektiv": ["ganz", "kopf"], "h-astronaut": ["ganz", "kopf", "augen", "ruecken"], "h-ritter": ["ganz", "kopf"], "h-koch": ["kopf", "hals"], "h-posteule": ["ruecken"] };
+/* Zeichen-Reihenfolge (unten → oben); Frisur, Haarfarbe und Tattoos malt figuren.js selbst (salonSchichten) */
+const SK_SCHICHT = { rita: ["ganz", "hals", "kette", "ohrringe", "brosche", "haar", "kopf", "augen"], huhn: ["ruecken", "ganz", "hals", "kopf", "augen"] };
+function skPlaetze(s) { if (!s) return []; if (Array.isArray(s.plaetze)) return s.plaetze; return SK_PLATZ_ID[s.id] || SK_PLATZ_ID[s.variante] || [s.fach]; }
+function skKonflikt(a, b) { if (!a || !b || a.id === b.id) return false; const p = skPlaetze(a); return skPlaetze(b).some(x => p.includes(x)); }
 /* Was Hühnchen in bestimmten Kostümen zu Bild-Spielereien sagt */
 const SKIN_REAKTION = {
   "h-pirat": { kraniche: "Vögel voraus! Kurs halten!", katze: "Eine Schiffskatze! Die heuern wir an." },
@@ -354,8 +366,24 @@ function skinsMigrieren() {
   S.skins = { besitz: skObj(k.besitz), rita: str(k.rita), huhn: str(k.huhn), auto: k.auto !== false, ziel: str(k.ziel), zielGemeldet: str(k.zielGemeldet), geschenkt: skObj(k.geschenkt), reihen: skObj(k.reihen),
     festAus: skObj(k.festAus), intro: typeof k.intro === "string" ? k.intro : "", neuGesehen: typeof k.neuGesehen === "string" ? k.neuGesehen : "", geprueft: typeof k.geprueft === "string" ? k.geprueft : "",
     erstattet: Number.isFinite(k.erstattet) ? k.erstattet : 0, erstattetGemeldet: !!k.erstattetGemeldet };
-  for (const id in S.skins.besitz) if (!SKIN_MAP[id]) delete S.skins.besitz[id];
+  // Unbekannte IDs bleiben im Besitz stehen (nie löschen: README 4.1) – angezeigt wird nur, was SKIN_MAP kennt.
   for (const f of ["rita", "huhn"]) if (S.skins[f] && (!SKIN_MAP[S.skins[f]] || SKIN_MAP[S.skins[f]].fuer !== f)) S.skins[f] = null;
+  // Frei kombinieren (28.11.): S.skins.an = { rita: [ids], huhn: [ids] } ist jetzt maßgeblich; S.skins.rita/huhn bleibt als Spiegel.
+  // Erster Start mit dieser Fassung: das bisher getragene Teil übernehmen und den Schmuck zurückholen, der beim Kauf von etwas
+  // anderem abgelegt wurde (früher ging immer nur EIN Teil – daher „die Ohrringe waren weg“).
+  { const a0 = skObj(k.an), erst = !Array.isArray(a0.rita) || !Array.isArray(a0.huhn), umzug = id => id === "r-ballrobe" ? "r-festumhang" : id;
+    const liste = v => [...new Set((Array.isArray(v) ? v : []).filter(x => typeof x === "string" && x).map(umzug))];
+    S.skins.an = { rita: liste(a0.rita), huhn: liste(a0.huhn) };
+    S.skins.zurueck = Array.isArray(k.zurueck) ? k.zurueck.filter(x => typeof x === "string") : [];
+    S.skins.kombi = typeof k.kombi === "string" ? k.kombi : "";
+    if (erst) {
+      for (const f of ["rita", "huhn"]) if (!Array.isArray(a0[f]) && S.skins[f] && S.skins.besitz[S.skins[f]]) S.skins.an[f] = [S.skins[f]];
+      if (!Array.isArray(a0.rita)) {
+        const an = S.skins.an.rita, schmuck = Object.keys(S.skins.besitz).map(id => SKIN_MAP[id]).filter(s => s && s.fuer === "rita" && skPlaetze(s).some(p => ["ohrringe", "kette", "brosche"].includes(p)))
+          .sort((a, b) => String(S.skins.besitz[b.id]).localeCompare(String(S.skins.besitz[a.id])));
+        for (const s of schmuck) if (!an.includes(s.id) && !an.some(x => skKonflikt(SKIN_MAP[x], s))) { an.push(s.id); S.skins.zurueck.push(s.id); }
+      }
+    } }
   if (S.skins.ziel && !SKIN_MAP[S.skins.ziel] && !(D.laden || []).some(x => x.id === S.skins.ziel)) S.skins.ziel = null;
   const b = skObj(S.bildspiel); S.bildspiel = { tag: typeof b.tag === "string" ? b.tag : "", erledigt: skObj(b.erledigt), zustand: skObj(b.zustand), schneemann: typeof b.schneemann === "string" ? b.schneemann : "", ...(Array.isArray(b.wahl) && b.wahl.every(x => typeof x === "string") ? { wahl: b.wahl } : {}) };
   if (!SK_WETTER.includes(S.bildWetter)) S.bildWetter = "echt";
@@ -416,26 +444,69 @@ function festSkin(fig) {
   return null;
 }
 function notfallOffen() { try { return SHEETS.some(x => /^ruhe/.test(x.id || "")); } catch (e) { return false; } }
-/* Welcher Skin ist gerade an? Eine Stelle für alle Regeln (Notfallplan, Sparflamme, Fest-Geschenke). */
+/* ---------- Was ist gerade an? (frei kombiniert) ----------
+   skAn(fig): die eigene Auswahl (gespeichert), skinsEffektiv(fig): was wirklich gezeigt wird – eine Stelle für alle Regeln:
+   Notfallplan (nur Frisur und Haarfarbe bleiben), Sparflamme (keine ganzen Outfits), Fest-Geschenke (nur auf einen freien Platz). */
+const SK_HAAR = ["frisur", "farbe", "straehne"];
+function skAn(fig) { const a = S && S.skins && S.skins.an && S.skins.an[fig]; return Array.isArray(a) ? a : []; }
+function skAnSetzen(fig, ids) { if (!S.skins.an) S.skins.an = { rita: [], huhn: [] }; S.skins.an[fig] = ids; S.skins[fig] = ids.length ? ids[ids.length - 1] : null; }
+/* Wer müsste für dieses Teil Platz machen? (nur getragene, bekannte Teile) */
+function skTauscht(fig, id, liste) { const s = SKIN_MAP[id]; return (liste || skinsEffektiv(fig)).filter(x => x !== id && skKonflikt(SKIN_MAP[x], s)); }
+/* Anziehen: legt nur ab, was denselben Platz braucht – und sagt, was das war */
+function skAnziehen(fig, id) {
+  const s = SKIN_MAP[id]; if (!s || s.fuer !== fig) return [];
+  const weg = skAn(fig).filter(x => x !== id && skKonflikt(SKIN_MAP[x], s));
+  skAnSetzen(fig, [...skAn(fig).filter(x => x !== id && !weg.includes(x)), id]);
+  const f = festSkin(fig); if (f && f !== id && skKonflikt(SKIN_MAP[f], s) && skinsEffektivRoh(fig).includes(f)) { S.skins.festAus[fig] = heute(); weg.push(f); }
+  return weg;
+}
+function skAusziehen(fig, id) { skAnSetzen(fig, skAn(fig).filter(x => x !== id)); if (festSkin(fig) === id) S.skins.festAus[fig] = heute(); }
+function skinsEffektivRoh(fig) {
+  if (!S || !S.skins) return [];
+  const sparD = fig === "rita" && S.tf && S.tf[heute()] === "D";
+  let ids = skAn(fig).filter(id => { const s = SKIN_MAP[id]; return s && s.fuer === fig && skinHat(id) && !(sparD && s.fach === "ganz"); });
+  if (S.skins.auto && S.skins.festAus[fig] !== heute()) { const f = festSkin(fig), fs = f && SKIN_MAP[f]; if (fs && skinHat(f) && !ids.includes(f) && !ids.some(x => skKonflikt(SKIN_MAP[x], fs))) ids = [...ids, f]; }
+  return ids;
+}
+function skinsEffektiv(fig) { const ids = skinsEffektivRoh(fig); return notfallOffen() ? ids.filter(id => SK_HAAR.includes(SKIN_MAP[id].fach)) : ids; }
+/* Das „Hauptteil“ (für ältere Stellen, die nur eins kennen: Hühnchens Hutfarbe im Bild, Kostüm-Sprüche): Kostüm vor Hut vor dem Rest */
 function skinEffektiv(fig) {
-  if (!S || !S.skins || notfallOffen()) return null;
-  let id = S.skins[fig];
-  if (!id && S.skins.auto && S.skins.festAus[fig] !== heute()) { const f = festSkin(fig); if (f && skinHat(f)) id = f; }
-  const s = id && SKIN_MAP[id]; if (!s || s.fuer !== fig) return null;
-  if (fig === "rita" && s.fach === "ganz" && S.tf && S.tf[heute()] === "D") return null;
-  return id;
+  const a = skinsEffektiv(fig).filter(id => !SK_HAAR.includes(SKIN_MAP[id].fach) && !/^tattoo/.test(SKIN_MAP[id].fach)); if (!a.length) return null;
+  return a.find(id => SKIN_MAP[id].fach === "ganz") || a.find(id => SKIN_MAP[id].fach === "kopf") || a[a.length - 1];
 }
-/* Fragmente für figuren.js. wahl: undefined = was gerade an ist, false/null = nichts, "id" = Anprobe */
-function skinSchichten(fig, ansicht, wahl) {
-  let id; try { id = wahl === undefined ? skinEffektiv(fig) : wahl; } catch (e) { id = null; }
-  const s = id && SKIN_MAP[id]; if (!s || s.fuer !== fig) return null;
-  if (fig === "rita") return { id, hinten: skinSVG(s.r.hinten), vorn: skinSVG(s.r.vorn) };
-  if (ansicht === "front") return s.f ? { id, kopf: skinSVG(s.f.kopf), ohneKamm: s.deckt === "kamm", vb: s.vbFront } : null;
-  const k = ansicht === "kopf";
-  return { id, hinten: k ? "" : skinSVG(s.s.hinten), koerper: k ? "" : skinSVG(s.s.koerper), kopf: skinSVG(s.s.kopf), ohneKamm: s.deckt === "kamm", vb: k ? s.vbKopf : null, hoch: s.hoch || 0 };
+/* wahl: undefined = was gerade an ist · false/null = nichts · "id" = nur dieses Teil (Kacheln) · [ids] = genau diese (Anprobe) */
+function skWahl(fig, wahl) {
+  let ids; try { ids = wahl === undefined ? skinsEffektiv(fig) : Array.isArray(wahl) ? wahl : wahl ? [wahl] : []; } catch (e) { ids = []; }
+  const o = SK_SCHICHT[fig] || [], rang = s => { const i = o.indexOf(skPlaetze(s)[0]); return i < 0 ? -1 : i; };
+  let T = ids.map(id => SKIN_MAP[id]).filter(s => s && s.fuer === fig);
+  // Raumfahrt-Huhn: Ringelschals verschwinden unter dem Anzug (sonst hängen sie durch die Helmkugel). Fliege und Cape bleiben.
+  if (fig === "huhn" && T.some(s => (s.variante || s.id) === "h-astronaut")) T = T.filter(s => (s.variante || s.id) !== "h-schal");
+  return T.sort((a, b) => rang(a) - rang(b));
 }
-/* Für das Canvas-Hühnchen (scene.js): Schichten im 100er-System */
-function skinCanvasSchichten(wahl) { const id = wahl === undefined ? skinEffektiv("huhn") : wahl; const s = id && SKIN_MAP[id]; return s && s.fuer === "huhn" ? s : null; }
+/* Was den Hals (und damit ein Hals-Tattoo) verdeckt: Schal, Boa, Rollkragen, Mantelkragen, Fernglas-Riemen */
+const SK_HALS_DECKT = ["r-zauberschal", "r-federboa", "r-strick", "r-kommissarin", "r-forscherin"];
+function skHalsDeckt(ids) { return (ids || skinsEffektiv("rita")).filter(id => { const s = SKIN_MAP[id]; return s && SK_HALS_DECKT.includes(s.variante || s.id); }); }
+/* Liste lesbar: Tattoos heißen dort „Hühnchen-Tattoo“ (sonst „Du trägst … und Hühnchen“) */
+const skListName = s => s.liste || s.name;
+/* Kurz und ohne Farbzusatz, für Sätze: „Bommelmütze, rot“ → „Bommelmütze“ */
+const skKurz = id => { const s = SKIN_MAP[id]; return s ? String(skListName(s)).split(",")[0] : ""; };
+/* Fragmente für figuren.js (gr: Bildgröße – Tattoos erst ab 96 px, siehe salon.js) */
+function skinSchichten(fig, ansicht, wahl, gr) {
+  const T = skWahl(fig, wahl); if (!T.length) return null;
+  const id = T[T.length - 1].id, svg = (s, w, k) => skinSVG(s[w] && s[w][k]), alle = (w, k) => T.map(s => svg(s, w, k)).join("");
+  if (fig === "rita") { const L = { id, ids: T.map(s => s.id), hinten: alle("r", "hinten"), vorn: T.map(s => { const v = svg(s, "r", "vorn"); return v ? `<g class="skp-${skPlaetze(s)[0]}${SK_HALS_DECKT.includes(s.variante || s.id) ? " skp-deckt" : ""}">${v}</g>` : ""; }).join("") }; if (typeof salonSchichten === "function") try { Object.assign(L, salonSchichten(T, gr)); } catch (e) { } return L; }
+  const hoch = (a, b) => (b.hoch || 0) - (a.hoch || 0);
+  if (ansicht === "front") { const F = T.filter(s => s.f); if (!F.length) return null; const v = F.filter(s => s.vbFront).sort(hoch)[0];
+    return { id, kopf: F.map(s => svg(s, "f", "kopf")).join(""), ohneKamm: F.some(s => s.deckt === "kamm"), vb: v ? v.vbFront : undefined }; }
+  const k = ansicht === "kopf", v = T.filter(s => s.vbKopf).sort(hoch)[0];
+  return { id, hinten: k ? "" : alle("s", "hinten"), koerper: k ? "" : alle("s", "koerper"), kopf: alle("s", "kopf"), ohneKamm: T.some(s => s.deckt === "kamm"), vb: k ? (v ? v.vbKopf : null) : null, hoch: Math.max(0, ...T.map(s => s.hoch || 0)) };
+}
+/* Für das Canvas-Hühnchen (scene.js): Schichten im 100er-System, alle getragenen Teile zusammen */
+function skinCanvasSchichten(wahl) {
+  const T = skWahl("huhn", wahl); if (!T.length) return null;
+  const z = k => T.flatMap(s => (s.s && s.s[k]) || []);
+  return { id: T[T.length - 1].id, s: { hinten: z("hinten"), koerper: z("koerper"), kopf: z("kopf") }, deckt: T.some(s => s.deckt === "kamm") ? "kamm" : undefined, hoch: Math.max(0, ...T.map(s => s.hoch || 0)) };
+}
 
 /* Geschenke (Feste, Bingo) – einmal am Tag geprüft */
 function geschenkePruefen() {
@@ -445,12 +516,12 @@ function geschenkePruefen() {
   const gib = id => { if (!skinHat(id) && SKIN_MAP[id]) { S.skins.besitz[id] = heute(); S.skins.geschenkt[id] = heute(); neu.push(SKIN_MAP[id]); } };
   for (const fig of ["rita", "huhn"]) { const f = festSkin(fig); if (f) gib(f); }
   if (Object.values(skObj(S.bingo)).some(b => b && b.voll)) gib("h-bingo");
-  if (neu.length) { speichern(); setTimeout(() => toast(neu.map(s => s.id === "r-krone" ? (skinEffektiv("rita") === "r-krone" ? "Alles Gute! Hühnchen hat dir die Geburtstagskrone aufgesetzt." : "Alles Gute! Eine Geburtstagskrone liegt im Kleiderschrank für dich bereit.") : s.id === "h-bingo" ? "Für die volle Bingo-Karte: Ein Bingo-Kranz für Hühnchen liegt im Kleiderschrank." : `Geschenkt: ${s.name}. ${skinEffektiv(s.fuer) === s.id ? (s.fuer === "rita" ? "Hühnchen hat es dir gleich aufgesetzt." : "Hühnchen hat’s schon an.") : "Liegt im Kleiderschrank bereit."}`).join("\n"), { knopf: { act: "sk-schrank", text: "Ansehen" } }), 1400); }
+  if (neu.length) { speichern(); setTimeout(() => toast(neu.map(s => s.id === "r-krone" ? (skinsEffektiv("rita").includes("r-krone") ? "Alles Gute! Hühnchen hat dir die Geburtstagskrone aufgesetzt." : "Alles Gute! Eine Geburtstagskrone liegt im Kleiderschrank für dich bereit.") : s.id === "h-bingo" ? "Für die volle Bingo-Karte: Ein Bingo-Kranz für Hühnchen liegt im Kleiderschrank." : `Geschenkt: ${s.name}. ${skinsEffektiv(s.fuer).includes(s.id) ? (s.fuer === "rita" ? "Hühnchen hat es dir gleich aufgesetzt." : "Hühnchen hat’s schon an.") : "Liegt im Kleiderschrank bereit."}`).join("\n"), { knopf: { act: "sk-schrank", text: "Ansehen" } }), 1400); }
 }
 
 /* ---------- Als Nächstes ---------- */
 function skWaren() {
-  return [...D_SKINS.filter(s => skinKaufbar(s) && !(s.geschenk === "start" && !(S.skins && S.skins.intro))).map(s => ({ id: s.id, name: s.naechst || s.name, fuer: s.fuer, preis: s.preis, skin: true })),
+  return [...D_SKINS.filter(s => skinKaufbar(s) && !s.laden && !(s.geschenk === "start" && !(S.skins && S.skins.intro))).map(s => ({ id: s.id, name: s.naechst || s.name, fuer: s.fuer, preis: s.preis, skin: true })),
     ...(D.laden || []).filter(x => !SK_GUTSCHEINE[x.id] && !/^fh-/.test(x.id) && x.preis && !(S.gekauft || {})[x.id] && !(x.gutschein && typeof halleGesperrt === "function" && halleGesperrt(x))).map(x => ({ id: x.id, name: x.name, preis: x.preis }))];
 }
 function alsNaechstes() {
@@ -563,95 +634,186 @@ addEventListener("resize", () => setTimeout(plakettePlatzieren, 60));
 let SK_LOGO = "?";
 function figurenAktualisieren(erzwingen) {
   const lg = document.getElementById("logo"); if (!lg) return;
-  const id = skinEffektiv("rita") || "";
+  const id = skinsEffektiv("rita").join(",");
   if (erzwingen || id !== SK_LOGO || !lg.firstChild) { SK_LOGO = id; const f = lg.querySelector(".halte-finger"); lg.innerHTML = ritaSVG(72); if (f) lg.appendChild(f); }
 }
 function skRender() { try { render({ halteScroll: true, ohneAnim: true }); } catch (e) { } figurenAktualisieren(); }
 
 /* ============================================================
    Kleiderschrank
+   Oben „Meine Sachen“: alles, was dir gehört, nach Art sortiert – antippen zieht an oder aus, frei kombiniert.
+   Darunter „Zum Anprobieren“: was es noch zu kaufen gibt. Anprobe legt das Teil über das, was du gerade trägst.
    ============================================================ */
-const KS = { fig: "rita", sel: null, probe: {}, rueck: null };
-const skOutfit = fig => { const id = skinEffektiv(fig); return id ? SKIN_MAP[id].name : "wie immer"; };
-const skProbe = fig => KS.probe[fig] !== undefined ? KS.probe[fig] : skinEffektiv(fig);
-const skNeu = s => s.ab && s.ab === skMonat() && !skinHat(s.id);
+const KS = { fig: "rita", sel: null, probe: {}, rueck: null, frage: null };
+const skNamen = ids => { const n = ids.map(id => SKIN_MAP[id] && skListName(SKIN_MAP[id])).filter(Boolean); return n.length <= 2 ? n.join(" und ") : `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}`; };
+const skOutfit = fig => { const a = skinsEffektiv(fig); return a.length ? skNamen(a) : "wie immer"; };
+/* Anprobe (Blindtest 28.11.): Rita probiert AN – über dem, was sie trägt – und kann mehrere Teile zugleich probieren
+   (Mütze UND Perlen). KS.probe[fig] = [ids]; ein neues Probestück verdrängt nur ein Probestück vom selben Platz. */
+function skProben(fig) { const p = KS.probe[fig]; return (Array.isArray(p) ? p : p ? [p] : []).filter(id => SKIN_MAP[id]); }
+function skProbeDazu(fig, id) { const s = SKIN_MAP[id]; if (!s) return; KS.probe[fig] = [...skProben(fig).filter(x => x !== id && !skKonflikt(SKIN_MAP[x], s)), id]; }
+function skProbeWeg(fig, id) { KS.probe[fig] = skProben(fig).filter(x => x !== id); if (KS.sel === id) { const r = KS.probe[fig]; KS.sel = r.length ? r[r.length - 1] : null; } }
+/* Was die große Figur zeigt: das Getragene, dazu alle Probestücke (jedes nimmt sich seinen Platz) */
+function skProbeListe(fig) {
+  let l = skinsEffektiv(fig);
+  for (const p of skProben(fig)) { if (l.includes(p)) continue; const s = SKIN_MAP[p]; l = [...l.filter(x => !skKonflikt(SKIN_MAP[x], s)), p]; }
+  return l;
+}
+const skNeu = s => !s.laden && s.ab && s.ab === skMonat() && !skinHat(s.id);
 const skSaison = s => s.saison && s.saison.includes(jetzt().getMonth() + 1);
 const GESCHENK_WANN = { start: "zum Start", advent: "im Advent", lucia: "am 13. Dezember", geburtstag: "an deinem Geburtstag", bingo: "für eine volle Bingo-Karte", ostern: "zu Ostern" };
 function figurMini(fig, id, gr) {
+  const s = id && SKIN_MAP[id];
+  if (s && s.laden && typeof salonBild === "function") return salonBild(s, gr);
   if (fig === "rita") return ritaSVG(gr, { skin: id });
-  const s = id && SKIN_MAP[id], kopf = !s || s.fach === "kopf" || s.fach === "augen";
+  const kopf = !s || s.fach === "kopf" || s.fach === "augen";
   return huhnSVG({ gr, kopf, skin: id || null });
 }
-function zweiTueren() {
+/* Zuhause (ux-gemeinsam C2/D): „Im Haus“ (Fitnessraum, Kleiderschrank, Sammlung) und „Ladenzeile, gleich um die Ecke“
+   (Kramladen, Salon, Tattoo) – alle Einstiege im selben Kartenstil .ort-karte. Die Fitness-Karte liefert fitness.js (fitKarteHTML). */
+function ortKarte(o) {
+  return `<button class="kachel breit ort-karte${o.laden ? " ort-laden" : ""}${o.k2 ? " " + o.k2 : ""}" ${o.act} style="--k:${o.k}"><span class="ort-bild" aria-hidden="true">${o.bild}</span><span class="ort-text"><span class="titel">${esc(o.titel)}</span><span class="unter">${esc(o.unter)}</span>${o.zusatz || ""}</span>${ic("pfeil", "pfeil")}${o.neu ? `<span class="ks-marke ort-marke">Neu</span>` : ""}</button>`;
+}
+function zweiTueren() { return zuhauseEinstiege(); } // alter Name (falls noch jemand ihn ruft)
+function zuhauseEinstiege() {
   const neu = D_SKINS.some(s => skNeu(s));
-  return `<section class="abschnitt"><div class="tueren-zwei">
-    <button class="laden-tuer" data-act="sk-schrank"><span class="lt-bild" aria-hidden="true">${ritaSVG(50)}${huhnSVG({ gr: 54 })}</span><span class="lt-titel">${ic("buegel")} Kleiderschrank${neu ? ` <span class="ks-marke">Neu</span>` : ""}</span><span class="lt-unter">Hüte, Brillen, Outfits</span></button>
-    <button class="laden-tuer" data-act="laden"><span class="lt-bild" aria-hidden="true">${LADEN_FRONT}</span><span class="lt-titel">${ic("laden")} Kramladen</span><span class="lt-unter">Bild, Spiele, Lesestoff, Post aus Halle</span></button>
-  </div><p class="ks-naechst tueren-naechst">${MUENZE()}<span>${esc(naechstesText())}</span></p></section>`;
+  let fit = ""; try { if (typeof fitKarteHTML === "function") fit = fitKarteHTML(); } catch (e) { }
+  const schrank = ortKarte({ act: `data-act="sk-schrank"`, k: "var(--ocker)", laden: true, k2: "ort-schrank", bild: `${ritaSVG(50)}${huhnSVG({ gr: 46 })}`, titel: "Kleiderschrank", unter: "Hüte, Brillen, Outfits", neu });
+  const sammlung = typeof sammlungKarteHTML === "function" ? sammlungKarteHTML() : "";
+  const laeden = [ortKarte({ act: `data-act="laden"`, k: "#B5532F", laden: true, k2: "ort-kram", bild: LADEN_FRONT, titel: "Kramladen", unter: "Bild, Spiele, Lesestoff, Post aus Halle" })];
+  if (typeof ladenzeileKarten === "function") laeden.push(...ladenzeileKarten());
+  return `<section class="abschnitt zuhause-haus"><h2>Im Haus</h2><div class="ort-liste">${fit}${schrank}${sammlung}</div></section>
+  <section class="abschnitt zuhause-ecke ladenzeile"><h2>Ladenzeile, gleich um die Ecke</h2><div class="ort-liste">${laeden.join("")}</div><p class="ks-naechst tueren-naechst">${MUENZE()}<span>${esc(naechstesText())}</span></p></section>`;
 }
 function kleiderschrankSheet(fig) {
-  if (fig) KS.fig = fig; KS.sel = null; KS.probe = {};
+  if (fig) KS.fig = fig; KS.sel = null; KS.probe = {}; KS.frage = null;
   if (S.skins) { S.skins.neuGesehen = skMonat(); speichern(); }
-  sheet({ titel: "Kleiderschrank", id: "schrank", inhalt: ksInhalt(), fuss: ksFuss(), onclose: () => { KS.probe = {}; KS.sel = null; } });
+  sheet({ titel: "Kleiderschrank", id: "schrank", inhalt: ksInhalt(), fuss: ksFuss(), onclose: () => { KS.probe = {}; KS.sel = null; KS.frage = null; if (S.skins && !S.skins.kombi) { S.skins.kombi = heute(); speichern(); } } });
+}
+/* Arten für „Meine Sachen“ (Anzeige-Gruppen; der Platz entscheidet, was sich ausschließt) */
+const SK_ARTEN = {
+  rita: [["kopf", "Hüte und Mützen"], ["haar", "Im Haar"], ["augen", "Brillen"], ["hals", "Schals und Tücher"], ["schmuck", "Schmuck"], ["ganz", "Ganze Outfits"], ["frisur", "Frisuren"], ["farbe", "Haarfarben und Strähnen"], ["tattoo", "Klebe-Tattoos"]],
+  huhn: [["kopf", "Hüte und Mützen"], ["augen", "Brillen"], ["hals", "Schals, Fliegen, Capes"], ["ganz", "Ganze Kostüme"], ["ruecken", "Huckepack"]]
+};
+function skArt(s) { const p = skPlaetze(s)[0]; return ["kette", "ohrringe", "brosche"].includes(p) ? "schmuck" : p === "straehne" ? "farbe" : /^tattoo/.test(p) ? "tattoo" : p; }
+const skWer = fig => fig === "rita" ? esc(S.name || "Rita") : "Hühnchen";
+const skTraegt = fig => fig === "rita" ? A("Trägst du", "Tragen Sie") : "Hat’s an";
+function ksMeineSachen(fig) {
+  const an = skinsEffektiv(fig), meine = Object.keys(S.skins.besitz).map(id => SKIN_MAP[id]).filter(s => s && s.fuer === fig && !(s.wenn && !s.wenn()));
+  let h = `<section class="ms-block" aria-label="Meine Sachen"><h3 class="ks-fach ms-titel">${fig === "rita" ? A("Meine Sachen", "Ihre Sachen") : "Hühnchens Sachen"}</h3>`;
+  if (!S.skins.kombi) h += `<div class="ms-hinweis">${S.huhn ? huhnSVG({ gr: 40, kopf: true }) : ""}<p class="klein"><b>Neu im Schrank:</b> Alles lässt sich frei kombinieren – Mütze, Schal, Schmuck und Brille gleichzeitig. Antippen zieht an oder aus.${fig === "rita" && skZurueckText() ? ` ${esc(skZurueckText())}` : ""}</p></div>`;
+  if (!meine.length) return h + `<p class="klein ms-leer">${fig === "rita" ? A("Dir gehört hier noch nichts.", "Ihnen gehört hier noch nichts.") : "Hühnchen hat noch nichts Eigenes."} Unten kann man alles anprobieren – das kostet nichts.</p></section>`;
+  if (S.skins.kombi) h += `<p class="klein ms-tipp">Antippen: an oder aus. Pro Platz geht eins – was dann getauscht wird, steht dabei.</p>`;
+  const frisch = tagPlus(heute(), -2);
+  for (const [art, name] of SK_ARTEN[fig]) {
+    const teile = meine.filter(s => skArt(s) === art); if (!teile.length && !(art === "frisur" || art === "farbe")) continue;
+    const eigen = fig === "rita" && (art === "frisur" || art === "farbe") && typeof salonEigenKachel === "function" ? salonEigenKachel(art, an) : "";
+    if (!teile.length) continue; // „meine eigene“ nur zeigen, wenn es auch etwas zum Wechseln gibt
+    h += `<h4 class="ms-art">${esc(name)}</h4><div class="ks-raster ms-raster">${eigen}${teile.map(s => {
+      const traegt = an.includes(s.id), tausch = traegt ? [] : skTauscht(fig, s.id, an), neu = !traegt && String(S.skins.besitz[s.id]) >= frisch && !S.skins.geschenkt[s.id];
+      return `<button class="ks-teil ms-teil${traegt ? " traegt" : ""}" data-act="sk-tragen" data-id="${s.id}" aria-pressed="${traegt}"><span class="ks-teil-bild" aria-hidden="true">${figurMini(fig, s.id, 64)}</span>${neu ? `<span class="ks-marke">Neu</span>` : ""}<span class="ks-teil-name">${esc(s.name)}</span><span class="ms-status${traegt ? " an" : ""}">${traegt ? `${ic("haken")} ${skTraegt(fig)}` : tausch.length ? `Mit ${esc(skKurz(tausch[0]))} tauschen` : "Anziehen"}</span></button>`; }).join("")}</div>`;
+  }
+  return h + `</section>`;
+}
+/* Kopf des Schranks: die gewählte Figur groß (128 px, mit allem, was sie trägt, und den Probestücken), daneben ausgeschrieben,
+   was dran ist. Nicht angeheftet – bei großer Schrift frisst er sonst den Bildschirm (Blindtest). Wechsel Rita/Hühnchen als kleine Knöpfe. */
+function ksKopf() {
+  const f = KS.fig, l = skProbeListe(f), an = skinsEffektiv(f), pr = skProben(f).filter(x => !an.includes(x));
+  const bild = f === "rita" ? ritaSVG(128, { skin: l }) : huhnSVG({ gr: 132, skin: l });
+  const traegt = an.length ? `${skTraegt(f)}: ${esc(skNamen(an))}.` : f === "rita" ? A("Du trägst nichts aus dem Schrank – so wie immer.", "Sie tragen nichts aus dem Schrank – so wie immer.") : "Hühnchen trägt nichts aus dem Schrank.";
+  const wechsel = ["rita", "huhn"].map(x => `<button class="ks-wechsel${x === f ? " an" : ""}" data-act="sk-fig" data-v="${x}" aria-pressed="${x === f}">${x === "rita" ? ritaSVG(36, { skin: false }) : huhnSVG({ gr: 38, kopf: true })}<span>${skWer(x)}</span></button>`).join("");
+  return `<div class="ks-kopf"><div class="ks-gross" data-v="${f}">${bild}</div><div class="ks-kopf-text"><p class="ks-traegt">${traegt}</p>${pr.length ? `<p class="ks-probe-zeile"><span class="ks-probe-marke">zur Probe</span> ${esc(skNamen(pr))}</p>` : ""}<div class="ks-wechsel-reihe" role="group" aria-label="Wessen Schrank?">${wechsel}</div></div></div>`;
 }
 function ksInhalt() {
   const t = talerStand(), f = KS.fig;
-  let h = `<div class="ks-buehne">${["rita", "huhn"].map(x => { const id = skProbe(x); return `<button class="ks-fig${x === f ? " an" : ""}" data-act="sk-fig" data-v="${x}" aria-pressed="${x === f}">${x === "rita" ? ritaSVG(112, { skin: id || null }) : huhnSVG({ gr: 118, skin: id || null })}<span class="ks-fig-text"><span class="ks-fig-name">${x === "rita" ? esc(S.name || "Rita") : "Hühnchen"}</span><span class="klein">${id ? esc(SKIN_MAP[id].name) : "wie immer"}</span>${KS.probe[x] !== undefined && KS.probe[x] !== skinEffektiv(x) ? `<span class="ks-probe-marke">zur Probe</span>` : ""}</span></button>`; }).join("")}</div>`;
+  let h = ksKopf();
   h += `<div class="ks-kasse">${MUENZE()}<span><span class="zahl" style="font-weight:700">${t} Taler</span><br><span class="klein">${esc(naechstesText())}</span></span></div>`;
+  h += ksMeineSachen(f);
+  let laden = "";
   for (const fa of SKIN_FAECHER) {
-    const teile = D_SKINS.filter(s => s.fuer === f && s.fach === fa.id && (skinDa(s) || skinHat(s.id)));
-    if (!teile.length) continue;
-    h += `<h3 class="ks-fach">${esc(fa.name)}</h3><div class="ks-raster">${teile.map(s => ksKachel(s, t)).join("")}</div>`;
+    const teile = D_SKINS.filter(s => s.fuer === f && s.fach === fa.id && !s.laden && !skinHat(s.id) && skinDa(s));
+    if (teile.length) laden += `<h4 class="ms-art">${esc(fa.name)}</h4><div class="ks-raster">${teile.map(s => ksKachel(s, t)).join("")}</div>`;
   }
-  h += `<h3 class="ks-fach">Sammelreihen</h3><p class="klein" style="margin-top:0">Ist eine Reihe komplett, legt Max ${SKIN_REIHEN[0].bonus} Taler obendrauf. Tipp auf ein Teil, dann wird es anprobiert.</p><div class="ks-reihen">${SKIN_REIHEN.map(r => { const voll = S.skins.reihen[r.id]; return `<div class="ks-reihe${voll ? " voll" : ""}"><span class="ks-reihe-name">${esc(r.name)}${voll ? ` ${ic("haken")}` : ` <span class="klein">+${r.bonus} Taler</span>`}</span>${voll ? `<p class="klein ks-reihe-satz">${esc(r.satz)}</p>` : ""}<span class="ks-reihe-teile">${r.ids.map(id => { const s = SKIN_MAP[id]; if (!s) return ""; const da = skinDa(s) || skinHat(id); return `<button class="ks-punkt${skinHat(id) ? " hat" : ""}${da ? "" : " bald"}" data-act="sk-probe" data-id="${id}" aria-label="${esc(s.name)} – ${s.fuer === "rita" ? esc(S.name || "Rita") : "Hühnchen"}${skinHat(id) ? ", gehört dir" : ""}"><span class="ks-punkt-kopf" aria-hidden="true">${s.fuer === "rita" ? ritaSVG(30, { skin: id }) : huhnSVG({ gr: 30, kopf: true, skin: s.fach === "kopf" || s.fach === "augen" ? id : null })}</span><span class="ks-punkt-text"><span class="ks-punkt-wer">${s.fuer === "rita" ? esc(S.name || "Rita") : "Hühnchen"}</span><span>${esc(s.name)}${da ? "" : ` <i>(ab ${MONAT[Number(s.ab.slice(5)) - 1]})</i>`}</span></span>${skinHat(id) ? ic("haken") : ""}</button>`; }).join("")}</span></div>`; }).join("")}</div>`;
-  h += `<div class="liste" style="margin-top:16px">${schalter(!!S.skins.auto, "Hühnchen zieht sich zu Festen selbst an", `data-act="sk-auto"`, "Im Advent, an Lucia, zu Ostern – und an deinem Geburtstag. Was du selbst aussuchst, geht vor.")}</div>`;
+  if (laden) h += `<h3 class="ks-fach">Zum Anprobieren</h3><p class="klein" style="margin-top:0">Tipp auf ein Teil, dann probierst du es an – über dem, was du gerade trägst. Kostet nichts.</p>${laden}`;
+  h += `<h3 class="ks-fach">Sammelreihen</h3><p class="klein" style="margin-top:0">Ist eine Reihe komplett, legt Max ${SKIN_REIHEN[0].bonus} Taler obendrauf. Tipp auf ein Teil: Eigenes ziehst du an oder aus, alles andere probierst du an.</p><div class="ks-reihen">${SKIN_REIHEN.map(r => { const voll = S.skins.reihen[r.id]; return `<div class="ks-reihe${voll ? " voll" : ""}"><span class="ks-reihe-name">${esc(r.name)}${voll ? ` ${ic("haken")}` : ` <span class="klein">+${r.bonus} Taler</span>`}</span>${voll ? `<p class="klein ks-reihe-satz">${esc(r.satz)}</p>` : ""}<span class="ks-reihe-teile">${r.ids.map(id => { const s = SKIN_MAP[id]; if (!s) return ""; const da = skinDa(s) || skinHat(id); return `<button class="ks-punkt${skinHat(id) ? " hat" : ""}${da ? "" : " bald"}" data-act="${skinHat(id) ? "sk-tragen" : "sk-probe"}" data-id="${id}" aria-label="${esc(s.name)} – ${skWer(s.fuer)}${skinHat(id) ? ", gehört dir" : ""}"><span class="ks-punkt-kopf" aria-hidden="true">${s.fuer === "rita" ? ritaSVG(30, { skin: id }) : huhnSVG({ gr: 30, kopf: true, skin: s.fach === "kopf" || s.fach === "augen" ? id : null })}</span><span class="ks-punkt-text"><span class="ks-punkt-wer">${skWer(s.fuer)}</span><span>${esc(s.name)}${da ? "" : ` <i>(ab ${MONAT[Number(s.ab.slice(5)) - 1]})</i>`}</span></span>${skinHat(id) ? ic("haken") : ""}</button>`; }).join("")}</span></div>`; }).join("")}</div>`;
+  h += `<div class="liste" style="margin-top:16px">${schalter(!!S.skins.auto, "Hühnchen zieht sich zu Festen selbst an", `data-act="sk-auto"`, "Im Advent, an Lucia, zu Ostern – und an deinem Geburtstag. Nur auf einen freien Platz: Was du selbst aussuchst, geht vor.")}</div>`;
   h += `<p style="text-align:center;margin:14px 0 4px"><button class="knopf klein leise" data-act="sk-alleaus">Beide wieder wie immer</button></p>`;
   return h;
 }
 function ksKachel(s, t) {
-  const hat = skinHat(s.id), traegt = skinEffektiv(s.fuer) === s.id, sel = KS.sel === s.id;
-  const marke = traegt ? `<span class="ks-marke traegt">${s.fuer === "rita" ? A("Trägst du", "Tragen Sie") : "Hat’s an"}</span>` : skNeu(s) ? `<span class="ks-marke">Neu</span>` : (!hat && skSaison(s)) ? `<span class="ks-marke saison">Passt gerade</span>` : "";
+  const hat = skinHat(s.id), traegt = skinsEffektiv(s.fuer).includes(s.id), sel = skProben(s.fuer).includes(s.id);
+  const marke = traegt ? `<span class="ks-marke traegt">${skTraegt(s.fuer)}</span>` : skNeu(s) ? `<span class="ks-marke">Neu</span>` : (!hat && skSaison(s)) ? `<span class="ks-marke saison">Passt gerade</span>` : "";
   const preis = hat ? `<span class="ks-hat">${ic("haken")} Gehört dir</span>` : s.preis ? `<span class="preis-schild${t >= s.preis ? " geht" : ""}">${MUENZE()}${s.preis}</span>` : `<span class="ks-geschenk">Geschenk ${esc(GESCHENK_WANN[s.geschenk] || "")}</span>`;
   return `<button class="ks-teil${sel ? " gewaehlt" : ""}${traegt ? " traegt" : ""}" data-act="sk-probe" data-id="${s.id}" aria-pressed="${sel}"><span class="ks-teil-bild" aria-hidden="true">${figurMini(s.fuer, s.id, 70)}</span>${marke}<span class="ks-teil-name">${esc(s.name)}</span>${preis}</button>`;
 }
+/* Nach einem Kauf, wenn der Platz belegt ist: freundlich fragen statt still tauschen */
+function ksFrage(s) {
+  const tausch = skTauscht(s.fuer, s.id), wer = s.fuer === "rita" ? A("dir", "Ihnen") : "Hühnchen", alt = skKurz(tausch[0]);
+  return `<div class="ks-fuss ks-frage"><div class="ks-fuss-text"><span style="font-weight:700">${ic("haken")} ${esc(s.name)} gehört ${wer}.</span><span class="klein">${esc(alt)} tauschen? ${esc(skNamen(tausch))} ${tausch.length > 1 ? "warten" : "wartet"} solange im Schrank${s.fuer === "rita" ? A(" – du kannst jederzeit zurücktauschen", " – Sie können jederzeit zurücktauschen") : ""}. Alles andere bleibt an.</span></div>
+    <div class="stapel"><button class="knopf haupt voll" data-act="sk-frage-ja" data-id="${s.id}">Ja, gleich anziehen</button><button class="knopf zweit voll" data-act="sk-frage-nein" data-id="${s.id}">Erst mal in den Schrank</button></div></div>`;
+}
 function ksFuss() {
+  const q = KS.frage && SKIN_MAP[KS.frage]; if (q) return ksFrage(q);
   const s = KS.sel && SKIN_MAP[KS.sel];
-  if (!s) return `<p class="klein ks-fuss-tipp">Tipp auf ein Teil, dann wird anprobiert. Kostet nichts.</p>`;
-  const t = talerStand(), hat = skinHat(s.id), traegt = skinEffektiv(s.fuer) === s.id, wer = s.fuer === "rita" ? A("dir", "Ihnen") : "Hühnchen";
+  if (!s) return `<p class="klein ks-fuss-tipp">Tipp auf ein neues Teil, dann probierst du es an – zu dem, was du trägst. Kostet nichts.</p>`;
+  const t = talerStand(), hat = skinHat(s.id), traegt = skinsEffektiv(s.fuer).includes(s.id), tausch = traegt ? [] : skTauscht(s.fuer, s.id);
   let k = "";
-  if (hat) k = traegt ? `<button class="knopf zweit voll" data-act="sk-aus" data-v="${s.fuer}">Ausziehen</button>` : `<button class="knopf haupt voll" data-act="sk-an" data-id="${s.id}">Anziehen</button>`;
+  if (hat) k = traegt ? `<button class="knopf zweit voll" data-act="sk-aus" data-id="${s.id}">Ausziehen</button>` : `<button class="knopf haupt voll" data-act="sk-an" data-id="${s.id}">${tausch.length ? `Anziehen und ${esc(skKurz(tausch[0]))} in den Schrank` : "Anziehen"}</button>`;
   else if (!s.preis) k = `<p class="klein" style="margin:0">Das gibt’s nicht zu kaufen – es kommt ${esc(GESCHENK_WANN[s.geschenk] || "als Geschenk")}.</p>`;
-  else if (t >= s.preis) k = `<button class="knopf haupt voll" data-act="sk-kaufen" data-id="${s.id}">${MUENZE()} Für ${s.preis} Taler kaufen</button>`;
+  else if (t >= s.preis && skinDa(s)) k = `<button class="knopf haupt voll" data-act="sk-kaufen" data-id="${s.id}">${MUENZE()} Für ${s.preis} Taler kaufen</button>`;
   else if (!skinDa(s)) k = `<p class="klein" style="margin:0">Kommt im ${MONAT[Number(s.ab.slice(5)) - 1]} in den Laden. Anprobieren geht schon.</p>`;
   else k = `<div class="stapel">${skFortschritt(s.preis, t, s.fuer === "huhn" ? "dann gehört es Hühnchen" : A("dann gehört es dir", "dann gehört es Ihnen"))}${S.skins.ziel === s.id ? `<button class="knopf leise voll" data-act="sk-ziel" data-id="">${ic("haken")} Ist dein Ziel – nicht mehr merken</button>` : `<button class="knopf zweit voll" data-act="sk-ziel" data-id="${s.id}">${ic("stern")} Als Ziel merken</button>`}</div>`;
-  return `<div class="ks-fuss"><div class="ks-fuss-text"><span style="font-weight:700">${esc(s.name)}</span><span class="klein">${esc(s.text)}</span></div>${k}</div>`;
+  // Vorschau groß (≥ 120 px): was getragen wird UND die Probestücke – bleibt beim Scrollen sichtbar, weil der Fuß fest steht
+  const probe = skProben(s.fuer).length && !traegt;
+  const bild = probe ? `<span class="ks-vorschau" aria-hidden="true">${s.fuer === "rita" ? ritaSVG(120, { skin: skProbeListe("rita") }) : huhnSVG({ gr: 120, skin: skProbeListe("huhn") })}</span>` : "";
+  const weg = probe ? `<button class="knopf klein leise ks-probe-aus" data-act="sk-probe-aus" data-v="${s.fuer}">Ohne Probe</button>` : "";
+  return `<div class="ks-fuss${bild ? " mit-vorschau" : ""}">${bild}<div class="ks-fuss-text"><span style="font-weight:700">${esc(s.name)}</span><span class="klein">${esc(s.text)}</span>${weg}</div>${k}</div>`;
 }
 function ksNeu(wackel, auf) {
   const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "schrank") return;
+  const sc = sh.querySelector(".sheet-inhalt"), y = sc ? sc.scrollTop : 0;
   sheetInhalt(ksInhalt()); sheetFuss(ksFuss());
-  // M3 (8.11.): Wird ein Teil anprobiert, setzt es sich auf („aufsetzen“); sonst der bisherige kleine Hopser
-  if (wackel && !REDUCED()) { const el = sh.querySelector(`.ks-fig[data-v="${wackel}"]`); if (el) { const k = auf && el.querySelector(".skin-teil") ? "aufsetzen" : "hops"; el.classList.remove("hops", "aufsetzen"); void el.offsetWidth; el.classList.add(k); setTimeout(() => el.classList.remove(k), 700); } }
+  if (sc && sc.isConnected) sc.scrollTop = y;
+  // M3 (8.11.): Wird ein Teil anprobiert, setzt es sich auf („aufsetzen“); sonst der bisherige kleine Hopser – einmal, dann still
+  if (wackel && !REDUCED()) { const el = sh.querySelector(`.ks-gross[data-v="${wackel}"]`); if (el) { const k = auf && el.querySelector(".skin-teil") ? "aufsetzen" : "hops"; el.classList.remove("hops", "aufsetzen"); void el.offsetWidth; el.classList.add(k); setTimeout(() => el.classList.remove(k), 700); } }
 }
 function reiheVoll() {
   for (const r of SKIN_REIHEN) if (!S.skins.reihen[r.id] && r.ids.every(skinHat)) { S.skins.reihen[r.id] = heute(); S.taler += r.bonus; return r; }
   return null;
 }
-function skinKaufen(id) {
-  const s = SKIN_MAP[id]; if (!s || !skinKaufbar(s) || talerStand() < s.preis) return;
-  const vorher = S.skins[s.fuer], zielVorher = S.skins.ziel;
-  S.taler -= s.preis; S.talerAusgegeben = (S.talerAusgegeben || 0) + s.preis; S.skins.besitz[id] = heute(); S.skins[s.fuer] = id; if (S.skins.ziel === id) S.skins.ziel = null;
+/* Kaufen: Ist der Platz frei, wird das Neue gleich angezogen (es war ja eben in der Anprobe). Ist er belegt, wird nichts
+   getauscht – erst die Frage „Gleich anziehen?“. Nichts verschwindet von selbst. Gibt zurück: "an" oder "frage". */
+function skinKaufen(id, still) {
+  const s = SKIN_MAP[id]; if (!s || !skinKaufbar(s) || talerStand() < s.preis) return null;
+  const vorher = [...skAn(s.fuer)], zielVorher = S.skins.ziel, tausch = skTauscht(s.fuer, id);
+  S.taler -= s.preis; S.talerAusgegeben = (S.talerAusgegeben || 0) + s.preis; S.skins.besitz[id] = heute(); if (S.skins.ziel === id) S.skins.ziel = null;
+  const frei = !tausch.length; if (frei) skAnziehen(s.fuer, id); else KS.frage = id;
   const r = reiheVoll();
-  KS.rueck = { id, fuer: s.fuer, vorher, zielVorher, reihe: r && r.id, bonus: r ? r.bonus : 0 }; KS.probe = {};
+  KS.rueck = { id, fuer: s.fuer, vorher, zielVorher, reihe: r && r.id, bonus: r ? r.bonus : 0 }; if (frei) skProbeWeg(s.fuer, id);
   speichern(); haptik("erfolg"); try { ton("erfolg"); } catch (e) { }
-  figurenAktualisieren(); ksNeu(s.fuer);
-  toast(`Gehört dir: ${s.name}. ${s.fuer === "rita" ? A("Steht dir!", "Steht Ihnen!") : "Hühnchen hat’s gleich an."}${r ? `\n${r.name} komplett! ${r.satz}\nMax legt ${r.bonus} Taler obendrauf.` : ""}`, { erfolg: true, knopf: { act: "sk-rueck", text: "Rückgängig" }, dauer: r ? 9000 : undefined });
+  figurenAktualisieren(); if (!still) ksNeu(s.fuer, frei);
+  const steht = s.fuer === "rita" ? A("Steht dir!", "Steht Ihnen!") : "Hühnchen hat’s gleich an.";
+  toast(`Gehört ${s.fuer === "rita" ? A("dir", "Ihnen") : "Hühnchen"}: ${s.name}.${frei ? " " + steht : ""}${r ? `\n${r.name} komplett! ${r.satz}\nMax legt ${r.bonus} Taler obendrauf.` : ""}`, { erfolg: true, knopf: { act: "sk-rueck", text: "Rückgängig" }, dauer: r ? 9000 : undefined });
   setTimeout(() => skRender(), 30);
+  return frei ? "an" : "frage";
 }
 function skinRueck() {
   const k = KS.rueck; KS.rueck = null; if (!k || !skinHat(k.id)) return;
   const s = SKIN_MAP[k.id]; delete S.skins.besitz[k.id]; S.taler += s.preis; S.talerAusgegeben = Math.max(0, (S.talerAusgegeben || 0) - s.preis);
-  S.skins[k.fuer] = k.vorher; S.skins.ziel = k.zielVorher; if (k.reihe) { delete S.skins.reihen[k.reihe]; S.taler -= k.bonus; }
-  speichern(); figurenAktualisieren(); ksNeu(); skRender(); toast("Rückgängig gemacht. Die Taler sind wieder da.");
+  skAnSetzen(k.fuer, k.vorher); S.skins.ziel = k.zielVorher; if (k.reihe) { delete S.skins.reihen[k.reihe]; S.taler -= k.bonus; }
+  if (KS.frage === k.id) KS.frage = null;
+  try { if (typeof SA === "object" && SA && SA.frage === k.id) { SA.frage = null; SA.sel = k.id; } } catch (e) { } // Salon/Studio: Frage „Gleich aufkleben?“ weg, das Teil bleibt zur Probe gewählt
+  speichern(); figurenAktualisieren(); ksNeu(); if (typeof salonNeu === "function") salonNeu(); skRender(); toast("Rückgängig gemacht. Die Taler sind wieder da.");
+}
+/* Ein eigenes Teil an- oder ausziehen (Meine Sachen, Salon) – mit Ansage, was getauscht wurde */
+function skTragen(id, an) {
+  const s = SKIN_MAP[id]; if (!s || !skinHat(id)) return;
+  const traegt = skinsEffektiv(s.fuer).includes(id);
+  if (an === undefined) an = !traegt;
+  let weg = [];
+  if (an) weg = skAnziehen(s.fuer, id); else skAusziehen(s.fuer, id);
+  speichern(); haptik(an ? "erfolg" : "auswahl"); figurenAktualisieren();
+  if (weg.length) toast(`${s.name} an. ${skNamen(weg)} ${weg.length === 1 ? "hängt" : "hängen"} wieder im Schrank.`, { dauer: 3600 }); else sag(an ? `${s.name} an.` : `${s.name} ausgezogen.`);
+  return { an, weg };
 }
 
 /* ============================================================
@@ -804,9 +966,26 @@ function halteGemerkt(k) { if (S.halte && !S.halte[k]) { S.halte[k] = heute(); s
 /* ============================================================
    Einstieg: Max-Zettel beim ersten Besuch in „Zuhause“ (50 Taler + Schleife)
    ============================================================ */
+function skSchrankBekannt() {
+  const k = S.skins || {}; if (Object.keys(k.besitz || {}).length) return true;
+  if (k.rita || k.huhn || k.neuGesehen || k.kombi || k.ziel) return true;
+  const an = k.an || {}; return ["rita", "huhn"].some(f => Array.isArray(an[f]) && an[f].length);
+}
+/* Für den Update-Rundgang (Station Kleiderschrank) und den Schrank: was die Migration wieder angehängt hat, als Satz.
+   Gibt "" zurück, wenn nichts zurückkam. Beispiel: „Deine Perlen und die Dalapferd-Brosche hängen wieder dran.“ */
+const SK_ZURUECK_NAME = { "r-perlen": ["deine Perlen", true], "r-dalapferd": ["die Dalapferd-Brosche", false], "r-tangorose": ["die Tango-Rose", false] };
+function skZurueckText() {
+  const rang = id => { const i = Object.keys(SK_ZURUECK_NAME).indexOf(id); return i < 0 ? 99 : i; };
+  const ids = ((S.skins && S.skins.zurueck) || []).filter(id => SKIN_MAP[id] && skinsEffektiv("rita").includes(id)).sort((a, b) => rang(a) - rang(b)); if (!ids.length) return "";
+  const n = ids.map(id => (SK_ZURUECK_NAME[id] || [skKurz(id), false])[0]), mehr = ids.length > 1 || (SK_ZURUECK_NAME[ids[0]] || [])[1];
+  const t = n.length === 1 ? n[0] : `${n.slice(0, -1).join(", ")} und ${n[n.length - 1]}`;
+  return `${t.charAt(0).toUpperCase()}${t.slice(1)} ${mehr ? "hängen" : "hängt"} wieder dran.`;
+}
 function skinsEinstieg() {
   if (!S.onboard || !S.skins || S.skins.intro || SHEETS.length || TAB !== "lichtung" || heute() === S.start) return; // nicht am Einrichtungstag: eine Neuigkeit nach der anderen
-  S.skins.intro = heute(); S.taler += 50; S.skins.besitz["h-schleife"] = heute(); S.skins.geschenkt["h-schleife"] = heute(); if (!S.skins.huhn) S.skins.huhn = "h-schleife";
+  // Wer den Schrank schon benutzt hat (Käufe oder Getragenes), kennt ihn: kein Willkommen, kein Startgeld, nichts wird überschrieben
+  if (skSchrankBekannt()) { S.skins.intro = heute(); speichern(); return; }
+  S.skins.intro = heute(); S.taler += 50; if (!S.skins.besitz["h-schleife"]) { S.skins.besitz["h-schleife"] = heute(); S.skins.geschenkt["h-schleife"] = heute(); } if (!skTauscht("huhn", "h-schleife", skAn("huhn")).length && !skAn("huhn").includes("h-schleife")) skAnziehen("huhn", "h-schleife");
   const erst = S.skins.erstattet && !S.skins.erstattetGemeldet; if (erst) S.skins.erstattetGemeldet = true;
   speichern(); skRender();
   sheet({ titel: "Neu: der Kleiderschrank", id: "schrank-neu", inhalt: `${maxZettel(`<p>Liebe ${esc(S.name || "Rita")},</p><p>für deine Taler gibt’s jetzt Hüte, Brillen und Kostüme – für dich und für Hühnchen. Anprobieren kostet nichts. Und im Bild funkelt’s manchmal: Tipp drauf, dann passiert was.</p><p style="margin:0">50 Taler Startgeld hab ich dir schon hingelegt. Hühnchen hat sich die Schleife geschnappt.${erst ? ` Ein paar Sachen hab ich aus dem Laden genommen – deine ${S.skins.erstattet} Taler dafür sind wieder bei dir.` : ""}</p>`)}<div class="ks-buehne klein-buehne" aria-hidden="true">${ritaSVG(90)}${huhnSVG({ gr: 96, stimmung: "freut" })}</div>`,
@@ -820,12 +999,14 @@ function erstattungMelden() {
 /* ============================================================
    Einhängen: Zuhause-Zusatz, Klicks, Beobachter
    ============================================================ */
-function zuhauseZusatz() {
-  let h = `<section class="abschnitt bild-unter">${typeof bildSpielZeile === "function" ? bildSpielZeile() : ""}${bildWetterKnopf()}</section>`;
-  h += zweiTueren();
+/* Zuhause unter dem Bild: nur die Funkel-Zeile (gehört zum Bild) · nach der Stufen-Karte: Wetter im Bild, Memory */
+function zuhauseBildUnter() { return typeof bildSpielZeile === "function" ? `<section class="abschnitt bild-unter">${bildSpielZeile()}</section>` : ""; }
+function zuhauseWeiter() {
+  let h = `<section class="abschnitt bild-unter">${bildWetterKnopf()}</section>`;
   if ((S.gekauft || {}).memory) h += `<section class="abschnitt"><div class="liste">${zeileBtn("karten", "Figuren-Memory", "Paare finden, ohne Zeitdruck", `data-act="sk-memory"`, "k-geist")}</div></section>`;
   return h;
 }
+function zuhauseZusatz() { return zuhauseBildUnter() + zuhauseEinstiege() + zuhauseWeiter(); } // alter Name, Reihenfolge jetzt in viewLichtung
 /* Abteilungs-Reiter (V3): genau EINE Abteilung zeigen, die Wahl merken. Kein Springen durchs Blatt.
    Beschluss U1: Nach dem Tipp rückt das Blatt (nach oben UND nach unten), bis die Reiterleiste oben am Blattrand steht und die
    Überschrift der Abteilung zu sehen ist; passen beide nicht zusammen in den Blick (Schrift 3), steht die Überschrift oben.
@@ -871,13 +1052,17 @@ function skAktion(a, d, el) {
     case "sk-schrank": { const offen = aktuellesSheet(); if (offen && offen.dataset.id === "schrank") break;
       if (offen && offen.dataset.id === "laden") { kleiderschrankSheet(); break; } // aus dem Kramladen: darüberlegen, „Schließen“ führt zurück in den Laden
       if (offen) { alleSheetsZu(); setTimeout(() => kleiderschrankSheet(), 240); } else kleiderschrankSheet(); break; }
-    case "sk-fig": KS.fig = d.v; KS.sel = null; ksNeu(d.v); break;
-    case "sk-probe": { const s = SKIN_MAP[d.id]; if (!s) break; KS.fig = s.fuer; if (KS.sel === s.id) { KS.sel = null; delete KS.probe[s.fuer]; } else { KS.sel = s.id; KS.probe[s.fuer] = s.id; } haptik("auswahl"); ksNeu(s.fuer, KS.sel === s.id); break; }
+    case "sk-fig": if (KS.fig !== d.v) { KS.probe = {}; KS.sel = null; } KS.fig = d.v; KS.frage = null; ksNeu(d.v); break;
+    case "sk-probe": { const s = SKIN_MAP[d.id]; if (!s) break; if (KS.fig !== s.fuer) KS.probe = {}; KS.fig = s.fuer; KS.frage = null; const dazu = !skProben(s.fuer).includes(s.id);
+      if (dazu) { skProbeDazu(s.fuer, s.id); KS.sel = s.id; } else skProbeWeg(s.fuer, s.id); haptik("auswahl"); ksNeu(s.fuer, dazu); break; }
+    case "sk-probe-aus": { KS.probe = {}; KS.sel = null; haptik("auswahl"); ksNeu(); break; }
     case "sk-kaufen": skinKaufen(d.id); break;
     case "sk-rueck": { const t = el.closest(".toast"); if (t) t.remove(); skinRueck(); break; }
-    case "sk-an": { const s = SKIN_MAP[d.id]; if (!s || !skinHat(s.id)) break; S.skins[s.fuer] = s.id; delete KS.probe[s.fuer]; speichern(); haptik("erfolg"); figurenAktualisieren(); ksNeu(s.fuer); skRender(); break; }
-    case "sk-aus": { const f = d.v; S.skins[f] = null; if (festSkin(f)) S.skins.festAus[f] = heute(); KS.probe[f] = null; speichern(); figurenAktualisieren(); ksNeu(f); skRender(); break; }
-    case "sk-alleaus": for (const f of ["rita", "huhn"]) { S.skins[f] = null; if (festSkin(f)) S.skins.festAus[f] = heute(); } KS.probe = {}; KS.sel = null; speichern(); figurenAktualisieren(); ksNeu("huhn"); skRender(); break;
+    case "sk-tragen": { const s = SKIN_MAP[d.id]; if (!s) break; KS.frage = null; skProbeWeg(s.fuer, s.id); if (KS.fig !== s.fuer) { KS.fig = s.fuer; KS.probe = {}; KS.sel = null; } const r = skTragen(d.id); ksNeu(s.fuer, r && r.an); skRender(); break; }
+    case "sk-an": case "sk-frage-ja": { const s = SKIN_MAP[d.id]; if (!s || !skinHat(s.id)) break; KS.frage = null; skProbeWeg(s.fuer, s.id); skTragen(s.id, true); ksNeu(s.fuer, true); skRender(); break; }
+    case "sk-frage-nein": { const s = SKIN_MAP[d.id]; KS.frage = null; if (s) skProbeWeg(s.fuer, s.id); ksNeu(); toast(s ? `${s.name} liegt im Schrank bereit – unter „Meine Sachen“.` : "Liegt im Schrank bereit.", { dauer: 3200 }); break; }
+    case "sk-aus": { const s = SKIN_MAP[d.id]; if (s) { skTragen(s.id, false); skProbeWeg(s.fuer, s.id); ksNeu(s.fuer); } else if (d.v === "rita" || d.v === "huhn") { skAnSetzen(d.v, []); if (festSkin(d.v)) S.skins.festAus[d.v] = heute(); speichern(); figurenAktualisieren(); ksNeu(d.v); } skRender(); break; }
+    case "sk-alleaus": for (const f of ["rita", "huhn"]) { skAnSetzen(f, []); if (festSkin(f)) S.skins.festAus[f] = heute(); } KS.probe = {}; KS.sel = null; KS.frage = null; speichern(); figurenAktualisieren(); ksNeu("huhn"); skRender(); break;
     case "sk-ziel": S.skins.ziel = d.id || null; speichern(); ksNeu(); { const sh = aktuellesSheet(); if (sh && sh.dataset.id === "ware") { const wid = d.id || (el.closest(".sheet") && el.closest(".sheet").dataset.ware); sheetZu(); if (wid) setTimeout(() => wareSheet(wid), 240); } } plaketteMalen(talerStand(), true); if (d.id) toast(`Gemerkt. Der Ring um die Münze oben füllt sich, bis es reicht.`); break;
     case "sk-auto": S.skins.auto = !S.skins.auto; speichern(); figurenAktualisieren(); ksNeu(); skRender(); break;
     case "sk-abt": skAbtZeigen(d.v, el); break;
@@ -887,7 +1072,7 @@ function skAktion(a, d, el) {
     case "sk-ware": wareSheet(d.id); break;
     case "sk-ware-letzte": { $$(".toast").forEach(t => t.remove()); if (window._letzteWare) wareSheet(window._letzteWare); break; }
     case "sk-ziel-zeigen": { $$(".toast").forEach(t => t.remove()); const id = S.skins.ziel || S.skins.zielGemeldet, s = SKIN_MAP[id]; if (!id) break; alleSheetsZu();
-      setTimeout(() => { if (s) { kleiderschrankSheet(s.fuer); KS.sel = s.id; KS.probe[s.fuer] = s.id; ksNeu(s.fuer); } else wareSheet(id); }, 260); break; }
+      setTimeout(() => { if (s) { kleiderschrankSheet(s.fuer); KS.sel = s.id; skProbeDazu(s.fuer, s.id); ksNeu(s.fuer); } else wareSheet(id); }, 260); break; }
     case "sk-einloesen": if (typeof halleEinloesen === "function") halleEinloesen(d.id); break;
     case "sk-ruecken": if (typeof rueckenSetzen === "function") rueckenSetzen(d.v || ""); break;
     case "sk-memory": alleSheetsZu(); memorySheet(); break;

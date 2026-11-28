@@ -1,0 +1,55 @@
+/* ---------- Update Dezember 2026 (update2.js) ---------- */
+/* Stille vor und während des Update-Rundgangs: keine Tab-Zahl, kein NEU-Schild, kein Besuch */
+html.u2-still nav.tabs .tab-zahl { display: none; }
+html.u2-still #main .ks-marke:not(.traegt):not(.saison) { display: none; }
+html.u2-still .ereignis { visibility: hidden; }
+/* Am Update-Tag erscheint das NEU-Schild am Kleiderschrank erst ab morgen */
+html.u2-tag0 #main [data-act=sk-schrank] .ks-marke:not(.traegt):not(.saison) { display: none; }
+
+/* Max-Karte im Figuren-Platz auf Heute (Tag 2/3 und Hühnchen-Foto) */
+.u2-karte { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+.u2-max { flex: none; width: 64px; height: 64px; margin-bottom: 18px; position: relative; }
+.u2-max svg { width: 64px; height: 64px; display: block; }
+.u2-blase { display: flex; flex-direction: column; gap: 10px; }
+.u2-blase .u2-text { display: block; }
+.u2-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--f-text, system-ui, sans-serif); }
+.u2-knoepfe .knopf { position: relative; min-height: 44px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.u2-knoepfe a.knopf { flex: 1 1 auto; }
+html[data-size="3"] .u2-karte { flex-direction: column; align-items: flex-start; }
+html[data-size="3"] .u2-max { margin-bottom: -4px; width: 56px; height: 56px; }
+html[data-size="3"] .u2-max svg { width: 56px; height: 56px; }
+html[data-size="3"] .u2-blase::before { left: 22px; top: -9px; bottom: auto; }
+html[data-size="3"] .u2-blase { width: 100%; box-sizing: border-box; }
+html[data-size="3"] .u2-knoepfe { flex-direction: column; }
+/* Hühnchen-Foto: Max steht über der Blase (das „Ha ha ha“ fliegt daneben ins Leere, nie über Text) */
+.u2-karte.u2-foto { flex-direction: column; align-items: flex-start; }
+.u2-karte.u2-foto .u2-max { margin: 0 0 -2px 6px; width: 72px; height: 72px; }
+.u2-karte.u2-foto .u2-max svg { width: 72px; height: 72px; }
+.u2-karte.u2-foto .u2-blase { width: 100%; box-sizing: border-box; }
+.u2-karte.u2-foto .u2-blase::before { left: 34px; top: -9px; bottom: auto; }
+/* Hühnchen-Foto: Max ploppt einmal auf (0,45 s), dann still */
+.u2-max.plopp { animation: u2-plopp .45s cubic-bezier(.3, 1.5, .5, 1) 1 both; transform-origin: 50% 90%; }
+@keyframes u2-plopp { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .u2-max.plopp { animation: none; } }
+:root[data-motion="ruhig"] .u2-max.plopp { animation: none; }
+
+/* Gestapelte Fenster (core.js sheet()): eine Zeile – „‹ Zurück“ links, Titel in der Mitte, „Schließen“ (alle zu) rechts.
+   Passt der Titel dort nicht ohne Trennung, setzt sheetKopfPassen() (update2.js) ihn in eine eigene Zeile darunter (.zweizeilig). */
+.sheet .sheet-kopf.gestapelt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "zur titel zu"; gap: 8px; align-items: center; flex-wrap: nowrap; }
+.sheet .sheet-kopf.gestapelt > .sheet-zurueck, .sheet .sheet-kopf.gestapelt > .sheet-alle-zu { white-space: nowrap; hyphens: none; -webkit-hyphens: none; word-break: keep-all; overflow-wrap: normal; flex: none; min-width: 0; }
+.sheet .sheet-kopf.gestapelt > .sheet-zurueck { grid-area: zur; justify-self: start; padding-left: 4px; padding-right: 6px; }
+.sheet .sheet-kopf.gestapelt > .sheet-alle-zu { grid-area: zu; justify-self: end; padding-left: 6px; padding-right: 4px; }
+.sheet .sheet-kopf.gestapelt > h2 { grid-area: titel; min-width: 0; text-align: center; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; text-wrap: balance; overflow: visible; display: block; -webkit-line-clamp: unset; }
+.sheet .sheet-kopf.gestapelt.zweizeilig { grid-template-columns: auto 1fr; grid-template-areas: "zur zu" "titel titel"; row-gap: 0; }
+.sheet .sheet-kopf.gestapelt.zweizeilig > h2 { text-align: left; padding: 0 0 2px 6px; }
+html[data-size="3"] .sheet .sheet-kopf.gestapelt { gap: 6px; padding-left: 10px; padding-right: 10px; }
+html[data-size="3"] .sheet .sheet-kopf.gestapelt > .sheet-zurueck, html[data-size="3"] .sheet .sheet-kopf.gestapelt > .sheet-alle-zu { padding-left: 4px; padding-right: 4px; }
+/* auch das einzelne „Schließen“ nie trennen */
+.sheet .sheet-kopf > .knopf { hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
+
+/* Meldungen (Blindtest 3): fangen keine Tipps ab – nur ihre eigenen Knöpfe. So bleibt der Knopf darunter erreichbar. */
+.toast { pointer-events: none; }
+.toast button, .toast a[href] { pointer-events: auto; }
+
+/* Blindtest final K11: Wortmarke „Ritas App“ (Tipp = Startseite) mindestens 44 px hoch */
+header .wm-text[data-act] { min-height: 44px; padding-top: 2px; padding-bottom: 2px; box-sizing: border-box; }

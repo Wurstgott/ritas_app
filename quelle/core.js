@@ -63,6 +63,9 @@ function frisch() {
     onboard: false, name: "Rita", anrede: "du", nachname: "",
     size: 2, theme: "auto", vib: true, ton: false, motion: "normal", huhn: true,
     tf: {},                 // { "JJJJ-MM-TT": "A".."D" } – nur für Vorschläge und ✱, keine Auswertung
+    tm: {},                 // Tagesmodus in der Mitte (essen.js): { "JJJJ-MM-TT": "sport" | "pause" }, nur zusammen mit tf "B"
+    essen: { tage: {}, gemerkt: [], an: true, wt: 0, ab: 16, ek2: 4, frageWeg: "", lohn: {} }, // Essensplan (essen.js)
+    einkauf: { liste: [], lohn: {} }, // Einkaufsliste neben der To-do-Liste (essen.js)
     jf: { an: true, tage: {}, weg: "" }, // Deine Tage (jahrfarben.js): abends gewählte Tagesfarben, unabhängig von tf
     eintraege: [], geloescht: [],
     taler: 0, talerAusgegeben: 0, maxStufe: 0, gesehenStufe: 0,
@@ -86,7 +89,10 @@ function frisch() {
     geburtstag: "12-07", entdeckt: {}, // Briefe von Max (maxbriefe.js)
     maxBriefe: { archiv: [], gbMigr: 0, entMigr: 0, letzteEmpf: "", puste: "", gbTaler: "", benutzt: {} },
     gewohnheiten: [], gewohnheitHaken: {}, meinTag: { weg: "", lohn: {} }, // Mein Tag (meintag.js): feste Gewohnheiten, Haken je Tag
-    kurse: { chatgpt: {}, claude: {}, taler: {} } // Kurse zum Mitmachen (kurse.js): { lektionId: "JJJJ-MM-TT" }, taler: einmal je Lektion
+    fitness: { plan: "", zeit: "", k: {}, gesehen: "", gw: "", nfd: { zuletzt: "", weg: "" }, lohn: "" }, // Fitnessraum im Keller (fitness.js)
+    kurse: { chatgpt: {}, claude: {}, taler: {} }, // Kurse zum Mitmachen (kurse.js): { lektionId: "JJJJ-MM-TT" }, taler: einmal je Lektion
+    sterne: { kennen: {}, gefunden: {}, taler: {}, echt: {}, wege: {}, stufe: 1 }, // Sternbilder lernen (sterne.js): je Sternbild „JJJJ-MM-TT“, taler einmal je Sternbild
+    ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} } // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
   };
 }
 let LADEFEHLER = null;   // unlesbarer Stand: Rohtext wird gesichert, Notfall-Ansicht statt Überschreiben
@@ -200,7 +206,11 @@ function migrieren() {
   if (typeof jfMigrieren === "function") try { jfMigrieren(); } catch (e) { S.jf = { an: true, tage: {}, weg: "" }; } // Deine Tage (jahrfarben.js)
   if (typeof mbMigrieren === "function") try { mbMigrieren(); } catch (e) { } // Briefe von Max, Geburtstag (maxbriefe.js)
   if (typeof kurseMigrieren === "function") try { kurseMigrieren(); } catch (e) { } // Kurse ChatGPT & Claude (kurse.js)
+  if (typeof sterneMigrieren === "function") try { sterneMigrieren(); } catch (e) { } // Sternbilder lernen (sterne.js)
+  if (typeof ideen2Migrieren === "function") try { ideen2Migrieren(); } catch (e) { } // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
   if (typeof mtMigrieren === "function") try { mtMigrieren(); } catch (e) { } // Mein Tag, Ort in der To-do-Liste (meintag.js)
+  if (typeof fitMigrieren === "function") try { fitMigrieren(); } catch (e) { } // Fitnessraum im Keller (fitness.js)
+  if (typeof essenMigrieren === "function") try { essenMigrieren(); } catch (e) { } // Tagesmodus, Essensplan, Einkaufsliste (essen.js)
   speichern();
 }
 
@@ -414,10 +424,14 @@ function sheet(opt) {
   if (opt.id) sh.dataset.id = opt.id;
   if (opt.id && typeof mbGeoeffnet === "function") try { mbGeoeffnet(opt.id); } catch (e) { } // „Entdeckt“-Merker (maxbriefe.js)
   if (opt.id && typeof teilenGeoeffnet === "function") try { teilenGeoeffnet(opt.id); } catch (e) { } // Öffnen zählen (teilen.js)
+  // Gestapelt (Blindtest: bis zu 4× „Schließen“): Aus einem Blatt geöffnet → „‹ Zurück“ (eins zurück) und „Schließen“ (alle zu)
+  const unter = !opt.ohneZu && SHEETS.length ? SHEETS[SHEETS.length - 1] : null;
+  const unterTitel = unter ? (unter.sh.getAttribute("aria-label") || "") : "";
   sh.innerHTML = `${opt.voll ? "" : `<div class="griff" aria-hidden="true"></div>`}
-    <div class="sheet-kopf"><h2>${esc(opt.titel || "")}</h2>${opt.ohneZu ? "" : `<button class="knopf klein leise" data-act="sheet-zu">Schließen</button>`}</div>
+    <div class="sheet-kopf${unter ? " gestapelt" : ""}">${unter ? `<button class="knopf klein leise sheet-zurueck" data-act="sheet-zu" aria-label="Zurück${unterTitel ? " zu „" + esc(unterTitel) + "“" : ""}">‹ Zurück</button>` : ""}<h2>${esc(opt.titel || "")}</h2>${opt.ohneZu ? "" : unter ? `<button class="knopf klein leise sheet-alle-zu" data-act="sheet-zu" data-alle="1" aria-label="Alle Fenster schließen">Schließen</button>` : `<button class="knopf klein leise" data-act="sheet-zu">Schließen</button>`}</div>
     <div class="sheet-inhalt">${opt.inhalt || ""}</div>${opt.fuss ? `<div class="sheet-fuss">${opt.fuss}</div>` : ""}`;
   ebene.append(schleier, sh);
+  if (unter && typeof sheetKopfPassen === "function") try { sheetKopfPassen(sh); } catch (e) { } // Titel nie mitten im Wort trennen (update2.js)
   const vorher = document.activeElement;
   SHEETS.push({ sh, schleier, vorher, onclose: opt.onclose, id: opt.id });
   // Doppeltipp-Schutz: Wurde das Fenster gerade per Tipp geöffnet, zählt ein zweiter Tipp an derselben Stelle in den ersten ca. 400 ms nicht (auch nicht auf dem Schleier)

@@ -1,0 +1,129 @@
+/* ============================================================
+   Tagesmodus, Essensplan und Einkaufsliste (essen.js). Nur Dorfladen-Tokens, hell und dunkel über die Tokens.
+   Alles Klickbare ist .liste-zeile/.chip/.knopf/button (HAPSEL, position: relative in app.css), Ziele ≥ 44 px.
+   Bewegung: nur der kleine Stern im Einkaufsblatt glänzt einmal (≤ 1,2 s), nie hinter Text; unter „ruhig“ gar nicht.
+   ============================================================ */
+
+/* ---------- Morgenfrage: zwei große Knöpfe, darunter leise die selteneren Tage ---------- */
+.tm-wahl .tm-gross { min-height: 72px; }
+.tm-wahl .tm-gross > span { line-height: 1.3; }
+.tm-anders { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.tm-anders-text { color: var(--tinte-2); font-size: .84rem; font-weight: 500; }
+.tm-klein { position: relative; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 999px; background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--linie); color: var(--tinte-2); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.tm-klein[aria-pressed="true"] { background: var(--moos); color: var(--auf-moos); box-shadow: none; }
+.tm-gewaehlt .klein { color: var(--tinte-2); }
+/* Zeile nach der Wahl: Icon · Name und Wirkung · Ändern; bei Schrift 3 Icon, Name und Ändern in einer Zeile, die Wirkung volle Breite darunter (Karte ≤ 180 px) */
+.bogen.mulde.tm-gewaehlt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic name knopf" "ic text knopf";
+  column-gap: 12px; row-gap: 2px; align-items: center; padding: 10px 12px 10px 14px; }
+.tm-gewaehlt > .tm-ic { grid-area: ic; width: 52px; height: 52px; padding: 5px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--licht) var(--tmix, 18%), var(--bogen)); }
+.tm-gewaehlt > .tm-name { grid-area: name; font-weight: 700; line-height: 1.25; align-self: end; hyphens: manual; -webkit-hyphens: manual; }
+.tm-gewaehlt > .tm-text { grid-area: text; line-height: 1.35; align-self: start; }
+.tm-gewaehlt > .tm-aendern { grid-area: knopf; }
+html[data-size="3"] .bogen.mulde.tm-gewaehlt { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "ic name knopf" "text text text"; row-gap: 4px; column-gap: 10px; padding: 8px 8px 10px 14px; }
+html[data-size="3"] .tm-gewaehlt > .tm-ic { width: 40px; height: 40px; padding: 4px; }
+html[data-size="3"] .tm-gewaehlt > .tm-name { align-self: center; }
+html[data-size="3"] .tm-gewaehlt > .tm-text { font-size: .78rem; line-height: 1.3; }
+html[data-size="3"] .tm-gewaehlt > .tm-aendern { min-height: 44px; padding: 0 10px; }
+
+/* ---------- Heute, Figuren-Platz bei Schrift 3: Hühnchen 56 px oben links neben dem Namen, Blase volle Breite ---------- */
+html[data-size="3"] .huhn-karte.huhn-heute { display: block; position: relative; }
+html[data-size="3"] .huhn-karte.huhn-heute > svg.huhn, html[data-size="3"] .huhn-karte.huhn-heute > svg:first-child { position: absolute; left: 10px; top: 4px; z-index: 1; width: 56px !important; height: 56px !important; margin: 0; }
+html[data-size="3"] .huhn-karte.huhn-heute .sprechblase { margin-bottom: 0; padding-top: 10px; }
+html[data-size="3"] .huhn-karte.huhn-heute .sprechblase::before { display: none; }
+html[data-size="3"] .huhn-karte.huhn-frage { align-items: center; }
+html[data-size="3"] .huhn-karte.huhn-frage .sprechblase { margin-bottom: 0; }
+html[data-size="3"] .huhn-karte.huhn-frage .sprechblase::before { bottom: auto; top: calc(50% - 9px); }
+html[data-size="3"] .huhn-karte.huhn-heute .sprechblase .wer { display: flex; align-items: center; min-height: 50px; padding-left: 62px; margin-bottom: 4px; }
+
+/* ---------- Heute: Einkaufsliste und Essensplan ---------- */
+.es-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.es-knopf { position: relative; display: flex; align-items: center; gap: 8px; min-height: 68px; padding: 10px 10px; border: 0; border-radius: 14px; text-align: left;
+  background: var(--bogen); color: var(--tinte); box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); font: inherit; cursor: pointer; }
+.es-knopf svg.ic-f { width: 36px; height: 36px; padding: 3px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--licht) var(--tmix, 18%), var(--bogen)); }
+.es-knopf-text { display: flex; flex-direction: column; min-width: 0; }
+.es-knopf .titel { font-weight: 700; line-height: 1.2; hyphens: manual; -webkit-hyphens: manual; }
+.es-knopf .unter { font-size: .84rem; line-height: 1.3; color: var(--tinte-2); }
+.es-frage-schlicht { padding: 12px 14px; }
+.huhn-karte.es-frage .sprechblase { margin-bottom: 6px; }
+.es-frage-kopf { display: flex; align-items: center; gap: 12px; }
+.es-frage-kopf p { margin: 0; font-family: var(--f-stimme); line-height: 1.4; }
+.es-frage-kopf > svg, .es-frage-huhn { flex: none; width: 46px; display: inline-flex; justify-content: center; }
+.es-frage-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-family: var(--f-text); font-size: 1rem; }
+.es-frage-text { display: block; }
+.es-frei-knopf { margin-top: 10px; min-height: 48px; justify-content: center; }
+.es-frage-knoepfe .knopf { min-height: 44px; }
+
+/* ---------- Blatt „Essensplan“ ---------- */
+.es-woche { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 6px; }
+.es-woche .chip { justify-content: center; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: .92rem; }
+.es-woche .chip svg { display: none; } /* gewählt = gefüllt */
+.es-runde { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; font-size: 1rem; }
+.es-runde > svg { width: 26px; height: 26px; flex: none; }
+.es-runde-fuer { font-family: var(--f-text); font-weight: 500; font-size: .86rem; color: var(--tinte-2); white-space: nowrap; }
+.es-ueber { margin: 18px 0 8px; font-size: 1rem; }
+.es-tage .es-tag { gap: 10px; min-height: 60px; }
+.es-wt { flex: none; width: 46px; display: flex; flex-direction: column; align-items: center; font-weight: 700; line-height: 1.15; color: var(--tinte); }
+.es-wt small { font-weight: 500; font-size: .74rem; color: var(--tinte-2); }
+.es-heute-wt { color: var(--moos); }
+.es-tag.es-leer .titel { color: var(--tinte-2); font-weight: 500; }
+.es-tag.es-zweit { min-height: 52px; }
+.es-tag.es-vorbei { opacity: .72; }
+.liste-zeile .unter.es-hinweis, .es-hinweis { color: var(--ocker); font-weight: 600; }
+.es-halt-frisch { color: var(--ocker); font-weight: 600; }
+.es-halt-lang { color: var(--moos); font-weight: 600; }
+.es-wahl { gap: 10px; }
+.es-wahl svg.ic-f { width: 38px; height: 38px; padding: 3px; flex: none; }
+.es-jetzt { padding: 12px 14px; margin-bottom: 4px; }
+.es-zurueck-pfeil { transform: scaleX(-1); }
+
+/* ---------- Blatt „Einkaufsliste“ ---------- */
+.ek-neu .text { min-height: 56px; }
+.ek-neu .knopf { min-width: 56px; min-height: 56px; justify-content: center; }
+.ek-zeile { gap: 10px; min-height: 56px; }
+.ek-zeile .ek-box { width: 28px; height: 28px; color: var(--moos); flex: none; }
+.ek-zeile.ek-an { background: color-mix(in srgb, var(--moos) 7%, var(--bogen)); }
+.ek-zeile.ek-an .titel { text-decoration: line-through; color: var(--tinte-2); }
+.ek-edit { display: flex; align-items: stretch; gap: 8px; }
+.ek-edit .ek-zeile { flex: 1; min-width: 0; }
+.ek-weg { flex: none; min-width: 52px; min-height: 52px; padding: 0; justify-content: center; }
+.ek-weg svg { width: 22px; height: 22px; }
+.ek-fertig { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 14px; border-radius: 14px;
+  background: var(--mulde); color: var(--tinte); font-family: var(--f-stimme); line-height: 1.4; }
+.ek-stern { flex: none; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; }
+.ek-stern svg { width: 30px; height: 30px; }
+.ek-taler { font-family: var(--f-text); font-weight: 700; white-space: nowrap; }
+.ek-glanz { animation: ek-glanz 1.2s ease-out 1 both; }
+@keyframes ek-glanz {
+  0% { transform: scale(.96); opacity: .4; filter: drop-shadow(0 0 0 transparent); }
+  40% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ocker) 70%, transparent)); }
+  100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 0 transparent); }
+}
+:root[data-motion="ruhig"] .ek-glanz { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ek-glanz { animation: none; } }
+.ek-fuss-zeile .knopf { min-height: 48px; justify-content: center; }
+.ek-wegraeumen { align-self: center; min-height: 44px; font-size: .9rem; color: var(--tinte-2); }
+.ek-neu-platz { margin: 14px 0 4px; }
+.ek-leer { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; padding: 10px 14px; border-radius: 14px; background: var(--mulde); }
+.ek-leer p { margin: 0; font-size: .95rem; line-height: 1.4; color: var(--tinte-2); }
+.ek-leer-huhn { flex: none; display: inline-flex; width: 64px; justify-content: center; }
+.ek-leer-huhn svg.icon { width: 40px; height: 40px; color: var(--tinte-2); }
+
+/* ---------- Schriftgröße 3: weniger nebeneinander, nichts abgeschnitten ---------- */
+html[data-size="3"] .es-knopf svg.ic-f { width: 32px; height: 32px; padding: 2px; }
+html[data-size="3"] .es-woche { grid-template-columns: 1fr; }
+html[data-size="3"] .es-duo { grid-template-columns: 1fr; gap: 8px; }
+html[data-size="3"] .es-knopf { padding: 10px 14px 10px 12px; min-height: 64px; gap: 12px; }
+html[data-size="3"] .es-wahl svg.ic-f { display: none; }
+html[data-size="3"] .es-wt { width: 40px; }
+html[data-size="3"] .ek-fuss-zeile { flex-direction: column; align-items: stretch; }
+html[data-size="3"] .ek-fertig { align-items: flex-start; }
+html[data-size="3"] .tm-anders-text { flex-basis: 100%; }
+html[data-size="3"] .ek-leer { align-items: flex-start; }
+
+/* Lücken-Team C: Schweres aufteilen, „In Runde 2“ */
+.ek-schwer { margin: 0 0 12px; }
+.ek-schwer p { display: flex; gap: 8px; align-items: flex-start; }
+.ek-schwer p .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--moos); }
+.ek-schwer .knopf { margin-top: 10px; min-height: 44px; }
+.ek-r2 { flex: none; min-height: 52px; padding: 0 10px; font-size: .9rem; }
