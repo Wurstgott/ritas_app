@@ -317,7 +317,7 @@ D.hpAkte = {
   platzhalter: { ab: [0, 0], t: "Neue Akte folgt. Ich hab schon mal einen frischen Ordner hingelegt. Lies in Ruhe los – ich bin dann genau da, wo du bist." },
   /* Lesepausen: Elsbeths Nebenfälle, ganz ohne Buch */
   nebenfaelle: [
-    { ab: [0, 0], t: "Nebenfall Rasenmäher: Der Nachbar mäht wieder sonntags um acht. Ich hab die Uhrzeit notiert, sonst nichts. Fürs Erste." },
+    { ab: [0, 0], t: "Nebenfall Rasenmäher: Der Nachbar mäht wieder sonntags um acht. Ich hab die Uhrzeit notiert, sonst nichts." },
     { ab: [0, 0], t: "Nebenfall Zeitung: Seit drei Tagen liegt meine Zeitung im Beet statt vor der Tür. Der Austräger hat einen neuen Wurf. Weit, aber ungenau." },
     { ab: [0, 0], t: "Nebenfall Butterkuchen: Beim Bäcker war der letzte Butterkuchen weg, als ich dran war. Die Frau vor mir hatte zwei. Ich sag nichts. Ich hab’s nur gesehen." },
     { ab: [0, 0], t: "Nebenfall Wetter: In Lüneburg nieselt es seit Dienstag. Ich lese mit Wolldecke, der Schirm im Flur hat frei." },

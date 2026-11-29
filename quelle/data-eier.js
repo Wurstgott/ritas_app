@@ -26,7 +26,7 @@ D.eier = {
 },
 "christiane-pflaume": {
 "wer": "christiane",
-"text": "Pflaumenkuchen-Zeit. Ich hab ein Blech zu viel gebacken. Rein zufällig, versteht sich.",
+"text": "Pflaumenkuchen-Zeit. Ich hab ein Blech mehr gebacken, für dich.",
 "form": "zettel",
 "selten": 0.7
 },
@@ -80,7 +80,7 @@ D.eier = {
 },
 "huhn-100": {
 "wer": "huhn",
-"text": "Hundert Einträge. Ich hab jeden einzelnen mitgezählt und mich bei 47 einmal verzählt. Merkt keiner.",
+"text": "Hundert Einträge. Ich hab jeden einzelnen mitgezählt und mich bei 47 einmal verzählt.",
 "form": "zettel",
 "selten": 1
 },
@@ -92,7 +92,7 @@ D.eier = {
 },
 "christiane-500": {
 "wer": "christiane",
-"text": "Max sagt, du bist bei 500 Einträgen. Ich hab gefragt, ob das mehr sind als meine Rezeptkarten. Sind es. Knapp.",
+"text": "Max sagt, du bist bei 500 Einträgen. Ich hab gefragt, ob das mehr sind als meine Rezeptkarten. Sind es, ganz knapp.",
 "form": "zettel",
 "selten": 1
 },
@@ -188,7 +188,7 @@ D.eier = {
 },
 "max-gleis": {
 "wer": "max",
-"text": "In London fährt heute um elf ein ganz bestimmter Zug. Falls bei dir eine Eule klopft: Das war ich nicht. Diesmal nicht.",
+"text": "In London fährt heute um elf ein ganz bestimmter Zug. Falls bei dir eine Eule klopft: Das war ich nicht.",
 "form": "zettel",
 "selten": 1
 },

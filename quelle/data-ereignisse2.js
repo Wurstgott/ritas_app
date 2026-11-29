@@ -2,7 +2,7 @@
 D.ereignisse2 = [
   /* ---------- Hühnchen ---------- */
   { id: "e2-huhn-morgen", wer: "huhn", wann: { von: 6, bis: 9 }, zeilen: ["Guten Morgen! Ich bin schon seit fünf wach.", "Ich bin ein Huhn. Das gehört zum Job."],
-    antworten: [{ text: "Erst mal Kaffee", sagt: "Verständlich. Ich warte ganz still. Fast." }, { text: "Kikeriki!", sagt: "Das ist Hahn-Sprache! Aber ich verzeih dir.", effekt: "noten" }] },
+    antworten: [{ text: "Erst mal Kaffee", sagt: "Verständlich. Ich warte ganz still." }, { text: "Kikeriki!", sagt: "Das ist Hahn-Sprache! Aber ich verzeih dir.", effekt: "noten" }] },
   { id: "e2-huhn-nacht", wer: "huhn", wann: { von: 22, bis: 24 }, zeilen: ["Psst. Bist du noch wach?", "Ich auch. Ich zähle Kekse statt Schafe."],
     antworten: [{ text: "Wie viele bisher?", sagt: "Zwölf. Davon sind elf schon weg." }, { text: "Ab ins Bett!", sagt: "Jawohl. Gute Nacht, Rita!", effekt: "herzen" }] },
   { id: "e2-huhn-handy", wer: "huhn", zeilen: ["Ich hab versucht, dein Handy zu bedienen. Ohne Hände.", "Mit dem Schnabel hab ich aus Versehen was gewünscht."],
@@ -44,7 +44,7 @@ D.ereignisse2 = [
   { id: "e2-jane-kipferl", wer: "jane", wann: { monate: [11, 12] }, zeilen: ["In der Binger riecht’s nach Vanillekipferln.", "Die erste Fuhre ist schon weg. Micha behauptet, er war’s nicht."],
     antworten: [{ text: "Heb mir welche auf!", sagt: "Dose mit deinem Namen drauf. Diesmal mit Versteck.", effekt: "herzen" }, { text: "Rezept, bitte!", sagt: "Das ist geheim. Ruf mich an, dann verrat ich’s dir." }] },
   { id: "e2-jane-morgen", wer: "jane", wann: { von: 7, bis: 10 }, zeilen: ["Guten Morgen! Ich hab schon Brötchen geholt.", "Und Micha ist noch nicht mal wach."],
-    antworten: [{ text: "Weck ihn!", sagt: "Hab ich. Er sagt, er meditiert. Mit Schnarchen." }, { text: "Ich bin auch schon fit", sagt: "Natürlich. Du warst schon immer die Erste im Büro.", effekt: "herzen" }] },
+    antworten: [{ text: "Weck ihn!", sagt: "Hab ich. Er sagt, er meditiert, und schnarcht dabei." }, { text: "Ich bin auch schon fit", sagt: "Natürlich. Du warst schon immer die Erste im Büro.", effekt: "herzen" }] },
   { id: "e2-jane-hofladen", wer: "jane", wann: { monate: [4, 5, 6, 7, 8, 9, 10] }, zeilen: ["Micha schwärmt schon wieder von deinem Hofladen.", "Der mit dem Kaffee am Stehtisch. Er sagt, da schmeckt er besser als bei mir. Frechheit."],
     antworten: [{ text: "Fahrt doch mal mit!", sagt: "Gute Idee. Frag mich mal!", effekt: "herzen" }, { text: "Wie wird das Wetter?", sagt: "Schau mal nach. Für Stehtisch-Kaffee muss es ja nicht gleich Sommer sein.", aktion: "wetter" }] },
   { id: "e2-jane-lila", wer: "jane", zeilen: ["Kurze Frage. Du musst aber ehrlich sein:", "Steht mir Lila?"],

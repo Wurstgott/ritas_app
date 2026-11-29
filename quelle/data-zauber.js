@@ -108,7 +108,7 @@ D.zauber = { kauz: KAUZ_SAETZE, meta: META_SAETZE, dinge: TAUSCH_DINGE, statione
     const k = a.knoten || {};
     if (k.start) k.start.sagt = "Du hast doch früher mal Foxtrott gelernt. Zeigst du mir einen Schritt? Ich guck auch nur zu.";
     if (k.k2) { k.k2.sagt = "Ich bin immer still. Ich hab noch nie jemanden beim Tanzen gestört."; if (k.k2.antworten && k.k2.antworten[0]) k.k2.antworten[0].text = "Du warst ja auch nie dabei."; }
-    if (k.k4) { k.k4.sagt = "Und wenn du dich verzählst, sag ich nichts. Ich guck nur."; if (k.k4.antworten && k.k4.antworten[1]) k.k4.antworten[1].text = "Ich verzähl mich nie. Fast nie."; }
+    if (k.k4) { k.k4.sagt = "Und wenn du dich verzählst, sag ich nichts. Ich guck nur."; if (k.k4.antworten && k.k4.antworten[1]) k.k4.antworten[1].text = "Ich verzähl mich fast nie."; }
     if (k.k5) k.k5.sagt = "Takt kann ich. Ich steh einfach, und du drehst dich um mich rum.";
     if (k.k6 && k.k6.antworten && k.k6.antworten[1]) k.k6.antworten[1].text = "Dann streng ich mich an.";
     a.schluss = "Und eins, zwei, drei. Ich bin so weit, wenn du so weit bist.";

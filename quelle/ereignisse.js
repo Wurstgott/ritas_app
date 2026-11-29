@@ -7,8 +7,8 @@
 const EREIGNISSE = [
   /* ---------- Max ---------- */
   { id: "max-rad", wer: "max", zeilen: ["Ich fahr gerade mit dem Rad an der Saale lang.", "Und da dachte ich: Kurz bei Rita klingeln. Digital."],
-    antworten: [{ text: "Tschüss-Duell?", sagt: "Oh nein. Oh doch. Ich ruf an!", aktion: "tel:max" }, { text: "Fahr vorsichtig!", sagt: "Mach ich. Fast immer. Tschüss!", effekt: "herzen" }] },
-  { id: "max-backen", wer: "max", zeilen: ["Mama hat mir ihr Kuchenrezept geschickt.", "Ich hab’s versucht. Ergebnis: essbar. Knapp."],
+    antworten: [{ text: "Tschüss-Duell?", sagt: "Oh ja. Ich ruf an!", aktion: "tel:max" }, { text: "Fahr vorsichtig!", sagt: "Mach ich. Tschüss!", effekt: "herzen" }] },
+  { id: "max-backen", wer: "max", zeilen: ["Mama hat mir ihr Kuchenrezept geschickt.", "Ich hab’s versucht. Ergebnis: essbar."],
     antworten: [{ text: "Schick ein Foto!", sagt: "Lieber nicht. Das ist jetzt Beweismaterial." }, { text: "Nächstes Mal backen wir zusammen", sagt: "Abgemacht! Du rührst, ich esse.", effekt: "herzen" }] },
   { id: "max-quiz", wer: "max", ab: [4, 0], zeilen: ["Kurze Quizfrage, ganz spontan:", "Wie viele Kapitel hat der Feuerkelch?"],
     antworten: [{ text: "37", sagt: "Richtig! Du Streberin. Ich bin stolz.", effekt: "konfetti" }, { text: "Zu viele", sagt: "Auch richtig. Aber du schaffst die locker." }] },
@@ -99,7 +99,7 @@ const EREIGNISSE = [
     antworten: [{ text: "Fürchterlich!", sagt: "Jaaa! Ich bin ein Gespenst-Huhn!", effekt: "konfetti" }, { text: "Nö.", sagt: "Mist. Nächstes Jahr dann." }] },
   { id: "huhn-schnee", wer: "huhn", wann: { monate: [12, 1, 2] }, wenn: () => !(S.ereignisse || {})["huhn-schnee"], zeilen: ["Ich hab gehört, es soll schneien.", "Ich hab noch nie Schnee gesehen. Ich steh ja immer drinnen!"],
     antworten: [{ text: "Er ist kalt und weich", sagt: "Wie Quark? Nur von oben?", effekt: "schnee" }, { text: "Du wirst staunen", sagt: "Ich staune jetzt schon. Vorsorglich." }] },
-  { id: "huhn-buch", wer: "huhn", zeilen: ["Ich hab heimlich in deinem Buch gelesen.", "Keine Sorge, ich hab das Lesezeichen wieder richtig reingelegt. Glaub ich."],
+  { id: "huhn-buch", wer: "huhn", zeilen: ["Ich hab heimlich in deinem Buch gelesen.", "Keine Sorge, ich hab das Lesezeichen wieder richtig reingelegt."],
     antworten: [{ text: "Und? Gut?", sagt: "Zu wenig Hühner. Sonst prima.", aktion: "lesebegleiter" }, { text: "Hühnchen!", sagt: "Ich konnt nicht anders. Die Spannung!" }] },
 ];
 const ER_WER = { max: "Max", jane: "Christiane", micha: "Micha", karin: "Karin", greta: "Greta", pauli: "Pauli", dani: "Dani", huhn: "Hühnchen" };

@@ -32,7 +32,7 @@ D.anrufe = [
     start: { sagt: "Den Krimi gestern hab ich mitgeguckt. Weggucken ging nicht, meine Augen sind aufgemalt.", antworten: [
       { text: "War’s dir zu spannend?", weiter: "k2" },
       { text: "Und, wer war’s deiner Meinung nach?", weiter: "k3" } ] },
-    k2: { sagt: "Bei der Stelle im Keller hab ich mich hinter der Teekanne versteckt. Innerlich.", antworten: [
+    k2: { sagt: "Bei der Stelle im Keller hätte ich mich am liebsten hinter der Teekanne versteckt.", antworten: [
       { text: "Da hab ich auch geschluckt.", weiter: "k4" },
       { text: "Die Teekanne hat nichts gemerkt.", weiter: "k4" } ] },
     k3: { sagt: "Der Pfarrer. Der hat so geguckt, und mit Gucken kenn ich mich aus.", antworten: [
@@ -911,7 +911,7 @@ D.anrufe = [
       { text: "Gründlich ist er ja.", weiter: "k6" },
       { text: "Und, war er gut?", weiter: "k6" } ] },
     k5: { sagt: "Ok, eine Kante. Aber das ganze Stück war Micha. Da wett ich drauf.", antworten: [
-      { text: "Ich glaub dir. Fast.", weiter: "k6" },
+      { text: "Ich glaub dir.", weiter: "k6" },
       { text: "Ihr seid beide verdächtig.", weiter: "k6" } ] },
     k6: { sagt: "Jedenfalls macht er heute den Abwasch.", antworten: [
       { text: "Spar mir ein Stück auf.", weiter: null },

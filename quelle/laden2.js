@@ -99,9 +99,9 @@ function nachLadenKauf(x) {
    beliebig oft zu haben. Kein Zufall beim Kaufen – man sieht vorher, was es ist.
    ============================================================ */
 const SF = [
-  { id: "sf-ballon", name: "Heißluftballon über dem Forst", preis: 30, m: [4, 5, 6, 7, 8, 9, 10], text: "Ein bunter Ballon schwebt einmal quer übers Bild. Hühnchen winkt, bis er weg ist.", satz: "Ich hab gewinkt! Die haben zurückgewinkt. Glaub ich." },
+  { id: "sf-ballon", name: "Heißluftballon über dem Forst", preis: 30, m: [4, 5, 6, 7, 8, 9, 10], text: "Ein bunter Ballon schwebt einmal quer übers Bild. Hühnchen winkt, bis er weg ist.", satz: "Ich hab gewinkt! Die haben zurückgewinkt." },
   { id: "sf-laternen", name: "Laternenumzug", preis: 30, m: [10, 11], text: "Kleine Laternen ziehen den Weg entlang. Hühnchen läuft vorneweg und singt. Den Text kann es nicht.", satz: "Laterne, Laterne … wie ging’s weiter? Egal, ich sing einfach." },
-  { id: "sf-drachen", name: "Drachen steigen lassen", preis: 25, m: [9, 10, 11], text: "Ein roter Drachen tanzt über der Wiese. Wer ihn hält, verrät Hühnchen nicht.", satz: "Ich halt die Schnur. Also, ich guck, wer sie hält." },
+  { id: "sf-drachen", name: "Drachen steigen lassen", preis: 25, m: [9, 10, 11], text: "Ein roter Drachen tanzt über der Wiese. Wer ihn hält, verrät Hühnchen nicht.", satz: "Ich guck zu, wer die Schnur hält." },
   { id: "sf-kraniche", name: "Kraniche bestellen", preis: 25, m: [3, 10], text: "Ein ganzer Zug Kraniche über dem Haus. Laut wie immer, aber diesmal auf Bestellung.", satz: "Bestellt und geliefert. Ich hab nachgezählt: alle da." },
   { id: "sf-seifen", name: "Seifenblasen-Nachmittag", preis: 25, m: [4, 5, 6, 7, 8, 9], text: "Hühnchen pustet Seifenblasen übers ganze Bild. Fangen ist erlaubt.", satz: "Die große war meine. Jetzt ist sie weg. Typisch." },
   { id: "sf-regenbogen", name: "Regenbogen", preis: 25, m: [3, 4, 5, 6, 7, 8, 9], text: "Ein Regenbogen über dem Forst, ganz ohne Regen vorher.", satz: "Am Ende liegt ein Topf Gold. Ich geh mal gucken." },

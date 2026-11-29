@@ -920,6 +920,12 @@ function fitNaechstHTML() {
   return `<div class="bogen fit-naechst" id="fit-naechst"><span class="c-kicker">Als Nächstes</span><p class="fit-naechst-titel">${esc(k.text)}</p><p class="klein" style="margin:2px 0 0">${esc(k.unter)}</p>
     <div class="fit-naechst-knoepfe">${z}${selbst ? `<button class="knopf klein zweit fit-k-extra" data-act="fit-k" data-id="${k.id}">${ic("haken")} Erledigt</button>` : ""}<button class="knopf klein leise fit-k-extra" data-act="fit-zur-liste">Was noch fehlt · ${offen.length}</button></div></div>`;
 }
+/* Max 29.11.: Rita soll sehen, dass alles auf ihr Stoma abgestimmt ist. Ehrlich formuliert: abgestimmt und geprüft
+   nach den Regeln für bauchschonendes Training – kein Ersatz für ärztlichen Rat. */
+function fitStomaHinweisHTML() {
+  return `<div class="bogen fit-stoma-hinweis"><p style="margin:0"><strong>Auf dein Stoma abgestimmt.</strong> Alle Übungen hier sind bauchschonend ausgewählt und Bewegung für Bewegung geprüft: kein Pressen, keine Bauchübungen, nichts über 5 kg.</p>
+    <p class="klein" style="margin:6px 0 0">Zeig den Plan gern einmal deiner Stomatherapeutin – sie kennt deinen Bauch am besten.</p></div>`;
+}
 function fitRegelnHTML() {
   return `<div class="bogen mulde fit-regeln"><h3 style="margin:0 0 6px">Spielregeln – bauchschonend</h3><ul>
     <li>Ausatmen, wenn’s anstrengt. Nie pressen.</li><li>Bauch bleibt locker: keine Planks, Crunches, Sit-ups.</li>
@@ -930,7 +936,7 @@ function fitRegelnHTML() {
     <p class="klein" style="margin:8px 0 0">Im Zweifel kurz mit deiner Ärztin oder der Stomatherapeutin abstimmen – zeig ihnen einfach den Plan.</p></div>`;
 }
 function fitKellerInhalt() {
-  return `${fitRaumHTML()}${fitNaechstHTML()}
+  return `${fitRaumHTML()}${fitNaechstHTML()}${fitStomaHinweisHTML()}
     <section class="fit-abschnitt">${fitSebastianHTML()}</section>
     <section class="fit-abschnitt" id="fit-plan"><h2 class="fit-h">Mein Trainingsplan</h2><div id="fit-plan-inhalt">${fitPlanHTML(FIT_PLAN_SICHT)}</div></section>
     <section class="fit-abschnitt">${fitRegelnHTML()}</section>

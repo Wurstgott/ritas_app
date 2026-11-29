@@ -146,7 +146,7 @@ function tmAbendExtra() {
   return [];
 }
 var TM_HUHN = {
-  sport: ["Sport obendrauf? Ich mach mit. Also, ich guck sehr aufmerksam zu.", "Wichtiges und Sport. Ich stell schon mal die Wasserflasche hin."],
+  sport: ["Sport obendrauf? Ich guck sehr aufmerksam zu.", "Wichtiges und Sport. Ich stell schon mal die Wasserflasche hin."],
   pause: ["Das Wichtige und Pausen dazwischen. Klingt nach meinem Tagesplan.", "Erst das Wichtige, zwischendurch Tee. Ich halt dir den Platz warm."],
   A: ["Bäume ausreißen? Dann los! Ich feuer dich an."],
   C: ["Ruhiger Tag. Gute Wahl, ich mach’s mir mit dir gemütlich."]

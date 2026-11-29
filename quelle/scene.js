@@ -1641,7 +1641,7 @@ ENTDECKEN.push(
   { id: "zeitung", name: "Zeitung vor der Tür", zeit: ["morgen"], anker: "eingang", dx: -6, dy: -4, r: 36, text: "Die Zeitung liegt noch vor der Tür. Wer zuerst kommt …", mal: vZeitung },
   { id: "specht", name: "Buntspecht", zeit: ["morgen", "mittag"], x: 46, y: 500, r: 44, text: "Tock-tock-tock. Der Buntspecht klopft. Aufmachen muss keiner.", mal: vSpecht },
   { id: "kaffee", name: "Kaffee auf dem Balkon", zeit: ["morgen"], anker: "balkon", dx: -14, r: 30, text: "Auf dem Balkon dampft eine Tasse. Erst Kaffee, dann der Rest.", mal: vKaffee },
-  { id: "waesche", name: "Wäsche nebenan", zeit: ["mittag", "nachmittag"], x: 304, y: 506, r: 36, text: "Nebenan flattert Wäsche. Die Socken sind alle zu zweit. Fast.", mal: vWaesche, wenn: () => jahreszeit(jetzt()) !== "winter" },
+  { id: "waesche", name: "Wäsche nebenan", zeit: ["mittag", "nachmittag"], x: 304, y: 506, r: 36, text: "Nebenan flattert Wäsche. Die Socken sind alle zu zweit.", mal: vWaesche, wenn: () => jahreszeit(jetzt()) !== "winter" },
   { id: "paket", name: "Paketbote", zeit: ["mittag"], anker: "eingang", dx: -16, dy: -6, r: 36, text: "Der Paketbote sucht die richtige Klingel. Mal wieder.", mal: vPaket },
   { id: "kuchen", name: "Kuchen hinterm Fenster", zeit: ["nachmittag"], x: 304, y: 579, r: 34, text: "Hinterm Fenster wird Kuchen angeschnitten. Kaffeezeit!", mal: vKuchen },
   { id: "fledermaus", name: "Fledermaus", zeit: ["abend"], x: 190, y: 360, r: 50, text: "Eine Fledermaus fängt sich ihr Abendbrot.", mal: vFledermaus, wenn: () => jahreszeit(jetzt()) !== "winter" },

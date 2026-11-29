@@ -464,7 +464,7 @@ D.anrufe2 = [
       { text: "Ich erwarte einen Bericht.", weiter: null },
       { text: "Und keinen Kaffee hinterher.", weiter: null } ] }
   },
-  schluss: "Ich setz jetzt Wasser auf. Für Tee. Wahrscheinlich." },
+  schluss: "Ich setz jetzt Wasser auf. Für Tee." },
 
 { id: "pauli-10", wer: "pauli", thema: "WG-Putzplan",
   knoten: {
@@ -510,7 +510,7 @@ D.anrufe2 = [
       { text: "Ich häng’s an den Kühlschrank.", weiter: null },
       { text: "Ich freu mich drauf.", weiter: null } ] }
   },
-  schluss: "So, ich wasch mir jetzt den Ruß ab. Vielleicht. Tschau, Rita!" },
+  schluss: "So, ich wasch mir jetzt den Ruß ab. Tschau, Rita!" },
 
 /* ==================== MICHA ==================== */
 
@@ -742,6 +742,6 @@ D.anrufe2 = [
       { text: "Platz zwei ist Silber.", weiter: null },
       { text: "Beim Werkzeug bist du Erster.", weiter: null } ] }
   },
-  schluss: "Kommt Sonntag mit. Unversehrt, wahrscheinlich." }
+  schluss: "Kommt Sonntag mit, gut eingepackt." }
 
 ];

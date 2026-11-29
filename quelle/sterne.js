@@ -606,7 +606,7 @@ const ST_HUHN_JA = [
   "Sauber! Die alten Griechen wären stolz. Ich bin’s auch.",
   "Na bitte. Und das ganz ohne Planetarium.",
   "Treffer! Ich trag’s ins Heft ein. Mit dem Schnabel.",
-  "Genau der. Ich hab’s von Anfang an gewusst. Fast.",
+  "Genau der. Ich hab’s von Anfang an gewusst.",
   "Du kennst dich ja aus da oben. Ich staune."
 ];
 const ST_HUHN_NEIN = ["Knapp daneben.", "Fast!", "Nicht ganz, aber schöne Gegend.", "Hm, da war ich auch zuerst."];

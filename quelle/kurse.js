@@ -266,9 +266,9 @@ const KU_HUHN = [
   "Na bitte. Und keiner musste Max anrufen.",
   "Das ging ja flott. Ich hätte länger gebraucht. Ich hab ja keine Finger.",
   "Haken dran. Ich bin ein bisschen stolz. Auf dich, nicht auf mich.",
-  "Hab ich gesehen! Ich sag’s keinem. Höchstens Max.",
+  "Hab ich gesehen! Ich sag’s keinem.",
   "Gut. Dann frag das Ding doch mal, warum Hühner so klug sind.",
-  "Ich klatsch mal. Also, ich stell’s mir vor."
+  "Ich klatsch in Gedanken für dich."
 ];
 
 /* ---------- Rechnen ---------- */

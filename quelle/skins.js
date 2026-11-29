@@ -69,7 +69,7 @@ const D_SKINS = [
       SC(34.4, 41.8, .7, "#FFF6DC"), SC(65.6, 41.8, .7, "#FFF6DC")] } },
   { id: "r-perlen", fuer: "rita", fach: "hals", name: "Perlen wie damals am Schalter", preis: 70, reihe: "tanzsaal", text: "Kette und Ohrringe wie damals am Schalter. Heute ohne Kundschaft, dafür mit Hühnchen.",
     r: { vorn: [...skPerlen([[41.2, 77], [43.2, 79.6], [45.5, 81.5], [47.8, 82.6], [50.2, 83], [52.6, 82.6], [54.9, 81.5], [57.1, 79.6], [59, 77]], 1.55), SC(31, 60.4, 3.3, "#F6F1E4"), SC(30, 59.3, 1, "#FFFFFF", { op: .9 }), SC(69, 60.4, 3.3, "#F6F1E4"), SC(68, 59.3, 1, "#FFFFFF", { op: .9 })] } },
-  { id: "r-zauberschal", fuer: "rita", fach: "hals", name: "Zauberschal, rot-gold", preis: 60, reihe: "winter", text: "Rot-gold geringelt wie in Gryffindor, lang genug für zweimal rum. Zaubern kann er nicht. Bis jetzt.",
+  { id: "r-zauberschal", fuer: "rita", fach: "hals", name: "Zauberschal, rot-gold", preis: 60, reihe: "winter", text: "Rot-gold geringelt wie in Gryffindor, lang genug für zweimal rum. Zaubern kann er noch nicht.",
     r: { vorn: [SP("M36.5 73.6 Q50 82.6 63.5 73.6 L65 80 Q50 89.6 35 80Z", "#8E2430"),
       SP("M39.5 75.6 L42.6 77.2 L42.2 84 L38.6 82.6Z M46.4 78.6 L49.6 79.2 L49.6 86 L46 85.6Z M53.4 78.8 L56.6 78 L57.4 84.8 L53.8 85.6Z M60.2 76 L63 74.6 L64 80.8 L60.8 82.6Z", "#E2B13C"),
       SP("M38.6 80.6 L33 100 L41.4 100.5 L44.4 82.6Z", "#8E2430"), SP("M36.6 87.4 L42.8 89.2 L42 92 L35.8 90.2Z M34.6 94 L41.2 95.6 L40.6 98.6 L33.8 97Z", "#E2B13C")] } },

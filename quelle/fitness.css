@@ -223,3 +223,4 @@ html[data-size="3"] .fit-huhn-blase { font-size: .8rem; max-width: 58%; left: 18
 :root[data-theme="dark"] .fit-legende .fl-ziel { color: #7CC4BE; }
 :root[data-theme="dark"] .fit-legende .fl-ruecken, :root[data-theme="dark"] .fit-legende .fl-linie { color: #9DB6CC; }
 :root[data-theme="dark"] .fit-legende .fl-atem { color: #F2C489; }
+.fit-stoma-hinweis { margin: 10px 0; padding: 12px 14px; border-left: 4px solid var(--moos, #3F7A6A); }

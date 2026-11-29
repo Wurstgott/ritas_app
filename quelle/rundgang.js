@@ -45,7 +45,7 @@
       mitmach: () => huhnAn() && q("[data-act=huhn-tap], .huhn-karte") ? "huhn" : null,
       max: () => huhnAn() ? "Und das ist Hühnchen. Morgens fragt es, was ansteht. Tipp mal drauf oder halt den Finger länger drauf."
         : "Morgens tippst du hier an, was heute ansteht. Danach richten sich die Ideen.",
-      huhn: "Na los. Ich beiß nicht. Meistens." },
+      huhn: "Na los. Ich beiß nicht." },
     { id: "eintragen", titel: "Eintragen", tab: "heute", ziel: [["[data-act=eintragen]", "[data-act=alles]"]], alle: true,
       max: "Was du gemacht hast, trägst du hier ein: spazieren, lesen, telefonieren, Tagebuch. Ein Tipp reicht – und dein Bild wächst jedes Mal ein Stück." },
     { id: "liste", titel: "Deine Liste", tab: "heute", ziel: [["[data-act=liste-neu]"], ["#liste-neu"]], bereich: el => el.closest("section") || el.parentElement,
