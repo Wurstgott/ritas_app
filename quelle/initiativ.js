@@ -128,7 +128,9 @@ function i2Wurf(neu) {
   const W = D.ideenWuerfel; if (!W) return null;
   if (!neu && I2_WURF) return I2_WURF;
   const r = () => Math.random(), z = a => a[Math.floor(r() * a.length)];
-  let w; do { w = { was: z(W.was), woraus: z(W.woraus), fuer: z(W.fuer) }; } while (I2_WURF && w.was === I2_WURF.was && w.woraus === I2_WURF.woraus);
+  const m = jetzt().getMonth() + 1, sz = m === 12 || m <= 2 ? "winter" : m <= 5 ? "fruehling" : m <= 8 ? "sommer" : "herbst";
+  const ex = (W.saison && W.saison[sz]) || {}, liste = k => (W[k] || []).concat(ex[k] || []);
+  let w; do { w = { was: z(liste("was")), woraus: z(liste("woraus")), fuer: z(liste("fuer")) }; } while (I2_WURF && w.was === I2_WURF.was && w.woraus === I2_WURF.woraus);
   return (I2_WURF = w);
 }
 function i2WurfText(w) { return `Du könntest ${w.was} ${w.woraus} machen – ${w.fuer}.`; }

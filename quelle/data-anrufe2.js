@@ -41,7 +41,7 @@ D.anrufe2 = [
     k4: { sagt: "Ja, so mach ich’s, in ein Handtuch gewickelt. Die ist noch von meiner Oma.", antworten: [
       { text: "So gehört sich das.", weiter: "k6" },
       { text: "Dann muss Max hinten sitzen.", weiter: "k6" } ] },
-    k5: { sagt: "Ohhh, eine Liste! Max hat gesagt, dass du genau das sagst. Hehehe, er kennt dich echt gut.", antworten: [
+    k5: { sagt: "Ohhh, eine Liste! Genau das hat Max vorhergesagt. Hehehe.", antworten: [
       { text: "Und trotzdem schreibt er Zeug.", weiter: "k6" },
       { text: "Ich bin leicht zu erraten.", weiter: "k6" } ] },
     k6: { sagt: "Ich schreib jetzt klein drunter, was wirklich drin ist. Auf seine schreib ich Max-Zeug.", antworten: [
@@ -280,7 +280,7 @@ D.anrufe2 = [
       { text: "Das kannst du so drucken.", weiter: null },
       { text: "Gegen Ketchup hab ich nichts.", weiter: null } ] }
   },
-  schluss: "Danke, Rita. Du warst die beste Stimme der Umfrage." },
+  schluss: "Danke, Rita. Deine Stimme kommt ganz oben an den Kühlschrank." },
 
 { id: "pauli-02", wer: "pauli", thema: "Tanzen damals",
   knoten: {
@@ -506,7 +506,7 @@ D.anrufe2 = [
     k5: { sagt: "Riechen nach Lagerfeuer. Meine Mitbewohnerin sagt, ich bin jetzt ein Räucheraal, haha.", antworten: [
       { text: "Ein glücklicher Räucheraal.", weiter: "k4" },
       { text: "Das wäscht sich raus.", weiter: "k4" } ] },
-    k6: { sagt: "Ich schick dir ein Foto vom Schornstein. Ist eigentlich das schönste Foto, das ich je gemacht hab.", antworten: [
+    k6: { sagt: "Ich schick dir ein Foto vom Schornstein. Mit ganz viel Dampf drauf.", antworten: [
       { text: "Ich häng’s an den Kühlschrank.", weiter: null },
       { text: "Ich freu mich drauf.", weiter: null } ] }
   },

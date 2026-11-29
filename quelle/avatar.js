@@ -20,7 +20,7 @@ const AV = {
   hg: [["sand", "#F3E3C0", "Sand"], ["salbei", "#E2EBDD", "Salbei"], ["rosa", "#F6E0E2", "Rosa"], ["himmel", "#DAE7F2", "Himmel"], ["flieder", "#E7E1F2", "Flieder"], ["apricot", "#F6DCC8", "Apricot"], ["mint", "#D8EEE6", "Mint"], ["zitrone", "#F4EDC2", "Zitrone"]]
 };
 const AV_STANDARD = { alter: "mittel", haut: "h2", haar: "braun", frisur: "kurz", augen: "braun", nase: "gerade", mund: "laecheln", brille: "keine", bart: "keiner", ohrringe: "keine", oben: "marine", hg: "salbei" };
-const AV_FEST = { max: "maxSVG", christiane: "janeSVG", jane: "janeSVG", micha: "michaSVG", greta: "gretaSVG", pauli: "pauliSVG", karin: "karinKopfSVG", rita: "ritaSVG" };
+const AV_FEST = { max: "maxSVG", daniel: "daniSVG", dani: "daniSVG", christiane: "janeSVG", jane: "janeSVG", micha: "michaSVG", greta: "gretaSVG", pauli: "pauliSVG", karin: "karinKopfSVG", rita: "ritaSVG" };
 
 
 /* Auswahl prüfen: alles Unbekannte fällt auf den Standard zurück (alte oder kaputte Daten) */
@@ -189,7 +189,7 @@ function avatarSVG(cfg, gr = 64, opt = {}) {
 function personBild(m, gr = 40, ohneInitiale) {
   if (!m || typeof m !== "object") return "";
   const fest = AV_FEST[m.id];
-  if (fest) { const f = { maxSVG, janeSVG, michaSVG, gretaSVG, pauliSVG, karinKopfSVG, ritaSVG }[fest]; if (f) return f(gr); }
+  if (fest) { const f = { maxSVG, janeSVG, michaSVG, gretaSVG, pauliSVG, karinKopfSVG, ritaSVG, daniSVG: typeof daniSVG === "function" ? daniSVG : null }[fest]; if (f) return f(gr); }
   if (m.avatar && typeof m.avatar === "object") return avatarSVG(m.avatar, gr);
   if (ohneInitiale) return "";
   return avInitialeHTML(m, gr);

@@ -1,0 +1,12 @@
+/* Hühnchen lacht (huhnlacht.js): einmal 1,3 s, danach Endbild mit fröhlichen Augen; „ruhig“ → nur Endbild */
+svg.huhn.huhn-froh .huhn-augen > ellipse, svg.huhn.huhn-froh .huhn-augen .pupillen, svg.huhn.huhn-froh .huhn-augen .lider { display: none; }
+svg.huhn.huhn-froh .huhn-augen .froh { display: inline !important; }
+svg.huhn .huhn-ha { opacity: 0; }
+svg.huhn.huhn-lacht .huhn-ha { animation: huhn-ha 1.3s ease-out 1; }
+svg.huhn.huhn-lacht .huhn-schnabel .unten { transform-box: fill-box; transform-origin: 0 0; animation: huhn-lach-schnabel .16s ease-in-out 8 alternate; }
+svg.huhn.huhn-lacht .huhn-koerper, svg.huhn.huhn-lacht .huhn-kopf { animation: huhn-lach-hopp .6s ease-out 2; }
+@keyframes huhn-lach-schnabel { to { transform: rotate(20deg); } }
+@keyframes huhn-lach-hopp { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-4px); } 65% { transform: translateY(.5px); } }
+@keyframes huhn-ha { 0% { opacity: 0; transform: translate(-2px, 2px); } 20%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(3px, -3px); } }
+@media (prefers-reduced-motion: reduce) { svg.huhn.huhn-lacht .huhn-ha, svg.huhn.huhn-lacht .huhn-schnabel .unten, svg.huhn.huhn-lacht .huhn-koerper, svg.huhn.huhn-lacht .huhn-kopf { animation: none; } }
+html[data-motion="ruhig"] svg.huhn.huhn-lacht .huhn-ha, html[data-motion="ruhig"] svg.huhn.huhn-lacht .huhn-schnabel .unten, html[data-motion="ruhig"] svg.huhn.huhn-lacht .huhn-koerper, html[data-motion="ruhig"] svg.huhn.huhn-lacht .huhn-kopf { animation: none; }

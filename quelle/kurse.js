@@ -24,6 +24,7 @@ function kurseMigrieren() {
   for (const k of ["chatgpt", "claude"]) for (const id of Object.keys(neu[k])) { const s = id === "sicher" ? "alle:sicher" : k + ":" + id; if (!neu.taler[s]) neu.taler[s] = neu[k][id]; }
   for (const k of Object.keys(alt)) if (!(k in neu) && /^[a-z0-9_-]{1,20}$/.test(k) && obj(alt[k])) neu[k] = alt[k]; // künftige Kurse nicht wegwerfen
   S.kurse = neu;
+  if (typeof kurswegMigrieren === "function") try { kurswegMigrieren(); } catch (e) { } // Kurs-Weg (kursweg.js)
   return neu;
 }
 function kurseS() { const K = S.kurse; return K && typeof K === "object" && K.chatgpt && K.claude && K.taler ? K : kurseMigrieren(); }

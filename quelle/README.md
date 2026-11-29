@@ -73,6 +73,8 @@ Stand 2.11.2026, Reihenfolge wie in `DATA` (build.py). Pfeil = spätere Datei ü
 | `anrufe` | data-anrufe.js → data-anrufe3.js → data-feinschliff.js (führt anrufe + anrufe2 zusammen) → **data-hp.js** |
 | `anrufe2` | data-anrufe2.js → **data-hp.js** |
 | `ereignisse2` | data-ereignisse2.js → data-anrufe3.js → data-feinschliff.js → **data-hp.js** |
+| `zauber` (Kauz-Sätze, Meta-Sätze, Tauschkette) | **data-zauber.js** (Logik: zauber.js) |
+| Tanz-Texte (`taetigkeiten.tanzstunde`, `eier`, `eier2`, `huehnchenSaetze`, `maxSaetze`, `tanzkarten`, `laden.takt`, Anrufe `huhn-13`, `max-13`, `jane-11`) | **data-zauber.js** (Korrektur 29.11.: Rita war keine Tanzlehrerin) |
 | alle übrigen | nur in einer Datei, z. B. `winter` (data-winter.js), `eier` (data-eier.js), `brevvan` (data-brevvan.js) |
 
 Achtung: `data-feinschliff.js` enthält auch Logik, z. B. `angebotId()` (braucht der Build) und das Zusammenführen der Anrufe.

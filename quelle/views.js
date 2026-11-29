@@ -358,12 +358,20 @@ function cFunde() {
     { id: "timer", ort: "drinnen", act: `data-act="fenster" data-ziel="timer-neu"`, icon: "uhr", ton: "falu", titel: "Timer", text: "Eine Sache für ein paar Minuten" },
     { id: "bingo", ort: "draussen", act: `data-act="fenster" data-ziel="bingo-auf"`, icon: "bingo", ton: "moos", titel: "Forst-Bingo", text: "Hühnchens Karte für diese Woche" },
     { id: "ausflug", ort: "draussen", act: `data-act="fenster" data-ziel="ausflug"`, icon: "rucksack", ton: "moos", titel: "Ausflug planen", text: "Von nah bis weit, Ziele zum Aussuchen" },
-    { id: "angebote", ort: "draussen", act: `data-act="fenster" data-ziel="angebote"`, icon: "tassen", ton: "falu", titel: typeof angeboteTitel === "function" && angHatFalkensee() ? "Angebote" : "Angebote in Spandau", text: typeof angeboteTitel === "function" && angHatFalkensee() ? "Spandau und Falkensee" : "Konzerte, Treffs und Feste" },
+    // Angebote (29.11., UX): Ritas meistgenutzter Draußen-Einstieg steht als breite Ort-Karte oben im Abschnitt, mit vollem Titel
+    // und Terminzahl (cAngKarteHTML) – ort „draussen-breit“ hält sie aus dem 2er-Raster heraus; als „Heute entdecken“ bleibt sie wählbar.
+    { id: "angebote", ort: "draussen-breit", act: `data-act="fenster" data-ziel="angebote"`, icon: "tassen", ton: "falu", titel: typeof angeboteTitel === "function" ? angeboteTitel() : "Angebote in Spandau", text: cAngUnter() },
     { id: "binger", ort: "draussen", act: `data-act="ziel" data-id="binger"`, icon: "haus", ton: "dala", titel: "In die Binger", text: "Zu Christiane und Micha" },
     { id: "praktisch", ort: "draussen", act: `data-act="fenster" data-ziel="praktisch"`, icon: "schluessel", ton: "senf", titel: "Prak\u00ADtisches", text: "Taxi, Bus, Fahrdienste" }
   ];
   return f;
 }
+/* Untertitel der Angebote-Karte: wie viele Angebote in den nächsten 7 Tagen einen Termin haben (Ausstellungen ohne Datum zählen nicht) */
+function cAngUnter() {
+  const h = tagDatum(heute()), n = (D.angebote || []).filter(a => { if (a.aus || angebotVorbei(a)) return false; const d = angebotNaechstes(a); return d && (tagDatum(d) - h) / 864e5 < 7; }).length;
+  return n ? `${n} ${n === 1 ? "Termin" : "Termine"} diese Woche` : "Konzerte, Treffs und Feste";
+}
+function cAngKarteHTML(x) { return `<button class="kachel breit ort-karte c-ang-karte c-ton-${x.ton}" ${x.act} aria-label="${esc(x.titel + ": " + x.text)}"><span class="ort-bild c-ang-bild" aria-hidden="true">${ic(x.icon)}</span><span class="ort-text"><span class="titel">${esc(x.titel)}</span><span class="unter">${esc(x.text)}</span></span>${ic("pfeil", "pfeil")}</button>`; }
 function cTag() { return Math.round(tagDatum(heute()) / 864e5); }
 function cFachHTML(x) { return `<button class="c-fach c-fach-klein c-ton-${x.ton}" ${x.act} aria-label="${esc(x.titel + (x.marke ? " – " + x.marke : "") + ": " + x.text)}"><span class="c-fach-bild" aria-hidden="true">${ic(x.icon)}</span>${x.marke ? `<span class="ks-marke c-fach-marke">${esc(x.marke)}</span>` : ""}<span class="c-fach-titel">${esc(x.titel)}</span><span class="c-fach-text">${esc(x.text)}</span></button>`; }
 function viewIdeen() {
@@ -385,7 +393,7 @@ function viewIdeen() {
   const iniWinter = [11, 12, 1, 2].includes(tagDatum(heute()).getMonth() + 1), ini = typeof iniKachel === "function" ? iniKachel() : "";
   if (iniWinter) html += ini;
   html += `<section class="abschnitt c-raster-drinnen"><h2 class="c-ort c-ort-drinnen">${ic("lampe")}Drinnen</h2><div class="c-fenster">${raster("drinnen")}</div><p class="klein c-wochenplan">${WOCHENPLAN}</p></section>`;
-  html += `<section class="abschnitt c-raster-draussen"><h2 class="c-ort c-ort-draussen">${ic("rucksack")}Draußen</h2><div class="c-fenster">${raster("draussen")}</div></section>`;
+  html += `<section class="abschnitt c-raster-draussen"><h2 class="c-ort c-ort-draussen">${ic("rucksack")}Draußen</h2>${F.filter(x => x.ort === "draussen-breit" && x !== top).map(cAngKarteHTML).join("")}<div class="c-fenster">${raster("draussen")}</div></section>`;
   if (!iniWinter) html += ini; // „Ich lade ein“ (initiativ.js)
   const th = ideenThemen(), summe = th.reduce((a, [, n]) => a + n, 0);
   html += `<section class="abschnitt c-stoeber"><button class="kachel breit ort-karte c-stoeber-knopf" data-act="stoeberkiste"><span class="ort-bild c-stoeber-bild" aria-hidden="true">${ic("kiste")}</span><span class="ort-text"><span class="titel">Stöberkiste</span><span class="unter">${summe} kleine Ideen in ${th.length} Themen, dazu der Ideen-Würfel</span></span>${ic("pfeil", "pfeil")}</button></section>`;
@@ -464,7 +472,7 @@ function viewLichtung() {
   const anteil = naechste ? clamp((w - S0.w) / (naechste.w - S0.w), 0, 1) : 1;
   let html = `<div class="gruss"><h1>Zuhause</h1><div class="datum">${A("Dein Bild. Es wächst mit allem, was du einträgst.", "Ihr Bild. Es wächst mit allem, was Sie eintragen.")}</div></div>`;
   // Unter dem Bild: der Lupen-Tipp, bis zum ersten Fund (danach zählt die Sammlung) – und das Bild in Worten (Barrierefreiheit)
-  html += `<section class="abschnitt"><div class="buehne" id="buehne-gross"><canvas id="bild-gross" role="img" aria-label="${esc(bildBeschreibung(M).join(" "))}"></canvas></div>${entdecktZahl() ? "" : `<p class="klein entdeck-hinweis" id="entdeck-hinweis">${esc(A("Tipp aufs Bild, dann erfährst du mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr.", "Tippen Sie aufs Bild, dann erfahren Sie mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr."))}</p>`}<p class="bild-worte"><button class="link-knopf" data-act="bildliste">Das Bild in Worten</button></p></section>`;
+  html += `<section class="abschnitt"><div class="buehne" id="buehne-gross"><canvas id="bild-gross" role="img" aria-label="${esc(bildBeschreibung(M).join(" "))}"></canvas></div>${entdecktZahl() ? "" : `<p class="klein entdeck-hinweis" id="entdeck-hinweis">${esc(A("Tipp aufs Bild, dann erfährst du mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr.", "Tippen Sie aufs Bild, dann erfahren Sie mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr."))}</p>`}<p class="bild-worte"><button class="link-knopf" data-act="bildliste">Das Bild in Worten</button>${typeof wbHilfeKnopf === "function" ? wbHilfeKnopf() : ""}</p></section>`;
   // Zuhause-Gliederung (ux-gemeinsam C2): Funkel-Zeile am Bild · „Im Haus“ · „Ladenzeile, gleich um die Ecke“ · Stufe · Wetter im Bild (skins.js)
   const mitEinstiegen = typeof zuhauseEinstiege === "function";
   if (mitEinstiegen) html += zuhauseBildUnter() + zuhauseEinstiege();
@@ -499,7 +507,7 @@ function sammlungKarteHTML() {
   if (d.gk) z.push(zahlWort(d.gk, "Gönn-Karte", "Gönn-Karten"));
   if (d.gluehw) z.push(zahlWort(d.gluehw, "Glühwürmchen", "Glühwürmchen"));
   const neu = d.fundNeu;
-  return `<button class="kachel breit ort-karte sammlung-kachel" data-act="sammlung" style="--k:var(--ocker)"><span class="ort-bild sm-bild" aria-hidden="true">${ic("setzkasten")}</span><span class="ort-text sk-text"><span class="titel">Meine Sammlung</span><span class="unter">Briefe, Andenken, Fundstücke und mehr</span>${z.length ? `<span class="sk-zahlen">${esc(z.join(" · "))}</span>` : ""}</span>${ic("pfeil", "pfeil")}${neu ? `<span class="ks-marke ort-marke sk-neu">Neu</span>` : ""}</button>`;
+  return `<button class="kachel breit ort-karte sammlung-kachel" data-act="sammlung" style="--k:var(--ocker)"><span class="ort-bild sm-bild" aria-hidden="true">${ic("setzkasten")}</span><span class="ort-text sk-text">${neu ? `<span class="ks-marke ort-marke sk-neu">Neu</span>` : ""}<span class="titel">Meine Sammlung</span><span class="unter">Briefe, Andenken, Fundstücke und mehr</span>${z.length ? `<span class="sk-zahlen">${esc(z.join(" · "))}</span>` : ""}</span>${ic("pfeil", "pfeil")}</button>`;
 }
 function sammlungInhalt() {
   const d = sammlungDaten(), sm = sammlungS(), M = d.M, st = stufe();
@@ -567,7 +575,7 @@ function gekaufteInhalteZeilen() {
   if (G.briefe) z.push(zeileBtn("brief", "Erste Sätze für Briefe", "", `data-act="lesen" data-was="briefe"`, "k-menschen"));
   if (G.fragen) z.push(zeileBtn("frage", "Fangfragen fürs Telefon", "", `data-act="lesen" data-was="fragen"`, "k-menschen"));
   if (G.tanzkarten) z.push(zeileBtn("fuss", "Tanzkarten mit Geschichten", "", `data-act="lesen" data-was="tanzkarten"`, "k-tanz"));
-  if (G.takt) z.push(zeileBtn("note", "Tanz-Taktgeber", "Für die Tanzstunden", `data-act="takt"`, "k-tanz"));
+  if (G.takt) z.push(zeileBtn("note", "Tanz-Taktgeber", "Zum Tanzen und Mitzählen", `data-act="takt"`, "k-tanz"));
   return z.join("");
 }
 
@@ -767,7 +775,7 @@ let TAKT = { an: false, tanz: "lw", bpm: 87, iv: 0, schlag: 0 };
 function taktSheet() { sheet({ titel: "Tanz-Taktgeber", inhalt: taktInhalt(), id: "takt", onclose: taktStopp }); }
 function taktInhalt() {
   const t = TAENZE.find(x => x.id === TAKT.tanz);
-  return `<p class="klein">Für die Tanzstunden: Der erste Schlag jedes Takts klingt etwas höher.</p><div class="chips">${TAENZE.map(x => chip(TAKT.tanz === x.id, x.name, `data-act="takt-tanz" data-v="${x.id}"`, "k-tanz")).join("")}</div>
+  return `<p class="klein">Zum Tanzen: Der erste Schlag jedes Takts klingt etwas höher.</p><div class="chips">${TAENZE.map(x => chip(TAKT.tanz === x.id, x.name, `data-act="takt-tanz" data-v="${x.id}"`, "k-tanz")).join("")}</div>
     <label class="feld">Tempo</label><div class="stepper"><button class="knopf zweit" data-act="takt-bpm" data-d="-4" aria-label="Langsamer">${ic("minus")}</button><div class="wert zahl">${TAKT.bpm}<small>Schläge pro Minute · ${t.takt}/4-Takt</small></div><button class="knopf zweit" data-act="takt-bpm" data-d="4" aria-label="Schneller">${ic("plus")}</button></div>
     <div class="zeile" id="takt-punkte" style="justify-content:center;gap:14px;margin:18px 0" aria-hidden="true">${Array.from({ length: t.takt }, (_, i) => `<span style="width:22px;height:22px;border-radius:50%;background:var(--mulde-2)" data-i="${i}"></span>`).join("")}</div>
     <button class="knopf haupt voll" data-act="takt-an">${TAKT.an ? "Anhalten" : "Takt starten"}</button>`;
@@ -862,7 +870,7 @@ function leseSheet(was) {
   else if (was.startsWith("rezepte")) { titel = was === "rezepte1" ? "Einfach und warm" : was === "rezepte3" ? "Schwedisch backen" : "Kuchen für Besuch"; html = (D.rezepte?.[was] || []).map(r => `<div class="bogen"><h3>${esc(r.titel)}</h3>${r.dauer ? `<p class="klein">${esc(r.dauer)}</p>` : ""}<p style="font-weight:700;margin-bottom:4px">Zutaten</p><ul style="margin:0 0 10px;padding-left:22px">${r.zutaten.map(z => `<li>${esc(z)}</li>`).join("")}</ul><p style="font-weight:700;margin-bottom:4px">So geht’s</p><ol style="margin:0 0 10px;padding-left:22px">${r.schritte.map(z => `<li style="margin-bottom:4px">${esc(z)}</li>`).join("")}</ol>${r.tipp ? `<p class="klein">${esc(r.tipp)}</p>` : ""}</div>`).join(""); }
   else if (was === "briefe") { titel = "Briefanfänge"; html = (D.briefe || []).map((b, i) => `<div class="bogen"><div class="klein">${esc(b.anlass)}</div><p style="font-family:var(--f-stimme);margin:6px 0 10px">${esc(b.anfang)}</p><button class="knopf klein leise" data-act="kopieren-text" data-text="${esc(b.anfang)}">Kopieren</button></div>`).join(""); }
   else if (was === "fragen") { titel = "Fangfragen fürs Telefon"; html = `<p class="klein">Für das nächste Telefonat. Eine reicht, zwei sind frech.</p>` + (D.fragekarten || []).map(f => `<div class="bogen"><p style="margin:0;font-family:var(--f-stimme)">${esc(f)}</p></div>`).join(""); }
-  else if (was === "tanzkarten") { titel = "Tanzkarten mit Geschichten"; html = `<p class="klein">Zum Weitererzählen in der Tanzstunde – und Musik zum Reinhören.</p>` + (D.tanzkarten || []).map(k => `<div class="bogen streifen k-tanz"><h3>${esc(k.tanz)}</h3>${k.takt ? `<p class="klein" style="margin-top:0">${esc(k.takt)}</p>` : ""}${(k.erzaehl || k.schritte || []).map(s => `<p style="white-space:pre-line${/\n/.test(s) ? ";font-family:var(--f-stimme);font-style:italic" : ""}">${esc(s)}</p>`).join("")}${(k.musik || []).length ? `<div class="tanz-musik">${k.musik.map(m => `<a class="knopf zweit klein" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic("note")} ${esc(m)}</a>`).join("")}</div>` : ""}${k.tipp ? `<p class="klein">${esc(k.tipp)}</p>` : ""}</div>`).join("") + (S.gekauft.takt ? `<button class="knopf zweit voll" data-act="takt">${ic("note")} Taktgeber öffnen</button>` : ""); }
+  else if (was === "tanzkarten") { titel = "Tanzkarten mit Geschichten"; html = `<p class="klein">Zum Weitererzählen beim Tanzen – und Musik zum Reinhören.</p>` + (D.tanzkarten || []).map(k => `<div class="bogen streifen k-tanz"><h3>${esc(k.tanz)}</h3>${k.takt ? `<p class="klein" style="margin-top:0">${esc(k.takt)}</p>` : ""}${(k.erzaehl || k.schritte || []).map(s => `<p style="white-space:pre-line${/\n/.test(s) ? ";font-family:var(--f-stimme);font-style:italic" : ""}">${esc(s)}</p>`).join("")}${(k.musik || []).length ? `<div class="tanz-musik">${k.musik.map(m => `<a class="knopf zweit klein" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m)}" target="_blank" rel="noopener">${ic("note")} ${esc(m)}</a>`).join("")}</div>` : ""}${k.tipp ? `<p class="klein">${esc(k.tipp)}</p>` : ""}</div>`).join("") + (S.gekauft.takt ? `<button class="knopf zweit voll" data-act="takt">${ic("note")} Taktgeber öffnen</button>` : ""); }
   sheet({ titel, inhalt: html || "<p>Hier kommt bald etwas.</p>" });
 }
 
@@ -961,7 +969,7 @@ function rueckblickSheet() {
   const wo = wochenZahlen(h);
   const momente = Object.entries(S.momente).filter(([t]) => t >= mo && t <= h);
   const geben = S.eintraege.filter(e => e.tag >= mo && (e.t === "tanzstunde" || e.t === "geholfen" || e.t === "brief")).length;
-  sheet({ titel: "Wochenrückblick", inhalt: `<div class="bogen"><h3>Diese Woche</h3><p>${wo.length ? esc(wo.join(" · ")) : "Eine ruhige Woche."}</p>${geben ? `<p class="klein">Du hast anderen etwas gegeben: Tanzstunden, Hilfe, Post.</p>` : ""}</div>
+  sheet({ titel: "Wochenrückblick", inhalt: `<div class="bogen"><h3>Diese Woche</h3><p>${wo.length ? esc(wo.join(" · ")) : "Eine ruhige Woche."}</p>${geben ? `<p class="klein">Du warst für andere da: mit Hilfe, Post oder einem Tanz.</p>` : ""}</div>
     ${momente.length ? `<h3 style="margin-top:14px">Schöne Momente</h3>${momente.map(([t, m]) => `<div class="bogen"><div class="klein">${datumLang(t)}</div><p style="margin:4px 0 0;font-style:italic">„${esc(m)}“</p></div>`).join("")}` : ""}
     <h3 style="margin-top:14px">Für nächste Woche</h3><p class="klein">Ein kleiner Vorsatz, wenn du magst. Zum Beispiel: „Wenn die Sonne scheint, gehe ich zur Bank am Forst.“</p><textarea id="vorsatz" class="text" placeholder="Wenn … dann …">${esc(S.wennDann || "")}</textarea>`, fuss: `<button class="knopf haupt voll" data-act="rueckblick-fertig">${ic("haken")} Fertig</button>` });
 }

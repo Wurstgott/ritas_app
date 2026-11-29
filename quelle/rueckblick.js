@@ -250,7 +250,7 @@ function rbZuletzt() {
   const z = [];
   const aus = [...S.eintraege].reverse().find(x => x.t === "ausflug"); if (aus) z.push([`Ausflug: ${aus.titel || "ohne Namen"}`, aus.tag]);
   const gang = [...S.eintraege].reverse().find(x => tat(x.t).art === "km"); if (gang) z.push(["Spaziergang", gang.tag]);
-  const tanz = [...S.eintraege].reverse().find(x => x.t === "tanzstunde"); if (tanz) z.push(["Tanzstunde", tanz.tag]);
+  const tanz = [...S.eintraege].reverse().find(x => x.t === "tanzstunde"); if (tanz) z.push(["Getanzt", tanz.tag]);
   return z; // nur Tätigkeiten, keine Personen: kein stilles Kontakt-Messen
 }
 function rbWann(t) { const h = heute(); return t === h ? "heute" : t === tagPlus(h, -1) ? "gestern" : datumLang(t); }

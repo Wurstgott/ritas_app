@@ -103,9 +103,28 @@
 
 /* ---------- Ideen-Würfel: drei Würfel, jede Kombination ergibt Sinn ---------- */
 D.ideenWuerfel = {
-  was: ["einen Stern", "einen Wintervogel", "ein Hühnchen", "einen Elch", "ein Herz", "ein Tannenbäumchen", "ein Dala-Pferd", "eine Laterne"],
-  woraus: ["aus Butterbrottüten", "aus alter Zeitung", "mit Kartoffelstempel", "aus Salzteig", "aus Wollresten", "aus Zweigen und Zapfen vom Waldweg", "mit Teefarbe auf Papier", "aus Backpapier", "aus Goldpapier"],
-  fuer: ["für Daniels Päckchen", "für Christiane", "für Max", "fürs eigene Fenster", "für die Nachbarin im Flur", "für Hühnchen", "einfach so, für dich"]
+  /* Max 29.11.: „gerne noch üppiger“. Jede Kombination muss Sinn ergeben: „was“ sind flache, bastelbare Motive,
+     „woraus“ Materialien/Techniken, die für jedes Motiv gehen, „fuer“ Menschen oder Orte. Dazu je Jahreszeit eigene Motive. */
+  was: ["einen Stern", "einen Wintervogel", "ein Hühnchen", "einen Elch", "ein Herz", "ein Tannenbäumchen", "ein Dala-Pferd", "eine Laterne",
+    "eine Eule", "einen Mond", "ein Haus mit erleuchtetem Fenster", "einen Pilz", "ein Eichhörnchen", "eine Kaffeetasse", "eine kleine Krone",
+    "einen Fisch", "ein Segelboot", "einen Igel", "ein Kleeblatt", "eine Blume", "einen Schmetterling", "ein Buch", "eine Teekanne",
+    "einen Schlüssel", "ein Lebkuchenherz", "eine Wolke mit Regentropfen", "einen Briefumschlag"],
+  woraus: ["aus Butterbrottüten", "aus alter Zeitung", "mit Kartoffelstempel", "aus Salzteig", "aus Wollresten", "aus Zweigen und Zapfen vom Waldweg",
+    "mit Teefarbe auf Papier", "aus Backpapier", "aus Goldpapier",
+    "aus einem alten Kalenderblatt", "aus Tonpapier und Schere", "mit Buntstiften auf einer Karteikarte", "aus gepressten Blättern",
+    "aus Pappe vom Teebeutelkarton", "mit Wasserfarben", "aus Stoffresten", "aus Geschenkpapier vom letzten Jahr", "mit Fingerabdrücken und Stempelkissen",
+    "aus Kaffeefiltern", "aus Bierdeckeln", "mit Faden genäht auf Karton", "als Scherenschnitt", "aus Knöpfen auf Pappe geklebt",
+    "aus Strohhalmen", "mit Kreide auf dunklem Papier", "aus Eierkarton"],
+  fuer: ["für Daniels Päckchen", "für Christiane", "für Max", "fürs eigene Fenster", "für die Nachbarin im Flur", "für Hühnchen", "einfach so, für dich",
+    "für Greta", "für Pauli", "als Lesezeichen für deinen Krimi", "für den Briefkasten von nebenan", "für den Küchentisch",
+    "als Gruß an Sebastian", "für die Haustür", "als Tischkarte beim nächsten Besuch", "für eine Karte nach Schweden", "für den Fitnessraum im Keller",
+    "für Karin", "als Überraschung im Treppenhaus", "fürs Tagebuch"],
+  saison: {
+    winter: { was: ["eine Schneeflocke", "einen Schneemann", "einen Schlitten", "eine Kerze", "eine Mütze mit Bommel", "ein Lucia-Krönchen", "einen Fäustling"] },
+    fruehling: { was: ["ein Osterei", "eine Tulpe", "ein Vogelnest", "einen Marienkäfer", "ein Schneeglöckchen"] },
+    sommer: { was: ["eine Erdbeere", "eine Sonne", "einen Strohhut", "eine Muschel", "eine Libelle"] },
+    herbst: { was: ["ein Ahornblatt", "einen Kürbis", "einen Drachen", "eine Eichel", "einen Regenschirm"] }
+  }
 };
 
 /* ============================================================

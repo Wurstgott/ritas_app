@@ -90,7 +90,7 @@ const SA_LISTE = { "ta-herz": "Herzchen-Tattoo", "ta-huhn": "Hühnchen-Tattoo", 
 const SALON_TEILE = [
   /* Frisuren */
   { id: "sa-dutt", fach: "frisur", frisur: "dutt", name: "Dutt mit Schwung", preis: 90, text: "Hochgesteckt, zwei Strähnen dürfen raus. Sieht nach Theaterpause aus, auch wenn du nur Kartoffeln schälst." },
-  { id: "sa-knoten", fach: "frisur", frisur: "knoten", name: "Tanzlehrerinnen-Knoten", preis: 110, text: "Straff nach hinten, Knoten oben, rote Samtschleife. „Und eins, zwei, drei – Schultern runter!“" },
+  { id: "sa-knoten", fach: "frisur", frisur: "knoten", name: "Knoten mit Samtschleife", preis: 110, text: "Straff nach hinten, Knoten oben, rote Samtschleife. Sitzt den ganzen Tag, auch bei einem Foxtrott im Wohnzimmer." },
   { id: "sa-locken", fach: "frisur", frisur: "locken", name: "Lockenpracht", preis: 120, text: "Locken von hier bis Falkensee. Hühnchen hat sich darin schon zweimal verlaufen." },
   { id: "sa-zopf", fach: "frisur", frisur: "zopf", name: "Schwedenzopf", preis: 120, text: "Einmal rund um den Kopf geflochten, wie in Dalarna. Karin würde sagen: „Så fint!“" },
   { id: "sa-foehn", fach: "frisur", frisur: "foehn", name: "Frisch vom Föhn", preis: 80, text: "Doppelt so viel Volumen wie sonst. Hält genau bis zur nächsten Mütze." },

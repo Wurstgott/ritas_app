@@ -130,7 +130,7 @@ const MB_LEBEN = [
   { t: "Micha hat mir eine Chili-Pflanze geschenkt. Sie heißt jetzt Horst und wächst schneller als meine Geduld." },
   { t: "ich war heute an der Peißnitz spazieren, und da stand eine Bank, die genauso aussieht wie die in deinem Bild. Ich hab mich kurz draufgesetzt, aus Solidarität." },
   { t: "Pauli hat mir ein Buch geliehen und gesagt, sie fragt nächste Woche ab. Ich bin auf Seite zwölf. Drück mir die Daumen." },
-  { t: "bei uns im Haus hat jemand einen Zettel aufgehängt: „Wer hat meinen Schirm?“ Darunter steht inzwischen eine richtige Diskussion. Ich hab an dich gedacht. Du hättest den Fall längst gelöst." },
+  { t: "bei uns im Haus hat jemand einen Zettel aufgehängt: „Wer hat meinen Schirm?“ Darunter steht inzwischen eine richtige Diskussion. Ich hab an dich gedacht. Wer hat wohl den Schirm, was meinst du?" },
   { t: "ich hab mir vorgenommen, öfter richtige Briefe zu schreiben. Das hier ist der Beweis, dass es klappt. Zumindest bei dir." },
   { t: "Greta hat Tomaten aus dem Gewächshaus mitgebracht, die schmecken wie früher. Ich hab sie alle allein gegessen. Sag’s ihr nicht.", m: [7, 8, 9] },
   { t: "in Halle ist es jetzt so kalt, dass ich den dicken Schal wieder rausgeholt hab. Greta sagt, ich seh aus wie ein Wollknäuel mit Brille.", m: [11, 12, 1, 2] },
@@ -145,32 +145,32 @@ const MB_ZAEHLT = ["Kleine Zahl am Rande, von deiner App ausgezählt:", "Hier z�
 const MB_LOB = {
   ersterAusflug: ["Dein erster Ausflug mit der App: {titel}! Ich hab mich gefreut, als hätte ich selbst den Rucksack gepackt. Im Bild steht er jetzt am Horizont, und da bleibt er.", "{titel}! Dein erster Ausflug, der im Bild am Horizont steht. Ich find’s richtig gut, dass du los bist. Erzähl mir davon, auch die unwichtigen Sachen.", "Erster Ausflug, eingetragen und alles: {titel}. Hühnchen tut so, als wär’s seine Idee gewesen."],
   ausflug: ["{titel} steht jetzt auch am Horizont. Du sammelst ja langsam richtig Orte.", "Und dann noch ein Ausflug: {titel}. Ich bin ein bisschen neidisch.", "{titel}, eingetragen. Dein Horizont im Bild wird voll, Rita."],
-  buch: ["„{titel}“ ausgelesen! Ich bin beeindruckt. Ich lese gerade seit drei Wochen dasselbe Kapitel.", "Du hast „{titel}“ durch. An der Eiche im Bild hängt jetzt ein neues Lesezeichen. Wie fandst du’s?", "„{titel}“: fertig! Wenn du magst, erzähl mir beim nächsten Telefonat, ob es sich gelohnt hat. Ich such nämlich was."],
-  stufe: ["Im Bild ist was Neues dazugekommen: {name}. Das wächst ja nicht von allein, das warst du.", "Dein Bild hat eine neue Stufe: {name}. Die hab ich mir beim Programmieren besonders gern ausgedacht.", "Neue Stufe im Bild: {name}. Da steckt ganz schön viel Gehen, Lesen und Machen drin."],
+  buch: ["„{titel}“ ausgelesen! Und ich lese seit drei Wochen dasselbe Kapitel.", "Du hast „{titel}“ durch. An der Eiche im Bild hängt jetzt ein neues Lesezeichen. Wie fandst du’s?", "„{titel}“: fertig! Wenn du magst, erzähl mir beim nächsten Telefonat, ob es sich gelohnt hat. Ich such nämlich was."],
+  stufe: ["Im Bild ist was Neues dazugekommen: {name}. Hast du’s schon entdeckt?", "Dein Bild hat eine neue Stufe: {name}. Die hab ich mir beim Programmieren besonders gern ausgedacht.", "Neue Stufe im Bild: {name}. Da steckt ganz schön viel Gehen, Lesen und Machen drin."],
   kmRekord: ["{km} Kilometer an einem Stück! Das ist dein längster Weg bisher in der App. Hühnchen wär nach der Hälfte umgekehrt.", "Neuer Rekord: {km} km auf einmal. Da wär ich gern ein Stück mitgegangen.", "Dein längster Spaziergang bisher: {km} km. Respekt. Ich bin heute bis zum Bäcker gekommen."],
-  serie: ["Mindestens {n} Tage hintereinander stand bei dir was drin. Ich krieg das nicht mal beim Blumengießen hin.", "{n} Tage am Stück, und noch ein paar mehr. Hühnchen hat irgendwann aufgehört mitzuzählen.", "Seit über {n} Tagen steht jeden Tag was drin. Man merkt, wer hier die Listen-Expertin ist."],
-  mehr: ["{seit} hast du {n} Sachen eingetragen. Das sind {diff} mehr als in der Zeit davor. Läuft bei dir, würde Pauli sagen.", "{n} Einträge {seitKlein}, {diff} mehr als vorher. Da kommt ja richtig was zusammen.", "{n} Einträge diesmal, {diff} mehr als in den Tagen davor. Nicht schlecht, Herr Specht. Frau Specht."],
+  serie: ["Mindestens {n} Tage hintereinander stand bei dir was drin. Ich krieg das nicht mal beim Blumengießen hin.", "{n} Tage am Stück, und noch ein paar mehr. Hühnchen hat irgendwann aufgehört mitzuzählen.", "Seit über {n} Tagen steht jeden Tag was drin. Wie machst du das bloß?"],
+  mehr: ["{seit} hast du {n} Sachen eingetragen. Das sind {diff} mehr als in der Zeit davor. Läuft bei dir, würde Pauli sagen.", "{n} Einträge {seitKlein}, {diff} mehr als vorher. Da kommt ja richtig was zusammen.", "{n} Einträge diesmal, {diff} mehr als in den Tagen davor. Was war da los?"],
   skin: ["Und im Kleiderschrank hast du dir was gegönnt: {name}. Sehr gute Wahl. {wem}", "{name} aus dem Kleiderschrank! {wem} Hühnchen findet das übrigens auch.", "Im Kleiderschrank fehlt jetzt {name}. Gekauft von einer gewissen Rita. {wem}"],
   km: ["{malGross} spazieren, zusammen {km} km. Der Forst kennt dich langsam mit Vornamen.", "{seit} bist du {km} km gegangen. Das ist mehr, als ich in der Zeit geschafft hab. Deutlich mehr.", "{km} Kilometer {seitKlein}. Im Bild wird der Weg immer länger."],
   telefon: ["Du hast {mal} telefoniert. Ich hoffe, es war auch was zum Lachen dabei.", "{malGross} telefoniert {seitKlein}. Du bist besser vernetzt als ich, und ich hab drei Handys. Na gut, eins."],
-  liste: ["{n} Sachen von deiner Liste abgehakt. Ich hab auch eine Liste. Da steht drauf: „Rita schreiben“. Abgehakt!", "Von deiner To-do-Liste sind {n} Sachen erledigt. Bei mir wächst die Liste nur. Ich glaub, du machst was richtig."],
-  tagebuch: ["{malGross} Tagebuch geschrieben. Ich wette, deins ist spannender als jeder Schwedenkrimi.", "Du schreibst fleißig Tagebuch, {mal} {seitKlein}. Hühnchen will mitlesen. Ich hab Nein gesagt."],
-  mut: ["Und mindestens einmal war was ganz Neues dabei. Das find ich richtig stark, egal, was es war.", "Im Wald in deinem Bild leuchtet ein Glühwürmchen mehr. Das gibt’s nur für Neues. Erzähl mal, was es war!"],
+  liste: ["{n} Sachen von deiner Liste abgehakt. Ich hab auch eine Liste. Da steht drauf: „Rita schreiben“. Abgehakt!", "Von deiner To-do-Liste sind {n} Sachen erledigt. Bei mir wächst die Liste nur. Verrätst du mir den Trick?"],
+  tagebuch: ["{malGross} Tagebuch geschrieben. Steh ich da auch mal drin?", "Du schreibst fleißig Tagebuch, {mal} {seitKlein}. Hühnchen will mitlesen. Ich hab Nein gesagt."],
+  mut: ["Und mindestens einmal war was ganz Neues dabei. Was war’s? Ich bin neugierig.", "Im Wald in deinem Bild leuchtet ein Glühwürmchen mehr. Das gibt’s nur für Neues. Erzähl mal, was es war!"],
   leute: ["Du warst unter Leuten. Schön! Erzähl mir mal, wer am meisten geredet hat. Außer dir, meine ich.", "Du warst mit dabei, unter Leuten. Das freut mich. Ich hoffe, der Kuchen war gut."],
   lesen: ["{std} Stunden gelesen {seitKlein}. Die Eiche im Bild freut sich, und ich mich auch.", "Fast {std} Stunden mit Büchern. Ich bin ehrlich neidisch. Ich schaff gerade zwei Seiten vorm Einschlafen."],
   allgemein: ["{seit} hast du {n} Sachen eingetragen. Schön, dass du dabei bist.", "{n} Einträge {seitKlein}. Jeder davon ist ein Stückchen Bild.", "{n} Mal stand {seitKlein} was Neues drin. Das Bild wird davon jedes Mal ein bisschen voller."]
 };
 /* wenn wenig los war: kein Vorwurf, einfach was Nettes */
 const MB_WENIG = [
-  "In der App war’s die letzten Tage eher ruhig. Das Bild wartet geduldig, das kann es gut. Ich hoff einfach, du hattest es schön.",
+  "In der App war’s die letzten Tage eher ruhig. Das Bild wartet auf dich. Ich hoff einfach, du hattest es schön.",
   "Viel eingetragen hast du diesmal nicht, und das ist völlig in Ordnung. Ich schreib dir trotzdem. Oder gerade deswegen.",
   "Bei mir war’s übrigens auch ruhig. Das Sofa und ich verstehen uns gerade sehr gut.",
-  "Ruhige Tage zählen bei mir genauso. Die App ist ja kein Stundenzettel.",
+  "Ruhige Tage zählen bei mir genauso.",
   "Diesmal steht nicht viel drin. Macht nix. Ich wollt dir sowieso einfach nur mal schreiben.",
   "Ich bin auch nicht jeden Tag fleißig. Gestern hab ich zum Beispiel ausschließlich Kekse gegessen. Also: alles gut.",
   "Die App ist geduldig, und ich bin es auch. Wenn dir nach Eintragen ist, ist sie da. Wenn nicht, auch.",
   "Es war ruhig in der App. Ich stell mir vor, du hast stattdessen einen guten Krimi gelesen und gar nicht dran gedacht. Perfekt.",
-  "Wenig los diesmal? Dann ist der Brief eben einfach nur ein Brief. Darf auch mal sein.",
+  "Wenig los diesmal? Dann ist der Brief eben einfach nur ein Brief.",
   "Diesmal gibt’s keine Zahlen von mir. Ich wollte einfach nur Hallo sagen.",
   "Hier ist es gerade auch gemütlich. Greta sagt, ich pendle nur noch zwischen Teekanne und Bücherstapel."
 ];
@@ -203,7 +203,7 @@ const MB_LIEBLING = [
   { id: "l-stufen", text: "Schau mal wieder in deiner Sammlung unter „Alle Stufen“ nach. Da steht, was im Bild schon dazugekommen ist. Ich find, es ist eine ganze Menge.", knopf: "Alle Stufen" },
   { id: "l-woche", text: "Sonntags gibt’s den Wochenrückblick. Ich mag den, weil da drinsteht, was gut war, und sonst nichts.", knopf: "Wochenrückblick" },
   { id: "l-hp", text: "Der Harry-Potter-Lesebegleiter merkt sich dein Kapitel. Hermine wäre stolz. Ich auch.", knopf: "Lesebegleiter" },
-  { id: "l-ausflug", text: "Ausflüge kann man in der App vorher planen, mit Checkliste und allem. Ich plane meine immer erst, wenn ich schon da bin. Das ist der Unterschied zwischen uns.", knopf: "Ausflug planen" },
+  { id: "l-ausflug", text: "Ausflüge kann man in der App vorher planen, mit Checkliste und allem. Ich plane meine immer erst, wenn ich schon da bin.", knopf: "Ausflug planen" },
   { id: "l-logo", text: "Tipp mal oben auf dein Gesicht, gleich mehrmals. Da passiert jedes Mal was anderes. Ich hab mir Mühe gegeben.", knopf: "" }
 ];
 /* d) Schluss und Gruß */
@@ -227,7 +227,7 @@ const MB_PS = [
   "PS: Ich hab neulich jemanden „lagom“ sagen hören und sofort an dich gedacht.",
   "PS: Wenn du mal wieder eine Liste schreibst, setz mich drauf. Unter „Anrufen“, nicht unter „Erledigt“.",
   "PS: Greta will wissen, welcher Schwedenkrimi der beste ist. Ich hab gesagt, das weißt nur du.",
-  "PS: Ich erzähl immer noch jedem, dass du Voi-Roller gefahren bist. Die Leute sind jedes Mal beeindruckt. Zu Recht.",
+  "PS: Ich erzähl immer noch jedem, dass du Voi-Roller gefahren bist. Die Leute sind jedes Mal beeindruckt.",
   "PS: Mama sagt, sonntags in der Binger ist immer Kuchen übrig. Ist er wirklich, ich hab’s überprüft.",
   "PS: Du hast mir mal erklärt, wie man einen Überweisungsträger ausfüllt. Ich mach das heute alles am Handy, aber ich denk jedes Mal an dich.",
   "PS: Kein Grund, einfach so: Danke, dass du immer da warst.",

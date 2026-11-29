@@ -222,13 +222,13 @@ D.hpAkte = {
           huhn: { ab: [4, 26], t: "Petersilie. Die hilft immer." }, fakt: "F44" }
       ],
       keineAhnung: [{ ab: [4, 0], t: "Macht nichts. Dafür steht’s ja hier." }, { ab: [4, 0], t: "Geht mir genauso. Deshalb schreib ich alles auf." }],
-      /* Bitte an die Fachfrau (Tanzlehrerin) – ab der Ankündigung des Balls */
+      /* Bitte an Rita (sie hat früher mal Foxtrott gelernt) – ab der Ankündigung des Balls */
       bitten: [
-        { id: "tanz", ab: [4, 22], t: "Bitte an die Fachfrau: In Hogwarts müssen die Champions den Weihnachtsball mit dem ersten Tanz eröffnen, und Harry graut’s davor. Was würdest du ihm als Erstes sagen?",
+        { id: "tanz", ab: [4, 22], t: "Eine Bitte an dich, du hast ja mal Foxtrott gelernt: In Hogwarts müssen die Champions den Weihnachtsball mit dem ersten Tanz eröffnen, und Harry graut’s davor. Was würdest du ihm als Erstes sagen?",
           antworten: [
             { t: "Nicht auf die Füße gucken. Die bleiben schon dran.", antwort: { ab: [4, 22], t: "Hab ich mitgeschrieben. Auf meinem ersten Polizeiball hab ich nur auf meine Füße geguckt. Und auf die vom Kollegen." } },
             { t: "Walzer. Und die Dame wird hinterher zurückgebracht.", antwort: { ab: [4, 22], t: "Das mit dem Zurückbringen hat mir damals keiner gesagt. Wird nachgetragen." } },
-            { t: "Lächeln und zählen. Eins, zwei, drei.", antwort: { ab: [4, 22], t: "Zählen ist erlaubt? Das ändert alles. Danke, Frau Fachfrau." } }] }
+            { t: "Lächeln und zählen. Eins, zwei, drei.", antwort: { ab: [4, 22], t: "Zählen ist erlaubt? Das ändert alles. Danke, das schreib ich mir auf." } }] }
       ],
       /* Pinnwand: alle aufgetretenen Personen, gleichrangig, alphabetisch (nach s), ab ihrem Auftritt */
       pinnwand: [
@@ -287,14 +287,14 @@ D.hpAkte = {
           knoten: {
             start: { sagt: "Rohde. Ich muss was gestehen: Ich kann keinen Walzer.", antworten: [
               { text: "Das lernt man!", weiter: "k2" }, { text: "Gar nicht?", weiter: "k3" }] },
-            k2: { sagt: "Sagt die Fachfrau. Ich hab immer laut mitgezählt, da haben alle geguckt.", antworten: [
+            k2: { sagt: "Das sagst du so leicht. Ich hab immer laut mitgezählt, da haben alle geguckt.", antworten: [
               { text: "Eins, zwei, drei ist genau richtig.", weiter: "k4" }, { text: "Zählen ist erlaubt.", weiter: "k4" }] },
             k3: { sagt: "Auf meinem ersten Polizeiball hab ich nur am Rand gestanden. Mit Apfelsaft.", antworten: [
               { text: "Das ändern wir.", weiter: "k2" }, { text: "Am Rand sieht man am meisten.", weiter: "k4" }] },
             k4: { sagt: "Dann übe ich in der Küche. Da guckt keiner. Höchstens der Kater von gegenüber.", antworten: [
               { text: "Viel Spaß!", weiter: null }, { text: "Teppich vorher wegrollen.", weiter: null }] }
           },
-          schluss: "Danke, Frau Fachfrau. Rohde Ende." },
+          schluss: "Danke fürs Mutmachen. Rohde Ende." },
         { id: "els-4-d", wer: "elsbeth", thema: "Schwedenkrimi", ab: [4, 26],
           knoten: {
             start: { sagt: "Rohde. Ich hab mein Fernsehheft verlegt. Kommt heute was Schwedisches?", antworten: [

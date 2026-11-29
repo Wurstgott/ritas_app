@@ -36,7 +36,7 @@ if (typeof IC === "object") {
       info: ["Drei links, drei rechts – und schon sind sie oben.", "Lieber zweimal gehen als einmal schwer. Und schon sind sie oben.", "Gleich verteilt, Schritt für Schritt nach oben. Gut gemacht."] });
   const g = (D.gruppen || []).find(x => x && x.name === "Bewegung");
   if (g && Array.isArray(g.ids)) for (const id of ["krafttraining", "flaschen"]) if (!g.ids.includes(id)) g.ids.push(id);
-  if (D.huehnchenReaktionen) D.huehnchenReaktionen.kiste = ["Flaschen oben, kein Ächzer. Ich hab zugeguckt.", "Lieber zweimal gehen als einmal schwer. Wie beim Tanzen: lieber kleine Schritte.",
+  if (D.huehnchenReaktionen) D.huehnchenReaktionen.kiste = ["Flaschen oben, kein Ächzer. Ich hab zugeguckt.", "Lieber zweimal gehen als einmal schwer. Ich zähl die Stufen mit.",
     "Oben angekommen! Ich hätte nur den Deckel geschafft.", "Sebastian bringt, du trägst hoch. Teamarbeit!", "Drei links, drei rechts. Wie eine Waage, nur hübscher."];
   if (D.orte && !D.orte.keller) D.orte.keller = { name: "Der Fitnessraum", text: "Unten im Keller: Ergometer, Bank, Stepper und Sebastians Kisten. Durch die Tür sieht man den Tischtennisraum." };
 })();
@@ -61,7 +61,7 @@ var FIT_UEB = {
     achte: "Wird’s schwer, Widerstand runter – kein Bergauf-Gefühl. Ab- und aufsteigen immer mit Halt.",
     sicht: "seite", dauer: 2600, kf: [{ p: 0 }, { p: 360 }], gipfel: 1, zwei: [{ p: 0 }, { p: 180 }],
     pose: q => { const ped = a => [61 + 7 * Math.sin(a * Math.PI / 180), 91 - 7 * Math.cos(a * Math.PI / 180)];
-      return { h: [47, 70], t: 14, a: [{ z: [77, 56], k: 1 }, { z: [78, 56], k: 1 }], b: [{ z: ped(q.p + 180), k: -1 }, { z: ped(q.p), k: -1 }] }; },
+      return { h: [47, 70], t: 14, a: [{ z: [74.4, 54.6], k: 1 }, { z: [75.6, 54.8], k: 1 }], b: [{ z: ped(q.p + 180), k: -1 }, { z: ped(q.p), k: -1 }] }; },
     props: "ergo" },
   marsch: { name: "Marschieren im Sitzen", teil: "auf", geraet: "",
     text: "Vorn auf den Stuhl setzen, Rücken gerade. Abwechselnd die Knie ein kleines Stück anheben, die Arme schwingen locker mit. Ein gemütlicher Marsch, nur im Sitzen.",
@@ -81,8 +81,8 @@ var FIT_UEB = {
     text: "Eine Armlänge vor der Wand stehen, fast aufrecht. Hände in Brusthöhe flach an die Wand. Arme beugen, bis die Nase fast an der Wand ist, dann ausatmend zurückdrücken. Der Körper bleibt einfach gerade – kein Hohlkreuz.",
     dosis: { start: "8×", aufbau: "2 × 8", weiter: "2 × 10" },
     achte: "Je näher du an der Wand stehst, desto leichter. Ausatmen beim Wegdrücken, den Bauch nicht festmachen.",
-    sicht: "seite", dauer: 2600, kf: [{ x: 61.9, y: 65, t: 6 }, { x: 67.1, y: 65.9, t: 14 }, { x: 61.9, y: 65, t: 6 }], gipfel: 1, // Füße nah an der Wand: höchstens ca. 14° Neigung
-    pose: q => ({ h: [q.x, q.y], t: q.t, a: [{ z: [85.5, 40.5], k: -1 }, { z: [85.5, 42], k: -1 }], b: [{ z: [57.2, 102.4], k: -1 }, { z: [58.8, 102.4], k: -1 }] }),
+    sicht: "seite", dauer: 2600, kf: [{ x: 58.4, y: 64.9, t: 8 }, { x: 62.2, y: 65.7, t: 15 }, { x: 58.4, y: 64.9, t: 8 }], gipfel: 1, pfeil: "rumpf", // Start eine Armlänge vor der Wand; Körper bleibt eine Linie (Bein- und Rumpfwinkel gleich), höchstens 15° Neigung
+    pose: q => ({ h: [q.x, q.y], t: q.t, a: [{ z: [85.4, 46.2], k: -1 }, { z: [85.4, 47.6], k: -1 }], b: [{ z: [52.4, 102.4], k: -1 }, { z: [54, 102.4], k: -1 }] }),
     props: "wand" },
   bizeps: { name: "Bizeps mit Flaschen", teil: "kraft", geraet: "hanteln",
     text: "Aufrecht sitzen, in jeder Hand eine Wasserflasche, die Arme hängen. Die Unterarme langsam bis zur Schulter hochbeugen und dabei ausatmen, dann langsam wieder senken. Die Ellbogen bleiben dicht am Körper.",
@@ -116,23 +116,26 @@ var FIT_UEB = {
     text: "Hinter einen Stuhl stellen und die Lehne halten. Langsam auf die Zehenspitzen hoch, kurz oben bleiben, langsam wieder runter.",
     dosis: { start: "10×", aufbau: "2 × 10", weiter: "2 × 12" },
     achte: "Immer mit Halt. Gut für Waden und Gleichgewicht – und fürs Tanzen.",
-    sicht: "seite", dauer: 2400, kf: [{ f: 0 }, { f: 32 }, { f: 32 }, { f: 0 }], gipfel: 1,
-    pose: q => { const r = q.f * Math.PI / 180, ax = 67 - 8 * Math.cos(r), ay = 103.5 - 1.5 - 8 * Math.sin(r);
-      return { h: [61, 64.5 - 8 * Math.sin(r)], t: 3, a: [{ z: [83, 61], k: 1 }, { z: [84, 62], k: 1 }], b: [{ z: [ax - 2, ay], k: -1 }, { z: [ax, ay], k: -1 }], fuss: [q.f, q.f] }; },
+    sicht: "seite", dauer: 2400, kf: [{ f: 0 }, { f: 22 }, { f: 22 }, { f: 0 }], gipfel: 1, pfeil: "bein",
+    // Fußballen bleiben am Boden (Drehpunkt), nur die Fersen heben sich; der Körper steigt genau um diese Höhe. Beide Hände liegen oben auf der Lehne.
+    pose: q => { const r = q.f * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), an = bx => [bx - (5.5 * c - 4.5 * s), 107 - (5.5 * s + 4.5 * c)], A = an(68.5), B = an(66.7);
+      return { h: [64 + (A[0] - 63), 65 - (102.5 - A[1])], t: 4, a: [{ z: [81.4, 56.2], k: 1 }, { z: [82.6, 56.4], k: 1 }], b: [{ z: B, k: -1 }, { z: A, k: -1 }], fuss: [q.f, q.f] }; },
     props: "lehne" },
   seitbein: { name: "Seitliches Beinheben mit Halt", teil: "kraft", geraet: "trampolin",
     text: "Seitlich an die Stuhllehne stellen und festhalten. Das äußere Bein gestreckt ein Stück zur Seite heben, der Oberkörper bleibt aufrecht, dann langsam zurück. Danach die andere Seite.",
     dosis: { start: "6× je Seite", aufbau: "2 × 6 je Seite", weiter: "2 × 8 je Seite" },
     achte: "Nur so weit, wie die Hüfte gerade bleibt – eine kleine Bewegung reicht völlig.",
     sicht: "vorn", dauer: 2600, kf: [{ o: 2 }, { o: 26 }, { o: 26 }, { o: 2 }], gipfel: 1,
-    pose: q => ({ h: [62, 64], t: -q.o * .06, a: [{ z: [41, 62], k: 1 }, [10, 6]], b: [{ w: [-1, -1] }, { w: [q.o, q.o] }] }),
+    pose: q => ({ h: [62, 64], t: -q.o * .06, a: [{ z: [44.5, 59.2], k: 1 }, [10, 6]], b: [{ w: [-1, -1] }, { w: [q.o, q.o] }] }),
     props: "lehneVorn" },
   stepper: { name: "Stepper, ganz niedrig", teil: "kraft", geraet: "stepper",
     text: "Den Stepper direkt an die Wand oder ans Geländer stellen, so dass du einen festen Griff hast. Mit Halt aufsteigen und kleine, ruhige Schritte machen. Mit Halt wieder absteigen.",
     dosis: { start: "", aufbau: "", weiter: "2 bis 3 Minuten" },
     achte: "Nur mit festem Halt – Wand, Geländer oder Griff, kein Stuhl. Und nur so tief, wie es angenehm ist. Wackelt es, nimm lieber das Ergometer.",
     sicht: "seite", dauer: 2400, kf: [{ d: 0 }, { d: 3 }, { d: -3 }, { d: 3 }, { d: 0 }], gipfel: 1,
-    pose: q => ({ h: [61, 58.5 + Math.abs(q.d) * .25], t: 3, a: [{ z: [83, 61], k: 1 }, { z: [84, 62], k: 1 }], b: [{ z: [60, 95.5 - q.d], k: -1 }, { z: [62.5, 95.5 + q.d], k: -1 }], fuss: [-q.d * 3, q.d * 3] }),
+    // Beide Füße stehen auf den Trittflächen (die kippen um 1,6° je Schritt), beide Hände am Wandgriff
+    pose: q => { const w = 1.6 * q.d, sw = Math.sin(w * Math.PI / 180);
+      return { h: [66.5, 56 + Math.abs(q.d) * .25], t: 3, a: [{ z: [83.6, 47.6], k: 1 }, { z: [84.6, 48], k: 1 }], b: [{ z: [63.5, 92.6 - (63.5 - 52) * sw], k: -1 }, { z: [66.5, 91.4 + (66.5 - 52) * sw], k: -1 }], fuss: [-w, w] }; },
     props: "stepper" },
   ausklang: { name: "Ausklang im Sitzen", teil: "aus", geraet: "",
     text: "Gemütlich sitzen, die Hände auf den Oberschenkeln. Beim Einatmen die Arme locker öffnen, beim Ausatmen wieder sinken lassen. Dazu ein paar Mal die Schultern kreisen und die Waden lockern.",
@@ -224,7 +227,8 @@ function fitLohnPruefen() {
 var FIT_L = { T: 27, A1: 13.5, A2: 12.5, B1: 19, B2: 19 };
 /* Sport-Outfit in Ritas Farben: Petrol-Shirt mit kurzen Ärmeln, dunkelblaue Leggings (wie ihr Porträt-Oberteil), helle Turnschuhe mit rotem Streifen.
    Haut wie im Porträt (ritaSVG). Zweitfarben (…2) für die hintere Körperseite in der Seitenansicht. */
-var FIT_F = { haut: "#F0C9AA", hals: "#EBBC9C", shirt: "#2F7A78", shirt2: "#24605F", saum: "#8FC4BC", hose: "#33405E", hose2: "#27324C", schuh: "#F7F1E6", schuh2: "#DCD3C3", sohle: "#9A8F7C", streif: "#C8463A" };
+var FIT_F = { haut: "#F0C9AA", haut2: "#DDA98A", hautL: "#F8DCC6", hals: "#EBBC9C", shirt: "#2F7A78", shirt2: "#24605F", shirtS: "#1E5352", shirtL: "#4E9A94", saum: "#8FC4BC",
+  hose: "#33405E", hose2: "#27324C", hoseS: "#1F2840", hoseL: "#4E5D80", schuh: "#F7F1E6", schuh2: "#DCD3C3", sohle: "#9A8F7C", streif: "#C8463A", senkel: "#B3A68E", hilfe: "#D98A2B" };
 function fitRad(g) { return g * Math.PI / 180; }
 function fitRicht(g) { const r = fitRad(g); return [Math.sin(r), Math.cos(r)]; } // 0 = nach unten, 90 = nach rechts
 function fitIK(s, z, a, b, k) {
@@ -249,11 +253,42 @@ function fitGelenke(P, sicht) {
 }
 var fitR = n => Math.round(n * 10) / 10;
 function fitStrich(pts, farbe, breite) { return `<path d="M${pts.map(p => fitR(p[0]) + " " + fitR(p[1])).join(" L")}" stroke="${farbe}" stroke-width="${breite}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`; }
-function fitSchuh(an, w, hinten, sicht) {
+/* Körper im Stil des Porträts (ritaSVG): flache Formen mit zweitem Ton (Schattenkante unten/hinten, Lichtkante oben/vorn),
+   Stoffkanten, angedeutete Falten. Die Glieder sind sich verjüngende Kapseln zwischen denselben Gelenkpunkten wie bisher.
+   fein = false: vereinfachte Fassung für die kleinen Listenbilder (keine Falten, Senkel, Finger). */
+function fitP(p) { return fitR(p[0]) + " " + fitR(p[1]); }
+function fitMisch(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+function fitNorm(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || .01; return { u: [dx / L, dy / L], n: [-dy / L, dx / L], L }; }
+function fitKapsel(a, b, ra, rb, fill) {
+  const { n } = fitNorm(a, b), q = (p, s, r) => fitP([p[0] + n[0] * s * r, p[1] + n[1] * s * r]);
+  return `<path d="M${q(a, 1, ra)} L${q(b, 1, rb)} A${rb} ${rb} 0 0 0 ${q(b, -1, rb)} L${q(a, -1, ra)} A${ra} ${ra} 0 0 0 ${q(a, 1, ra)}Z" fill="${fill}"/>`;
+}
+function fitKante(a, b, ra, rb, s, farbe, breite, deck, von = .1, bis = .9) {
+  const { n } = fitNorm(a, b), pt = t => { const m = fitMisch(a, b, t), r = ra + (rb - ra) * t - breite * .55; return [m[0] + n[0] * s * r, m[1] + n[1] * s * r]; };
+  return `<path d="M${fitP(pt(von))} L${fitP(pt(bis))}" stroke="${farbe}" stroke-width="${breite}" stroke-linecap="round" opacity="${deck}"/>`;
+}
+// Glied mit Schatten (unten/hinten) und Licht (oben/vorn), Licht kommt wie im Porträt von links oben
+function fitGliedForm(a, b, ra, rb, f, f2, fl, fein) {
+  const { n } = fitNorm(a, b), s = (n[0] + n[1] * .7) >= 0 ? 1 : -1;
+  return fitKapsel(a, b, ra, rb, f) + fitKante(a, b, ra, rb, s, f2, Math.min(ra, rb) * .55, .9) + (fein ? fitKante(a, b, ra, rb, -s, fl, .6, .7, .2, .7) : "");
+}
+function fitGlatt(pts, zu) {
+  const n = pts.length, g = i => zu ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+  let d = "M" + fitP(pts[0]);
+  for (let i = 0; i < (zu ? n : n - 1); i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    d += ` C${fitP([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6])} ${fitP([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6])} ${fitP(p2)}`;
+  }
+  return d + (zu ? "Z" : "");
+}
+/* Turnschuh: Seitenansicht im Fußsystem (Knöchel = 0 0, Sohle unten bei y 4.5, Ballen bei x 5.5); w > 0 = Fußspitze nach unten */
+function fitSchuh(an, w, hinten, sicht, fein = true) {
   const F = FIT_F, f = hinten ? F.schuh2 : F.schuh;
-  if (sicht === "vorn") return `<ellipse cx="${fitR(an[0])}" cy="${fitR(an[1] + 2.4)}" rx="3.9" ry="2.4" fill="${F.sohle}"/><ellipse cx="${fitR(an[0])}" cy="${fitR(an[1] + 2.1)}" rx="3.1" ry="1.8" fill="${f}"/><path d="M${fitR(an[0] - 1.6)} ${fitR(an[1] + 1.6)} H${fitR(an[0] + 1.6)}" stroke="${F.streif}" stroke-width=".8" stroke-linecap="round"/>`;
-  const r = fitRad(-(w || 0)), c = Math.cos(r), s = Math.sin(r), p = (dx, dy) => [an[0] + dx * c - dy * s, an[1] + 2.2 + dx * s + dy * c];
-  return fitStrich([p(-1.6, 0), p(6.6, .4)], F.sohle, 4.6) + fitStrich([p(-1.3, -.3), p(6.2, .1)], f, 3.2) + fitStrich([p(1.2, -.2), p(3.6, -.1)], F.streif, .9);
+  if (sicht === "vorn") return `<g transform="translate(${fitP(an)})"><ellipse cy="2.5" rx="3.9" ry="2.3" fill="${F.sohle}"/><path d="M-3.2 2.4 Q-3.2 -.4 0 -.6 Q3.2 -.4 3.2 2.4 Q0 3.6 -3.2 2.4Z" fill="${f}"/>${fein ? `<path d="M-1.2 .5 H1.2 M-1.3 1.4 H1.3" stroke="${F.senkel}" stroke-width=".5" stroke-linecap="round"/>` : ""}<path d="M-2.8 2.5 Q0 3.3 2.8 2.5" stroke="${F.streif}" stroke-width=".7" fill="none" stroke-linecap="round"/></g>`;
+  return `<g transform="translate(${fitP(an)}) rotate(${fitR(w || 0)})"><path d="M-2.6 3.3 H7.4 Q8.3 3.4 8 4.1 Q7.7 4.6 7 4.6 H-1.9 Q-2.7 4.6 -2.7 3.9Z" fill="${F.sohle}"/>`
+    + `<path d="M-2.3 3.5 C-2.6 1.6 -2 -.3 -.6 -.5 L1.2 -.2 C2.6 .7 4.6 1.6 6.4 2.2 C7.8 2.6 7.9 3.5 7.2 3.6 L-2.3 3.6Z" fill="${f}"/>`
+    + (fein ? `<path d="M-2.2 3.2 H7.4" stroke="${F.schuh2}" stroke-width=".5"/><path d="M1.7 .5 l1 -.6 M2.9 1.1 l1 -.6" stroke="${F.senkel}" stroke-width=".5" stroke-linecap="round"/>` : "")
+    + `<path d="M-1 2.6 Q1.4 1.2 4 2.5" stroke="${F.streif}" stroke-width=".8" fill="none" stroke-linecap="round"/></g>`;
 }
 /* Kopf: Ritas eigener Kopf aus dem Porträt (ritaSVG, nurKopf) – mit Frisur, Haarfarbe und Strähne aus dem Salon, so wie sie sie gerade trägt.
    Hüte, Brillen, Schals, Ketten, Haarschmuck und Tattoos bleiben beim Sport im Schrank; die kleinen Creolen gehören zum Porträt und bleiben.
@@ -273,19 +308,51 @@ function fitFlasche(hand, ellbogen) {
   const dx = hand[0] - ellbogen[0], dy = hand[1] - ellbogen[1], g = Math.atan2(dy, dx) * 180 / Math.PI + 90;
   return `<g transform="translate(${fitR(hand[0])} ${fitR(hand[1])}) rotate(${fitR(g)})"><rect x="-6.4" y="-2" width="10.6" height="4" rx="1.6" fill="#BFDCEB" stroke="#7FA8BE" stroke-width=".5"/><rect x="-3.6" y="-2" width="4" height="4" fill="#E2A93B" opacity=".85"/><rect x="4" y="-1.2" width="2.6" height="2.4" rx=".6" fill="#2F5E8E"/></g>`;
 }
-function fitFigurSVG(G, sicht, mitFlasche) {
+// Rumpf-Koordinaten: s längs der Wirbelsäule (0 = Hüfte, 1 = Schulterhöhe), w quer (Seitenansicht: + = Brust/vorn, − = Rücken)
+function fitRumpfP(G) {
+  const t = fitRad(G.t || 0), U = [Math.sin(t), -Math.cos(t)], N = [Math.cos(t), Math.sin(t)], T = FIT_L.T;
+  return (s, w) => [G.h[0] + U[0] * s * T + N[0] * w, G.h[1] + U[1] * s * T + N[1] * w];
+}
+function fitRumpf(G, vorn, fein) {
+  const F = FIT_F, p = fitRumpfP(G), L = (pts, f, b, d = 1) => `<path d="${fitGlatt(pts.map(x => p(...x)))}" stroke="${f}" stroke-width="${b}" fill="none" stroke-linecap="round" opacity="${d}"/>`;
+  if (vorn) {
+    const halb = [[1.0, -3.4], [.99, -7.2], [.91, -8.9], [.74, -7.7], [.52, -6.5], [.32, -6.2], [.12, -6.9], [-.06, -6.9]];
+    const um = [...halb, [-.09, 0], ...halb.slice().reverse().map(([s, w]) => [s, -w])];
+    return `<path d="${fitGlatt(um.map(x => p(...x)), true)}" fill="${F.shirt}"/>`
+      + L([[.86, 8.2], [.6, 6.5], [.3, 6.0], [.04, 6.6]], F.shirt2, 1.6, .9)
+      + (fein ? L([[.62, -5.6], [.57, -3.4], [.61, -1]], F.shirt2, .7, .8) + L([[.61, 1], [.57, 3.4], [.62, 5.6]], F.shirt2, .7, .8) + L([[.86, -7.6], [.62, -6.2]], F.shirtL, .6, .7)
+        + L([[.24, -2.2], [.12, -1.4]], F.shirt2, .6, .7) + L([[.2, 3], [.08, 2.2]], F.shirt2, .6, .7) : "")
+      + L([[-.04, -6.6], [-.07, 0], [-.04, 6.6]], F.shirt2, .9, .9)
+      + `<path d="M${fitP(p(1.0, -3.6))} Q${fitP(p(.86, 0))} ${fitP(p(1.0, 3.6))}" stroke="${F.saum}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  }
+  // Seitenansicht: gerader Rücken, Brust und Bauch weich; die Rückenkontur ist als dunklere Linie gut ablesbar
+  const um = [[-.1, -.6], [-.07, -4.7], [.14, -4.5], [.42, -4.3], [.72, -4.8], [.92, -4.1], [1.02, -1.8], [1.04, 1.0], [.96, 3.1], [.8, 4.5], [.67, 5.2], [.55, 4.2], [.36, 3.7], [.15, 4.1], [-.05, 4.3]];
+  return `<path d="${fitGlatt(um.map(x => p(...x)), true)}" fill="${F.shirt}"/>`
+    + L([[-.03, -4.1], [.14, -3.9], [.42, -3.7], [.72, -4.2], [.9, -3.6]], F.shirtS, 1.4, .85)
+    + (fein ? L([[.88, 2.6], [.76, 4.2]], F.shirtL, .6, .8) + L([[.57, 3.4], [.55, 1.8]], F.shirt2, .7, .9) + L([[.3, 3.1], [.22, 1.6]], F.shirt2, .6, .7) + L([[.16, 3.4], [.1, 2.2]], F.shirt2, .6, .7) : "")
+    + L([[-.05, -4.4], [-.08, 0], [-.04, 4.0]], F.shirt2, .9, .9)
+    + `<path d="M${fitP(p(1.03, -.8))} Q${fitP(p(.95, 1.2))} ${fitP(p(1.0, 2.8))}" stroke="${F.saum}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+}
+function fitHand(hd, e, fein, farbe) {
+  const F = FIT_F, g = Math.atan2(hd[1] - e[1], hd[0] - e[0]) * 180 / Math.PI;
+  return `<g transform="translate(${fitP(hd)}) rotate(${fitR(g)})"><ellipse cx=".7" rx="2.2" ry="1.65" fill="${farbe}"/><ellipse cx="-.1" cy="-1.35" rx="1.1" ry=".7" fill="${farbe}"/>`
+    + (fein ? `<path d="M1.6 -.55 H2.5 M1.6 .45 H2.5" stroke="${F.haut2}" stroke-width=".4" stroke-linecap="round"/><path d="M-.7 1.2 Q.7 1.8 2.2 1.1" stroke="${F.haut2}" stroke-width=".5" fill="none" stroke-linecap="round"/>` : "") + `</g>`;
+}
+function fitFigurSVG(G, sicht, mitFlasche, fein = true) {
   const F = FIT_F, vorn = sicht === "vorn";
-  const bein = (i, f, hinten) => fitStrich([G.hue[i], G.beine[i][0], G.beine[i][1]], f, 6.4) + fitSchuh(G.beine[i][1], G.fuss[i], hinten, sicht);
-  // Arm: Haut, darüber der kurze Ärmel bis knapp zur Mitte des Oberarms
-  const arm = (i, f) => { const s0 = G.sch[i], e = G.arme[i][0], m = [s0[0] + (e[0] - s0[0]) * .55, s0[1] + (e[1] - s0[1]) * .55];
-    return fitStrich([s0, e, G.arme[i][1]], F.haut, 4) + fitStrich([s0, m], f, 5.6) + `<circle cx="${fitR(G.arme[i][1][0])}" cy="${fitR(G.arme[i][1][1])}" r="2.3" fill="${F.haut}"/>` + (mitFlasche ? fitFlasche(G.arme[i][1], G.arme[i][0]) : ""); };
-  const rumpf = vorn
-    ? `<path d="M${fitR(G.sch[0][0])} ${fitR(G.sch[0][1] - 1)} L${fitR(G.sch[1][0])} ${fitR(G.sch[1][1] - 1)} L${fitR(G.hue[1][0] + 2.4)} ${fitR(G.hue[1][1] + 2)} L${fitR(G.hue[0][0] - 2.4)} ${fitR(G.hue[0][1] + 2)}Z" fill="${F.shirt}" stroke="${F.shirt}" stroke-width="5" stroke-linejoin="round"/>`
-      + `<path d="M${fitR(G.top[0] - 3)} ${fitR(G.top[1] - 1.6)} Q${fitR(G.top[0])} ${fitR(G.top[1] + 1.8)} ${fitR(G.top[0] + 3)} ${fitR(G.top[1] - 1.6)}" stroke="${F.saum}" stroke-width="1" fill="none" stroke-linecap="round"/>`
-    : fitStrich([[G.h[0], G.h[1] + 1], G.top], F.shirt, 11);
-  const hals = fitStrich([G.top, [G.top[0] + (G.kopf[0] - G.top[0]) * .4, G.top[1] + (G.kopf[1] - G.top[1]) * .4]], F.hals, 4.2);
-  if (vorn) return `<g class="fit-rita">${bein(0, F.hose)}${bein(1, F.hose)}${hals}${rumpf}${arm(0, F.shirt)}${arm(1, F.shirt)}${fitKopf(G, sicht)}</g>`;
-  return `<g class="fit-rita">${bein(0, F.hose2, true)}${arm(0, F.shirt2)}${hals}${rumpf}${fitKopf(G, sicht)}${bein(1, F.hose)}${arm(1, F.shirt)}</g>`;
+  const bein = (i, hinten) => { const f = hinten ? F.hose2 : F.hose, f2 = hinten ? F.hoseS : F.hose2, fl = hinten ? F.hose : F.hoseL, hp = G.hue[i], k = G.beine[i][0], a = G.beine[i][1];
+    return fitGliedForm(hp, k, 4.1, 2.9, f, f2, fl, fein) + fitGliedForm(k, a, 2.9, 1.8, f, f2, fl, fein) + fitSchuh(a, G.fuss[i], hinten, sicht, fein); };
+  // Arm: Haut (Oberarm, Unterarm, Hand mit Daumen), darüber der kurze Ärmel mit Saum bis zur Mitte des Oberarms
+  const arm = (i, hinten) => { const s0 = G.sch[i], e = G.arme[i][0], hd = G.arme[i][1], m = fitMisch(s0, e, .52), h = hinten ? "#E6B897" : F.haut, h2 = hinten ? "#D09A7C" : F.haut2;
+    const sf = hinten ? F.shirt2 : F.shirt, { n } = fitNorm(s0, e), sm = fitMisch(s0, e, .47);
+    return fitGliedForm(s0, e, 2.2, 1.7, h, h2, F.hautL, fein) + fitGliedForm(e, hd, 1.75, 1.3, h, h2, F.hautL, fein)
+      + (mitFlasche ? fitFlasche(hd, e) : "") + fitHand(hd, e, fein, h)
+      + fitGliedForm(s0, m, 3.4, 2.8, sf, hinten ? F.shirtS : F.shirt2, hinten ? F.shirt : F.shirtL, fein)
+      + `<path d="M${fitP([sm[0] + n[0] * 2.9, sm[1] + n[1] * 2.9])} L${fitP([sm[0] - n[0] * 2.9, sm[1] - n[1] * 2.9])}" stroke="${F.saum}" stroke-width=".8" stroke-linecap="round" opacity="${hinten ? .6 : .9}"/>`; };
+  const hk = fitMisch(G.top, G.kopf, .45), hals = fitKapsel(G.top, hk, 2.6, 2.3, F.hals) + (fein ? fitKante(G.top, hk, 2.6, 2.3, vorn ? 1 : -1, F.haut2, .7, .6, .3, .9) : "");
+  const rumpf = fitRumpf(G, vorn, fein);
+  if (vorn) return `<g class="fit-rita">${bein(0)}${bein(1)}${hals}${rumpf}${arm(0)}${arm(1)}${fitKopf(G, sicht)}</g>`;
+  return `<g class="fit-rita">${bein(0, true)}${arm(0, true)}${bein(1)}${hals}${rumpf}${fitKopf(G, sicht)}${arm(1)}</g>`;
 }
 /* Requisiten (hinter der Figur bzw. davor) */
 function fitProps(art, q, G) {
@@ -295,22 +362,67 @@ function fitProps(art, q, G) {
     case "stuhl": return { hinten: boden + stuhl, vorn: "" };
     case "stuhlVorn": return { hinten: boden + `<g><rect x="46" y="54" width="28" height="24" rx="3" fill="${holz2}"/><rect x="44" y="78" width="32" height="5" rx="2" fill="${holz}"/><rect x="45.5" y="83" width="3.4" height="21" rx="1.2" fill="${holz2}"/><rect x="71.1" y="83" width="3.4" height="21" rx="1.2" fill="${holz2}"/></g>`, vorn: "" };
     case "wand": return { hinten: boden + `<rect x="87" y="6" width="30" height="98.5" fill="#E3D8C2"/><path d="M87 6 V104.5" stroke="#B9AC92" stroke-width="1.4"/><path d="M87 76 H117" stroke="#CFDCCF" stroke-width="28" opacity=".7"/>`, vorn: "" };
-    case "lehne": return { hinten: boden, vorn: `<g fill="${holz}"><rect x="83" y="58" width="3.8" height="46.5" rx="1.4"/><rect x="83" y="81" width="24" height="3.6" rx="1.4"/><rect x="103" y="83" width="3.2" height="21.5" rx="1.2" fill="${holz2}"/></g>` };
-    case "lehneVorn": return { hinten: boden + `<g><rect x="20" y="60" width="24" height="4" rx="2" fill="${holz}"/><rect x="21" y="62" width="3.4" height="42.5" rx="1.2" fill="${holz2}"/><rect x="39.6" y="62" width="3.4" height="42.5" rx="1.2" fill="${holz2}"/><rect x="21" y="80" width="22" height="3.6" rx="1.2" fill="${holz}"/></g>`, vorn: "" };
+    case "lehne": return { hinten: boden + `<g fill="${holz}"><rect x="80" y="57.6" width="4" height="46.9" rx="1.6"/><rect x="80" y="81" width="24" height="3.6" rx="1.4"/><rect x="100" y="83" width="3.2" height="21.5" rx="1.2" fill="${holz2}"/><rect x="81" y="60" width="1.2" height="20" fill="${holz2}" opacity=".45"/></g>`, vorn: "" };
+    case "lehneVorn": return { hinten: boden + `<g><rect x="23" y="60" width="25" height="4" rx="2" fill="${holz}"/><rect x="24" y="62" width="3.4" height="42.5" rx="1.2" fill="${holz2}"/><rect x="43.6" y="62" width="3.4" height="42.5" rx="1.2" fill="${holz2}"/><rect x="24" y="80" width="23" height="3.6" rx="1.2" fill="${holz}"/></g>`, vorn: "" };
     case "stepper": { const d = q.d || 0; // fester Halt: Wand mit Haltegriff (kein Stuhl)
-      return { hinten: boden + `<rect x="87" y="6" width="30" height="98.5" fill="#E3D8C2"/><path d="M87 6 V104.5" stroke="#B9AC92" stroke-width="1.4"/><g fill="${metall}"><rect x="86" y="54" width="3" height="14" rx="1"/><rect x="80" y="59.4" width="9" height="3.2" rx="1.6"/></g><rect x="50" y="100" width="26" height="4.5" rx="2" fill="#3A3D46"/>`,
+      return { hinten: boden + `<rect x="87" y="6" width="30" height="98.5" fill="#E3D8C2"/><path d="M87 6 V104.5" stroke="#B9AC92" stroke-width="1.4"/><g fill="${metall}"><rect x="86" y="41" width="3" height="14" rx="1"/><rect x="80" y="46.4" width="9" height="3.2" rx="1.6"/></g><rect x="50" y="100" width="26" height="4.5" rx="2" fill="#3A3D46"/>`,
         vorn: `<g transform="rotate(${fitR(d * 1.6)} 52 99)"><rect x="52" y="96" width="20" height="3" rx="1.4" fill="#5A6270"/></g><g transform="rotate(${fitR(-d * 1.6)} 52 99)"><rect x="52" y="97.2" width="20" height="3" rx="1.4" fill="#7E848C" opacity=".85"/></g>` }; }
     case "ergo": { const p = q.p || 0, ped = a => [61 + 7 * Math.sin(fitRad(a)), 91 - 7 * Math.cos(fitRad(a))], A = ped(p), B = ped(p + 180);
-      return { hinten: boden + `<g><path d="M40 103 H70 M76 103 H98" stroke="#3A3D46" stroke-width="3.4" stroke-linecap="round"/><path d="M52 74 L56 102 M61 91 L80 60" stroke="${metall}" stroke-width="4" stroke-linecap="round"/><path d="M80 60 L78 54 H84" stroke="#3A3D46" stroke-width="3" stroke-linecap="round" fill="none"/>
+      return { hinten: boden + `<g><path d="M40 103 H70 M76 103 H98" stroke="#3A3D46" stroke-width="3.4" stroke-linecap="round"/><path d="M52 74 L56 102 M61 91 L80 60" stroke="${metall}" stroke-width="4" stroke-linecap="round"/><path d="M80 60 L78.4 54.4 H72.6" stroke="#3A3D46" stroke-width="3" stroke-linecap="round" fill="none"/>
         <circle cx="86" cy="90" r="11" fill="#C8462F"/><g transform="rotate(${fitR(p * 1.5)} 86 90)"><circle cx="86" cy="90" r="8" fill="#4A4E58"/><path d="M86 83 V97 M79 90 H93" stroke="#8A9098" stroke-width="1.4"/></g><circle cx="86" cy="90" r="2.2" fill="#E9DCC2"/>
         <ellipse cx="47" cy="71.6" rx="7" ry="2.4" fill="#3A3D46"/>${fitStrich([[61, 91], B], "#5A6270", 2.2)}</g>`,
         vorn: `${fitStrich([[61, 91], A], "#3A3D46", 2.4)}<circle cx="61" cy="91" r="2.6" fill="#3A3D46"/>` }; }
   }
   return { hinten: boden, vorn: "" };
 }
-function fitSzene(ex, q) {
+/* Bewegungshilfen nur in der großen Übungsansicht (nie in den Listenbildern): zarter heller Umriss der Zielhaltung (vor und nach dem Vormachen),
+   ein Bogenpfeil an dem Körperteil, das sich bewegt, und eine gepunktete Linie – „Rücken gerade“ (Seitenansicht), „aufrecht“ bzw. „bis Schulterhöhe“ (Vorderansicht). */
+function fitFerse(G, i) { const r = fitRad(G.fuss[i] || 0), a = G.beine[i][1]; return [a[0] - 1.6 * Math.cos(r) - 3.6 * Math.sin(r), a[1] - 1.6 * Math.sin(r) + 3.6 * Math.cos(r)]; }
+function fitGeist(G) {
+  const s = (pts, b) => fitStrich(pts, "#FFFDF5", b), t = fitRad(G.t || 0);
+  let o = s([G.h, G.top], 10) + s([G.top, fitMisch(G.top, G.kopf, .5)], 4.6);
+  for (let i = 0; i < 2; i++) o += s([G.hue[i], ...G.beine[i]], 6) + s([G.sch[i], ...G.arme[i]], 3.8);
+  return `<g class="fit-geist" opacity=".5">${o}<circle cx="${fitR(G.kopf[0] + Math.sin(t) * 1.6)}" cy="${fitR(G.kopf[1] - Math.cos(t) * 1.6)}" r="7.6" fill="#FFFDF5"/></g>`;
+}
+function fitPfeilPfad(a, b, c, mitte) {
+  { const d0 = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d0 < 7) { const m0 = fitMisch(a, b, .5), f = 7 / Math.max(d0, .01); a = [m0[0] + (a[0] - m0[0]) * f, m0[1] + (a[1] - m0[1]) * f]; b = [m0[0] + (b[0] - m0[0]) * f, m0[1] + (b[1] - m0[1]) * f]; } }
+  const F = FIT_F, d = Math.hypot(b[0] - a[0], b[1] - a[1]), m = fitMisch(a, b, .5), { n } = fitNorm(a, b);
+  const s = ((m[0] - c[0]) * n[0] + (m[1] - c[1]) * n[1]) >= 0 ? 1 : -1, weg = 4 + (mitte || 0);
+  const A = [a[0] + n[0] * s * weg, a[1] + n[1] * s * weg], B = [b[0] + n[0] * s * weg, b[1] + n[1] * s * weg], K = [m[0] + n[0] * s * (weg + d * .28), m[1] + n[1] * s * (weg + d * .28)];
+  const k = fitMisch(A, B, .14), e = fitMisch(B, A, .14), t = fitNorm(K, e).u, q = [-t[1], t[0]];
+  const pfad = `M${fitP(k)} Q${fitP(K)} ${fitP(e)}`, spitze = `M${fitP([e[0] - t[0] * 2.6 + q[0] * 1.8, e[1] - t[1] * 2.6 + q[1] * 1.8])} L${fitP([e[0] + t[0] * .6, e[1] + t[1] * .6])} L${fitP([e[0] - t[0] * 2.6 - q[0] * 1.8, e[1] - t[1] * 2.6 - q[1] * 1.8])}`;
+  return `<path d="${pfad} ${spitze}" stroke="#FFFDF5" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="${pfad} ${spitze}" stroke="${F.hilfe}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function fitBewegPfeil(ex) {
+  const F = FIT_F;
+  if (ex.props === "ergo") { // Pedale drehen sich im Uhrzeigersinn
+    const pfad = "M51.9 85.8 A10.5 10.5 0 1 1 70.1 85.8", spitze = "M66.6 86.4 L70.6 86.4 L70.4 82.3";
+    return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${pfad} ${spitze}" stroke="#FFFDF5" stroke-width="3.2" opacity=".75"/><path d="${pfad} ${spitze}" stroke="${F.hilfe}" stroke-width="1.5"/></g>`;
+  }
+  const A = fitGelenke(ex.pose(ex.kf[0]), ex.sicht), B = fitGelenke(ex.pose(ex.kf[ex.gipfel]), ex.sicht), c = fitMisch(A.h, A.top, .5);
+  const glieder = [0, 1].flatMap(i => [[A.arme[i][1], B.arme[i][1], A.arme[i][0], B.arme[i][0]], [A.beine[i][1], B.beine[i][1], A.beine[i][0], B.beine[i][0], fitFerse(A, i), fitFerse(B, i)]]).concat([[fitMisch(A.top, A.h, .3), fitMisch(B.top, B.h, .3)]])
+    .map(L => { let best = null; for (let j = 0; j < L.length; j += 2) { const d = Math.hypot(L[j + 1][0] - L[j][0], L[j + 1][1] - L[j][1]); if (!best || d > best.d + .5) best = { a: L[j], b: L[j + 1], d }; } return best; })
+    .map((g, i, L) => { const art = i === L.length - 1 ? "rumpf" : i % 2 ? "bein" : "arm"; return (ex.pfeil ? ex.pfeil !== art : art === "rumpf" && g.d < 6) ? { ...g, d: 0 } : g; });
+  const max = Math.max(...glieder.map(g => g.d)); if (max < 2) return "";
+  const wahl = [];
+  for (const g of glieder.slice().reverse()) if (g.d >= max * .7 && !wahl.some(w => Math.hypot(w.b[0] - g.b[0], w.b[1] - g.b[1]) < 6)) wahl.push(g);
+  return `<g class="fit-pfeil-bogen">${wahl.map(g => fitPfeilPfad(g.a, g.b, c)).join("")}</g>`;
+}
+function fitLinieHilfe(ex, G) {
+  const F = FIT_F, l = (a, b) => `<path d="M${fitP(a)} L${fitP(b)}" stroke="${F.hilfe}" stroke-width="1.3" stroke-dasharray=".1 2.6" stroke-linecap="round" opacity=".8"/>`;
+  if (ex.sicht !== "vorn") { const p = fitRumpfP(G); return l(p(-.1, -7.4), p(1.16, -7.4)); } // Rücken-Lineal: gerade
+  if (ex === FIT_UEB.schulter) { const y = G.sch[0][1] - 1; return l([16, y], [104, y]); } // bis Schulterhöhe, nicht höher
+  const t = fitRad(G.t || 0); return l([G.h[0] - Math.sin(t) * 40, G.h[1] + Math.cos(t) * 40], [G.h[0] + Math.sin(t) * 46, G.h[1] - Math.cos(t) * 46]); // aufrecht
+}
+function fitSzene(ex, q, opt = {}) {
   const P = ex.pose(q), G = fitGelenke(P, ex.sicht), pr = fitProps(ex.props, q, G);
-  return pr.hinten + fitFigurSVG(G, ex.sicht, ex.flasche) + pr.vorn;
+  let hinten = "", vorn = "";
+  if (opt.hilfe) {
+    if (opt.geist) hinten += fitGeist(fitGelenke(ex.pose(ex.kf[ex.gipfel]), ex.sicht));
+    if (ex.sicht === "vorn") hinten += fitLinieHilfe(ex, G); else vorn += fitLinieHilfe(ex, G);
+    if (opt.pfeil !== false) vorn += fitBewegPfeil(ex);
+  }
+  return pr.hinten + hinten + fitFigurSVG(G, ex.sicht, ex.flasche, !opt.klein) + pr.vorn + vorn;
 }
 function fitInterp(ex, p) {
   const kf = ex.kf, n = kf.length - 1, x = clamp(p, 0, 1) * n, i = Math.min(n - 1, Math.floor(x)), k = x - i, e = k * k * (3 - 2 * k), a = kf[i], b = kf[i + 1] || a, q = {};
@@ -325,27 +437,27 @@ function fitBildKlein(id, gr = 52) {
   const x0 = Math.min(G.kopf[0] - kopfR, ...pts.map(p => p[0])), x1 = Math.max(G.kopf[0] + kopfR, ...pts.map(p => p[0])) + 4;
   const y0 = Math.min(G.kopf[1] - kopfR - 3, ...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1])) + 4;
   const a = Math.max(64, x1 - x0 + 6, y1 - y0 + 6), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  return `<svg class="fit-mini" viewBox="${fitR(cx - a / 2)} ${fitR(cy - a / 2)} ${fitR(a)} ${fitR(a)}" width="${gr}" height="${gr}" aria-hidden="true">${fitSzene(ex, q)}</svg>`;
+  return `<svg class="fit-mini" viewBox="${fitR(cx - a / 2)} ${fitR(cy - a / 2)} ${fitR(a)} ${fitR(a)}" width="${gr}" height="${gr}" aria-hidden="true">${fitSzene(ex, q, { klein: true })}</svg>`;
 }
 function fitFigurHTML(id) {
   const ex = FIT_UEB[id]; if (!ex) return "";
   if (REDUCED()) {
     const zwei = ex.zwei || [ex.kf[0], ex.kf[ex.gipfel]];
-    return `<div class="fit-fig fit-ruhig" role="img" aria-label="${esc(ex.name)}: Anfang und Ende der Bewegung"><figure><svg viewBox="4 4 116 104" aria-hidden="true">${fitSzene(ex, zwei[0])}</svg><figcaption>Anfang</figcaption></figure><span class="fit-pfeil" aria-hidden="true">→</span><figure><svg viewBox="4 4 116 104" aria-hidden="true">${fitSzene(ex, zwei[1])}</svg><figcaption>Dann</figcaption></figure></div>`;
+    return `<div class="fit-fig fit-ruhig" role="img" aria-label="${esc(ex.name)}: Anfang und Ende der Bewegung"><figure><svg viewBox="4 4 116 104" aria-hidden="true">${fitSzene(ex, zwei[0], { hilfe: true })}</svg><figcaption>Anfang</figcaption></figure><span class="fit-pfeil" aria-hidden="true">→</span><figure><svg viewBox="4 4 116 104" aria-hidden="true">${fitSzene(ex, zwei[1], { hilfe: true, pfeil: false })}</svg><figcaption>Dann</figcaption></figure></div>`;
   }
-  return `<button class="fit-fig" data-act="fit-vormachen" data-id="${id}" data-fb="aktion" aria-label="${esc(ex.name)} – nochmal vormachen"><svg viewBox="4 4 116 104" aria-hidden="true"><g class="fit-szene">${fitSzene(ex, ex.kf[0])}</g></svg><span class="fit-fig-tipp">Antippen: nochmal</span></button>`;
+  return `<button class="fit-fig" data-act="fit-vormachen" data-id="${id}" data-fb="aktion" aria-label="${esc(ex.name)} – nochmal vormachen"><svg viewBox="4 4 116 104" aria-hidden="true"><g class="fit-szene">${fitSzene(ex, ex.kf[0], { hilfe: true, geist: true })}</g></svg><span class="fit-fig-tipp">Antippen: nochmal</span></button>`;
 }
 function fitVormachen(id) {
   const ex = FIT_UEB[id], sh = aktuellesSheet(), g = sh && sh.querySelector(".fit-fig .fit-szene"); if (!ex || !g) return;
   cancelAnimationFrame(FIT_ANIM);
-  if (REDUCED()) { g.innerHTML = fitSzene(ex, ex.kf[ex.kf.length - 1]); return; }
+  if (REDUCED()) { g.innerHTML = fitSzene(ex, ex.kf[ex.kf.length - 1], { hilfe: true, geist: true }); return; }
   const t0 = performance.now(), dauer = ex.dauer || 2600; g.closest(".fit-fig").classList.add("laeuft");
   const schritt = now => {
     if (!g.isConnected) return;
     const p = (now - t0) / dauer;
-    g.innerHTML = fitSzene(ex, fitInterp(ex, p));
+    g.innerHTML = fitSzene(ex, fitInterp(ex, p), { hilfe: true });
     if (p < 1) FIT_ANIM = requestAnimationFrame(schritt);
-    else { g.innerHTML = fitSzene(ex, ex.kf[ex.kf.length - 1]); g.closest(".fit-fig").classList.remove("laeuft"); g.closest(".fit-fig").dataset.fertig = String((Number(g.closest(".fit-fig").dataset.fertig) || 0) + 1); }
+    else { g.innerHTML = fitSzene(ex, ex.kf[ex.kf.length - 1], { hilfe: true, geist: true }); g.closest(".fit-fig").classList.remove("laeuft"); g.closest(".fit-fig").dataset.fertig = String((Number(g.closest(".fit-fig").dataset.fertig) || 0) + 1); }
   };
   FIT_ANIM = requestAnimationFrame(schritt);
 }
@@ -359,7 +471,7 @@ function fitRaumSVG() {
   const fensterGlas = nacht ? "#2E3F5E" : "#CFE3EA";
   const kappen = (x0, y, n, f1c, f2c) => Array.from({ length: n }, (_, i) => `<circle cx="${x0 + i * 7.4}" cy="${y}" r="2.6" fill="${i % 2 ? f2c : f1c}"/><rect x="${x0 + i * 7.4 - 1.4}" y="${y}" width="2.8" height="6" fill="#4F7A5A"/>`).join("");
   return `<svg class="fit-raum-svg" viewBox="0 0 360 240" role="img" aria-label="Der Fitnessraum im Keller: Ergometer, Rudergerät, Liegebank mit Gewichten, kleine Hanteln, Stepper, Trampolin, Getränkekisten, die Stufe mit gelb-schwarzem Band und die offene Tür zum Tischtennisraum.">
-  <defs><filter id="fit-papier" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="1.6" dy="2.2" stdDeviation="0" flood-color="#141C18" flood-opacity=".22"/></filter><pattern id="fit-band" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F2C230"/><rect width="4" height="8" fill="#22252A"/></pattern>
+  <defs><filter id="fit-papier" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="1.6" dy="2.2" stdDeviation="0" flood-color="#141C18" flood-opacity=".22"/></filter><filter id="fit-glow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow class="fit-glow-licht" dx="0" dy="0" stdDeviation="3.4" flood-color="#FFE08A" flood-opacity="0"/><feDropShadow dx="1.6" dy="2.2" stdDeviation="0" flood-color="#141C18" flood-opacity=".18"/></filter><pattern id="fit-band" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F2C230"/><rect width="4" height="8" fill="#22252A"/></pattern>
     <linearGradient id="fit-licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4D8" stop-opacity="0"/></linearGradient></defs>
   <rect width="360" height="152" fill="#EFE6D2"/><rect y="112" width="360" height="40" fill="#CFDCCF"/><path d="M0 112 H360" stroke="#B5C4B3" stroke-width="2"/>
   <path d="M0 152 H360 V240 H0Z" fill="#BDB29E"/><g stroke="#A99E89" stroke-width="1" opacity=".7"><path d="M0 176 H360 M0 206 H360"/><path d="M60 152 L30 240 M140 152 L130 240 M220 152 L230 240 M300 152 L330 240"/></g>
@@ -376,8 +488,13 @@ function fitRaumSVG() {
     <g><rect x="248" y="129" width="5" height="9" rx="1.4" fill="#3A3D46"/><rect x="252" y="132" width="14" height="3" fill="#8A8F96"/><rect x="265" y="129" width="5" height="9" rx="1.4" fill="#3A3D46"/></g></g>
   <g class="fit-uhr" filter="url(#fit-papier)"><circle cx="226" cy="62" r="13" fill="#F4EDD6" stroke="#7A5230" stroke-width="2.4"/><path d="M226 62 L${fitUhr()[0]} ${fitUhr()[1]} M226 62 L${fitUhr()[2]} ${fitUhr()[3]}" stroke="#2A2420" stroke-width="1.8" stroke-linecap="round"/><circle cx="226" cy="62" r="1.4" fill="#C8462F"/></g>
   <g class="fit-tuer fit-g" data-g="tuer"><rect x="282" y="34" width="66" height="118" fill="#7A6A56"/><rect x="288" y="40" width="54" height="112" fill="#E6DCC6"/>
-    <path d="M288 118 H342 V152 H288Z" fill="#CBBFA6"/><path d="M292 124 L336 120 L342 140 L294 146Z" fill="#2F7A5A"/><path d="M314 122 L317 143" stroke="#F4EDD6" stroke-width="1.6"/><path d="M292 124 L336 120" stroke="#F4EDD6" stroke-width=".8"/><path d="M296 146 V152 M340 140 V150" stroke="#3A3D46" stroke-width="2"/>
-    <circle class="fit-ball" cx="304" cy="116" r="2.2" fill="#FFFDF5" stroke="#C9C3B6" stroke-width=".5"/><path d="M330 110 l5 -6" stroke="#C8462F" stroke-width="3.4" stroke-linecap="round"/><circle cx="337" cy="102" r="4" fill="#C8462F"/>
+    <path d="M288 118 H342 V152 H288Z" fill="#CBBFA6"/><path d="M288 118 H342" stroke="#B5A98F" stroke-width="1.2"/>
+    <g class="fit-kelle"><circle cx="302" cy="84" r="1.3" fill="#5A5650"/><path d="M302 85 V91.5" stroke="#8A5A32" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="302" cy="97" rx="4.6" ry="5.6" fill="#C8462F"/><ellipse cx="301" cy="96" rx="2.6" ry="3.4" fill="#E0614A" opacity=".55"/></g>
+    <path d="M298 146 V152 M300 144.5 V151 M338 140.5 V150 M334 141 V147" stroke="#3A3D46" stroke-width="2" stroke-linecap="round"/>
+    <path d="M294 146 L342 140 V142.4 L294 148.4Z" fill="#1F5A42"/><path d="M292 124 L336 120 L342 140 L294 146Z" fill="#2F7A5A"/><path d="M292 124 L336 120 L342 140 L294 146Z M293 135 L339 130" stroke="#F4EDD6" stroke-width=".7" fill="none"/>
+    <path d="M314.2 121.6 L317.2 143 L317.2 139 L314.2 117.8Z" fill="#F4EDD6" opacity=".9"/><path d="M314.2 117.6 V122 M317.2 138.6 V143.4" stroke="#3A3D46" stroke-width="1.1"/>
+    <g class="fit-kelle2"><path d="M328.6 132.4 Q328.4 129.6 332.6 129.2 Q337.4 129 337.4 131 Q337.2 133.6 333 133.9 Q328.8 134.2 328.6 132.4Z" fill="#22252A"/><path d="M337 133.2 l4.2 1.6" stroke="#A0703F" stroke-width="2" stroke-linecap="round"/></g>
+    <ellipse class="fit-ballschatten" cx="301" cy="134.6" rx="1.8" ry=".6" fill="#14331F" opacity=".35"/><circle class="fit-ball" cx="301" cy="133" r="1.7" fill="#FFFDF5" stroke="#C9C3B6" stroke-width=".4"/>
     <rect x="342" y="40" width="9" height="112" fill="#9A8466" transform="skewY(4)" transform-origin="342 40"/><circle cx="347" cy="98" r="1.6" fill="#E2A93B"/>
     <rect x="296" y="24" width="38" height="9" rx="2" fill="#2F5E6E"/><text x="315" y="31" text-anchor="middle" font-size="6.4" font-family="sans-serif" font-weight="700" fill="#F4EDD6">Tischtennis</text></g>
   <g class="fit-stufe fit-g" data-g="stufe"><path d="M272 152 H360 V162 H266Z" fill="#A9A08E"/><path d="M272 152 H360 V156 H271Z" fill="url(#fit-band)"/><path d="M266 162 H360" stroke="#8E8676" stroke-width="1.4"/></g>
@@ -405,14 +522,19 @@ function fitUhr() { const d = jetzt(), m = d.getMinutes() / 60, h = (d.getHours(
 function fitRaumHTML() {
   const hits = FIT_GERAETE.map(g => { const [x, y, w, h] = g.r;
     return `<button class="fit-hit" data-act="fit-geraet" data-id="${g.id}" data-fb="auswahl" style="left:${fitR(x / 3.6)}%;top:${fitR(y / 2.4)}%;width:${fitR(w / 3.6)}%;height:${fitR(h / 2.4)}%" aria-label="${esc(g.name)}"></button>`; }).join("");
-  return `<div class="fit-raum">${fitRaumSVG()}${S.huhn !== false && typeof huhnSVG === "function" ? `<span class="fit-huhn" aria-hidden="true">${fitHuhnSVG()}</span>` : ""}${hits}</div><div class="fit-info" id="fit-info" aria-live="polite">${fitInfoHTML(FIT_INFO)}</div>`;
+  const huhn = S.huhn !== false && typeof huhnSVG === "function";
+  return `<div class="fit-raum">${fitRaumSVG()}${huhn ? `<span class="fit-huhn" aria-hidden="true">${fitHuhnSVG()}</span>` : ""}${hits}${huhn ? `<button class="fit-hit fit-huhn-hit" data-act="fit-huhn" data-fb="auswahl" aria-label="Hühnchen auf dem Stepper"></button><span class="fit-huhn-blase" role="status" aria-live="polite"></span>` : ""}</div><div class="fit-info" id="fit-info" aria-live="polite">${fitInfoHTML(FIT_INFO)}</div>`;
 }
 /* Hühnchen trainiert mit: auf dem Stepper, mit Stirnband (ohne Kleiderschrank-Teile). Als HTML über dem Raumbild,
    damit es das Figuren-Idle bekommt (blinzeln, wippen). Beim Öffnen hüpft es einmal, beim Stepper-Tipp tritt es mit. */
 function fitHuhnSVG() {
   const band = `<g class="fit-stirnband"><path d="M47.6 27.8 Q60 15.6 79.2 20.2 L79.6 25.4 Q62 21.4 49.6 32.4Z" fill="#C8462F"/><path d="M48.6 30 Q61 18.8 79.4 22.8" stroke="#F4EDD6" stroke-width="1.3" fill="none"/><path d="M48.4 29 L41 31.5 L43.4 35.6Z M48.6 30.4 L42.6 37.8 L46.6 38.6Z" fill="#A8382A"/></g>`;
   const h = huhnSVG({ gr: 60, skin: false }), i = h.lastIndexOf("</g>");
-  return i > 0 ? h.slice(0, i) + band + h.slice(i) : h;
+  // kleine Requisiten für die Reaktionen beim Antippen (sonst unsichtbar)
+  const extra = `<g class="fhu fhu-fl"><g><rect x="14" y="52" width="5" height="11" rx="1.6" fill="#BFDCEB" stroke="#7FA8BE" stroke-width=".7"/><rect x="15" y="49.6" width="3" height="3" rx=".8" fill="#2F5E8E"/></g><g><rect x="80" y="52" width="5" height="11" rx="1.6" fill="#BFDCEB" stroke="#7FA8BE" stroke-width=".7"/><rect x="81" y="49.6" width="3" height="3" rx=".8" fill="#2F5E8E"/></g></g>`
+    + `<g class="fhu fhu-tropfen"><path d="M84 22 Q86.6 26.4 84 28 Q81.4 26.4 84 22Z" fill="#9FD0E8"/></g>`
+    + `<g class="fhu fhu-tee"><path d="M76 60 H88 L86.6 69 Q82 71.4 77.4 69Z" fill="#F4EDD6" stroke="#C9C3B6" stroke-width=".7"/><path d="M88 62.4 Q92 63.4 87.4 66.6" stroke="#C9C3B6" stroke-width="1.2" fill="none"/><path d="M80 57 Q78.6 54 80.6 51.6 M84 57 Q82.6 54 84.6 51.6" stroke="#FFFDF5" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/></g>`;
+  return i > 0 ? h.slice(0, i) + band + extra + h.slice(i) : h;
 }
 function fitHuhnHops() {
   if (REDUCED()) return;
@@ -432,8 +554,42 @@ function fitGeraetTipp(id) {
   FIT_INFO = id;
   const sh = aktuellesSheet(), info = sh && sh.querySelector("#fit-info"); if (info) { info.innerHTML = fitInfoHTML(id); armHaptics(); }
   const g = sh && sh.querySelector(`.fit-g[data-g="${id}"]`);
-  if (g && !REDUCED()) { g.classList.remove("spielt"); void g.getBoundingClientRect(); g.classList.add("spielt"); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove("spielt"), 1500); }
+  if (g && !REDUCED()) { g.classList.remove("spielt"); void g.getBoundingClientRect(); g.classList.add("spielt"); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove("spielt"), 1500); fitGlow(g); }
   if (id === "stepper") fitHuhnHops();
+}
+/* Tipp-Rückmeldung im Raum: kein Kästchen, das Gerät leuchtet einmal sanft warm auf (≈ 0,7 s) und bewegt sich (Klasse „spielt“) */
+var FIT_GLOW = null;
+function fitGlow(g) {
+  // alle Glow-Filter (das Raumbild steckt auch verkleinert in der Zuhause-Karte; url(#fit-glow) nimmt den ersten im Dokument)
+  const lichter = [...document.querySelectorAll("#fit-glow .fit-glow-licht")]; if (!lichter.length) return;
+  if (FIT_GLOW) { cancelAnimationFrame(FIT_GLOW.raf); FIT_GLOW.ende(); }
+  const vorher = g.getAttribute("filter"), t0 = performance.now(), D = 700;
+  const ende = () => { if (vorher) g.setAttribute("filter", vorher); else g.removeAttribute("filter"); lichter.forEach(l => l.setAttribute("flood-opacity", "0")); FIT_GLOW = null; };
+  g.setAttribute("filter", "url(#fit-glow)");
+  const schritt = now => { const p = Math.min(1, (now - t0) / D); lichter.forEach(l => l.setAttribute("flood-opacity", String(Math.round(Math.sin(p * Math.PI) * 90) / 100)));
+    if (p < 1 && g.isConnected) FIT_GLOW.raf = requestAnimationFrame(schritt); else ende(); };
+  FIT_GLOW = { ende, raf: requestAnimationFrame(schritt) };
+}
+/* Hühnchen im Raum antippen: reihum zufällig eine von acht kurzen Reaktionen (nie zweimal dieselbe hintereinander), je einmal ≤ 1,5 s,
+   dazu eine kleine Sprechblase. „ruhig“: nur die Sprechblase, keine Bewegung. Keine Taler. */
+var FIT_HUHN_AKT = [
+  { id: "knie", t: "Runter, hoch. Machst du eine mit?" },
+  { id: "flaschen", t: "Drei links, drei rechts. Hast du das erfunden?" },
+  { id: "stirn", t: "Puh. Wird dir auch warm hier unten?" },
+  { id: "hampel", t: "Ein halber Hampelmann zählt auch, oder?" },
+  { id: "treten", t: "Ich trete schon mal vor. Kommst du nach?" },
+  { id: "strecken", t: "Einmal lang machen. Bis wohin kommst du?" },
+  { id: "zaehlen", t: "Und eins … und zwei … Zählst du weiter?" },
+  { id: "tee", t: "Pause mit Tee. Setzt du dich kurz dazu?" }
+], FIT_HUHN_LETZT = -1;
+function fitHuhnTipp() {
+  const sh = aktuellesSheet(), hu = sh && sh.querySelector(".fit-huhn"), bl = sh && sh.querySelector(".fit-huhn-blase"); if (!hu) return;
+  const n = FIT_HUHN_AKT.length; let i = Math.floor(Math.random() * (n - 1)); if (FIT_HUHN_LETZT >= 0 && i >= FIT_HUHN_LETZT) i++;
+  FIT_HUHN_LETZT = i; const a = FIT_HUHN_AKT[i];
+  hu.className = "fit-huhn"; clearTimeout(hu._t);
+  if (!REDUCED()) { void hu.getBoundingClientRect(); hu.classList.add("akt", "akt-" + a.id); hu._t = setTimeout(() => hu.classList.remove("akt", "akt-" + a.id), 1500); }
+  hu.dataset.akt = a.id;
+  if (bl) { bl.textContent = a.t; bl.classList.add("zeigt"); clearTimeout(bl._t); bl._t = setTimeout(() => bl.classList.remove("zeigt"), 3400); }
 }
 
 /* ---------- Abschnitte des Keller-Blatts ---------- */
@@ -606,6 +762,7 @@ function fitAktion(a, d, el) {
   switch (a) {
     case "fit-auf": fitKellerSheet(); return true;
     case "fit-geraet": fitGeraetTipp(d.id); return true;
+    case "fit-huhn": fitHuhnTipp(); return true;
     case "fit-uebung": fitUebungSheet(d.id); return true;
     case "fit-vormachen": fitVormachen(d.id); return true;
     case "fit-plan-zeig": FIT_PLAN_SICHT = FIT_PLAN_IDS.includes(d.id) || d.id === "mein" ? d.id : "start"; fitNeuZeichnen(); return true;
@@ -746,21 +903,21 @@ function fitKarteHTML() {
         start: { sagt: "Hallo Rita, Sebastian hier. Ich bin morgen in deiner Ecke – brauchst du was?", antworten: [{ text: "Gut, dass du fragst!", weiter: "k2" }, { text: "Nein, es ist noch alles da.", weiter: "k4" }] },
         k2: { sagt: "Ich hör. Erst Leergut, dann Wunsch – so vergess ich nichts.", antworten: [{ text: "Eine Kiste Leergut, eine Kiste Wasser.", weiter: "k3" }, { text: "Diesmal nur Wasser.", weiter: "k3" }] },
         k3: { sagt: "Notiert. Ich stell’s dir hin, so wie du’s magst.", antworten: [{ text: "Etiketten nach vorn!", weiter: "k5" }, { text: "Danke dir!", weiter: null }] },
-        k4: { sagt: "Dann sparst du dir den Feierabend-Aufschlag. Sehr vernünftig.", antworten: [{ text: "Bis nächste Woche!", weiter: null }] },
+        k4: { sagt: "Gut. Meld dich einfach, wenn’s knapp wird.", antworten: [{ text: "Bis nächste Woche!", weiter: null }] },
         k5: { sagt: "Etiketten nach vorn, ich weiß doch. Ordnung muss sein.", antworten: [{ text: "Genau so.", weiter: null }] }
       }, schluss: "Bis bald, Rita!" });
   if (typeof EREIGNISSE !== "undefined" && Array.isArray(EREIGNISSE)) {
     const neu = [
       { id: "seb-kisten", wer: "sebastian", zeilen: ["Tach, Rita! Neue Kisten stehen unten im Keller.", "Links Wasser, rechts Saft. Das Leergut hab ich mitgenommen."],
-        antworten: [{ text: "Danke dir!", sagt: "Gern. Und denk dran: drei links, drei rechts – lieber zweimal gehen als einmal schwer.", effekt: "herzen" }, { text: "Wie viel war’s?", sagt: "Steht auf dem Zettel an der Kiste. Mit Feierabend-Aufschlag, wie immer." }] },
-      { id: "seb-ordnung", wer: "sebastian", zeilen: ["Ich hab alles so hingeräumt, wie du’s magst:", "Etiketten nach vorn, Sprudel nach links. Ordnung muss sein."],
+        antworten: [{ text: "Danke dir!", sagt: "Gern. Drei links, drei rechts, wie immer?", effekt: "herzen" }, { text: "Wie viel war’s?", sagt: "Steht auf dem Zettel an der Kiste. Mit Feierabend-Aufschlag, wie immer." }] },
+      { id: "seb-ordnung", wer: "sebastian", zeilen: ["Ich hab alles so hingeräumt, wie du’s magst:", "Etiketten nach vorn, Sprudel nach links."],
         antworten: [{ text: "Perfekt!", sagt: "Sag ich doch. Dein Regal kenn ich inzwischen auswendig.", effekt: "konfetti" }, { text: "Und der Saft?", sagt: "Steht rechts. Ganz rechts. Versprochen." }] },
       { id: "seb-bestellen", wer: "sebastian", zeilen: ["Kurze Erinnerung vom Getränkedienst:", "Wenn was fehlt, einfach anrufen. Leergut ansagen, Wunsch ansagen, fertig."],
         antworten: [{ text: "Gleich mal anrufen", sagt: "Ich geh schon mal ans Telefon.", aktion: "tel:sebastian" }, { text: "Hab noch genug", sagt: "Sehr gut. Dann bis zum nächsten Mal!" }] },
       { id: "seb-tragen", wer: "sebastian", wenn: () => (S.eintraege || []).some(e => e && e.t === "flaschen"), zeilen: ["Die Kisten werden leerer, hab ich gesehen.", "Du trägst fleißig hoch, was?"],
         antworten: [{ text: "Drei links, drei rechts", sagt: "Genau richtig. Die schweren Kisten bleiben meine Sache.", effekt: "herzen" }, { text: "Fast ein Fitnessprogramm", sagt: "Ist es ja auch! Nur mit Sprudel." }] },
       { id: "seb-frost", wer: "sebastian", wann: { monate: [11, 12, 1, 2] }, zeilen: ["Bei Frost nichts auf den Balkon stellen, ne?", "Sonst gibt’s Sprudel am Stiel."],
-        antworten: [{ text: "Steht alles im Keller", sagt: "Vorbildlich. Da ist es kühl, aber nicht eisig." }, { text: "Sprudel am Stiel!", sagt: "Genau. Im Keller friert nichts ein.", effekt: "schnee" }] }
+        antworten: [{ text: "Steht alles im Keller", sagt: "Dann haben es die Flaschen da unten gemütlich. Kühl, aber nicht eisig." }, { text: "Sprudel am Stiel!", sagt: "Genau. Im Keller friert nichts ein.", effekt: "schnee" }] }
     ];
     for (const e of neu) if (!EREIGNISSE.some(x => x.id === e.id)) EREIGNISSE.push(e);
   }

@@ -1,0 +1,42 @@
+/* ===== Zauber (zauber.js): Tauschkette, Waldkauz, Sammlungsfächer ===== */
+.zb-karte { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+.zb-fig { flex: none; width: 64px; height: 64px; margin-bottom: 18px; position: relative; }
+.zb-fig svg { width: 64px; height: 64px; display: block; }
+.zb-kauz .zb-fig, .zb-kauz .zb-fig svg { width: 72px; height: 72px; }
+.zb-blase { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 auto; }
+.zb-text { display: block; }
+.zb-ding { display: block; font-family: var(--f-text, system-ui, sans-serif); font-size: .86em; opacity: .85; }
+.zb-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--f-text, system-ui, sans-serif); }
+.zb-knoepfe .knopf { position: relative; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; hyphens: manual; -webkit-hyphens: manual; }
+html[data-size="3"] .zb-karte { flex-direction: column; align-items: flex-start; }
+html[data-size="3"] .zb-fig { margin-bottom: -4px; }
+html[data-size="3"] .zb-blase { width: 100%; box-sizing: border-box; }
+html[data-size="3"] .zb-blase::before { left: 22px; top: -9px; bottom: auto; }
+html[data-size="3"] .zb-knoepfe { flex-direction: column; }
+
+/* Waldkauz: einmal den Kopf neigen und zwinkern (1,2 s), sonst still */
+.kauz .kz-kopf { transform-box: view-box; transform-origin: 50px 48px; }
+.kauz .kz-lid { transform-box: fill-box; transform-origin: 50% 50%; transform: scaleY(0); }
+.kauz .kz-zwinker { opacity: 0; }
+.kz-dreht .kz-kopf { animation: kz-dreh 1.2s ease-in-out 1 both; }
+.kz-dreht .kz-lid-r { animation: kz-lid 1.2s ease-in-out 1 both; }
+.kz-dreht .kz-zwinker { animation: kz-zw 1.2s ease-in-out 1 both; }
+@keyframes kz-dreh { 0% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 62% { transform: rotate(7deg); } 100% { transform: rotate(0); } }
+@keyframes kz-lid { 0%, 58% { transform: scaleY(0); } 66%, 80% { transform: scaleY(1); } 90%, 100% { transform: scaleY(0); } }
+@keyframes kz-zw { 0%, 62% { opacity: 0; } 68%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kz-dreht .kz-kopf, .kz-dreht .kz-lid-r, .kz-dreht .kz-zwinker { animation: none; } }
+:root[data-motion="ruhig"] .kz-dreht .kz-kopf, :root[data-motion="ruhig"] .kz-dreht .kz-lid-r, :root[data-motion="ruhig"] .kz-dreht .kz-zwinker { animation: none; }
+
+/* Sammlung */
+.zb-fach { position: relative; }
+.sm-kasten .zb-fach-bild { grid-row: 1 / 3; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--k, #C8A24A) var(--tmix, 18%), var(--bogen, #FFFDF5)); }
+.sm-kasten .zb-fach-bild svg { display: block; width: 28px !important; height: 28px !important; }
+.sm-kasten .zb-fach-bild svg.kauz { width: 38px !important; height: 38px !important; }
+.zb-jetzt { display: flex; gap: 12px; align-items: center; }
+.zb-jetzt-bild { flex: none; }
+.zb-verlauf { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.zb-verlauf li { display: flex; gap: 10px; align-items: flex-start; }
+.zb-v-bild { flex: none; }
+.zb-kauz-kopf { align-items: center; margin-bottom: 8px; }
+.zb-kauz-kopf .zb-fig { margin-bottom: 0; }

@@ -671,7 +671,7 @@ function figurMini(fig, id, gr) {
 /* Zuhause (ux-gemeinsam C2/D): „Im Haus“ (Fitnessraum, Kleiderschrank, Sammlung) und „Ladenzeile, gleich um die Ecke“
    (Kramladen, Salon, Tattoo) – alle Einstiege im selben Kartenstil .ort-karte. Die Fitness-Karte liefert fitness.js (fitKarteHTML). */
 function ortKarte(o) {
-  return `<button class="kachel breit ort-karte${o.laden ? " ort-laden" : ""}${o.k2 ? " " + o.k2 : ""}" ${o.act} style="--k:${o.k}"><span class="ort-bild" aria-hidden="true">${o.bild}</span><span class="ort-text"><span class="titel">${esc(o.titel)}</span><span class="unter">${esc(o.unter)}</span>${o.zusatz || ""}</span>${ic("pfeil", "pfeil")}${o.neu ? `<span class="ks-marke ort-marke">Neu</span>` : ""}</button>`;
+  return `<button class="kachel breit ort-karte${o.laden ? " ort-laden" : ""}${o.k2 ? " " + o.k2 : ""}" ${o.act} style="--k:${o.k}"><span class="ort-bild" aria-hidden="true">${o.bild}</span><span class="ort-text">${o.neu ? `<span class="ks-marke ort-marke">Neu</span>` : ""}<span class="titel">${esc(o.titel)}</span><span class="unter">${esc(o.unter)}</span>${o.zusatz || ""}</span>${ic("pfeil", "pfeil")}</button>`;
 }
 function zweiTueren() { return zuhauseEinstiege(); } // alter Name (falls noch jemand ihn ruft)
 function zuhauseEinstiege() {

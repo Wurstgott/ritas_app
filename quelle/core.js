@@ -91,8 +91,11 @@ function frisch() {
     gewohnheiten: [], gewohnheitHaken: {}, meinTag: { weg: "", lohn: {} }, // Mein Tag (meintag.js): feste Gewohnheiten, Haken je Tag
     fitness: { plan: "", zeit: "", k: {}, gesehen: "", gw: "", nfd: { zuletzt: "", weg: "" }, lohn: "" }, // Fitnessraum im Keller (fitness.js)
     kurse: { chatgpt: {}, claude: {}, taler: {} }, // Kurse zum Mitmachen (kurse.js): { lektionId: "JJJJ-MM-TT" }, taler: einmal je Lektion
+    kursweg: { tage: {}, best: 0, stempel: {}, lohn: {}, erinnern: { aus: false, ruhe: "", zuletzt: "", stufe: 0 } }, // Kurs-Weg (kursweg.js): Übungstage, Serien-Stempel, Abschluss, Erinnerung
     sterne: { kennen: {}, gefunden: {}, taler: {}, echt: {}, wege: {}, stufe: 1 }, // Sternbilder lernen (sterne.js): je Sternbild „JJJJ-MM-TT“, taler einmal je Sternbild
-    ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} } // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
+    ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} }, // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
+    zauber2: { funde: {}, ueber: "" }, // Zauber im Bild (zauber2.js): gefundene Stellen { id: "JJJJ-MM-TT" }, Überraschung ab 10 Funden
+    zauber: { tausch: { stufe: 0, ding: "", zuletzt: "", weg: "", zettel: "", verlauf: [] }, kauz: { tage: [], saetze: [], heute: "", weg: "" }, meta: { zuletzt: "", gesagt: [] } } // Tauschkette, Waldkauz, leise Hühnchen-Sätze (zauber.js)
   };
 }
 let LADEFEHLER = null;   // unlesbarer Stand: Rohtext wird gesichert, Notfall-Ansicht statt Überschreiben
@@ -211,6 +214,7 @@ function migrieren() {
   if (typeof mtMigrieren === "function") try { mtMigrieren(); } catch (e) { } // Mein Tag, Ort in der To-do-Liste (meintag.js)
   if (typeof fitMigrieren === "function") try { fitMigrieren(); } catch (e) { } // Fitnessraum im Keller (fitness.js)
   if (typeof essenMigrieren === "function") try { essenMigrieren(); } catch (e) { } // Tagesmodus, Essensplan, Einkaufsliste (essen.js)
+  if (typeof zauberMigrieren === "function") try { zauberMigrieren(); } catch (e) { } // Tauschkette, Waldkauz, Meta-Sätze (zauber.js)
   speichern();
 }
 

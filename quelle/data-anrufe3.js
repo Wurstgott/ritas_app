@@ -33,7 +33,7 @@ D.anrufeDani = [
     start: { sagt: "Hej Mama! Wusstest du, dass es in Schweden einen eigenen Tag für Zimtschnecken gibt? Am vierten Oktober.", antworten: [
       { text: "Kanelbullens dag. Weiß ich doch.", weiter: "k2" },
       { text: "Einen ganzen Tag nur für Gebäck?", weiter: "k3" } ] },
-    k2: { sagt: "Natürlich weißt du das. Du weißt mehr über Schweden als die Hälfte meiner Kollegen.", antworten: [
+    k2: { sagt: "Natürlich weißt du das. Woher eigentlich?", antworten: [
       { text: "Ich lese eben die richtigen Krimis.", weiter: "k4" },
       { text: "Und, habt ihr gebacken?", weiter: "k5" } ] },
     k3: { sagt: "Ja! Und alle machen mit. Im Büro stand heute früh ein ganzes Blech. Um zehn war’s leer.", antworten: [
@@ -99,7 +99,7 @@ D.anrufeDani = [
 
 { id: "dani-05", wer: "dani", thema: "Linus will Schwedisch hören",
   knoten: {
-    start: { sagt: "Mama, Linus hat gefragt, wieso du Schwedisch kannst. Ich hab gesagt, du bist eben schlau.", antworten: [
+    start: { sagt: "Mama, Linus hat gefragt, wieso du Schwedisch kannst. Ich hab gesagt, du hast eben ein gutes Ohr.", antworten: [
       { text: "Und ich lese viele Krimis.", weiter: "k2" },
       { text: "Ich übe jeden Tag ein bisschen.", weiter: "k2" } ] },
     k2: { sagt: "Er will’s mit eigenen Ohren hören. Warte, ich geb ihn dir.", antworten: [
@@ -117,7 +117,7 @@ D.anrufeDani = [
     k6: { sagt: "Alle sagen Hej! Meine Geschwister und Mama auch. Tschüss, Oma!", wer: "linus", antworten: [
       { text: "Hej då, Linus!", weiter: "k7" },
       { text: "Grüß alle zurück!", weiter: "k7" } ] },
-    k7: { sagt: "Er hat gesagt, du klingst wie die Lehrerin. Von ihm ist das ein Riesenkompliment.", lacht: true, antworten: [
+    k7: { sagt: "Er hat gesagt, du klingst wie seine Lehrerin. Und die mag er sehr.", lacht: true, antworten: [
       { text: "Dann bin ich jetzt Lehrerin.", weiter: null },
       { text: "Tack så mycket!", weiter: null } ] }
   },
@@ -154,7 +154,7 @@ D.anrufeDani = [
     k3: { sagt: "Ich brumm mit. Mareike hat mir dann die Kerzen in die Hand gedrückt, damit ich beschäftigt bin.", lacht: true, antworten: [
       { text: "Kluge Frau.", weiter: "k4" },
       { text: "Brummen ist auch Singen.", weiter: "k4" } ] },
-    k4: { sagt: "Du kannst den Text bestimmt besser als ich.", antworten: [
+    k4: { sagt: "Kannst du den Text noch? Ich nur die erste Zeile.", antworten: [
       { text: "Natten går tunga fjät …", weiter: "k5" },
       { text: "Nur die erste Strophe.", weiter: "k5" } ] },
     k5: { sagt: "Siehst du! Ich sing immer nur „Sankta Luuucia“ und warte, bis die anderen wieder einsetzen.", antworten: [

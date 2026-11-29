@@ -273,6 +273,8 @@ addEventListener("resize", () => { try { (typeof SHEETS !== "undefined" ? SHEETS
   let TOAST_WEG = null;
   new MutationObserver(ms => {
     for (const m of ms) for (const n of m.removedNodes) if (n.nodeType === 1 && n.classList.contains("toast") && n._u2r) TOAST_WEG = { r: n._u2r, t: performance.now() };
+    // Nur echtes Verschwinden sperrt: wird die Meldung durch eine neue ersetzt (Ritas eigener Tipp woanders), bleibt der nächste Tipp gültig
+    if (TOAST_WEG && document.querySelector(".toast:not(.weg)")) TOAST_WEG = null;
   }).observe(document.body, { childList: true });
   setInterval(() => { for (const t of document.querySelectorAll(".toast")) { const r = t.getBoundingClientRect(); if (r.width) t._u2r = { l: r.left, t: r.top, r: r.right, b: r.bottom }; } }, 200);
   const toastSperre = ev => {

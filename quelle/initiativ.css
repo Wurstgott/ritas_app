@@ -62,11 +62,11 @@ html[data-size="3"] .ini-kopf-svg { max-height: 130px; }
 .i2-art-knopf svg { width: 22px; height: 22px; }
 
 /* ---------- Ideen-Würfel ---------- */
-.i2-raeder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 12px; }
+.i2-raeder { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 6px 0 12px; } /* Max 29.11.: drei Zeilen statt drei schmaler Spalten – keine Silbentrennung */
 .i2-rad { display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 10px 8px; border-radius: 14px; text-align: center;
   background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie), var(--kante); }
 .i2-rad-kopf { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2, var(--tinte)); }
-.i2-rad-wert { font-family: var(--f-schild); font-size: .95rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.i2-rad-wert { font-family: var(--f-schild); font-size: 1.15rem; line-height: 1.25; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .i2-rad.dreht .i2-rad-wert { animation: i2-kipp .22s ease-out calc(var(--i) * 90ms) 1 both; }
 @keyframes i2-kipp { 0% { opacity: 0; transform: translateY(-40%); } 100% { opacity: 1; transform: none; } }
 .i2-wurf { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: var(--mulde); font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
@@ -81,8 +81,8 @@ html[data-size="3"] .ini-kopf-svg { max-height: 130px; }
 
 /* ---------- Schriftgröße 3 ---------- */
 html[data-size="3"] .ini-karte .ort-bild svg.ic-f { width: 48px; height: 48px; }
-html[data-size="3"] .i2-raeder { grid-template-columns: 1fr; }
-html[data-size="3"] .i2-rad { min-height: 0; flex-direction: row; flex-wrap: wrap; column-gap: 12px; justify-content: space-between; align-items: baseline; text-align: right; }
+.i2-rad { min-height: 0; flex-direction: row; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; justify-content: space-between; align-items: baseline; text-align: right; padding: 12px 16px; }
+.i2-rad-kopf { flex: none; text-align: left; }
 
 @media (prefers-reduced-motion: reduce) {
   .ini-karte *, .ini-kopf *, .i2-rad-wert, .ini-stand, .ent-ill .ent-sterne { animation: none !important; }

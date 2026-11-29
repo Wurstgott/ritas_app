@@ -402,7 +402,7 @@ function zeichneSzene(canvas, opt = {}) {
         ctx.fillStyle = fuge; ctx.fillRect(bx0 - 10.5, b0, 1.2, 20); ctx.fillRect(bx0 + 9.5, b0, 1.2, 20); }); }
     // Ritas Balkon mit Pflänzchen (wachsen mit „Pflanzen versorgt“) – auch verkleidet, aber mit Lichterkette
     const [rdx, rdy] = plaetze[RITA], bx = x + rdx, by = y + rdy + 20;
-    SZ.anker.ritafenster = [bx, y + rdy]; SZ.anker.balkon = [bx, by - 12];
+    SZ.anker.ritafenster = [bx, y + rdy]; SZ.anker.balkon = [bx, by - 12]; SZ.z2Fenster = plaetze.map(([dx, dy], i) => [x + dx, y + dy, i === RITA]); // Fensterliste für Gäste (zauber2.js)
     // Musik & Tanz wohnen drinnen: warmes Licht in Ritas Fenster, je mehr Tanzstunden, desto wärmer
     if (M.tanzStunden || M.musik) { const k = Math.min(.25 + (M.tanzStunden + M.musik) / 40, .8) * wachs("tanz"); gluehen(ctx, bx, y + rdy, 30 + Math.min(M.tanzStunden, 30), Math.max(k * .55, nacht * k)); }
     ctx.save(); ctx.translate(bx, by); ctx.scale(1.35, 1.35); ctx.translate(-bx, -by);
@@ -732,10 +732,12 @@ function zeichneSzene(canvas, opt = {}) {
   // ===== Schnee als zusätzliche Papierlage =====
   if (schnee) { const r = R("schnee" + tagVon(d)); ctx.fillStyle = "rgba(250,250,246,.92)"; for (let i = 0; i < 90; i++) { ctx.beginPath(); ctx.arc(r() * VW, r() * VH, 1.2 + r() * 2.2, 0, TAU); ctx.fill(); } }
 
+  // ===== Zauber (zauber2.js): versteckte Fundstücke, seltene Gäste, Traumbild-Zaun =====
+  try { if (typeof z2Zeichnen === "function") z2Zeichnen(ctx, { canvas, nacht, gold, schnee, d, M }); } catch (e) { }
   // ===== Hühnchen (Ton): steht, wo Rita zuletzt etwas getan hat =====
   { const pos0 = nacht > .5 ? HUHN_NACHT : huehnchenPos(M.letzte); const besuch = figurenHeute();
     if (S.figuren !== false && nacht < .5) { const pl = figurenPlaetze(pos0, besuch.length, M); figur(ctx, pl[0][0], pl[0][1], pl[0][2] * 1.05, "rita", { schirm: BW.art === "regen", muetze: BW.art === "schnee" || (schnee && saison === "winter") }); besuch.forEach((w, i) => figur(ctx, pl[i + 1][0], pl[i + 1][1], pl[i + 1][2] * 1.05, w)); const xs = pl.map(q => q[0]); SZ.regionen.push({ ort: "figuren", x: Math.min(...xs) - 16, y: Math.min(...pl.map(q => q[1])) - 90, w: Math.max(...xs) - Math.min(...xs) + 32, h: 95, besuch }); } }
-  if (S.huhn) { const pos = nacht > .5 ? HUHN_NACHT : huehnchenPos(M.letzte); huehnchenZeichnen(ctx, pos[0], pos[1], .6 * pos[1] / 680); SZ.anker.huhn = [pos[0], pos[1] - 16]; SZ.regionen.push({ ort: "huehnchen", x: pos[0] - 18, y: pos[1] - 36, w: 40, h: 40 }); }
+  if (S.huhn) { const z2p = typeof z2HuhnPos === "function" && z2HuhnPos(), pos = z2p || (nacht > .5 ? HUHN_NACHT : huehnchenPos(M.letzte)); huehnchenZeichnen(ctx, pos[0], pos[1], .6 * pos[1] / 680); if (z2p) try { z2HuhnSchlaeft(ctx, pos[0], pos[1], .6 * pos[1] / 680); } catch (e) { } SZ.anker.huhn = [pos[0], pos[1] - 16]; SZ.regionen.push({ ort: "huehnchen", x: pos[0] - 18, y: pos[1] - 36, w: 40, h: 40 }); }
 
   // ===== Papierfaser über allem =====
   ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.globalAlpha = .07; ctx.fillStyle = grainPattern(ctx);
@@ -743,8 +745,10 @@ function zeichneSzene(canvas, opt = {}) {
   // Nacht: leichter Blauschleier, aber hell
   if (nacht > 0) { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = `rgba(170,188,225,${nacht * .18})`; ctx.fillRect(-ox / sk, -oy / sk, cw / sk, ch / sk); ctx.restore(); }
   if (BW.art === "regen") { ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "rgba(150,162,178,.16)"; ctx.fillRect(-ox / sk, -oy / sk, cw / sk, ch / sk); ctx.restore(); }
+  try { if (typeof z2Oben === "function") z2Oben(ctx, { d }); } catch (e) { }
   SZ.sk = sk; SZ.ox = ox; SZ.oy = oy;
   if (canvas.id === "bild-gross") try { fxEinrichten(canvas); } catch (e) { }
+  try { if (typeof z2NachZeichnen === "function") z2NachZeichnen(canvas); } catch (e) { }
 }
 function blockiert(x, y, M, wegOk) {
   if (M.stufe >= 5 && Math.abs(x - TANZ[0]) < 48 && y > TANZ[1] - 50 && y < TANZ[1] + 16) return true; // Tanzfläche

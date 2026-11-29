@@ -228,7 +228,7 @@ html[data-size="1"] .rg-text { font-size: 1rem; }
 .rg-kopf { position: relative; }
 .rg-skip { position: absolute !important; right: -4px; top: -6px; margin: 0; }
 .rg-wer { flex: 1 1 auto; }
-.rg-name { padding-right: 112px; }
+.rg-name { padding-right: 112px; min-height: 36px; } /* Titelzeile beginnt unter der 44-px-Tippfläche von „Überspringen“ (sonst lag z. B. „4 von 9“ bei 360 px darunter) */
 /* Kompakt (legen() in rundgang.js setzt .knapp, wenn das Ziel neben der Karte sonst nicht ganz frei bliebe) */
 .rg.knapp .rg-karte { padding-top: 10px; padding-bottom: 10px; }
 .rg.knapp .rg-max { width: 62px; height: 62px; top: -30px; padding: 3px; }

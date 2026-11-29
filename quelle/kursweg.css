@@ -1,0 +1,82 @@
+/* ============================================================
+   Kurs-Weg (kursweg.js) – nur Dorfladen-Tokens.
+   Tippbar (HAPSEL) → position:relative. Titel und Knöpfe ohne Silbentrennung.
+   Bewegung: Hühnchen hüpft einmal zur neuen Station (0,8 s), Stufe 3 flattert einmal (0,9 s); „ruhig“ → Endbild.
+   ============================================================ */
+.kw-erledigt, .kw-wie, .kw-store, .kw-weiter, .kw-spaeter, .kw-aus, .kw-an, .kw-schrank { position: relative; }
+.kw-naechst, .kw-karte, .kw-urkunde, .kw-titel, .kw-knoepfe .knopf, .kw-blase-knoepfe .knopf, .kw-liste-kopf, .kw-stempel { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }
+
+/* Weg-Illustration */
+.kw-weg { position: relative; margin: 0 0 12px; padding: 4px 0 0; }
+.kw-weg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kw-huhn { position: absolute; width: 46px; height: 46px; transform: translate(-50%, -100%); pointer-events: none; }
+.kw-huhn .huhn { display: block; }
+.kw-huhn.kw-hopp { animation: kw-hopp .8s ease-out 1; }
+@keyframes kw-hopp {
+  0% { transform: translate(-90%, -100%); opacity: .4; }
+  45% { transform: translate(-65%, -135%); opacity: 1; }
+  75% { transform: translate(-50%, -96%); }
+  100% { transform: translate(-50%, -100%); }
+}
+
+/* „Als Nächstes“ */
+.kw-naechst { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: var(--bogen); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ziegel) 45%, transparent), var(--kante); }
+.kw-kicker { margin: 0 0 4px; font: 700 .74rem/1.25 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ziegel); }
+.kw-titel { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; color: var(--tinte); }
+.kw-tun { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.45; color: var(--tinte); }
+.kw-knoepfe { gap: 10px; }
+.kw-knoepfe .knopf { min-height: 52px; white-space: normal; }
+.kw-erledigt { min-height: 58px !important; font-size: 1.1rem; gap: 10px; }
+.kw-erledigt .ku-hk { width: 28px; height: 28px; flex: none; }
+.kw-erledigt .ku-hk-strich { opacity: .3; }
+
+/* Serie und Stempel (nichts verfällt) */
+.kw-serie { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--mulde); }
+.kw-serie-text { margin: 0; flex: 1 1 180px; color: var(--tinte); font-weight: 700; }
+.kw-serie-text .klein { font-weight: 400; }
+.kw-stempel-reihe { display: flex; gap: 8px; }
+.kw-stempel { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 4px 10px; border-radius: 999px; border: 1.5px dashed var(--linie-fein); color: var(--tinte-2); font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.kw-stempel.kw-hat { border-style: solid; border-color: var(--moos); color: var(--moos); background: color-mix(in srgb, var(--moos) 10%, var(--bogen)); }
+.kw-stempel .ku-hk { width: 18px; height: 18px; }
+
+/* Abhakliste */
+.kw-liste-kopf { margin: 4px 0 10px; font-size: 1.05rem; }
+.ku-zeile.kw-dran { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ziegel) 55%, transparent); }
+.ku-zeile.kw-dran .ku-nr { background: color-mix(in srgb, var(--ziegel) 16%, var(--bogen)); color: var(--ziegel); }
+.kw-dran-text { color: var(--ziegel) !important; font-weight: 700; }
+.kw-karte-naechst .unter { color: var(--ziegel); font-weight: 700; font-size: .9rem; }
+.kw-erinnern { margin: 16px 0 4px; text-align: center; }
+.kw-erinnern .link-knopf { min-height: 44px; }
+
+/* Urkunde */
+.kw-urkunde { position: relative; margin: 0 0 14px; padding: 18px 16px 14px; border-radius: 6px; text-align: center; background: color-mix(in srgb, var(--licht) 14%, var(--bogen));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ziegel) 40%, transparent), inset 0 0 0 6px var(--bogen), inset 0 0 0 7px color-mix(in srgb, var(--ziegel) 25%, transparent), var(--kante); }
+.kw-urk-kopf { margin: 0; font: 400 1.7rem/1.1 var(--f-schild); color: var(--ziegel); letter-spacing: .04em; }
+.kw-urk-text { margin: 8px 30px 2px; font-size: 1.08rem; color: var(--tinte); }
+.kw-urk-datum { margin: 0 0 12px; color: var(--tinte-2); }
+.kw-urk-stempel { position: absolute; right: 12px; top: 10px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--bogen); box-shadow: inset 0 0 0 2px var(--moos); transform: rotate(-10deg); }
+.kw-urk-stempel .huhn { width: 40px !important; height: 40px !important; }
+.kw-urk-max { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--bogen); box-shadow: inset 0 0 0 1px var(--linie-fein); }
+.kw-urk-max svg { flex: none; }
+.kw-urk-max p { margin: 0; color: var(--tinte); }
+.kw-schrank { min-height: 52px; }
+
+/* Erinnerung auf Heute */
+.kw-karte { align-items: flex-start; }
+.kw-karte-huhn { flex: none; display: block; }
+.kw-blase { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.kw-satz { display: block; }
+.kw-blase-naechst { display: block; font-family: var(--f-text); font-size: .92rem; font-weight: 700; color: var(--ziegel); }
+.kw-blase-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.kw-blase-knoepfe .knopf { min-height: 44px; white-space: normal; }
+.kw-blase .kw-aus { align-self: flex-start; min-height: 44px; font-family: var(--f-text); font-size: .88rem; }
+.kw-stufe-3 .kw-blase { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ziegel) 35%, transparent); }
+.kw-flattern .huhn-fluegel { transform-origin: 46px 62px; animation: kw-flattern .9s ease-in-out 1; }
+@keyframes kw-flattern { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-22deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-18deg); } 80% { transform: rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) { .kw-huhn.kw-hopp, .kw-flattern .huhn-fluegel { animation: none; } }
+html[data-motion="ruhig"] .kw-karte .huhn.spricht .huhn-schnabel .unten, html[data-motion="ruhig"] .kw-huhn.kw-hopp, html[data-motion="ruhig"] .kw-flattern .huhn-fluegel { animation: none; }
+
+html[data-size="3"] .kw-titel { font-size: 1.12rem; }
+html[data-size="3"] .kw-blase-knoepfe .knopf { flex: 1 1 100%; }
+html[data-size="3"] .kw-urk-text { margin-right: 44px; }

@@ -232,7 +232,7 @@ nav.tabs .fb-tabzeiger { top: 0; height: 3px; border-radius: 0 0 3px 3px; }
   box-shadow: inset 0 0 0 6px var(--em), inset 0 0 0 7.5px var(--em-linie), var(--em-kante);
 }
 .c-entdecken .c-kicker { color: var(--em-schrift); }
-.c-entdecken-marke { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 6px 10px 5px !important; font-size: .74rem !important; background: var(--licht) !important; color: #2A1E05 !important; }
+.c-entdecken-marke { position: static; margin: -6px 0 2px; padding: 6px 10px 5px !important; font-size: .74rem !important; background: var(--licht) !important; color: #2A1E05 !important; }
 .c-entdecken .c-teller { display: grid; place-items: center; width: 120px; height: 120px; margin: 6px 0 4px; border-radius: 50%; background: var(--em-schrift); }
 .c-entdecken .c-teller svg { width: 92px; height: 92px; }
 .c-entdecken .c-titel { font-family: var(--f-schild); font-size: 1.55rem; line-height: 1.15; }
@@ -436,7 +436,7 @@ html[data-size="3"] .gk-titel { font-size: 1.05rem; white-space: nowrap; }
 .sammlung-kachel .unter { color: var(--tinte-2); }
 .sammlung-kachel .sk-zahlen { margin-top: 4px; font-size: .84rem; font-weight: 600; color: var(--tinte); line-height: 1.3; }
 .sammlung-kachel .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
-.sammlung-kachel .sk-neu { position: absolute; top: 8px; right: 10px; }
+/* .sk-neu steht im Textblock (.ort-marke, 13a) – nicht mehr absolut in der Ecke */
 .bild-worte { margin: 6px 0 0; text-align: center; }
 .bild-worte .link-knopf { position: relative; min-height: 44px; font-size: .9rem; }
 /* Sammlung-Blatt: Fächer wie im Setzkasten der Stöberkiste */
@@ -471,6 +471,14 @@ h2.c-ort-draussen svg.ic-f { background: color-mix(in srgb, var(--em-moos) var(-
 .c-stoeber-knopf .titel { font-family: var(--f-schild); font-weight: 400; font-size: 1.2rem; }
 .c-stoeber-knopf .unter { color: var(--tinte-2); }
 .c-stoeber-knopf .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
+/* Angebote (29.11., UX): breite Ort-Karte oben unter „Draußen“, mit demselben Markisen-Streifen wie die Fächer darunter */
+button.kachel.breit.ort-karte.c-ang-karte { margin-bottom: 10px; padding-top: 20px; overflow: hidden; }
+button.kachel.breit.ort-karte.c-ang-karte::before { display: block; top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 8px; border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--ton) 0 14px, color-mix(in srgb, var(--ton) 80%, #fff) 14px 28px); }
+.c-ang-karte .ort-bild.c-ang-bild { background: color-mix(in srgb, var(--ton) var(--tmix, 18%), var(--bogen)); }
+.c-ang-karte .titel { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
+/* Steht ein Draußen-Fach allein in der letzten Zeile (z. B. wenn es „Heute entdecken“ ist), nimmt es die ganze Breite */
+.c-raster-draussen .c-fenster > .c-fach:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .notfall-leiste { margin-top: 14px; }
 /* Rückblick: Strichliste der Woche (früher auf „Heute“) */
 .wo-striche { display: flex; justify-content: center; margin: 10px 0 0; color: var(--tinte-2); }
@@ -498,7 +506,7 @@ button.kachel.breit.ort-karte::before { display: none; }
 .ort-karte .titel { font-family: var(--f-schild); font-weight: 400; font-size: 1.2rem; line-height: 1.2; color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
 .ort-karte .unter { margin-top: 2px; color: var(--tinte-2); font-size: .9rem; line-height: 1.3; hyphens: manual; -webkit-hyphens: manual; }
 .ort-karte > .pfeil { flex: none; width: 22px; height: 22px; color: var(--tinte-2); }
-.ort-karte .ort-marke { position: absolute; top: -9px; right: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.ort-karte .ort-marke { position: static; align-self: flex-start; margin: 0 0 6px; } /* im Textblock statt über dem Kartenrand (wurde auf dem iPhone abgeschnitten) */
 button.kachel.breit.ort-karte.ort-laden .titel { hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; }
 .ort-liste { display: flex; flex-direction: column; gap: 10px; }
 html[data-size="3"] button.kachel.breit.ort-karte { gap: 10px; padding: 12px 10px 12px 10px; }

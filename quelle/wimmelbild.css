@@ -1,0 +1,15 @@
+/* Wimmelbild-Logik (wimmelbild.js): kurzes Aufleuchten des getippten Orts, Hilfe-Schilder, Knopf unter dem Bild */
+.bild-worte { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 22px; row-gap: 0; }
+.buehne .wb-leuchten { position: absolute; z-index: 3; pointer-events: none; border-radius: 12px; border: 3px solid var(--licht); background: color-mix(in srgb, var(--licht) 22%, transparent); box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 0 18px var(--licht); animation: wb-leuchten .45s ease-out forwards; }
+.buehne .wb-leuchten.still { animation: none; opacity: .9; }
+@keyframes wb-leuchten { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.buehne .wb-hilfe { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(20,28,24,.18); animation: wb-hilfe-ein .35s ease-out; }
+.buehne .wb-hilfe.weg { opacity: 0; transition: opacity .3s; }
+.buehne .wb-hilfe.still { animation: none; }
+.buehne .wb-hilfe.still.weg { transition: none; }
+@keyframes wb-hilfe-ein { from { opacity: 0; } }
+.wb-schild { position: absolute; pointer-events: auto; cursor: pointer; white-space: nowrap; padding: 3px 9px; border-radius: 6px; background: var(--bogen, #FBF8F1); color: var(--tinte); font: 700 13px/1.25 var(--f-text); box-shadow: 0 2px 8px rgba(0,0,0,.28); border: 2px solid var(--licht); }
+.wb-schild.wesen { border-radius: 999px; border-color: var(--ziegel, #B5532F); }
+.wb-punkt { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--licht); box-shadow: 0 0 0 2px rgba(255,255,255,.8), 0 0 10px var(--licht); }
+.bild-blase .wb-unter { display: block; margin-top: 3px; font-weight: 400; font-size: 12.5px; opacity: .85; }
+.wb-linie { position: absolute; height: 2px; margin-top: -1px; transform-origin: 0 50%; background: var(--licht); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }

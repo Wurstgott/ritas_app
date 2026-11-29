@@ -137,7 +137,7 @@ D.anrufe = [
       { text: "Abgehakt. Mit Ausrufezeichen.", weiter: null },
       { text: "Steht nächste Woche wieder drauf.", weiter: null } ] }
   },
-  schluss: "Ich steh jetzt ein bisschen gerader. Merkt keiner außer mir." },
+  schluss: "Ich steh jetzt ein bisschen gerader. Merkst du’s?" },
 
 { id: "huhn-07", wer: "huhn", thema: "Die Meise am Fenster",
   knoten: {
@@ -913,7 +913,7 @@ D.anrufe = [
     k5: { sagt: "Ok, eine Kante. Aber das ganze Stück war Micha. Da wett ich drauf.", antworten: [
       { text: "Ich glaub dir. Fast.", weiter: "k6" },
       { text: "Ihr seid beide verdächtig.", weiter: "k6" } ] },
-    k6: { sagt: "Jedenfalls macht er heute den Abwasch. Da hat er Zeit zum Nachdenken.", antworten: [
+    k6: { sagt: "Jedenfalls macht er heute den Abwasch.", antworten: [
       { text: "Spar mir ein Stück auf.", weiter: null },
       { text: "Sag ihm, ich halt zu ihm.", weiter: null } ] }
   },
@@ -986,7 +986,7 @@ D.anrufe = [
       { text: "Ganz nebenbei, natürlich.", weiter: null },
       { text: "Erzähl mir alles.", weiter: null } ] }
   },
-  schluss: "Ich ruf dich nachher an, wenn ich’s weiß. Spätestens Sonntag." },
+  schluss: "Ich ruf dich gleich an, wenn ich’s weiß." },
 
 { id: "jane-08", wer: "jane", thema: "Der Ofen kriegt einen Namen",
   knoten: {
@@ -1088,7 +1088,7 @@ D.anrufe = [
     k2: { sagt: "Zitronenkuchen. Oder Mohn? Irgendwas mit Puderzucker obendrauf.", antworten: [
       { text: "Zitronen und Puderzucker, fertig.", weiter: "k4" },
       { text: "Nimm beides, sicher ist sicher.", weiter: "k4" } ] },
-    k3: { sagt: "Weil du immer alles weißt. Ich hab dir doch gestern erzählt, was ich vorhab.", antworten: [
+    k3: { sagt: "Weil du dir so was merkst. Ich hab dir doch gestern erzählt, was ich vorhab.", antworten: [
       { text: "Zitronenkuchen. Für Sonntag.", weiter: "k4" },
       { text: "Du hast vom Wetter erzählt.", weiter: "k5" } ] },
     k4: { sagt: "Gut, dann hab ich Zitronen, Puderzucker und … warum hab ich Gurken im Korb?", antworten: [
@@ -1212,7 +1212,7 @@ D.anrufe = [
     k5: { sagt: "Die mit dem Kaffee, ja! Wer die letzte Tasse nimmt, setzt neuen auf, das sagt sie heute noch.", antworten: [
       { text: "Recht hatte sie ja.", weiter: "k4" },
       { text: "Ich hab immer neuen aufgesetzt.", weiter: "k4" } ] },
-    k6: { sagt: "Klar. Ich soll schön grüßen, und sie sagt, du warst die Einzige, die alle Zahlen im Kopf hatte.", antworten: [
+    k6: { sagt: "Klar. Ich soll schön grüßen, und sie fragt, ob du immer noch alle Zahlen im Kopf hast.", antworten: [
       { text: "Das stimmt sogar.", weiter: null },
       { text: "Grüß sie lieb zurück.", weiter: null } ] }
   },
@@ -1258,7 +1258,7 @@ D.anrufe = [
     k5: { sagt: "Ok, mach ich. Hörst du lieber morgens oder abends?", antworten: [
       { text: "Abends, mit Tee.", weiter: "k4" },
       { text: "Beim Kochen.", weiter: "k4" } ] },
-    k6: { sagt: "Dann gucken wir heute beide hin. Du am Fenster, ich auf dem Balkon. Ist fast wie zusammen.", antworten: [
+    k6: { sagt: "Dann gucken wir heute beide hin. Du am Fenster, ich auf dem Balkon.", antworten: [
       { text: "Abgemacht.", weiter: null },
       { text: "Ich wink mal hoch.", weiter: null } ] }
   },

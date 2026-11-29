@@ -215,7 +215,7 @@ D.wissen = [
 {
 "id": "W16",
 "titel": "Tanzen und Gehirn: Ein WHO-Bericht hat über 900 Studien zu Kunst und Gesundheit gesichtet.",
-"text": "Ein WHO-Bericht hat über 900 Studien zu Kunst und Gesundheit gesichtet. Tanzen vereint drei gute Zutaten: Bewegung, Musik und andere Menschen. Als Tanzlehrerin bekommst du alle drei – und dazu die Freude am Weitergeben.",
+"text": "Ein WHO-Bericht hat über 900 Studien zu Kunst und Gesundheit gesichtet. Tanzen vereint drei gute Zutaten: Bewegung, Musik und andere Menschen. Ein paar Schritte im Wohnzimmer zählen auch – zu zweit noch mehr.",
 "beleg": "mittel",
 "quelle": "https://www.who.int/europe/publications/i/item/9789289054553",
 "quelleName": "Fancourt & Finn 2019, WHO Europa"

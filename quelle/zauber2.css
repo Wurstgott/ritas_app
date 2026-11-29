@@ -1,0 +1,9 @@
+/* ---------- Zauber im Bild (zauber2.js): Sprechblase der Gäste, Traumsatz unter dem Bild ---------- */
+.z2-blase { hyphens: manual; -webkit-hyphens: manual; }
+.z2-blase .wer { display: flex; align-items: center; justify-content: center; gap: 6px; hyphens: manual; -webkit-hyphens: manual; }
+.z2-port { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; }
+.z2-port svg { width: 30px !important; height: 30px !important; }
+.z2-traum-satz { margin: 6px 4px 0; text-align: center; font-style: italic; color: var(--tinte-2, var(--tinte)); animation: z2-ein .6s ease-out; }
+@keyframes z2-ein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .z2-traum-satz { animation: none; } }
+html[data-motion="ruhig"] .z2-traum-satz { animation: none; }
