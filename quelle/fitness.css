@@ -207,3 +207,19 @@ html[data-size="3"] .fit-huhn-blase { font-size: .8rem; max-width: 58%; left: 18
 @keyframes fit-hu-zaehlen { 0%, 45%, 100% { transform: none; } 20% { transform: rotate(-5deg); } 70% { transform: rotate(5deg); } }
 @keyframes fit-hu-zurueck { 0%, 100% { transform: none; } 30%, 80% { transform: rotate(-4deg); } }
 @keyframes fit-hu-da { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* Mini-Legende unter der Übungsfigur (Fachprüfung 29.11.): nur die Zeichen, die im Bild vorkommen */
+.fit-legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin: 4px auto 0; max-width: 340px; font: 500 .78rem/1.45 var(--f-text); color: var(--tinte-2); text-align: center; }
+.fit-legende .fl-teil { white-space: nowrap; }
+.fit-legende .fl-z { font-weight: 800; }
+.fit-legende .fl-pfeil { color: #C77A1E; }
+.fit-legende .fl-ziel { color: #2F7A78; }
+.fit-legende .fl-ruecken, .fit-legende .fl-linie { color: #5F7F9A; letter-spacing: -1px; }
+.fit-legende .fl-muskel { color: #F29A2E; text-shadow: 0 0 4px rgba(255, 176, 60, .8); }
+.fit-legende .fl-atem { color: #8A5414; }
+.fit-legende .fl-trenn { opacity: .6; margin: 0 .4em; }
+.fit-legende .fl-z { margin-right: .2em; }
+.fit-arbeitet { margin: 8px 0 0; }
+:root[data-theme="dark"] .fit-legende .fl-pfeil { color: #F0A64A; }
+:root[data-theme="dark"] .fit-legende .fl-ziel { color: #7CC4BE; }
+:root[data-theme="dark"] .fit-legende .fl-ruecken, :root[data-theme="dark"] .fit-legende .fl-linie { color: #9DB6CC; }
+:root[data-theme="dark"] .fit-legende .fl-atem { color: #F2C489; }
