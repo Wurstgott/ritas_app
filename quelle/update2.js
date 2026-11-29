@@ -180,36 +180,36 @@ const U3_UEBUNG = () => { try { return FIT_UEB.aufstehen ? "aufstehen" : Object.
 const U3_STATIONEN = [
   { id: "u3-hallo", titel: "Schon wieder neu", tab: "heute", mitte: true, lacht: true,
     max: () => `Hallo ${(S && S.name) || "Rita"}! Ich weiß, ich war gerade erst da. Aber ich konnte es nicht lassen und hab noch ein paar Sachen überarbeitet. Kommst du kurz mit?`,
-    huhn: "Er hat schon wieder gebastelt. Ich hab nichts gesagt." },
+    huhn: "Schön, dass du da bist." },
   { id: "u3-bild", titel: "Dein Zuhause", tab: "lichtung", ueberspringen: true,
     // umrahmt wird der Knopf; das Bild mit den Schildern bleibt darüber sichtbar (beides zusammen passt nicht neben die Karte)
     ziel: [["#main [data-act=wb-hilfe]"]], bereich: el => el.closest(".bild-worte") || el,
     max: "Weißt du mal nicht, wo du hintippen kannst? Dafür gibt’s jetzt den Knopf „Was kann ich antippen?“. Im Bild gibt’s außerdem Kleinigkeiten zu entdecken, und manchmal schaut Besuch vorbei. Und manchmal passiert etwas Unerwartetes. Mehr verrat ich nicht.",
-    huhn: "Frag mich nicht. Ich hab Schnabelverbot." },
+    huhn: "Schau ruhig in Ruhe hin." },
   { id: "u3-fitness", titel: "Fitnessraum", tab: "lichtung", ueberspringen: true,
     // eine Übung kurz auf: die Figur, die vormacht, ist jetzt Rita (bei „Weiter“ wieder zu)
     vor: () => new Promise(r => { try { const id = U3_UEBUNG(); if (id && typeof fitUebungSheet === "function" && !SHEETS.some(s => s.id === "fit-uebung")) fitUebungSheet(id); } catch (e) { } setTimeout(() => { U3_HOCH(".sheet:not(.zu)[data-id=fit-uebung] .fit-fig"); r(); }, REDUCED() ? 80 : 420); }),
     nach: () => U3_SHEET_ZU("fit-uebung"),
     ziel: [[".sheet:not(.zu)[data-id=fit-uebung] .fit-fig"]], frei: () => true,
     max: () => "Die Frau, die da turnt, kennst du, oder? Tipp drauf, dann macht sie’s nochmal vor." + (U2_HUHN() ? " Und Hühnchen auf dem Stepper im Fitnessraum darfst du jetzt auch antippen." : ""),
-    huhn: "Antippen ja. Mitturnen nein." },
+    huhn: "Tipp mich an, wenn du unten bist." },
   { id: "u3-kurse", titel: "Kurse", tab: "ideen", ueberspringen: true,
     vor: () => new Promise(r => { try { if (typeof kursSheet === "function" && !SHEETS.some(s => s.id === "kurs")) kursSheet(U3_KURS()); } catch (e) { } setTimeout(() => { U3_HOCH(".sheet:not(.zu)[data-id=kurs] .kw-weg"); r(); }, REDUCED() ? 80 : 420); }),
     nach: () => U3_SHEET_ZU("kurs"),
     ziel: [[".sheet:not(.zu)[data-id=kurs] .kw-weg"], ["#main [data-ziel=kurse-auf]"]],
     max: () => "Bei den Kursen gibt’s jetzt einen Weg mit Häkchen." + (U2_HUHN() ? " Hühnchen wartet immer an der nächsten Station." : "") + " Wo stehst du gerade?",
-    huhn: "Ich lauf vor. Das kann ich gut." },
+    huhn: "Ich warte an der nächsten Station auf dich." },
   { id: "u3-ideen", titel: "Angebote und Würfel", tab: "ideen", ueberspringen: true,
     ziel: [["#main [data-ziel=angebote]"], ["#main [data-act=angebote]"]],
     max: () => (typeof angHatFalkensee === "function" && angHatFalkensee() ? "Die Angebote reichen jetzt bis Falkensee." : "Die Angebote stehen jetzt ganz oben.") + " Und der Ideen-Würfel in der Stöberkiste ist größer geworden, man kann ihn besser lesen. Was würfelst du als Erstes?",
-    huhn: "Ich würfel mit. Mit dem Schnabel." },
+    huhn: "Ich bin gespannt, was du würfelst." },
   { id: "u3-telefon", titel: "Kurz plaudern", tab: "heute", ueberspringen: true,
     ziel: [["#main [data-act=tel-auf]"], ["#main [data-ziel=tel-auf]"]],
     max: "Ein paar Leute haben neue Geschichten zum Erzählen. Wer ruft wohl als Erstes an?",
-    huhn: "Ich war’s nicht. Diesmal." },
+    huhn: "Ich bin gespannt." },
   { id: "u3-ende", titel: "Das war’s", tab: "heute", mitte: true, lacht: "ha",
-    max: "Das war’s schon. Jetzt lass ich die App aber in Ruhe, versprochen. Fast.",
-    huhn: () => U2_HUHN() ? "Das sagt er jedes Mal." : null }
+    max: "Das war’s schon. Viel Freude beim Entdecken!",
+    huhn: () => U2_HUHN() ? "Bis gleich, Rita." : null }
 ];
 
 /* ---------- Figuren-Platz auf Heute: Max-Nachfrage (Tag 2/3) und Hühnchen-Foto ---------- */
