@@ -11,6 +11,12 @@
    - Höchstens eine Figur mit Bitte am Tag: die Essensfrage am Sonntag geht vor, die Max-Karte rückt dann einen Tag weiter.
    Zustand: S.update2 = { v, rundgang: "offen"|"fertig"|"weg"|"neu", tage: [..], mk1, mk1ok, mk2, mk2ok, foto: {tag, n, spaeter, erledigt} }
    Start: main.js start() → u2Vorbereiten() (vor dem ersten render) und u2Start() (danach).
+   Update 2.1 (29.11., „Max konnte es nicht lassen“): zweiter, kurzer Rundgang mit eigener Liste U3_STATIONEN.
+     Merker S.update3 = { v: "2.1", rundgang: "offen"|"fertig"|"weg"|"neu", tag, ende }. Nur für Bestandsnutzerinnen, deren
+     Rundgang 2.0 an einem früheren Tag fertig bzw. übersprungen wurde – nie zwei Rundgänge am selben Tag: wer 2.0 heute
+     hatte (oder noch nicht), bekommt 2.1 frühestens am nächsten Öffnungstag. Neueinrichtung: "neu" (kein Rundgang).
+     Stille wie bei 2.0: u2Still()/u2HeuteRuhig() gelten auch für den 2.1-Tag (zauber.js, zauber2.js, kursweg.js, tabzahl.js
+     fragen nur diese beiden ab); Max-Karten (mk1/mk2) rücken an dem Tag einen Tag weiter.
    Testläufe (navigator.webdriver): alles aus, außer window.U2_AUTOSTART = true.
    Achtung: Funktionen, die start() aufruft, dürfen keine const/let dieser Datei brauchen (sie läuft vorher).
    ============================================================ */
@@ -27,20 +33,38 @@ function u2Vorbereiten() {
   // Rundgang kam nicht dran (z. B. Timer lief): Tag 0 rückt mit
   if (u.rundgang === "offen" && u.tage.length && u.tage[0] !== h) u.tage = [];
   if (!u.tage.includes(h) && u.tage.length < 12) u.tage.push(h);
+  u3Pruefen(u, h);
   try { speichern(); } catch (e) { }
   window._u2Bereit = true;
   u2Klassen();
 }
-/* still: vor und während des Update-Rundgangs */
+/* Update 2.1: Merker anlegen bzw. den offenen Tag mitrücken (läuft in u2Vorbereiten, also vor dem ersten Bild) */
+function u3S() { try { const w = S.update3; return w && typeof w === "object" && !Array.isArray(w) ? w : null; } catch (e) { return null; } }
+function u3Pruefen(u, h) {
+  let w = u3S();
+  if (w && !["offen", "fertig", "weg", "neu"].includes(w.rundgang)) w.rundgang = "fertig";
+  if (!w) {
+    if (u.rundgang === "neu" || !S.onboard) { S.update3 = { v: "2.1", rundgang: "neu" }; return; }
+    if (u.rundgang !== "fertig" && u.rundgang !== "weg") return; // erst 2.0
+    const ende = u.ende || u.tage[0];
+    if (!ende || ende >= h) return; // 2.0 lief heute: 2.1 frühestens beim nächsten Öffnungstag
+    w = S.update3 = { v: "2.1", rundgang: "offen", tag: h };
+  }
+  if (w.rundgang === "offen" && w.tag !== h) w.tag = h; // kam nicht dran (z. B. Timer lief): Tag rückt mit
+}
+/* heute ist der 2.1-Tag (auch nach dem Rundgang) */
+function u3Heute() { const w = u3S(); return !!(w && w.rundgang !== "neu" && w.tag === heute()); }
+/* still: vor und während des Update-Rundgangs (2.0 oder 2.1) */
 function u2Still() {
   const u = u2S(); if (!u || !u2An() || window._u2Blockiert) return false;
-  if (u.rundgang === "offen") return true;
-  return !!(window.RUNDGANG && RUNDGANG.aktiv && RUNDGANG.art === "update2");
+  const w = u3S();
+  if (u.rundgang === "offen" || (w && w.rundgang === "offen")) return true;
+  return !!(window.RUNDGANG && RUNDGANG.aktiv && (RUNDGANG.art === "update2" || RUNDGANG.art === "update3"));
 }
-/* Tag 0 des Updates (auch nach dem Rundgang): kein Besuch, keine Neu-Karte, kein Puls */
+/* Tag 0 des Updates bzw. der 2.1-Tag (auch nach dem Rundgang): kein Besuch, keine Neu-Karte, kein Puls */
 function u2HeuteRuhig() {
   const u = u2S(); if (!u || !u2An() || u.rundgang === "neu") return false;
-  return u.tage[0] === heute();
+  return u.tage[0] === heute() || u3Heute();
 }
 function u2Klassen() {
   try { const r = document.documentElement; r.classList.toggle("u2-still", u2Still()); r.classList.toggle("u2-tag0", u2HeuteRuhig()); } catch (e) { }
@@ -48,14 +72,16 @@ function u2Klassen() {
 function u2Start() {
   if (!window._u2Bereit) return;
   try { render({ halteScroll: true, ohneAnim: true }); } catch (e) { } // erster Aufbau lief vor den Haken unten
-  const u = u2S(); if (!u || u.rundgang !== "offen") return;
+  // höchstens ein Rundgang je Öffnen: 2.0 geht vor, 2.1 kommt erst an einem späteren Tag (u3Pruefen)
+  const welcher = () => { const u = u2S(), w = u3S(); return u && u.rundgang === "offen" ? "2.0" : u && w && w.rundgang === "offen" ? "2.1" : null; };
+  if (!welcher()) return;
   if (S.timer) { window._u2Blockiert = true; u2Klassen(); return; } // läuft ein Timer, kommt der Rundgang beim nächsten Öffnen
   let n = 0;
   const versuch = () => {
-    const v = u2S(); if (!v || v.rundgang !== "offen") return;
+    const v = welcher(); if (!v) return;
     if (window.RUNDGANG && RUNDGANG.aktiv) return;
     if ((typeof SHEETS !== "undefined" && SHEETS.length) || document.hidden) { if (++n < 20) setTimeout(versuch, 1500); else { window._u2Blockiert = true; u2Klassen(); } return; }
-    u2RundgangStarten();
+    if (v === "2.0") u2RundgangStarten(); else u3RundgangStarten();
   };
   setTimeout(versuch, REDUCED() ? 500 : 1300);
 }
@@ -75,9 +101,22 @@ function u2RundgangEnde(wie) {
     u.rundgang = wie === "fertig" ? "fertig" : "weg"; u.ende = heute();
     try { tzAnsehen("lichtung"); } catch (e) { } // die Spielereien im Bild hat der Rundgang mit gezeigt
   }
+  u2NachRundgang();
+}
+function u2NachRundgang() {
   try { speichern(); } catch (e) { }
   u2Klassen();
   setTimeout(() => { try { if (!SHEETS.length) render({ halteScroll: true, ohneAnim: true }); tabZahlen(); } catch (e) { } }, 320);
+}
+function u3RundgangStarten() {
+  if (!window.RUNDGANG) { const w = u3S(); if (w && w.rundgang === "offen") { w.rundgang = "weg"; speichern(); } u2Klassen(); return; }
+  RUNDGANG.start({
+    stationen: U3_STATIONEN, art: "update3",
+    skipText: "Die Neuigkeiten zeigt Max dir jederzeit wieder: Einstellungen, ganz oben.",
+    beiStart: () => { const w = u3S(); if (w) w.gestartet = w.gestartet || heute(); u2Klassen(); },
+    beiEnde: wie => { const w = u3S(); if (w && w.rundgang === "offen") { w.rundgang = wie === "fertig" ? "fertig" : "weg"; w.ende = heute(); } u2NachRundgang(); }
+  });
+  u2Klassen();
 }
 
 /* ---------- Die Stationen (Mechanik: rundgang.js) ---------- */
@@ -126,12 +165,60 @@ const U2_STATIONEN = [
     huhn: () => U2_HUHN() ? "Und ich bin wie immer hier. Wo auch sonst." : null }
 ];
 
+/* ---------- Die Stationen von 2.1 („Ich konnte es nicht lassen“) ---------- */
+const U3_SHEET_ZU = id => { try { if (aktuellesSheet() && aktuellesSheet().dataset.id === id) sheetZu(); else if (SHEETS.some(s => s.id === id)) alleSheetsZu(); } catch (e) { } };
+const U3_KURS = () => { try { return kuStand("claude").n > kuStand("chatgpt").n ? "claude" : "chatgpt"; } catch (e) { return "chatgpt"; } };
+/* Ziel im gerade geöffneten Blatt nach oben holen, wenn es sonst unter Max' Karte läge (Schrift 3): das Blatt selbst scrollt, die Seite nicht */
+const U3_HOCH = sel => { try {
+  const e = document.querySelector(sel); if (!e || e.getBoundingClientRect().bottom < innerHeight * .45) return;
+  let sc = e.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+  if (!sc || sc === document.body) return;
+  const k = e.closest(".sheet") && e.closest(".sheet").querySelector(".sheet-kopf"), oben = k ? k.getBoundingClientRect().bottom + 8 : sc.getBoundingClientRect().top;
+  sc.scrollTop += e.getBoundingClientRect().top - oben;
+} catch (x) { } };
+const U3_UEBUNG = () => { try { return FIT_UEB.aufstehen ? "aufstehen" : Object.keys(FIT_UEB)[0]; } catch (e) { return null; } };
+const U3_STATIONEN = [
+  { id: "u3-hallo", titel: "Schon wieder neu", tab: "heute", mitte: true, lacht: true,
+    max: () => `Hallo ${(S && S.name) || "Rita"}! Ich weiß, ich war gerade erst da. Aber ich konnte es nicht lassen und hab noch ein paar Sachen überarbeitet. Kommst du kurz mit?`,
+    huhn: "Er hat schon wieder gebastelt. Ich hab nichts gesagt." },
+  { id: "u3-bild", titel: "Dein Zuhause", tab: "lichtung", ueberspringen: true,
+    // umrahmt wird der Knopf; das Bild mit den Schildern bleibt darüber sichtbar (beides zusammen passt nicht neben die Karte)
+    ziel: [["#main [data-act=wb-hilfe]"]], bereich: el => el.closest(".bild-worte") || el,
+    max: "Weißt du mal nicht, wo du hintippen kannst? Dafür gibt’s jetzt den Knopf „Was kann ich antippen?“. Im Bild gibt’s außerdem Kleinigkeiten zu entdecken, und manchmal schaut Besuch vorbei. Und manchmal passiert etwas Unerwartetes. Mehr verrat ich nicht.",
+    huhn: "Frag mich nicht. Ich hab Schnabelverbot." },
+  { id: "u3-fitness", titel: "Fitnessraum", tab: "lichtung", ueberspringen: true,
+    // eine Übung kurz auf: die Figur, die vormacht, ist jetzt Rita (bei „Weiter“ wieder zu)
+    vor: () => new Promise(r => { try { const id = U3_UEBUNG(); if (id && typeof fitUebungSheet === "function" && !SHEETS.some(s => s.id === "fit-uebung")) fitUebungSheet(id); } catch (e) { } setTimeout(() => { U3_HOCH(".sheet:not(.zu)[data-id=fit-uebung] .fit-fig"); r(); }, REDUCED() ? 80 : 420); }),
+    nach: () => U3_SHEET_ZU("fit-uebung"),
+    ziel: [[".sheet:not(.zu)[data-id=fit-uebung] .fit-fig"]], frei: () => true,
+    max: () => "Die Frau, die da turnt, kennst du, oder? Tipp drauf, dann macht sie’s nochmal vor." + (U2_HUHN() ? " Und Hühnchen auf dem Stepper im Fitnessraum darfst du jetzt auch antippen." : ""),
+    huhn: "Antippen ja. Mitturnen nein." },
+  { id: "u3-kurse", titel: "Kurse", tab: "ideen", ueberspringen: true,
+    vor: () => new Promise(r => { try { if (typeof kursSheet === "function" && !SHEETS.some(s => s.id === "kurs")) kursSheet(U3_KURS()); } catch (e) { } setTimeout(() => { U3_HOCH(".sheet:not(.zu)[data-id=kurs] .kw-weg"); r(); }, REDUCED() ? 80 : 420); }),
+    nach: () => U3_SHEET_ZU("kurs"),
+    ziel: [[".sheet:not(.zu)[data-id=kurs] .kw-weg"], ["#main [data-ziel=kurse-auf]"]],
+    max: () => "Bei den Kursen gibt’s jetzt einen Weg mit Häkchen." + (U2_HUHN() ? " Hühnchen wartet immer an der nächsten Station." : "") + " Wo stehst du gerade?",
+    huhn: "Ich lauf vor. Das kann ich gut." },
+  { id: "u3-ideen", titel: "Angebote und Würfel", tab: "ideen", ueberspringen: true,
+    ziel: [["#main [data-ziel=angebote]"], ["#main [data-act=angebote]"]],
+    max: () => (typeof angHatFalkensee === "function" && angHatFalkensee() ? "Die Angebote reichen jetzt bis Falkensee." : "Die Angebote stehen jetzt ganz oben.") + " Und der Ideen-Würfel in der Stöberkiste ist größer geworden, man kann ihn besser lesen. Was würfelst du als Erstes?",
+    huhn: "Ich würfel mit. Mit dem Schnabel." },
+  { id: "u3-telefon", titel: "Kurz plaudern", tab: "heute", ueberspringen: true,
+    ziel: [["#main [data-act=tel-auf]"], ["#main [data-ziel=tel-auf]"]],
+    max: "Ein paar Leute haben neue Geschichten zum Erzählen. Wer ruft wohl als Erstes an?",
+    huhn: "Ich war’s nicht. Diesmal." },
+  { id: "u3-ende", titel: "Das war’s", tab: "heute", mitte: true, lacht: "ha",
+    max: "Das war’s schon. Jetzt lass ich die App aber in Ruhe, versprochen. Fast.",
+    huhn: () => U2_HUHN() ? "Das sagt er jedes Mal." : null }
+];
+
 /* ---------- Figuren-Platz auf Heute: Max-Nachfrage (Tag 2/3) und Hühnchen-Foto ---------- */
 function u2SonntagAbend() { const j = jetzt(), s = j.getHours(); return j.getDay() === 0 && s >= 17 && s < 22; }
 /* Welche Max-Karte gehört auf Heute? setzen=false: nur nachsehen (nichts merken) */
 function u2Figur(setzen) {
   const u = u2S(); if (!u || !u2An() || !S.onboard || u.rundgang === "neu" || u.rundgang === "offen") return null;
   const h = heute(); if (!u.tage.length || u.tage[0] === h) return null;
+  if (u3Heute()) return null; // 2.1-Tag: Max hat heute schon geredet, die Nachfrage rückt einen Tag weiter
   if (window.RUNDGANG && RUNDGANG.aktiv) return null;
   // Am selben Tag steht schon eine andere Bitte im Figuren-Platz (Essensfrage): Max wartet einen Tag
   try { if (typeof esFrageAktiv === "function" && esFrageAktiv()) return null; } catch (e) { }
@@ -299,13 +386,15 @@ addEventListener("resize", () => { try { (typeof SHEETS !== "undefined" ? SHEETS
       speichern(); render({ halteScroll: true, ohneAnim: true }); return;
     }
     if (a === "u2-rundgang") { u2RundgangStarten(); return; }
+    if (a === "u3-rundgang") { u3RundgangStarten(); return; }
     return altAktion.apply(this, arguments);
   };
   // Einstellungen: „Neuigkeiten nochmal ansehen“ direkt unter dem großen Rundgang
   const altEinst = einstellungenInhalt;
   einstellungenInhalt = function () {
     const html = altEinst.apply(this, arguments);
-    const knopf = `<button class="rg-einst u2-einst" data-act="u2-rundgang"><span class="rg-einst-bild">${maxSVG(48)}</span><span class="rg-einst-text"><span class="titel">Neuigkeiten mit Max</span><span class="unter">Rundgang nochmal ansehen</span></span>${ic("pfeil", "rg-einst-pfeil")}</button>`;
+    const zeile = (act, titel) => `<button class="rg-einst u2-einst" data-act="${act}"><span class="rg-einst-bild">${maxSVG(48)}</span><span class="rg-einst-text"><span class="titel">${titel}</span><span class="unter">Rundgang nochmal ansehen</span></span>${ic("pfeil", "rg-einst-pfeil")}</button>`;
+    const knopf = zeile("u2-rundgang", "Neuigkeiten mit Max") + zeile("u3-rundgang", "Noch mehr Neues mit Max");
     const i = html.indexOf('data-act="rundgang"'), e = i >= 0 ? html.indexOf("</button>", i) : -1;
     return e >= 0 ? html.slice(0, e + 9) + knopf + html.slice(e + 9) : knopf + html;
   };
@@ -315,9 +404,11 @@ addEventListener("resize", () => { try { (typeof SHEETS !== "undefined" ? SHEETS
   // Wieder geöffnet an einem neuen Tag (ohne Neuladen): Tag zählen und neu aufbauen
   document.addEventListener("visibilitychange", () => {
     if (document.hidden || !window._u2Bereit) return;
-    const u = u2S(), vorher = u ? u.tage.length : 0;
+    const u = u2S(), vorher = u ? u.tage.length : 0, w0 = u3S(), offen0 = !!(w0 && w0.rundgang === "offen");
     try { u2Vorbereiten(); } catch (e) { }
     const v = u2S(); if (v && v.tage.length !== vorher && !SHEETS.length) try { render({ halteScroll: true, ohneAnim: true }); } catch (e) { }
+    // an einem neuen Tag wieder geöffnet (ohne Neuladen) und 2.1 ist jetzt dran: wie beim Start
+    const w = u3S(); if (!offen0 && w && w.rundgang === "offen") try { window._u2Blockiert = false; u2Start(); } catch (e) { }
   });
   u2Klassen();
 })();
