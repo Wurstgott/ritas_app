@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-29",
+  "stand": "2026-12-06",
   "mediathek": [
     {
       "titel": "Kommissar Beck – Vilhelm",
@@ -384,104 +384,94 @@
   ],
   "fernsehen": [
     {
-      "titel": "Polizeiruf 110: Stalker",
+      "titel": "Tatort: Lucys Geburtstag",
       "sender": "ARD",
-      "datum": "2026-11-29",
+      "datum": "2026-12-06",
       "zeit": "20:15",
       "art": "Film",
       "genre": "Krimi",
-      "text": "Luschke und Rogov ermitteln im Mord an einer Zollbeamtin. Der Sonntagskrimi zum Start in die Woche.",
-      "link": "https://www.daserste.de/unterhaltung/krimi/polizeiruf-110/index.html"
+      "text": "Lannert und Bootz finden in Stuttgart eine Leiche in einem gestohlenen Geländewagen. Dazu erzählt der Film von einer ungleichen Freundschaft zweier Frauen.",
+      "link": "https://www.daserste.de/unterhaltung/krimi/tatort/index.html"
     },
     {
-      "titel": "Donna Leon: Das goldene Ei",
-      "sender": "ARD",
-      "datum": "2026-11-29",
-      "zeit": "21:45",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Brunetti traut einem scheinbar klaren Selbstmord nicht. Venedig, viel Stimmung und ein ruhiger, kluger Fall.",
-      "link": "https://www.daserste.de/unterhaltung/film/donna-leon/index.html"
-    },
-    {
-      "titel": "Maria Wern, Kripo Gotland: Tödliches Spiel",
-      "sender": "WDR",
-      "datum": "2026-11-29",
-      "zeit": "22:45",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Auf Gotland wird ein junges Fußballtalent tot aufgefunden. Schwedische Inselstimmung zum späten Sonntag.",
-      "link": "https://www.wunschliste.de/serie/maria-wern-kripo-gotland"
-    },
-    {
-      "titel": "Chinatown",
-      "sender": "arte",
-      "datum": "2026-11-30",
-      "zeit": "20:15",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Polanskis Klassiker mit Jack Nicholson als Privatdetektiv im heißen Los Angeles. Film noir, den man gern noch einmal sieht.",
-      "link": "https://www.arte.tv/de/"
-    },
-    {
-      "titel": "Der Kommissar und der See: In besseren Kreisen",
+      "titel": "Ludwig – Mörderische Rätsel: Stadtführung mit Todesfolge",
       "sender": "ZDF",
-      "datum": "2026-12-02",
-      "zeit": "20:15",
-      "art": "Film",
+      "datum": "2026-12-06",
+      "zeit": "22:15",
+      "art": "Serie",
       "genre": "Krimi",
-      "text": "Walter Sittler ermittelt am Bodensee, diesmal in feinen Kreisen. Ruhig und mit viel Seeblick.",
-      "link": "https://www.zdf.de/serien/der-kommissar-und-der-see"
+      "text": "Ein Rätselautor schlüpft in die Rolle seines Zwillingsbruders und sucht ihn in Cambridge. Very British, mit Witz und kniffligen Spuren.",
+      "link": "https://www.zdf.de/"
     },
     {
-      "titel": "Der andere Liebhaber",
+      "titel": "Erlebnis Erde – Naturgewalten: Tobende Meere",
+      "sender": "ARD",
+      "datum": "2026-12-07",
+      "zeit": "20:15",
+      "art": "Doku",
+      "genre": "Natur",
+      "text": "Wellen, Stürme und Brandung in großen Bildern. Genau richtig für einen Montagabend auf dem Sofa.",
+      "link": "https://www.daserste.de/"
+    },
+    {
+      "titel": "Die Rückkehr der Biber – Wilde Baumeister",
       "sender": "arte",
-      "datum": "2026-12-02",
-      "zeit": "22:10",
-      "art": "Film",
-      "genre": "Thriller",
-      "text": "Ein Psychothriller, der dich mit seinen Wendungen bis zum Schluss rätseln lässt.",
+      "datum": "2026-12-08",
+      "zeit": "17:40",
+      "art": "Doku",
+      "genre": "Natur",
+      "text": "Der Biber ist zurück in Europas Flüssen, auch an der Havel. Eine schöne Naturgeschichte zum Nachmittagstee.",
       "link": "https://www.arte.tv/de/"
     },
     {
-      "titel": "Europas hoher Norden: Mittelschweden – Land der Elche",
+      "titel": "Skandinavien: Rückkehr des Lichts",
       "sender": "arte",
-      "datum": "2026-12-03",
-      "zeit": "18:35",
+      "datum": "2026-12-10",
+      "zeit": "17:30",
       "art": "Doku",
-      "genre": "Natur",
-      "text": "Elche, weite Wälder und rote Häuschen: eine Reise durch Mittelschweden, die dir vertraut vorkommen wird.",
-      "link": "https://www.wunschliste.de/serie/europas-hoher-norden"
+      "genre": "Skandinavien",
+      "text": "Wie Menschen und Tiere im hohen Norden die Polarnacht überstehen und das Licht zurückkommt. Um 18:25 folgt gleich der zweite Teil.",
+      "link": "https://www.arte.tv/de/"
     },
     {
-      "titel": "Europas hoher Norden: Südschweden und Bornholm",
-      "sender": "arte",
-      "datum": "2026-12-04",
-      "zeit": "18:30",
-      "art": "Doku",
-      "genre": "Natur",
-      "text": "Glaskunst, Küsten und Wikingerspuren: Diese Folge nimmt dich mit nach Südschweden und hinüber nach Bornholm.",
-      "link": "https://www.wunschliste.de/serie/europas-hoher-norden"
-    },
-    {
-      "titel": "Asmik Grigorian in Grafenegg",
-      "sender": "3sat",
-      "datum": "2026-12-05",
+      "titel": "Der Zürich-Krimi",
+      "sender": "ARD",
+      "datum": "2026-12-10",
       "zeit": "20:15",
+      "art": "Film",
+      "genre": "Krimi",
+      "text": "Ein Kunstmäzen wird im Hof seiner eigenen Galerie erschossen. Borchert ermittelt am Zürichsee.",
+      "link": "https://www.daserste.de/"
+    },
+    {
+      "titel": "Naturwunder des Nordens: Lemminge",
+      "sender": "arte",
+      "datum": "2026-12-10",
+      "zeit": "20:15",
+      "art": "Doku",
+      "genre": "Skandinavien",
+      "text": "Der kleine Berglemming zwischen Eis und Schnee in Skandinavien. Um 21:00 geht es weiter zu Norwegens Fjorden.",
+      "link": "https://www.arte.tv/de/"
+    },
+    {
+      "titel": "Skandinaviens Polarfüchse – Die Rückkehr",
+      "sender": "arte",
+      "datum": "2026-12-12",
+      "zeit": "17:15",
+      "art": "Doku",
+      "genre": "Skandinavien",
+      "text": "Polarfüchse in den Bergen Schwedens und Norwegens, eine kleine Erfolgsgeschichte aus dem Fjäll.",
+      "link": "https://www.arte.tv/de/"
+    },
+    {
+      "titel": "Giuseppe Verdi: Requiem – Mailänder Scala 2026",
+      "sender": "arte",
+      "datum": "2026-12-12",
+      "zeit": "22:45",
       "art": "Konzert",
       "genre": "Musik",
-      "text": "Die große Sopranistin singt Bellini, Verdi und Strauss unter freiem Himmel. Ein festlicher Opernabend fürs Wohnzimmer.",
-      "link": "https://www.3sat.de/musik"
-    },
-    {
-      "titel": "Kommissar Wallander: Hunde von Riga",
-      "sender": "WDR",
-      "datum": "2026-12-05",
-      "zeit": "21:40",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Zwei angeschwemmte Leichen führen Wallander von Ystad bis nach Lettland. Schwedenkrimi für den Samstagabend.",
-      "link": "https://www.wunschliste.de/serie/kommissar-wallander"
+      "text": "Verdis großes Requiem aus der Mailänder Scala, mit Chor und Orchester. Gut zum Aufnehmen und am Sonntag in Ruhe hören.",
+      "link": "https://www.arte.tv/de/"
     }
   ]
 }

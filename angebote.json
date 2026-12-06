@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-29",
+  "stand": "2026-12-06",
   "kategorien": [
     "Tanz & Musik",
     "Mitmachen",
@@ -71,20 +71,6 @@
       "letzter_termin": "2026-12-13"
     },
     {
-      "name": "„Komm herein“ – Adventskonzert der Chorvereinigung Spandau",
-      "kategorie": "Tanz & Musik",
-      "wann": "So 29.11.2026, 19:00",
-      "wo": "Ev. Kirche St. Nikolai, Reformationsplatz 1, 13597 Berlin (Altstadt)",
-      "text": "Adventslieder aus vielen Epochen, Stilen und Sprachen, bei ein paar Stücken darfst Du mitsingen. Also die Stimme nicht schon beim Glühwein auf dem Markt nebenan verbrauchen.",
-      "kosten": "10–19 € (Abendkasse oder online)",
-      "wc": null,
-      "tel": "030 322 944 555",
-      "quelle": "https://www.visitberlin.de/en/node/2295640",
-      "pruefen": false,
-      "luft": "weitläufig",
-      "letzter_termin": "2026-11-29"
-    },
-    {
       "name": "Bach: Weihnachtsoratorium (Kantaten 1–3) – Kantorei St. Nikolai",
       "kategorie": "Tanz & Musik",
       "wann": "Sa 12.12.2026, 18:00",
@@ -143,7 +129,7 @@
     {
       "name": "Musik mit der Musikschule Spandau in der Bibliothek Haselhorst",
       "kategorie": "Tanz & Musik",
-      "wann": "Di 24.11.2026, Di 15.12.2026 und Di 26.1.2027, je 13:00–14:30 (ohne Anmeldung)",
+      "wann": "Di 15.12.2026 und Di 26.1.2027, je 13:00–14:30 (ohne Anmeldung)",
       "wo": "Stadtteilbibliothek Haselhorst, Gartenfelder Str. 104, 13599 Berlin",
       "text": "Mittags Musik zwischen den Bücherregalen – einfach vorbeikommen und zuhören oder mitsingen.",
       "kosten": "",
@@ -276,7 +262,7 @@
     {
       "name": "Literaturabend im Johannesstift",
       "kategorie": "Kultur",
-      "wann": "montags 19:00, voraussichtlich 23.11. (evtl. 30.11.) und 28.12.2026 – bitte kurz nachfragen",
+      "wann": "Mo 28.12.2026, 19:00 – bitte kurz nachfragen",
       "wo": "Haus der Schwestern und Brüder, Ev. Johannesstift, Schönwalder Allee 26, 13587 Berlin",
       "text": "Gemeinsam über Bücher sprechen, ganz ohne Anmeldung – gleich bei dir um die Ecke.",
       "kosten": "Eintritt frei, Spende erbeten",
@@ -303,7 +289,7 @@
     {
       "name": "Öffentliche Führung „Enthüllt. Berlin und seine Denkmäler“",
       "kategorie": "Kultur",
-      "wann": "Sa 28.11.2026 und Sa 30.1.2027, jeweils 14:00–15:00",
+      "wann": "Sa 30.1.2027, 14:00–15:00",
       "wo": "Treffpunkt Torhaus, Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
       "text": "Rund 100 abgeräumte politische Denkmäler im Originalzustand – und hier darfst du sie sogar anfassen. Vorab reservieren geht nicht, also einfach pünktlich am Torhaus sein.",
       "kosten": "4,50 € plus Museumseintritt",
@@ -327,20 +313,6 @@
       "pruefen": false,
       "luft": "weitläufig",
       "letzter_termin": "2027-01-16"
-    },
-    {
-      "name": "Klang-Installation „You are Here Since You Left“ im Historischen Keller",
-      "kategorie": "Kultur",
-      "wann": "bis So 29.11.2026 (Öffnungszeiten bitte erfragen)",
-      "wo": "Galerie Historischer Keller, Carl-Schurz-Str. 49/51, 13597 Berlin",
-      "text": "Margarita Wenzel lässt das alte Gemäuer selbst sprechen: leise Gebäudegeräusche bringen Gipsskulpturen zum Vibrieren. Was das bedeutet, darfst du selbst entscheiden – Kunst ohne Beipackzettel.",
-      "kosten": "bitte erfragen",
-      "wc": null,
-      "tel": "030 90279-0",
-      "quelle": "https://www.berlin.de/ba-spandau/aktuelles/pressemitteilungen/2026/pressemitteilung.1701371.php",
-      "pruefen": true,
-      "luft": "weitläufig",
-      "letzter_termin": "2026-11-29"
     },
     {
       "name": "Ausstellung „Wenn Tiere sprechen könnten“ – Funda Özgünaydin",
@@ -387,7 +359,7 @@
     {
       "name": "Ausstellung „Zum Wohl? Der Spandauer Marineverein 1890 e. V. und der Kolonialismus“",
       "kategorie": "Kultur",
-      "wann": "Eröffnung Do 3.12.2026, 18:00–20:00; Kuratorenführung Sa 16.1.2027, 15:00–16:00",
+      "wann": "Ausstellung läuft; Kuratorenführung Sa 16.1.2027, 15:00–16:00",
       "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
       "text": "Ein Spandauer Verein, ein Trinkspruch und ein dunkles Kapitel Weltgeschichte – neue Ausstellung mit Lokalbezug. Die Kuratorenführung im Januar ist die ruhigere Gelegenheit.",
       "kosten": "Museumseintritt (Führung bitte erfragen)",
@@ -399,23 +371,9 @@
       "letzter_termin": "2027-01-16"
     },
     {
-      "name": "Schwedischer Weihnachtsbasar mit Lucia",
-      "kategorie": "Kultur",
-      "wann": "Fr 27.11.2026, 16:00–20:00; Sa 28.11.2026, 12:00–19:00; So 29.11.2026, 12:00–18:00 (Lucia-Chor Sa und So nachmittags)",
-      "wo": "Schwedische Victoriagemeinde, Landhausstraße 26–28, 10717 Berlin-Wilmersdorf",
-      "text": "Julgodis, Kunsthandwerk, Pepparkakor und Lucia mit Lichterkrone – der ganze Basar findet draußen statt. Perfekt, um dein Schwedisch beim Glögg-Kauf zu testen.",
-      "kosten": "2 € (Kinder unter 12 frei)",
-      "wc": null,
-      "tel": "030 864 9590",
-      "quelle": "https://www.svenskakyrkan.se/berlin/nyheter/weihnachtsbasar-der-schwedische-kirche",
-      "pruefen": false,
-      "luft": "draußen",
-      "letzter_termin": "2026-11-29"
-    },
-    {
       "name": "Seniorentag im Cineplex Spandau",
       "kategorie": "Kino",
-      "wann": "montags, z. B. Mo 16./23./30.11.2026 – Wochenprogramm steht meist erst kurz vorher online",
+      "wann": "montags (z. B. Mo 7./14.12.2026) – Wochenprogramm steht meist erst kurz vorher online",
       "wo": "Cineplex Spandau, Havelstraße 20, 13597 Berlin",
       "text": "Montags gibt’s den Seniorenpreis – also einfach mal spontan in die Altstadt und schauen, was um zwei läuft. Werktags nachmittags hast Du den Saal fast für Dich allein, Popcornrascheln inklusive optional.",
       "kosten": "8,50 € Parkett, 10,00 € Hochparkett (ab 60 J., nur montags)",
@@ -426,37 +384,9 @@
       "luft": "weitläufig"
     },
     {
-      "name": "Royal Ballet im Kino: „Manon“",
-      "kategorie": "Kino",
-      "wann": "So 29.11.2026, 14:00",
-      "wo": "CinemaxX Potsdamer Platz, Potsdamer Straße 5, 10785 Berlin",
-      "text": "Kenneth MacMillans Ballettklassiker aus dem Londoner Royal Opera House als Aufzeichnung auf großer Leinwand – Logenplatz ohne Flug nach London und ohne Opernglas.",
-      "kosten": "bitte erfragen",
-      "wc": null,
-      "tel": "040 80806969",
-      "quelle": "https://www.kinoprogramm.com/kino/berlin/film/rbo-live-202627:-manon-royal-ballet-419916",
-      "pruefen": true,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-11-29"
-    },
-    {
-      "name": "Royal Opera im Kino: „Carmen“",
-      "kategorie": "Kino",
-      "wann": "So 6.12.2026, 14:00",
-      "wo": "CinemaxX Potsdamer Platz, Potsdamer Straße 5, 10785 Berlin",
-      "text": "Bizets Carmen aus Covent Garden als Sonntagsnachmittags-Vorstellung – Habanera zum Mitsummen, aber bitte leise.",
-      "kosten": "bitte erfragen",
-      "wc": null,
-      "tel": "040 80806969",
-      "quelle": "https://kinoprogramm.com/kino/potsdam/film/rbo-live-202627:-carmen-royal-opera-419919",
-      "pruefen": true,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-06"
-    },
-    {
       "name": "Technicolor-Musicals: Sonntagsmatineen im Delphi",
       "kategorie": "Kino",
-      "wann": "sonntags 11:00: 22./29.11., 6./13./20.12.2026",
+      "wann": "So 13.12. und So 20.12.2026, je 11:00",
       "wo": "Delphi Filmpalast am Zoo, Kantstraße 12a, 10623 Berlin",
       "text": "„Ein Amerikaner in Paris“, „Meet Me in St. Louis“, „Der Zauberer von Oz“, „Blondinen bevorzugt“ und „Vorhang auf!“ in leuchtenden Farben, im schönsten alten Kinosaal der Stadt. Welcher Film an welchem Sonntag läuft, steht auf der Delphi-Seite – oder kurz anrufen.",
       "kosten": "",
@@ -466,20 +396,6 @@
       "pruefen": true,
       "luft": "weitläufig",
       "letzter_termin": "2026-12-20"
-    },
-    {
-      "name": "„Das schweigende Klassenzimmer“ mit Podiumsgespräch",
-      "kategorie": "Kino",
-      "wann": "Di 1.12.2026, 19:30",
-      "wo": "Delphi Filmpalast am Zoo, Kantstraße 12a, 10623 Berlin",
-      "text": "Eine DDR-Abiturklasse schweigt 1956 aus Solidarität mit Ungarn – nach dem Film wird die wahre Geschichte dahinter auf dem Podium besprochen. Geschichte zum Mitreden.",
-      "kosten": "",
-      "wc": null,
-      "tel": "030 312 10 26",
-      "quelle": "https://www.yorck.de/en/specials",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-01"
     },
     {
       "name": "Silvesterkonzert der Berliner Philharmoniker live im Kino",
@@ -496,37 +412,9 @@
       "letzter_termin": "2026-12-31"
     },
     {
-      "name": "Royal Ballet im Kino: „Der Nussknacker“",
-      "kategorie": "Kino",
-      "wann": "So 29.11.2026, 16:30 (CineStar Tegel, OmU); außerdem Di 1.12.2026, 20:00 im Cineplex Titania, Gutsmuthsstraße 27–28",
-      "wo": "CineStar Berlin Tegel, Am Borsigturm 2, 13507 Berlin",
-      "text": "Peter Wrights Nussknacker aus dem Londoner Royal Opera House – Tschaikowsky, Zuckerfee und Schneeflockenwalzer pünktlich zum ersten Advent, und Tegel ist von Dir aus fast um die Ecke.",
-      "kosten": "",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://kinoprogramm.com/kino/berlin/film/rbo-202627:-der-nussknacker-royal-ballet-419922",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-01"
-    },
-    {
-      "name": "Met Opera im Kino: „Samson et Dalila“",
-      "kategorie": "Kino",
-      "wann": "Sa 5.12.2026, 18:00 (OmU)",
-      "wo": "CinemaxX Potsdamer Platz, Potsdamer Straße 5, 10785 Berlin",
-      "text": "Saint-Saëns’ Bibeldrama aus der New Yorker Metropolitan Opera auf der großen Leinwand – mit „Mon cœur s’ouvre à ta voix“, einer der schönsten Arien überhaupt. Ein Samstagabend in New York, Rückfahrt mit der S-Bahn.",
-      "kosten": "",
-      "wc": null,
-      "tel": "040 80806969",
-      "quelle": "https://kinoprogramm.com/kino/berlin/film/met-opera-202627:-camille-saintsa%C3%ABns-samson-et-dalila-418968",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-05"
-    },
-    {
       "name": "VHS: Kurrent und Sütterlin lesen – Intensivkurs",
       "kategorie": "Kurse",
-      "wann": "Sa 21.11.2026, 10:00–17:00 (Sp1.354-H); Fortgeschrittene Sa 12.12.2026 (Sp1.355-H)",
+      "wann": "Fortgeschrittene: Sa 12.12.2026, 10:00–17:00 (Sp1.355-H)",
       "wo": "VHS Spandau (Kursort bitte erfragen; Haus der VHS, Carl-Schurz-Str. 17, 13597 Berlin)",
       "text": "Alte Briefe, Postkarten und Rezepte der Großeltern endlich selbst entziffern. Ein Tag, ein klares Ergebnis.",
       "kosten": "29,32 € (ermäßigt 15,16 €)",
@@ -536,62 +424,6 @@
       "pruefen": false,
       "luft": "drinnen voll",
       "letzter_termin": "2026-12-12"
-    },
-    {
-      "name": "VHS: Deutsche Kurrentschrift schreiben und lesen – Aufbaukurs",
-      "kategorie": "Kurse",
-      "wann": "dienstags 18:30–20:00, 17.11.–8.12.2026 (4 Termine, Sp1.171-H)",
-      "wo": "VHS Spandau (Kursort bei Anmeldung erfragen; Haus der VHS, Carl-Schurz-Str. 17, 13597 Berlin)",
-      "text": "Vier Abende, und Omas Tagebuch verliert seine Geheimnisse. Wer schon ein bisschen Sütterlin kann, schreibt hier bald selbst flüssig mit.",
-      "kosten": "28,20 € (ermäßigt 14,60 €), Anmeldung schriftlich/online",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-08"
-    },
-    {
-      "name": "VHS: „Spannung pur – Thriller und Psychothriller“ schreiben",
-      "kategorie": "Kurse",
-      "wann": "Sa 5.12. und So 6.12.2026, je 10:00–16:00 (Sp2.113-H)",
-      "wo": "VHS Spandau (Kursort bei Anmeldung erfragen)",
-      "text": "Du liest Schwedenkrimis? Dann schreib doch mal selbst einen: An einem Wochenende lernst du, wie man Leser nicht mehr schlafen lässt.",
-      "kosten": "50,88 € (ermäßigt 25,94 €)",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-06"
-    },
-    {
-      "name": "VHS: Aquarellmalerei am Wochenende",
-      "kategorie": "Kurse",
-      "wann": "Sa 5.12. und So 6.12.2026, je 12:00–18:00 (Sp2.244-H)",
-      "wo": "VHS Spandau (Kursort bei Anmeldung erfragen)",
-      "text": "Zwei Nachmittage mit Pinsel, Wasser und Farbe – und am Ende vielleicht schon dein eigenes Weihnachtsbild.",
-      "kosten": "53,88 € (ermäßigt 28,94 €)",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-06"
-    },
-    {
-      "name": "VHS: „Das inszenierte Stillleben“ – Malworkshop",
-      "kategorie": "Kurse",
-      "wann": "Sa 5.12.2026, 11:00–17:00 (Sp2.234-H)",
-      "wo": "VHS Spandau (Kursort bei Anmeldung erfragen)",
-      "text": "Äpfel, Krug, Tuch – und plötzlich ist es Kunst. Ein Tag, an dem du lernst, wie die alten Meister ihre Tische gedeckt haben.",
-      "kosten": "25,92 € (ermäßigt 13,46 €)",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-05"
     },
     {
       "name": "Digital-Zebra: Handy- und Tablet-Hilfe in deiner Kiezbibliothek",
@@ -622,7 +454,7 @@
     {
       "name": "Digital-Kompass: kostenlose Online-Vorträge rund ums Smartphone",
       "kategorie": "Handy & Computer",
-      "wann": "laufend, mehrmals im Monat (z. B. Mi 2.12.2026, 9:00; Do 28.1.2027, 11:00 – alle Termine auf der Seite)",
+      "wann": "laufend, mehrmals im Monat (z. B. Do 28.1.2027, 11:00 – alle Termine auf der Seite)",
       "wo": "online (Zoom)",
       "text": "Kurze Vorträge zu KI, Sicherheit und praktischen Apps – zum Ausprobieren, wie Videokonferenz funktioniert, gleich mit dabei.",
       "kosten": "kostenlos",
@@ -646,20 +478,6 @@
       "luft": "draußen"
     },
     {
-      "name": "VHS: Einführung in den Computer, Teil 1 und 2",
-      "kategorie": "Handy & Computer",
-      "wann": "Di 24.11.2026 (Teil 1) und Di 1.12.2026 (Teil 2), jeweils 15:00–18:30",
-      "wo": "Haus der VHS Spandau, Carl-Schurz-Str. 17, 13597 Berlin",
-      "text": "Zwei Nachmittage, an denen Maus, Ordner und Co. ihren Schrecken verlieren – zum Preis von zwei Stück Kuchen. Teil 2 baut auf Teil 1 auf, also am besten gleich beide buchen.",
-      "kosten": "je 6,50 € (Kurs Sp6.102-H / Sp6.103-H)",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": false,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-01"
-    },
-    {
       "name": "VHS: iPad und iPhone für Einsteiger",
       "kategorie": "Handy & Computer",
       "wann": "Sa 19.12. und So 20.12.2026, je 9:30–16:30 (Sp6.550-H)",
@@ -672,20 +490,6 @@
       "pruefen": false,
       "luft": "drinnen voll",
       "letzter_termin": "2026-12-20"
-    },
-    {
-      "name": "Online-Vortrag: Rechtsirrtümer beim Weihnachtsshopping",
-      "kategorie": "Handy & Computer",
-      "wann": "Mi 2.12.2026, 9:00–9:45",
-      "wo": "online (Zoom, Zugangsdaten auf der Seite)",
-      "text": "Umtausch, Rückgabe, Rabatte: Zwei Juristinnen räumen in 45 Minuten mit Mythen auf – danach bist du an jeder Kasse die Klügste.",
-      "kosten": "kostenlos",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.digital-kompass.de/veranstaltung/ho-ho-ho-oder-doch-nicht-rechtsirrtuemer-beim-weihnachtsshopping/",
-      "pruefen": false,
-      "luft": "weitläufig",
-      "letzter_termin": "2026-12-02"
     },
     {
       "name": "Digital-Zebra in der Bibliothek Haselhorst",
@@ -714,20 +518,6 @@
       "luft": "draußen"
     },
     {
-      "name": "Adventsmarkt an der Försterei Tegelsee",
-      "kategorie": "Natur & Draußen",
-      "wann": "Sa 5.12.2026, 12:00–20:00; So 6.12.2026, 13:00–18:00",
-      "wo": "Revierförsterei Tegelsee, Schwarzer Weg 80, 13505 Berlin",
-      "text": "Weihnachtsmarkt mitten im Wald, nebenan das Wildgehege am Schwarzen Weg – Kunsthandwerk, Leckereien und frische Waldluft. Eigene Tasse mitbringen; Eintritt frei, aber nur mit vorher abgeholter Karte (z. B. im Forstamt Tegel, Ruppiner Chaussee 78).",
-      "kosten": "Eintritt frei (Eintrittskarte nötig)",
-      "wc": null,
-      "tel": "030 641937-0",
-      "quelle": "https://www.berlin.de/forsten/walderlebnis/veranstaltungen/adventsmarkt-tegelsee/",
-      "pruefen": false,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-06"
-    },
-    {
       "name": "Krippenspiel im Schafstall",
       "kategorie": "Natur & Draußen",
       "wann": "Do 24.12.2026, nachmittags (Uhrzeit folgt; im Vorjahr 15:00–16:00)",
@@ -740,20 +530,6 @@
       "pruefen": true,
       "luft": "draußen",
       "letzter_termin": "2026-12-24"
-    },
-    {
-      "name": "VHS: Naturgeschichten und Gesang um die Feuerschale",
-      "kategorie": "Natur & Draußen",
-      "wann": "So 6.12.2026, 12:00–16:00 (Sp1.415-H)",
-      "wo": "in Kooperation mit dem Ökowerk Berlin (Ort und Anmeldung über das Ökowerk)",
-      "text": "Geschichten aus der Natur und Lieder am Feuer am 2. Advent – draußen, mit warmen Händen über der Glut.",
-      "kosten": "bitte erfragen",
-      "wc": null,
-      "tel": "030 90279 5000",
-      "quelle": "https://www.berlin.de/vhs/volkshochschulen/spandau/vhs_spandauherbst26.pdf",
-      "pruefen": true,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-06"
     },
     {
       "name": "Stunde der Wintervögel",
@@ -772,7 +548,7 @@
     {
       "name": "Strick-Café St. Nikolai",
       "kategorie": "Kreativ",
-      "wann": "am 1., 3. und 5. Montag im Monat, 16:30 (z. B. 16./30.11., 7./21.12.2026, 4./18.1.2027)",
+      "wann": "am 1., 3. und 5. Montag im Monat, 16:30 (z. B. 7./21.12.2026, 4./18.1.2027)",
       "wo": "Gemeindehaus St. Nikolai, Reformationsplatz 8, 13597 Berlin",
       "text": "Stricken und plaudern in der Altstadt – gut zu verbinden mit einem Bummel über den Markt.",
       "kosten": "bitte erfragen",
@@ -798,9 +574,9 @@
     {
       "name": "Ausstellung „Windstille Nacht“ – Ewa Finn & Katharina Poos",
       "kategorie": "Kreativ",
-      "wann": "bis So 3.1.2027; Mo–Mi und Fr–So 10:00–17:00, Do 13:00–20:00 (24./31.12. 10:00–14:00); Rundgang Di 1.12.2026, 18:00–20:00",
+      "wann": "bis So 3.1.2027; Mo–Mi und Fr–So 10:00–17:00, Do 13:00–20:00 (24./31.12. 10:00–14:00)",
       "wo": "Zitadelle Spandau (ZAK), Am Juliusturm 64, 13599 Berlin",
-      "text": "Zwei Berliner Malerinnen zeigen große, dunkle Bilder mit Figuren und Tieren und hingetupfte Fabelwesen auf roher Leinwand – Futter für Dein Maler-Auge. Werktags vormittags hast Du die Säle fast für Dich.",
+      "text": "Zwei Berliner Malerinnen zeigen große, dunkle Bilder mit Figuren und Tieren und hingetupfte Fabelwesen auf roher Leinwand. Werktags vormittags hast du die Säle fast für dich.",
       "kosten": "",
       "wc": null,
       "tel": "030 354944-0",
@@ -808,20 +584,6 @@
       "pruefen": false,
       "luft": "weitläufig",
       "letzter_termin": "2027-01-03"
-    },
-    {
-      "name": "Ausstellung „Space Between“ – Malerei & Konzeptkunst",
-      "kategorie": "Kreativ",
-      "wann": "Sa/So 21./22. und 28./29.11.2026, jeweils 11:00–17:00",
-      "wo": "Kleine Galerie Neukladow, Neukladower Allee 9, 14089 Berlin",
-      "text": "Die Malerinnen Siguna Wiehr und Sun Ju Kim zeigen ihre Arbeiten zusammen mit der Konzeptkünstlerin Alicia Lillo. Schöner Anlass für einen Wochenendausflug an die Havel, mit Parkspaziergang dazu.",
-      "kosten": "",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.visitberlin.de/en/event/exhibition-space-between",
-      "pruefen": false,
-      "luft": "weitläufig",
-      "letzter_termin": "2026-11-29"
     },
     {
       "name": "Ausstellung „REBELS – Contemporary Jewellery from Norway“ im Felleshus",
@@ -852,34 +614,6 @@
       "letzter_termin": "2026-12-22"
     },
     {
-      "name": "Weihnachtsmarkt im Ev. Johannesstift",
-      "kategorie": "Feste & Märkte",
-      "wann": "So 29.11.2026 (1. Advent), 11:00–18:00; musikalische Vesper bei Kerzenlicht 17:00",
-      "wo": "Ev. Johannesstift, Schönwalder Allee 26, 13587 Berlin",
-      "text": "Der ruhige Nachbarschafts-Weihnachtsmarkt direkt bei dir: Kunsthandwerk, Kaffee, gemeinsames Singen. Mittags ist am meisten Platz.",
-      "kosten": "Eintritt frei",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.berlin.de/weihnachtsmarkt/5698904-3496862-christmas-market-evangelisches-johanness.html",
-      "pruefen": false,
-      "luft": "draußen",
-      "letzter_termin": "2026-11-29"
-    },
-    {
-      "name": "Schwedischer Weihnachtsbasar der Victoriagemeinde",
-      "kategorie": "Feste & Märkte",
-      "wann": "Fr 27.11.2026, 16–20 Uhr; Sa 28.11.2026, 12–19 Uhr; So 29.11.2026, 12–18 Uhr",
-      "wo": "Schwedische Victoriagemeinde, Landhausstr. 26–28, 10717 Berlin",
-      "text": "Julmarknad wie in Schweden: Pepparkakor, Glögg, Kunsthandwerk – und jede Menge Gelegenheit, ein paar Worte Schwedisch zu probieren. Freitag gleich ab 16 Uhr ist es am ruhigsten.",
-      "kosten": "2 €",
-      "wc": null,
-      "tel": "030 86 49 590",
-      "quelle": "https://www.schwedischekircheberlin.de/",
-      "pruefen": true,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-11-29"
-    },
-    {
       "name": "„Adventsingen“ mit Feuerschale",
       "kategorie": "Feste & Märkte",
       "wann": "Di 22.12.2026, 14:00–15:00",
@@ -896,7 +630,7 @@
     {
       "name": "Adventsandacht mit Wunschliedersingen",
       "kategorie": "Feste & Märkte",
-      "wann": "samstags im Advent, 12:00 (28.11., 5./12./19.12.2026)",
+      "wann": "samstags im Advent, 12:00 (12. und 19.12.2026)",
       "wo": "Kirche St. Nikolai, Reformationsplatz, 13597 Berlin (Altstadt)",
       "text": "Eine kurze Andacht und danach singen alle die Lieder, die sich jemand wünscht – mitten im Weihnachtsmarkt-Trubel ein ruhiger Moment.",
       "kosten": "Eintritt frei",
@@ -924,7 +658,7 @@
     {
       "name": "Spandauer Winterland mit Riesenrad",
       "kategorie": "Feste & Märkte",
-      "wann": "13.11.–27.12.2026; Mo–Do 14–21, Fr/Sa 14–22, So 12–21 Uhr (27.12. 12–20 Uhr; geschlossen 15.11., 22.11. und 24.12.)",
+      "wann": "bis So 27.12.2026; Mo–Do 14–21, Fr/Sa 14–22, So 12–21 Uhr (27.12. 12–20 Uhr; geschlossen am 24.12.)",
       "wo": "Ehemaliges Postgelände, Klosterstr. 38, 13581 Berlin (gegenüber Spandau Arcaden)",
       "text": "Eine Runde Riesenrad bei Dämmerung, und du siehst ganz Spandau im Lichterglanz – den Autoscooter darfst du gern den Enkeln überlassen. Nachmittags unter der Woche ist es noch entspannt.",
       "kosten": "Eintritt frei (Fahrgeschäfte kosten extra)",
@@ -936,37 +670,9 @@
       "letzter_termin": "2026-12-27"
     },
     {
-      "name": "Weihnachtlicher Kunstbasar der Kleinen Galerie Neukladow",
-      "kategorie": "Feste & Märkte",
-      "wann": "So 6.12.2026, 11:00–17:00",
-      "wo": "Kleine Galerie Neukladow, Neukladower Allee 9, 14089 Berlin",
-      "text": "Die Galerie-Künstler verkaufen kleine Werke, drinnen und draußen, mit Feuerschale, Punsch und Lichtshow. Geschenke mit Pinselstrich statt aus dem Kaufhaus.",
-      "kosten": "",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.visitberlin.de/en/event/christmas-art-bazaar",
-      "pruefen": true,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-06"
-    },
-    {
-      "name": "Kladower Christkindlmarkt",
-      "kategorie": "Feste & Märkte",
-      "wann": "Sa 5.12.2026, 12:00–21:00; So 6.12.2026, 12:00–18:00",
-      "wo": "Imchenplatz, 14089 Berlin-Kladow (Bus X34, 134 bis Alt-Kladow; Fähre F10 ab Wannsee)",
-      "text": "Ein kleiner Markt unter freiem Himmel mit Holzkrippe, Kunsthandwerk und Chören – ganz ehrenamtlich, der Erlös geht an gute Zwecke. Samstagmittag ist es noch entspannt.",
-      "kosten": "Eintritt frei",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.visitberlin.de/de/kladower-christkindlmarkt",
-      "pruefen": false,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-06"
-    },
-    {
       "name": "Zitadellensonntag – freier Eintritt",
       "kategorie": "Ausflug in Spandau",
-      "wann": "So 6.12.2026 und So 3.1.2027, jeweils 10:00–17:00 (szenische Führung „Eine Festung für den Kurfürsten“ je 14:00; Familiensonntag 15:00–17:00)",
+      "wann": "So 3.1.2027, 10:00–17:00 (szenische Führung „Eine Festung für den Kurfürsten“ 14:00; Familiensonntag 15:00–17:00)",
       "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
       "text": "Am ersten Sonntag im Monat sind Gelände, Juliusturm und Museen frei. Vormittags ist es am ruhigsten, die Wälle und Höfe bieten viel frische Luft.",
       "kosten": "Eintritt frei; szenische Führung bitte erfragen",
@@ -980,7 +686,7 @@
     {
       "name": "Öffentliche Führung durch die Zitadelle",
       "kategorie": "Ausflug in Spandau",
-      "wann": "Sa und So 14:00: 21./22./29.11., 5./12./13./19./27.12.2026, 2./3./9./10./16./17./23./24./31.1.2027",
+      "wann": "Sa und So 14:00: 12./13./19./27.12.2026, 2./3./9./10./16./17./23./24./31.1.2027",
       "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
       "text": "Eine Stunde Festungsgeschichte vom 16. Jahrhundert bis heute, großenteils unter freiem Himmel. Ohne Anmeldung – einfach hinkommen.",
       "kosten": "4,50 € plus Museumseintritt",
@@ -1035,7 +741,7 @@
     {
       "name": "„Nachts im Museum“ – mit der Taschenlampe durchs Museum",
       "kategorie": "Ausflug in Spandau",
-      "wann": "Mi 2.12.2026, Mi 16.12.2026 und Mi 6.1.2027, jeweils 17:00–18:00",
+      "wann": "Mi 16.12.2026 und Mi 6.1.2027, jeweils 17:00–18:00",
       "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
       "text": "Wenn's draußen dunkel ist, geht's mit Taschenlampe durch die Ausstellung – Rüstungen und Kanonen sehen dann gleich ganz anders aus. Ideal, um Enkel oder Nachbarskinder mitzunehmen.",
       "kosten": "bitte erfragen",
@@ -1088,7 +794,7 @@
     {
       "name": "Naturschutz-Einsatz im Glühwürmchengrund (NABU Spandau)",
       "kategorie": "Ehrenamt",
-      "wann": "immer am letzten Sonntag im Monat, tagsüber (29.11., 27.12.2026, 31.1.2027; Uhrzeit bitte erfragen)",
+      "wann": "immer am letzten Sonntag im Monat, tagsüber (27.12.2026, 31.1.2027; Uhrzeit bitte erfragen)",
       "wo": "Treffpunkt Wildunger Weg, 13587 Berlin-Hakenfelde (Naturdenkmal Immenweide/Glühwürmchengrund)",
       "text": "Ein Stück Moor an der Havel in Hakenfelde freihalten, gemeinsam mit dem NABU – frische Luft und das gute Gefühl, für Glühwürmchen geschuftet zu haben.",
       "kosten": "kostenlos",
@@ -1097,21 +803,6 @@
       "quelle": "https://www.umweltkalender-berlin.de/ehrenamt/details/510",
       "pruefen": true,
       "luft": "draußen"
-    },
-    {
-      "name": "Hofweihnacht im Kulturhaus-Garten",
-      "kategorie": "Feste & Märkte",
-      "wann": "Sa 05.12.2026, 14–18 Uhr",
-      "wo": "Garten des Kulturhauses „Johannes R. Becher“, Havelländer Weg 67, 14612 Falkensee",
-      "text": "Kleine Marktstände im Garten statt Gedränge in der Halle – gemütlich, überschaubar und unter freiem Himmel.",
-      "kosten": "Eintritt frei",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.falkensee.de/weihnachten",
-      "pruefen": false,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-05",
-      "ort": "Falkensee"
     },
     {
       "name": "Weihnachtsmarkt des SV Falkensee-Finkenkrug",
@@ -1176,7 +867,7 @@
     {
       "name": "Planetarium: „Sternstunde“ – der Sternenhimmel über Berlin",
       "kategorie": "Kultur",
-      "wann": "mehrmals, z. B. Mi 2.12.2026, 12:30; Do 10.12. und Di 15.12.2026, je 12:30 (Zeiss-Großplanetarium); Mi 9.12.2026, 9:30 (Archenhold-Sternwarte)",
+      "wann": "Mi 9.12.2026, 9:30 (Archenhold-Sternwarte); Do 10.12. und Di 15.12.2026, je 12:30 (Zeiss-Großplanetarium)",
       "wo": "Zeiss-Großplanetarium, Prenzlauer Allee 80, 10405 Berlin (am 9.12.: Archenhold-Sternwarte, Alt-Treptow 1, 12435 Berlin)",
       "text": "Unter der großen Kuppel zeigt dir jemand live, welche Sternbilder gerade über Berlin stehen. Danach geht es in Ruhe an den Planeten vorbei bis an den Rand der Milchstraße.",
       "kosten": "12 € (ermäßigt 8 €)",
@@ -1217,36 +908,6 @@
       "luft": "drinnen voll",
       "letzter_termin": "2027-01-08",
       "ort": "Berlin"
-    },
-    {
-      "name": "Konzertgottesdienst „Der Stern von Bethlehem“",
-      "kategorie": "Tanz & Musik",
-      "wann": "Sa 5.12.2026, 17:00",
-      "wo": "Ev. Kirche Finkenkrug, Pfarrer-Voigt-Platz 1, 14612 Falkensee",
-      "text": "Kantorei und Hausmusikkreis singen und spielen Arnold Kirchners Weihnachtskantate. Bei den Chorälen singst du einfach mit.",
-      "kosten": "vermutlich frei (Kollekte)",
-      "wc": null,
-      "tel": "03322 206292",
-      "quelle": "https://www.kirche-finkenkrug.de/",
-      "pruefen": true,
-      "luft": "drinnen voll",
-      "letzter_termin": "2026-12-05",
-      "ort": "Falkensee"
-    },
-    {
-      "name": "Adventsmarkt am Heizhaus",
-      "kategorie": "Feste & Märkte",
-      "wann": "Sa 5.12. und So 6.12.2026, jeweils 11:00–17:00",
-      "wo": "Atelier „Am Heizhaus“, Bahnhofstraße 49b, 14612 Falkensee",
-      "text": "Ein kleiner Kunst- und Adventsmarkt rund ums Atelier, mit Handgemachtem statt Massenware. Schön zum Stöbern in Ruhe.",
-      "kosten": "Eintritt vermutlich frei",
-      "wc": null,
-      "tel": "",
-      "quelle": "https://www.falkensee.de/veranstaltungen/3004262/2026/12/05/adventsmarkt-am-heizhaus",
-      "pruefen": true,
-      "luft": "draußen",
-      "letzter_termin": "2026-12-06",
-      "ort": "Falkensee"
     },
     {
       "name": "Adventskonzert mit dem Kammerorchester der Komischen Oper",
@@ -1341,31 +1002,16 @@
     {
       "name": "„Besetzt! Häuserkampf und Waldprotest in Spandau“ – Ausstellung mit Führung",
       "kategorie": "Ausflug in Spandau",
-      "wann": "täglich 10–17 Uhr (24. und 31.12. bis 14 Uhr); öffentliche Führung So 6.12.2026, 11:00–12:00",
+      "wann": "täglich 10–17 Uhr (24. und 31.12. bis 14 Uhr); öffentliche Führungen an weiteren Terminen – bitte erfragen",
       "wo": "Zitadelle Spandau, Zeughaus, Am Juliusturm 64, 13599 Berlin",
-      "text": "Hier geht es um deinen Wald: Spandauer haben einst verhindert, dass der Spandauer Forst für ein Kraftwerk gerodet wird. Die Führung am 6.12. fällt auf den Zitadellensonntag mit freiem Eintritt.",
+      "text": "Hier geht es um deinen Wald: Spandauer haben einst verhindert, dass der Spandauer Forst für ein Kraftwerk gerodet wird. Am Zitadellensonntag (3.1.) ist der Eintritt frei.",
       "kosten": "Ausstellung laut Bezirksamt frei; Führung kostenlos",
       "wc": null,
       "tel": "030 354944 448",
       "quelle": "https://www.zitadelle-berlin.de/ev_exhibition/besetzt-haeuserkampf-und-waldprotest-in-spandau/",
-      "pruefen": false,
+      "pruefen": true,
       "luft": "weitläufig",
       "letzter_termin": "2028-02-06",
-      "ort": "Spandau"
-    },
-    {
-      "name": "Rundgang „Windstille Nacht“ mit den Künstlerinnen",
-      "kategorie": "Kultur",
-      "wann": "Di 1.12.2026, 18:00–20:00",
-      "wo": "ZAK Zentrum für Aktuelle Kunst, Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
-      "text": "Die Kuratoren sprechen mit Ewa Finn und Katharina Poos über Bilder voller Stille und kleiner Rätsel. Passt gut zu einem frühen dunklen Dezemberabend.",
-      "kosten": "kostenlos",
-      "wc": null,
-      "tel": "030 354944 448",
-      "quelle": "https://www.zitadelle-berlin.de/en/ev_event/rundgang-windstille-nacht/",
-      "pruefen": false,
-      "luft": "weitläufig",
-      "letzter_termin": "2026-12-01",
       "ort": "Spandau"
     },
     {
@@ -1501,6 +1147,81 @@
       "pruefen": true,
       "luft": "drinnen voll",
       "letzter_termin": "2027-01-10",
+      "ort": "Berlin"
+    },
+    {
+      "name": "Szenischer Rundgang „Spandow anno 1579 zur Adventszeit“",
+      "kategorie": "Ausflug in Spandau",
+      "wann": "So 20.12.2026, 11:00 (ca. 75 Minuten, nur mit Anmeldung)",
+      "wo": "Treffpunkt Gotisches Haus, Breite Straße 32, 13597 Berlin (Ende am Kolk)",
+      "text": "Der Festungskommandant und seine Gemahlin führen dich durch die Altstadt und erzählen, woher Nikolaus, Christkind und Weihnachtsmarkt kommen. Ein Spaziergang mit Geschichten an der frischen Luft.",
+      "kosten": "15 € (ermäßigt 10 €)",
+      "wc": null,
+      "tel": "030 333 93 88",
+      "quelle": "https://www.visitberlin.de/de/node/2296789",
+      "pruefen": true,
+      "luft": "draußen",
+      "letzter_termin": "2026-12-20",
+      "ort": "Spandau"
+    },
+    {
+      "name": "Szenischer Rundgang „Spandow anno 1579“",
+      "kategorie": "Ausflug in Spandau",
+      "wann": "So 17.1.2027, 11:00 (ca. 75 Minuten, nur mit Anmeldung)",
+      "wo": "Treffpunkt Gotisches Haus, Breite Straße 32, 13597 Berlin (Ende am Kolk)",
+      "text": "Mit dem Festungskommandanten und seiner Gemahlin durch die Altstadt: Malerei, Moden und Klatsch aus dem Badehaus von anno dazumal. Warm anziehen, es geht nach draußen.",
+      "kosten": "15 € (ermäßigt 10 €)",
+      "wc": null,
+      "tel": "030 333 93 88",
+      "quelle": "https://www.visitberlin.de/de/node/2296574",
+      "pruefen": true,
+      "luft": "draußen",
+      "letzter_termin": "2027-01-17",
+      "ort": "Spandau"
+    },
+    {
+      "name": "Adventskonzert des Jugendblasorchesters Berlin-Spandau",
+      "kategorie": "Tanz & Musik",
+      "wann": "So 13.12.2026, 15:00",
+      "wo": "St. Nikolai-Kirche, Reformationsplatz, 13597 Berlin",
+      "text": "Junge Bläserinnen und Bläser spielen von Klassik bis Pop – mitten in der Altstadt, und danach liegt der Weihnachtsmarkt gleich vor der Tür.",
+      "kosten": "",
+      "wc": null,
+      "tel": "",
+      "quelle": "https://www.visitberlin.de/en/event/advent-concert-berlin-spandau-youth-wind-orchestra",
+      "pruefen": true,
+      "luft": "weitläufig",
+      "letzter_termin": "2026-12-13",
+      "ort": "Spandau"
+    },
+    {
+      "name": "Neujahrskonzert der New York Gospel Stars",
+      "kategorie": "Tanz & Musik",
+      "wann": "So 31.1.2027, 14:00–16:15",
+      "wo": "Dorfkirche Falkensee-Seegefeld, Bahnhofstraße 53, 14612 Falkensee",
+      "text": "Kräftige Stimmen und Gospel zum Mitklatschen in der alten Dorfkirche – und das am Nachmittag statt spät am Abend.",
+      "kosten": "ab 40,50 €",
+      "wc": null,
+      "tel": "0234 9471940",
+      "quelle": "https://www.reiseland-brandenburg.de/veranstaltung/havelland/neujahrskonzert-der-new-york-gospel-stars/",
+      "pruefen": true,
+      "luft": "drinnen voll",
+      "letzter_termin": "2027-01-31",
+      "ort": "Falkensee"
+    },
+    {
+      "name": "Neujahrskonzert mit Saxophon und Orgel in der Gethsemanekirche",
+      "kategorie": "Tanz & Musik",
+      "wann": "Fr 1.1.2027, 18:00",
+      "wo": "Gethsemanekirche, Stargarder Str. 77, 10437 Berlin",
+      "text": "Clemens Hofmann am Saxophon und Oliver Vogt an der Orgel wechseln zwischen schwungvoll und ganz leise. Ein schöner, ruhiger Start ins neue Jahr unter hohem Kirchendach.",
+      "kosten": "",
+      "wc": null,
+      "tel": "",
+      "quelle": "https://www.visitberlin.de/de/node/2297262",
+      "pruefen": true,
+      "luft": "weitläufig",
+      "letzter_termin": "2027-01-01",
       "ort": "Berlin"
     }
   ]
