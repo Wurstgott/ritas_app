@@ -124,11 +124,11 @@ function postLaden() {
 }
 /* Echte Post aus post.json: der älteste fällige, noch nicht archivierte Eintrag. Hat Vorrang vor Satz des Tages, Ereignis-Post und Brief-Tagen (mbStill)
    und kommt auch, wenn Rita heute schon eine Post gelesen hat (S.postGelesen). Optional: gefuehl (kleine Szene am Max-Avatar), antworten (Knopf „Max antworten“). */
-function repoPostFaellig() { const h = heute(); return (Array.isArray(REPO.post) ? REPO.post : []).filter(b => b.datum <= h && !(S.briefe || []).some(x => x.text === b.text)).sort((a, b) => a.datum < b.datum ? -1 : 1)[0] || null; }
+function repoPostFaellig() { const h = heute(), f = (Array.isArray(REPO.post) ? REPO.post : []).filter(b => b.datum <= h && !(S.briefe || []).some(x => x.text === b.text)).sort((a, b) => a.datum < b.datum ? -1 : 1); return f.filter(b => b.auf === true).pop() || f[0] || null; } // ein Brief mit auf: true geht vor (Max 8.12.)
 { const m0 = maxPost; maxPost = function () { const r = repoPostFaellig(); return r ? r.text : m0(); }; }
 { const p0 = postHeute; postHeute = function () {
   const h = heute(), r = repoPostFaellig(); if (!r) return p0(); // echte Post zuerst, eine Ereignis-Post (S.extraPost) kommt danach
-  return { wer: "max", text: r.text, repo: true, gefuehl: typeof r.gefuehl === "string" ? r.gefuehl : "", antworten: r.antworten === true, offen: S.postOffen === h && S.postOffenText === r.text };
+  return { wer: "max", text: r.text, repo: true, gefuehl: typeof r.gefuehl === "string" ? r.gefuehl : "", antworten: r.antworten === true, anrede: typeof r.anrede === "string" ? r.anrede : "", gruss: typeof r.gruss === "string" ? r.gruss : "", offen: r.auf === true || (S.postOffen === h && S.postOffenText === r.text) }; // auf: true = Brief liegt gleich aufgefaltet da (Max 8.12.)
 }; }
 /* Gefühl-Szene am Max-Avatar (einmal je Post, ≤ 2,5 s): kurz strahlen (maxLacht ohne „Ha ha ha“), kleines „Autsch“, ein Herz steigt auf.
    Nur transform/opacity, nur an der Marke (nicht hinter dem Text). Ein Tipp springt sofort zum Endzustand. REDUCED: nur ein stilles Herz. */
@@ -292,3 +292,16 @@ function tbAktion(a, d) {
     render({ halteScroll: true, ohneAnim: true });
   }
 }
+/* Ein Brief mit auf: true liegt beim ersten Öffnen nicht nur aufgefaltet da, die Seite rückt auch einmal zu ihm (Max 8.12.) */
+function postAufZeigen() {
+  try {
+    if (typeof RUNDGANG !== "undefined" && RUNDGANG && RUNDGANG.laeuft) return; if (document.querySelector(".rg-karte, .rundgang")) return;
+    const r = repoPostFaellig(); if (!r || r.auf !== true || S.postAufGezeigt === r.text || TAB !== "heute") return;
+    const el = document.querySelector(".brief-papier"); if (!el) return;
+    S.postAufGezeigt = r.text; speichern();
+    const y = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top: Math.max(0, y), behavior: REDUCED() ? "auto" : "smooth" });
+  } catch (e) { }
+}
+{ const pl0 = postLaden; postLaden = function () { pl0(); [1800, 4000, 8000].forEach(t => setTimeout(postAufZeigen, t)); }; }
+setTimeout(postAufZeigen, 1200);
