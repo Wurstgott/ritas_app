@@ -1,477 +1,577 @@
 {
-  "stand": "2026-12-06",
-  "mediathek": [
-    {
-      "titel": "Kommissar Beck – Vilhelm",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Überfall auf einen Steuerberater in Stockholm, bei dem es angeblich nur um teure Uhren geht, und doch steckt viel mehr dahinter. Die neuesten Beck-Fälle sind ruhig erzählt und klug gebaut, ganz in der Tradition von Sjöwall und Wahlöö.",
-      "laenge": "88 Min. (Staffel 10 mit 4 Filmen)",
-      "bis": "2027-05-17",
-      "link": "https://www.zdf.de/video/serien/kommissar-beck-104/vilhelm-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
-    },
-    {
-      "titel": "Kommissar Beck – Der unsichtbare Mann",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Podcaster liegt tot in seiner Wohnung in Vasastan, und das Team um Beck stürzt sich in die Arbeit. Schwedischer geht's kaum: viel Stockholm, wenig Getöse, und am Ende möchte man sofort den nächsten Fall sehen.",
-      "laenge": "90 Min.",
-      "bis": "2027-05-17",
-      "link": "https://www.zdf.de/video/serien/kommissar-beck-104/der-unsichtbare-mann-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
-    },
-    {
-      "titel": "Kommissar Beck – Ein neues Leben",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Martin Beck ist zurück im Dienst, als ein Mitglied einer dänischen Drogenbande tot im Wasser treibt und dessen Kumpane auf Rache sinnen. Peter Haber in seiner Paraderolle: ruhig, knorrig, unbestechlich – ein Wiedersehen mit einem alten Bekannten.",
-      "laenge": "87 Min.",
-      "bis": "2027-05-17",
-      "link": "https://www.zdf.de/video/serien/kommissar-beck-104/ein-neues-leben-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
-    },
-    {
-      "titel": "Kommissar Beck – Im Schatten",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "In einem Stockholmer Vorort wird eine 17-Jährige erschossen, und plötzlich mischt ein maskierter Rächer mit, mit dem Vilhelm Beck heimlich gemeinsame Sache macht. Der vierte Film der neuen Staffel – spannend bis zur letzten Minute.",
-      "laenge": "87 Min.",
-      "bis": "2027-05-17",
-      "link": "https://www.zdf.de/video/serien/kommissar-beck-104/im-schatten-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
-    },
-    {
-      "titel": "Mord im Mittsommer – Gefährliche Verbindungen",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Schärengarten, Holzstege, helle Nächte, und mittendrin ein junger Polizist, der einem Dealer auf die Schliche kommen will. Nach Viveca Sten: Schwedenkrimi wie ein kleiner Kurzurlaub, nur mit Leiche.",
-      "laenge": "89 Min.",
-      "bis": "2027-05-10",
-      "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/gefaehrliche-verbindungen-nach-den-charakteren-von-viveca-steen-100"
-    },
-    {
-      "titel": "Mord im Mittsommer – Linnea",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Unternehmer bricht ausgerechnet bei der Gründungsfeier seiner Stiftung tot zusammen, Strychnin im Spiel, und die halbe Familie wirkt verdächtig. Sandhamn-Krimi mit Staatsanwältin Nora, die eigentlich nie wieder mit Alexander arbeiten wollte – Schwedisch knistert hier nicht nur der Schärenwind.",
-      "laenge": "89 Min.",
-      "bis": "2027-03-08",
-      "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/linnea-nach-den-charakteren-von-viveca-sten-100"
-    },
-    {
-      "titel": "Mord im Mittsommer – Scheinwelten",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Fischer entdeckt vor Sandhamn eine Frauenleiche, und Alexander Forsman und Miriam Biana nehmen die Ermittlungen auf. Klassischer Schärenkrimi: Holzhäuser, Wasser, Geheimnisse – und hinter jeder hübschen Fassade ein Abgrund.",
-      "laenge": "89 Min.",
-      "bis": "2027-05-10",
-      "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/scheinwelten-nach-den-charakteren-von-viveca-sten-100"
-    },
-    {
-      "titel": "Der Kommissar und das Meer – Lichterfest",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Walter Sittler als Robert Anders auf Gotland: Ausgerechnet beim Luciafest kurz vor Weihnachten geschieht ein Unglück. Gotland, Kerzenschein und ein Kommissar mit Herz, schöner kann man den dunklen Herbst nicht beginnen.",
-      "laenge": "89 Min.",
-      "bis": "2028-11-13",
-      "link": "https://www.zdf.de/video/serien/der-kommissar-und-das-meer-104/lichterfest-100"
-    },
-    {
-      "titel": "Der Kommissar und das Meer – Aus glücklichen Tagen",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Auf Gotland häufen sich Einbrüche, in Visby liegt ein Toter, und Robert Anders fragt sich, ob er bei einem alten Fall danebenlag. Ostsee-Licht und schwedische Ruhe – genau dein Samstagabend.",
-      "laenge": "89 Min.",
-      "bis": "2027-10-14",
-      "link": "https://www.zdf.de/video/serien/der-kommissar-und-das-meer-104/aus-gluecklichen-tagen-104"
-    },
-    {
-      "titel": "Agatha Christies Hjerson",
-      "sender": "ZDF",
-      "art": "Miniserie",
-      "genre": "Krimi",
-      "text": "Agatha Christie trifft Schweden: Der schrullige Ex-Ermittler Sven Hjerson soll für eine True-Crime-Show vor die Kamera und löst dabei echte Mordfälle. Augenzwinkernd, elegant und mit einem herrlich eigenwilligen Helden.",
-      "laenge": "Folgen à ca. 85 Min.",
-      "bis": "2027-04-02",
-      "link": "https://www.zdf.de/serien/agatha-christies-hjerson-102"
-    },
-    {
-      "titel": "Der Island-Krimi: Tod der Elfenfrau",
-      "sender": "ARD",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Lavafelder, Nebel und ein Land, in dem man an Elfen glaubt – hier wird der Volksglaube zur Spur in einem Mordfall. Landschaften, bei denen du die Wolldecke enger ziehst.",
-      "laenge": "89 Min.",
-      "bis": "2027-01-15",
-      "link": "https://www.zdf.de/video/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93omq1mjy3ntnmodu2zwe1njc-118/page-video-ard-der-island-krimi-tod-der-elfenfrau-106"
-    },
-    {
-      "titel": "Dan Sommerdahl – Die Enttäuschung",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Forscher wird im Marineinstitut von Helsingør erstochen, kurz nachdem er ein wertvolles Patent nach Amerika verkauft hat. Dänische Idylle mit Hamlet-Schloss im Hintergrund, und ein Ermittler, der darüber gern sein Privatleben vergisst.",
-      "laenge": "89 Min.",
-      "bis": "2027-03-10",
-      "link": "https://www.zdf.de/video/serien/dan-sommerdahl-toedliche-idylle-100/die-enttaeuschung-frei-nach-den-romanen-von-anna-grue-100"
-    },
-    {
-      "titel": "Oxen",
-      "sender": "ZDF",
-      "art": "Serie",
-      "genre": "Krimi",
-      "text": "Ein unbequemer dänischer Elitesoldat zieht sich in den Wald zurück und gerät in eine Verschwörung um einen geheimen Bund. Nach den Bestsellern von Jens Henrik Jensen – und ab Fr 20.11. steht die komplette zweite Staffel online, Nachschub für lange Abende ist also gesichert.",
-      "laenge": "2 Staffeln, je 6 Folgen à ca. 45 Min.",
-      "bis": "2027-02-25",
-      "link": "https://www.zdf.de/serien/oxen-102"
-    },
-    {
-      "titel": "Countdown Copenhagen",
-      "sender": "ZDF",
-      "art": "Serie",
-      "genre": "Krimi",
-      "text": "Eine Kopenhagener U-Bahn wird mitten im Tunnel gestoppt, und eine Journalistin muss zwischen Geiselnehmern und Einsatzleitung vermitteln. Dänischer Nervenkitzel vom Feinsten – Fingernägel vorher in Sicherheit bringen.",
-      "laenge": "2 Staffeln, Folgen à 44 Min.",
-      "bis": "2027-02-05",
-      "link": "https://www.zdf.de/serien/countdown-copenhagen-102"
-    },
-    {
-      "titel": "Under Salt Marsh – Tod in den Salzwiesen",
-      "sender": "ZDF",
-      "art": "Miniserie",
-      "genre": "Krimi",
-      "text": "Ein walisisches Küstendorf, ein Jahrhundertsturm im Anmarsch, und ein Mordfall, der an ein altes ungelöstes Verbrechen rührt. Herrlich atmosphärisch, mit Nebel, Wind und lauter Leuten, die mehr wissen, als sie sagen.",
-      "laenge": "6 Folgen à ca. 52 Min.",
-      "bis": "2027-10-16",
-      "link": "https://www.zdf.de/serien/under-salt-marsh-tod-in-den-salzwiesen-100"
-    },
-    {
-      "titel": "Babylon Berlin",
-      "sender": "ARD",
-      "art": "Serie",
-      "genre": "Krimi",
-      "text": "Berlin 1929: Kommissar Gereon Rath und die patente Charlotte Ritter ermitteln zwischen Tanzpalästen, Unterwelt und politischem Umbruch. Alle fünf Staffeln inklusive Finale stehen bereit – opulenter kann man den Winter nicht verbringen.",
-      "laenge": "5 Staffeln, Folgen à ca. 40–45 Min.",
-      "bis": "2027-09-09",
-      "link": "https://www.zdf.de/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93omvmzje3nteymtu3oda5y2e-160"
-    },
-    {
-      "titel": "Havelland-Krimi – Hinter der Fassade",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Eine Restaurierungsstudentin aus Potsdam wird tot am Havelufer gefunden, und Staatsanwältin Dena Paulos (Dennenesch Zoudé) übernimmt. Ganz neue Reihe aus der Nachbarschaft, die Havel kennst du ja bestens.",
-      "laenge": "89 Min.",
-      "bis": "2027-05-01",
-      "link": "https://www.zdf.de/video/serien/havelland-krimi-100/havelland-krimi---hinter-der-fassade-102"
-    },
-    {
-      "titel": "Rechtsanwalt Vernau – Der schwarze Schwan",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Jan Josef Liefers als Berliner Anwalt, der neben einem Toten aufwacht und plötzlich selbst unter Mordverdacht steht. Nach Elisabeth Herrmann: Berlin-Krimi mit Witz und genau der richtigen Prise Selbstironie.",
-      "laenge": "89 Min.",
-      "bis": "2026-12-30",
-      "link": "https://www.zdf.de/video/serien/rechtsanwalt-vernau-104/der-schwarze-schwan-102"
-    },
-    {
-      "titel": "Der letzte Zeuge",
-      "sender": "ZDF",
-      "art": "Serie",
-      "genre": "Krimi",
-      "text": "Ulrich Mühe als Berliner Gerichtsmediziner Dr. Kolmaar, der Mordfälle mit Präzision und feiner Ironie löst. Eine der klügsten deutschen Krimiserien, wunderbar zum Wiedersehen.",
-      "laenge": "9 Staffeln, Folgen à ca. 46 Min.",
-      "bis": "2027-02-18",
-      "link": "https://www.zdf.de/serien/der-letzte-zeuge-274"
-    },
-    {
-      "titel": "Unter Verdacht – Verdecktes Spiel",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Der allererste Fall von Senta Berger als Kriminalrätin Prohacek: In München ermittelt sie gegen Kollegen, die es mit dem Gesetz nicht so genau nehmen. Ein Klassiker, der kein bisschen Staub angesetzt hat.",
-      "laenge": "91 Min.",
-      "bis": "2027-04-10",
-      "link": "https://www.zdf.de/video/serien/unter-verdacht-104/unter-verdacht-180"
-    },
-    {
-      "titel": "Prisoner 951",
-      "sender": "arte",
-      "art": "Miniserie",
-      "genre": "Drama",
-      "text": "Die wahre Geschichte der Britin Nazanin Zaghari-Ratcliffe, die 2016 bei einem Familienbesuch im Iran als angebliche Spionin festgenommen wird, und ihres Mannes, der in London jahrelang für sie kämpft. Bewegend, hervorragend gespielt und britisches Fernsehen von seiner besten Seite.",
-      "laenge": "4 Folgen, die erste 70 Min.",
-      "bis": "2026-12-16",
-      "link": "https://www.zdf.de/serien/collection-index-page-artede-collection-artede-rc-028037-144"
-    },
-    {
-      "titel": "Ku'damm 56",
-      "sender": "ZDF",
-      "art": "Miniserie",
-      "genre": "Drama",
-      "text": "Berlin 1956: Monika Schöllack rebelliert in der Tanzschule ihrer strengen Mutter gegen die Konventionen der Zeit, mit Rock 'n' Roll. Westberliner Fünfziger zum Wiedererkennen, und danach warten noch Ku'damm 59, 63 und 77.",
-      "laenge": "3 Teile à ca. 90 Min.",
-      "bis": "2026-12-27",
-      "link": "https://www.zdf.de/serien/kudamm-104"
-    },
-    {
-      "titel": "Unterleuten – Das zerrissene Dorf",
-      "sender": "ZDF",
-      "art": "Miniserie",
-      "genre": "Drama",
-      "text": "Ein geplanter Windpark spaltet ein brandenburgisches Dorf, und plötzlich werden Freunde zu Feinden. Nach Juli Zehs Bestseller, mit Thomas Thieme, Charly Hübner, Dagmar Manzel und Christine Schorn. Großes Ensemble, große Lust am Zuschauen.",
-      "laenge": "3 Teile à ca. 94 Min.",
-      "bis": "2027-03-10",
-      "link": "https://www.zdf.de/serien/unterleuten-102"
-    },
-    {
-      "titel": "Altes Land",
-      "sender": "ZDF",
-      "art": "Miniserie",
-      "genre": "Drama",
-      "text": "Iris Berben als eigensinnige Vera auf ihrem alten Bauernhof bei Hamburg, wo über Jahrzehnte zwei Frauen Zuflucht finden. Nach Dörte Hansens Roman: herb, warm und mit viel norddeutschem Humor.",
-      "laenge": "2 Teile à ca. 90 Min.",
-      "bis": "2027-04-03",
-      "link": "https://www.zdf.de/filme/altes-land-106"
-    },
-    {
-      "titel": "Neues Land",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Drama",
-      "text": "Jördis Triebel kehrt als Geologin in ihr Heimatdorf im früheren Braunkohlerevier zurück, das heute vom Tourismus lebt – und findet unterm Baggersee ein altes Familiengeheimnis. Klug, gut gespielt, mit Ronald Zehrfeld und Jörg Schüttauf, und ein ganzes Jahr Zeit zum Anschauen.",
-      "laenge": "89 Min.",
-      "bis": "2027-11-22",
-      "link": "https://www.zdf.de/filme/neues-land-movie-100"
-    },
-    {
-      "titel": "In die Sonne schauen",
-      "sender": "ZDF",
-      "art": "Film",
-      "genre": "Drama",
-      "text": "Vier Frauen aus vier Jahrzehnten auf demselben Hof in der Altmark, und die Vergangenheit sickert durch alle Wände. Preisgekrönt in Cannes und zehnfach beim Deutschen Filmpreis – großes, bildgewaltiges Kino, das lange nachhallt.",
-      "laenge": "144 Min.",
-      "bis": "2027-01-08",
-      "link": "https://www.zdf.de/filme/in-die-sonne-schauen-movie-100"
-    },
-    {
-      "titel": "Terra X: Giganten der Kunst – Caspar David Friedrich",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Kultur",
-      "text": "Mondsüchtige Wanderer, Nebelmeere, Kreidefelsen: Das Leben des großen Romantikers, mit Spielszenen und klugen Stimmen wie Florian Illies. Danach möchtest du am liebsten gleich in die Alte Nationalgalerie.",
-      "laenge": "44 Min.",
-      "bis": "2035-07-30",
-      "link": "https://www.zdf.de/video/portraits/terra-x-giganten-der-kunst-100/terra-x-giganten-der-kunst-caspar-david-friedrich-doku-100"
-    },
-    {
-      "titel": "Terra X: Giganten der Kunst – Frida Kahlo",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Kultur",
-      "text": "Von Mexiko-Stadt über New York bis Paris, wo Picasso und Breton ihr zu Füßen lagen: das Leben der Malerin mit den berühmten Augenbrauen. Farbenprächtig erzählt, mit Spielszenen und Fachleuten, die wirklich etwas zu sagen haben.",
-      "laenge": "44 Min.",
-      "bis": "2035-08-16",
-      "link": "https://www.zdf.de/video/portraits/terra-x-giganten-der-kunst-100/terra-x-giganten-der-kunst-frida-kahlo-doku-100"
-    },
-    {
-      "titel": "Das Geheimnis der Meister – Gustav Klimt",
-      "sender": "3sat",
-      "art": "Dokuserie",
-      "genre": "Kultur",
-      "text": "Wie ist Klimts goldene „Judith I“ entstanden? Die Reihe erzählt die Geschichte hinter berühmten Gemälden, und am Ende wird das Bild sogar nachgemalt. Kunstgeschichte zum Mitfiebern, und noch mehr Meister warten.",
-      "laenge": "38 Min. pro Folge",
-      "bis": "2027-06-30",
-      "link": "https://www.zdf.de/dokus/das-geheimnis-der-meister-112"
-    },
-    {
-      "titel": "Die großen Frauen der Kunst",
-      "sender": "ZDF",
-      "art": "Dokuserie",
-      "genre": "Kultur",
-      "text": "Zwei Künstler gehen auf Spurensuche nach den Malerinnen, die die Kunstgeschichte gern unterschlagen hat, los geht's mit Angelika Kauffmann, der „Beyoncé ihrer Zeit“. Lehrreich, frisch und ohne erhobenen Zeigefinger.",
-      "laenge": "2 Folgen à ca. 37 Min.",
-      "bis": "2030-02-21",
-      "link": "https://www.zdf.de/dokus/die-grossen-frauen-der-kunst-110"
-    },
-    {
-      "titel": "Paula Modersohn-Becker. Keine Kompromisse",
-      "sender": "arte",
-      "art": "Doku",
-      "genre": "Kultur",
-      "text": "Worpswede, Paris und eine Malerin, die ihre Zeitgenossen mit ihrem eigenwilligen Stil gründlich verstörte – heute gilt sie als Wegbereiterin der Moderne. Danach juckt es dich garantiert im Pinsel.",
-      "laenge": "53 Min.",
-      "bis": "2027-02-08",
-      "link": "https://www.zdf.de/dokus/paula-modersohn-becker-keine-kompromisse-movie-100"
-    },
-    {
-      "titel": "Terra X History: Nordmänner – Die wahre Geschichte der Wikinger",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Geschichte",
-      "text": "Nicht nur Hörnerhelme und Plünderei: Die Wikinger als Seefahrer, Händler und Entdecker, die 500 Jahre vor Kolumbus in Amerika landeten. Ein bisschen schwedische Vorgeschichte für dich – und ganz ohne Leiche im Schärengarten.",
-      "laenge": "44 Min.",
-      "bis": "2031-06-08",
-      "link": "https://www.zdf.de/video/dokus/terra-x-history-102/nordmaenner--die-wahre-geschichte-der-wikinger-100"
-    },
-    {
-      "titel": "Terra X: Der Geheimcode der Maria Stuart",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Geschichte",
-      "text": "Drei Hobby-Codeknacker entschlüsseln 57 Geheimbriefe, die Maria Stuart in Gefangenschaft schrieb, und lesen 400 Jahre später mit. Ein echter historischer Krimi, nur ohne Kommissar.",
-      "laenge": "44 Min.",
-      "bis": "2035-12-23",
-      "link": "https://www.zdf.de/video/dokus/terra-x-112/terra-x-der-geheimcode-der-maria-stuart-doku-100"
-    },
-    {
-      "titel": "Terra X: Azuchi – Die Burg des Samurai",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Geschichte",
-      "text": "Oda Nobunaga ließ im 16. Jahrhundert eine Prachtburg bauen, von der nach einem Brand nichts blieb – nun wird sie digital wieder aufgebaut. Japan-Reise ganz ohne Jetlag.",
-      "laenge": "44 Min.",
-      "bis": "2036-03-01",
-      "link": "https://www.zdf.de/video/dokus/terra-x-112/terra-x-azuchi-die-burg-des-samurai-doku-100"
-    },
-    {
-      "titel": "Romy und Magda Schneider – Mutter, Tochter, Rivalinnen?",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Kultur",
-      "text": "Neu entdeckte Privatfilme, Briefe und Tagebücher zeigen, wie es zwischen Romy und ihrer Mutter wirklich war – weit weg von der Sissi-Kutsche. Kino-Glamour mit doppeltem Boden.",
-      "laenge": "45 Min.",
-      "bis": "2031-01-04",
-      "link": "https://www.zdf.de/video/dokus/terra-x-history-102/romy-und-magda-schneider-mutter-tochter-rivalinnen-100"
-    },
-    {
-      "titel": "Ku'damm 56 – Die Dokumentation",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Geschichte",
-      "text": "Das echte Westberlin der Fünfziger hinter der Serie: Rolf Eden und seine Clubs, Rock 'n' Roll und eine Jugend, die gegen die Enge aufbegehrt. Perfekt als Nachtisch zu Ku'damm 56 – und vielleicht erkennst du die eine oder andere Ecke wieder.",
-      "laenge": "44 Min.",
-      "bis": "2027-12-22",
-      "link": "https://www.zdf.de/video/dokus/terra-x-history-kudamm-die-dokumentationen-100/kudamm-56-die-dokumentation-zum-leben-und-aufbau-der-50er-100"
-    },
-    {
-      "titel": "Skandinaviens versteckte Paradiese",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Natur",
-      "text": "Elche mit GPS-Halsband in Lappland, seltene Ringelrobben im finnischen Saimaa-Seengebiet und Polarfüchse, die norwegische Ranger aufpäppeln. Der Norden ganz ohne Leiche – dafür mit sehr viel Fell.",
-      "laenge": "44 Min.",
-      "bis": "2029-12-18",
-      "link": "https://www.zdf.de/dokus/skandinaviens-versteckte-paradiese-movie-100"
-    },
-    {
-      "titel": "Terra X: Faszination Erde – Finnland, Suche nach dem Glück",
-      "sender": "ZDF",
-      "art": "Doku",
-      "genre": "Natur",
-      "text": "Tierärztin Hannah Emde will wissen, warum ausgerechnet die Finnen mit minus 40 Grad und langen Winternächten zu den glücklichsten Menschen der Welt zählen. Nordlichter, Rentiere, tausend Seen – und die Antwort hat viel mit Natur zu tun.",
-      "laenge": "44 Min.",
-      "bis": "2031-03-04",
-      "link": "https://www.zdf.de/video/dokus/terra-x-faszination-erde-mit-hannah-emde-dokureihe-100/terra-x-faszination-erde-mit-hannah-emde-finnland-suche-nach-dem-glueck-doku-100"
-    }
-  ],
-  "fernsehen": [
-    {
-      "titel": "Tatort: Lucys Geburtstag",
-      "sender": "ARD",
-      "datum": "2026-12-06",
-      "zeit": "20:15",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Lannert und Bootz finden in Stuttgart eine Leiche in einem gestohlenen Geländewagen. Dazu erzählt der Film von einer ungleichen Freundschaft zweier Frauen.",
-      "link": "https://www.daserste.de/unterhaltung/krimi/tatort/index.html"
-    },
-    {
-      "titel": "Ludwig – Mörderische Rätsel: Stadtführung mit Todesfolge",
-      "sender": "ZDF",
-      "datum": "2026-12-06",
-      "zeit": "22:15",
-      "art": "Serie",
-      "genre": "Krimi",
-      "text": "Ein Rätselautor schlüpft in die Rolle seines Zwillingsbruders und sucht ihn in Cambridge. Very British, mit Witz und kniffligen Spuren.",
-      "link": "https://www.zdf.de/"
-    },
-    {
-      "titel": "Erlebnis Erde – Naturgewalten: Tobende Meere",
-      "sender": "ARD",
-      "datum": "2026-12-07",
-      "zeit": "20:15",
-      "art": "Doku",
-      "genre": "Natur",
-      "text": "Wellen, Stürme und Brandung in großen Bildern. Genau richtig für einen Montagabend auf dem Sofa.",
-      "link": "https://www.daserste.de/"
-    },
-    {
-      "titel": "Die Rückkehr der Biber – Wilde Baumeister",
-      "sender": "arte",
-      "datum": "2026-12-08",
-      "zeit": "17:40",
-      "art": "Doku",
-      "genre": "Natur",
-      "text": "Der Biber ist zurück in Europas Flüssen, auch an der Havel. Eine schöne Naturgeschichte zum Nachmittagstee.",
-      "link": "https://www.arte.tv/de/"
-    },
-    {
-      "titel": "Skandinavien: Rückkehr des Lichts",
-      "sender": "arte",
-      "datum": "2026-12-10",
-      "zeit": "17:30",
-      "art": "Doku",
-      "genre": "Skandinavien",
-      "text": "Wie Menschen und Tiere im hohen Norden die Polarnacht überstehen und das Licht zurückkommt. Um 18:25 folgt gleich der zweite Teil.",
-      "link": "https://www.arte.tv/de/"
-    },
-    {
-      "titel": "Der Zürich-Krimi",
-      "sender": "ARD",
-      "datum": "2026-12-10",
-      "zeit": "20:15",
-      "art": "Film",
-      "genre": "Krimi",
-      "text": "Ein Kunstmäzen wird im Hof seiner eigenen Galerie erschossen. Borchert ermittelt am Zürichsee.",
-      "link": "https://www.daserste.de/"
-    },
-    {
-      "titel": "Naturwunder des Nordens: Lemminge",
-      "sender": "arte",
-      "datum": "2026-12-10",
-      "zeit": "20:15",
-      "art": "Doku",
-      "genre": "Skandinavien",
-      "text": "Der kleine Berglemming zwischen Eis und Schnee in Skandinavien. Um 21:00 geht es weiter zu Norwegens Fjorden.",
-      "link": "https://www.arte.tv/de/"
-    },
-    {
-      "titel": "Skandinaviens Polarfüchse – Die Rückkehr",
-      "sender": "arte",
-      "datum": "2026-12-12",
-      "zeit": "17:15",
-      "art": "Doku",
-      "genre": "Skandinavien",
-      "text": "Polarfüchse in den Bergen Schwedens und Norwegens, eine kleine Erfolgsgeschichte aus dem Fjäll.",
-      "link": "https://www.arte.tv/de/"
-    },
-    {
-      "titel": "Giuseppe Verdi: Requiem – Mailänder Scala 2026",
-      "sender": "arte",
-      "datum": "2026-12-12",
-      "zeit": "22:45",
-      "art": "Konzert",
-      "genre": "Musik",
-      "text": "Verdis großes Requiem aus der Mailänder Scala, mit Chor und Orchester. Gut zum Aufnehmen und am Sonntag in Ruhe hören.",
-      "link": "https://www.arte.tv/de/"
-    }
-  ]
+ "stand": "2026-12-13",
+ "mediathek": [
+  {
+   "titel": "Kommissar Beck – Vilhelm",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Überfall auf einen Steuerberater in Stockholm, bei dem es angeblich nur um teure Uhren geht, und doch steckt viel mehr dahinter. Die neuesten Beck-Fälle sind ruhig erzählt und klug gebaut, ganz in der Tradition von Sjöwall und Wahlöö.",
+   "laenge": "88 Min. (Staffel 10 mit 4 Filmen)",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/vilhelm-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
+  },
+  {
+   "titel": "Kommissar Beck – Der unsichtbare Mann",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Podcaster liegt tot in seiner Wohnung in Vasastan, und das Team um Beck stürzt sich in die Arbeit. Schwedischer geht's kaum: viel Stockholm, wenig Getöse, und am Ende möchte man sofort den nächsten Fall sehen.",
+   "laenge": "90 Min.",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/der-unsichtbare-mann-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
+  },
+  {
+   "titel": "Kommissar Beck – Ein neues Leben",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Martin Beck ist zurück im Dienst, als ein Mitglied einer dänischen Drogenbande tot im Wasser treibt und dessen Kumpane auf Rache sinnen. Peter Haber in seiner Paraderolle: ruhig, knorrig, unbestechlich – ein Wiedersehen mit einem alten Bekannten.",
+   "laenge": "87 Min.",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/ein-neues-leben-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
+  },
+  {
+   "titel": "Kommissar Beck – Im Schatten",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "In einem Stockholmer Vorort wird eine 17-Jährige erschossen, und plötzlich mischt ein maskierter Rächer mit, mit dem Vilhelm Beck heimlich gemeinsame Sache macht. Der vierte Film der neuen Staffel – spannend bis zur letzten Minute.",
+   "laenge": "87 Min.",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/im-schatten-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
+  },
+  {
+   "titel": "Mord im Mittsommer – Gefährliche Verbindungen",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Schärengarten, Holzstege, helle Nächte, und mittendrin ein junger Polizist, der einem Dealer auf die Schliche kommen will. Nach Viveca Sten: Schwedenkrimi wie ein kleiner Kurzurlaub, nur mit Leiche.",
+   "laenge": "89 Min.",
+   "bis": "2027-05-10",
+   "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/gefaehrliche-verbindungen-nach-den-charakteren-von-viveca-steen-100"
+  },
+  {
+   "titel": "Mord im Mittsommer – Linnea",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Unternehmer bricht ausgerechnet bei der Gründungsfeier seiner Stiftung tot zusammen, Strychnin im Spiel, und die halbe Familie wirkt verdächtig. Sandhamn-Krimi mit Staatsanwältin Nora, die eigentlich nie wieder mit Alexander arbeiten wollte – Schwedisch knistert hier nicht nur der Schärenwind.",
+   "laenge": "89 Min.",
+   "bis": "2027-03-08",
+   "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/linnea-nach-den-charakteren-von-viveca-sten-100"
+  },
+  {
+   "titel": "Mord im Mittsommer – Scheinwelten",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Fischer entdeckt vor Sandhamn eine Frauenleiche, und Alexander Forsman und Miriam Biana nehmen die Ermittlungen auf. Klassischer Schärenkrimi: Holzhäuser, Wasser, Geheimnisse – und hinter jeder hübschen Fassade ein Abgrund.",
+   "laenge": "89 Min.",
+   "bis": "2027-05-10",
+   "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/scheinwelten-nach-den-charakteren-von-viveca-sten-100"
+  },
+  {
+   "titel": "Der Kommissar und das Meer – Lichterfest",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Walter Sittler als Robert Anders auf Gotland: Ausgerechnet beim Luciafest kurz vor Weihnachten geschieht ein Unglück. Gotland, Kerzenschein und ein Kommissar mit Herz, schöner kann man den dunklen Herbst nicht beginnen.",
+   "laenge": "89 Min.",
+   "bis": "2028-11-13",
+   "link": "https://www.zdf.de/video/serien/der-kommissar-und-das-meer-104/lichterfest-100"
+  },
+  {
+   "titel": "Der Kommissar und das Meer – Aus glücklichen Tagen",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Auf Gotland häufen sich Einbrüche, in Visby liegt ein Toter, und Robert Anders fragt sich, ob er bei einem alten Fall danebenlag. Ostsee-Licht und schwedische Ruhe – genau dein Samstagabend.",
+   "laenge": "89 Min.",
+   "bis": "2027-10-14",
+   "link": "https://www.zdf.de/video/serien/der-kommissar-und-das-meer-104/aus-gluecklichen-tagen-104"
+  },
+  {
+   "titel": "Agatha Christies Hjerson",
+   "sender": "ZDF",
+   "art": "Miniserie",
+   "genre": "Krimi",
+   "text": "Agatha Christie trifft Schweden: Der schrullige Ex-Ermittler Sven Hjerson soll für eine True-Crime-Show vor die Kamera und löst dabei echte Mordfälle. Augenzwinkernd, elegant und mit einem herrlich eigenwilligen Helden.",
+   "laenge": "Folgen à ca. 85 Min.",
+   "bis": "2027-04-02",
+   "link": "https://www.zdf.de/serien/agatha-christies-hjerson-102"
+  },
+  {
+   "titel": "Der Island-Krimi: Tod der Elfenfrau",
+   "sender": "ARD",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Lavafelder, Nebel und ein Land, in dem man an Elfen glaubt – hier wird der Volksglaube zur Spur in einem Mordfall. Landschaften, bei denen du die Wolldecke enger ziehst.",
+   "laenge": "89 Min.",
+   "bis": "2027-01-15",
+   "link": "https://www.zdf.de/video/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93omq1mjy3ntnmodu2zwe1njc-118/page-video-ard-der-island-krimi-tod-der-elfenfrau-106"
+  },
+  {
+   "titel": "Dan Sommerdahl – Die Enttäuschung",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Forscher wird im Marineinstitut von Helsingør erstochen, kurz nachdem er ein wertvolles Patent nach Amerika verkauft hat. Dänische Idylle mit Hamlet-Schloss im Hintergrund, und ein Ermittler, der darüber gern sein Privatleben vergisst.",
+   "laenge": "89 Min.",
+   "bis": "2027-03-10",
+   "link": "https://www.zdf.de/video/serien/dan-sommerdahl-toedliche-idylle-100/die-enttaeuschung-frei-nach-den-romanen-von-anna-grue-100"
+  },
+  {
+   "titel": "Oxen",
+   "sender": "ZDF",
+   "art": "Serie",
+   "genre": "Krimi",
+   "text": "Ein unbequemer dänischer Elitesoldat zieht sich in den Wald zurück und gerät in eine Verschwörung um einen geheimen Bund. Nach den Bestsellern von Jens Henrik Jensen – und ab Fr 20.11. steht die komplette zweite Staffel online, Nachschub für lange Abende ist also gesichert.",
+   "laenge": "2 Staffeln, je 6 Folgen à ca. 45 Min.",
+   "bis": "2027-02-25",
+   "link": "https://www.zdf.de/serien/oxen-102"
+  },
+  {
+   "titel": "Countdown Copenhagen",
+   "sender": "ZDF",
+   "art": "Serie",
+   "genre": "Krimi",
+   "text": "Eine Kopenhagener U-Bahn wird mitten im Tunnel gestoppt, und eine Journalistin muss zwischen Geiselnehmern und Einsatzleitung vermitteln. Dänischer Nervenkitzel vom Feinsten – Fingernägel vorher in Sicherheit bringen.",
+   "laenge": "2 Staffeln, Folgen à 44 Min.",
+   "bis": "2027-02-05",
+   "link": "https://www.zdf.de/serien/countdown-copenhagen-102"
+  },
+  {
+   "titel": "Under Salt Marsh – Tod in den Salzwiesen",
+   "sender": "ZDF",
+   "art": "Miniserie",
+   "genre": "Krimi",
+   "text": "Ein walisisches Küstendorf, ein Jahrhundertsturm im Anmarsch, und ein Mordfall, der an ein altes ungelöstes Verbrechen rührt. Herrlich atmosphärisch, mit Nebel, Wind und lauter Leuten, die mehr wissen, als sie sagen.",
+   "laenge": "6 Folgen à ca. 52 Min.",
+   "bis": "2027-10-16",
+   "link": "https://www.zdf.de/serien/under-salt-marsh-tod-in-den-salzwiesen-100"
+  },
+  {
+   "titel": "Babylon Berlin",
+   "sender": "ARD",
+   "art": "Serie",
+   "genre": "Krimi",
+   "text": "Berlin 1929: Kommissar Gereon Rath und die patente Charlotte Ritter ermitteln zwischen Tanzpalästen, Unterwelt und politischem Umbruch. Alle fünf Staffeln inklusive Finale stehen bereit – opulenter kann man den Winter nicht verbringen.",
+   "laenge": "5 Staffeln, Folgen à ca. 40–45 Min.",
+   "bis": "2027-09-09",
+   "link": "https://www.zdf.de/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93omvmzje3nteymtu3oda5y2e-160"
+  },
+  {
+   "titel": "Havelland-Krimi – Hinter der Fassade",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Eine Restaurierungsstudentin aus Potsdam wird tot am Havelufer gefunden, und Staatsanwältin Dena Paulos (Dennenesch Zoudé) übernimmt. Ganz neue Reihe aus der Nachbarschaft, die Havel kennst du ja bestens.",
+   "laenge": "89 Min.",
+   "bis": "2027-05-01",
+   "link": "https://www.zdf.de/video/serien/havelland-krimi-100/havelland-krimi---hinter-der-fassade-102"
+  },
+  {
+   "titel": "Rechtsanwalt Vernau – Der schwarze Schwan",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Jan Josef Liefers als Berliner Anwalt, der neben einem Toten aufwacht und plötzlich selbst unter Mordverdacht steht. Nach Elisabeth Herrmann: Berlin-Krimi mit Witz und genau der richtigen Prise Selbstironie.",
+   "laenge": "89 Min.",
+   "bis": "2026-12-30",
+   "link": "https://www.zdf.de/video/serien/rechtsanwalt-vernau-104/der-schwarze-schwan-102"
+  },
+  {
+   "titel": "Der letzte Zeuge",
+   "sender": "ZDF",
+   "art": "Serie",
+   "genre": "Krimi",
+   "text": "Ulrich Mühe als Berliner Gerichtsmediziner Dr. Kolmaar, der Mordfälle mit Präzision und feiner Ironie löst. Eine der klügsten deutschen Krimiserien, wunderbar zum Wiedersehen.",
+   "laenge": "9 Staffeln, Folgen à ca. 46 Min.",
+   "bis": "2027-02-18",
+   "link": "https://www.zdf.de/serien/der-letzte-zeuge-274"
+  },
+  {
+   "titel": "Unter Verdacht – Verdecktes Spiel",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Der allererste Fall von Senta Berger als Kriminalrätin Prohacek: In München ermittelt sie gegen Kollegen, die es mit dem Gesetz nicht so genau nehmen. Ein Klassiker, der kein bisschen Staub angesetzt hat.",
+   "laenge": "91 Min.",
+   "bis": "2027-04-10",
+   "link": "https://www.zdf.de/video/serien/unter-verdacht-104/unter-verdacht-180"
+  },
+  {
+   "titel": "Prisoner 951",
+   "sender": "arte",
+   "art": "Miniserie",
+   "genre": "Drama",
+   "text": "Die wahre Geschichte der Britin Nazanin Zaghari-Ratcliffe, die 2016 bei einem Familienbesuch im Iran als angebliche Spionin festgenommen wird, und ihres Mannes, der in London jahrelang für sie kämpft. Bewegend, hervorragend gespielt und britisches Fernsehen von seiner besten Seite.",
+   "laenge": "4 Folgen, die erste 70 Min.",
+   "bis": "2026-12-16",
+   "link": "https://www.zdf.de/serien/collection-index-page-artede-collection-artede-rc-028037-144"
+  },
+  {
+   "titel": "Ku'damm 56",
+   "sender": "ZDF",
+   "art": "Miniserie",
+   "genre": "Drama",
+   "text": "Berlin 1956: Monika Schöllack rebelliert in der Tanzschule ihrer strengen Mutter gegen die Konventionen der Zeit, mit Rock 'n' Roll. Westberliner Fünfziger zum Wiedererkennen, und danach warten noch Ku'damm 59, 63 und 77.",
+   "laenge": "3 Teile à ca. 90 Min.",
+   "bis": "2026-12-27",
+   "link": "https://www.zdf.de/serien/kudamm-104"
+  },
+  {
+   "titel": "Unterleuten – Das zerrissene Dorf",
+   "sender": "ZDF",
+   "art": "Miniserie",
+   "genre": "Drama",
+   "text": "Ein geplanter Windpark spaltet ein brandenburgisches Dorf, und plötzlich werden Freunde zu Feinden. Nach Juli Zehs Bestseller, mit Thomas Thieme, Charly Hübner, Dagmar Manzel und Christine Schorn. Großes Ensemble, große Lust am Zuschauen.",
+   "laenge": "3 Teile à ca. 94 Min.",
+   "bis": "2027-03-10",
+   "link": "https://www.zdf.de/serien/unterleuten-102"
+  },
+  {
+   "titel": "Altes Land",
+   "sender": "ZDF",
+   "art": "Miniserie",
+   "genre": "Drama",
+   "text": "Iris Berben als eigensinnige Vera auf ihrem alten Bauernhof bei Hamburg, wo über Jahrzehnte zwei Frauen Zuflucht finden. Nach Dörte Hansens Roman: herb, warm und mit viel norddeutschem Humor.",
+   "laenge": "2 Teile à ca. 90 Min.",
+   "bis": "2027-04-03",
+   "link": "https://www.zdf.de/filme/altes-land-106"
+  },
+  {
+   "titel": "Neues Land",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Drama",
+   "text": "Jördis Triebel kehrt als Geologin in ihr Heimatdorf im früheren Braunkohlerevier zurück, das heute vom Tourismus lebt – und findet unterm Baggersee ein altes Familiengeheimnis. Klug, gut gespielt, mit Ronald Zehrfeld und Jörg Schüttauf, und ein ganzes Jahr Zeit zum Anschauen.",
+   "laenge": "89 Min.",
+   "bis": "2027-11-22",
+   "link": "https://www.zdf.de/filme/neues-land-movie-100"
+  },
+  {
+   "titel": "In die Sonne schauen",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Drama",
+   "text": "Vier Frauen aus vier Jahrzehnten auf demselben Hof in der Altmark, und die Vergangenheit sickert durch alle Wände. Preisgekrönt in Cannes und zehnfach beim Deutschen Filmpreis – großes, bildgewaltiges Kino, das lange nachhallt.",
+   "laenge": "144 Min.",
+   "bis": "2027-01-08",
+   "link": "https://www.zdf.de/filme/in-die-sonne-schauen-movie-100"
+  },
+  {
+   "titel": "Terra X: Giganten der Kunst – Caspar David Friedrich",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Kultur",
+   "text": "Mondsüchtige Wanderer, Nebelmeere, Kreidefelsen: Das Leben des großen Romantikers, mit Spielszenen und klugen Stimmen wie Florian Illies. Danach möchtest du am liebsten gleich in die Alte Nationalgalerie.",
+   "laenge": "44 Min.",
+   "bis": "2035-07-30",
+   "link": "https://www.zdf.de/video/portraits/terra-x-giganten-der-kunst-100/terra-x-giganten-der-kunst-caspar-david-friedrich-doku-100"
+  },
+  {
+   "titel": "Terra X: Giganten der Kunst – Frida Kahlo",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Kultur",
+   "text": "Von Mexiko-Stadt über New York bis Paris, wo Picasso und Breton ihr zu Füßen lagen: das Leben der Malerin mit den berühmten Augenbrauen. Farbenprächtig erzählt, mit Spielszenen und Fachleuten, die wirklich etwas zu sagen haben.",
+   "laenge": "44 Min.",
+   "bis": "2035-08-16",
+   "link": "https://www.zdf.de/video/portraits/terra-x-giganten-der-kunst-100/terra-x-giganten-der-kunst-frida-kahlo-doku-100"
+  },
+  {
+   "titel": "Das Geheimnis der Meister – Gustav Klimt",
+   "sender": "3sat",
+   "art": "Dokuserie",
+   "genre": "Kultur",
+   "text": "Wie ist Klimts goldene „Judith I“ entstanden? Die Reihe erzählt die Geschichte hinter berühmten Gemälden, und am Ende wird das Bild sogar nachgemalt. Kunstgeschichte zum Mitfiebern, und noch mehr Meister warten.",
+   "laenge": "38 Min. pro Folge",
+   "bis": "2027-06-30",
+   "link": "https://www.zdf.de/dokus/das-geheimnis-der-meister-112"
+  },
+  {
+   "titel": "Die großen Frauen der Kunst",
+   "sender": "ZDF",
+   "art": "Dokuserie",
+   "genre": "Kultur",
+   "text": "Zwei Künstler gehen auf Spurensuche nach den Malerinnen, die die Kunstgeschichte gern unterschlagen hat, los geht's mit Angelika Kauffmann, der „Beyoncé ihrer Zeit“. Lehrreich, frisch und ohne erhobenen Zeigefinger.",
+   "laenge": "2 Folgen à ca. 37 Min.",
+   "bis": "2030-02-21",
+   "link": "https://www.zdf.de/dokus/die-grossen-frauen-der-kunst-110"
+  },
+  {
+   "titel": "Paula Modersohn-Becker. Keine Kompromisse",
+   "sender": "arte",
+   "art": "Doku",
+   "genre": "Kultur",
+   "text": "Worpswede, Paris und eine Malerin, die ihre Zeitgenossen mit ihrem eigenwilligen Stil gründlich verstörte – heute gilt sie als Wegbereiterin der Moderne. Danach juckt es dich garantiert im Pinsel.",
+   "laenge": "53 Min.",
+   "bis": "2027-02-08",
+   "link": "https://www.zdf.de/dokus/paula-modersohn-becker-keine-kompromisse-movie-100"
+  },
+  {
+   "titel": "Terra X History: Nordmänner – Die wahre Geschichte der Wikinger",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Geschichte",
+   "text": "Nicht nur Hörnerhelme und Plünderei: Die Wikinger als Seefahrer, Händler und Entdecker, die 500 Jahre vor Kolumbus in Amerika landeten. Ein bisschen schwedische Vorgeschichte für dich – und ganz ohne Leiche im Schärengarten.",
+   "laenge": "44 Min.",
+   "bis": "2031-06-08",
+   "link": "https://www.zdf.de/video/dokus/terra-x-history-102/nordmaenner--die-wahre-geschichte-der-wikinger-100"
+  },
+  {
+   "titel": "Terra X: Der Geheimcode der Maria Stuart",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Geschichte",
+   "text": "Drei Hobby-Codeknacker entschlüsseln 57 Geheimbriefe, die Maria Stuart in Gefangenschaft schrieb, und lesen 400 Jahre später mit. Ein echter historischer Krimi, nur ohne Kommissar.",
+   "laenge": "44 Min.",
+   "bis": "2035-12-23",
+   "link": "https://www.zdf.de/video/dokus/terra-x-112/terra-x-der-geheimcode-der-maria-stuart-doku-100"
+  },
+  {
+   "titel": "Terra X: Azuchi – Die Burg des Samurai",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Geschichte",
+   "text": "Oda Nobunaga ließ im 16. Jahrhundert eine Prachtburg bauen, von der nach einem Brand nichts blieb – nun wird sie digital wieder aufgebaut. Japan-Reise ganz ohne Jetlag.",
+   "laenge": "44 Min.",
+   "bis": "2036-03-01",
+   "link": "https://www.zdf.de/video/dokus/terra-x-112/terra-x-azuchi-die-burg-des-samurai-doku-100"
+  },
+  {
+   "titel": "Romy und Magda Schneider – Mutter, Tochter, Rivalinnen?",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Kultur",
+   "text": "Neu entdeckte Privatfilme, Briefe und Tagebücher zeigen, wie es zwischen Romy und ihrer Mutter wirklich war – weit weg von der Sissi-Kutsche. Kino-Glamour mit doppeltem Boden.",
+   "laenge": "45 Min.",
+   "bis": "2031-01-04",
+   "link": "https://www.zdf.de/video/dokus/terra-x-history-102/romy-und-magda-schneider-mutter-tochter-rivalinnen-100"
+  },
+  {
+   "titel": "Ku'damm 56 – Die Dokumentation",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Geschichte",
+   "text": "Das echte Westberlin der Fünfziger hinter der Serie: Rolf Eden und seine Clubs, Rock 'n' Roll und eine Jugend, die gegen die Enge aufbegehrt. Perfekt als Nachtisch zu Ku'damm 56 – und vielleicht erkennst du die eine oder andere Ecke wieder.",
+   "laenge": "44 Min.",
+   "bis": "2027-12-22",
+   "link": "https://www.zdf.de/video/dokus/terra-x-history-kudamm-die-dokumentationen-100/kudamm-56-die-dokumentation-zum-leben-und-aufbau-der-50er-100"
+  },
+  {
+   "titel": "Skandinaviens versteckte Paradiese",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Elche mit GPS-Halsband in Lappland, seltene Ringelrobben im finnischen Saimaa-Seengebiet und Polarfüchse, die norwegische Ranger aufpäppeln. Der Norden ganz ohne Leiche – dafür mit sehr viel Fell.",
+   "laenge": "44 Min.",
+   "bis": "2029-12-18",
+   "link": "https://www.zdf.de/dokus/skandinaviens-versteckte-paradiese-movie-100"
+  },
+  {
+   "titel": "Terra X: Faszination Erde – Finnland, Suche nach dem Glück",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Tierärztin Hannah Emde will wissen, warum ausgerechnet die Finnen mit minus 40 Grad und langen Winternächten zu den glücklichsten Menschen der Welt zählen. Nordlichter, Rentiere, tausend Seen – und die Antwort hat viel mit Natur zu tun.",
+   "laenge": "44 Min.",
+   "bis": "2031-03-04",
+   "link": "https://www.zdf.de/video/dokus/terra-x-faszination-erde-mit-hannah-emde-dokureihe-100/terra-x-faszination-erde-mit-hannah-emde-finnland-suche-nach-dem-glueck-doku-100"
+  },
+  {
+   "titel": "Mord im Mittsommer – Rakel",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Einer der neuesten Sandhamn-Fälle aus 2026: Die neue Polizeichefin gerät in einen Konflikt, als ihr eigener Sohn in einen Fall verwickelt ist. Daneben jagen Alexander und Welpe Kaviarschmuggler in den Schären.",
+   "laenge": "89 Min.",
+   "bis": "2027-03-08",
+   "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/rakel-nach-den-charakteren-von-viveca-sten-100"
+  },
+  {
+   "titel": "Mord im Mittsommer – Vicky",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Alexanders verschwundene Frau Vicky taucht plötzlich wieder auf, ausgerechnet an einem Tatort und mit der Tatwaffe in der Hand. Ein besonders persönlicher Fall der Reihe.",
+   "laenge": "89 Min.",
+   "bis": "2027-05-10",
+   "link": "https://www.zdf.de/video/serien/mord-im-mittsommer-106/vicky-nach-den-charakteren-von-viveca-sten-100"
+  },
+  {
+   "titel": "Der Kommissar und das Meer – Woher wir kommen, wohin wir gehen",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Auf Gotland wird Robert Anders' Ex-Frau tot gefunden, und plötzlich gilt er selbst als verdächtig. Er taucht unter und sucht auf eigene Faust nach der Wahrheit.",
+   "laenge": "90 Min.",
+   "bis": "2027-10-14",
+   "link": "https://www.zdf.de/video/serien/der-kommissar-und-das-meer-104/der-kommissar-und-das-meer---woher-wir-kommen---wohin-wir-gehen-102"
+  },
+  {
+   "titel": "Kommissar Beck – Rage Room",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Antiquitätenhändler wird neben einem Joggingpfad in Stockholm gefunden. Gleichzeitig hilft Josef privat einer alten Schulfreundin, und die beiden Fälle hängen enger zusammen als gedacht.",
+   "laenge": "88 Min.",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/rage-room-nach-den-romanfiguren-von-maj-sjoewall-und-per-wahloeoe-100"
+  },
+  {
+   "titel": "Kommissar Beck – Der verlorene Sohn",
+   "sender": "ZDF",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein Fall von vor fünf Jahren holt Martin Beck wieder ein: Im Wald tauchen Spuren eines verschwundenen jungen Mannes auf. Das Team rollt die alte Akte neu auf und findet Ungereimtheiten.",
+   "laenge": "89 Min.",
+   "bis": "2027-05-17",
+   "link": "https://www.zdf.de/video/serien/kommissar-beck-104/der-verlorene-sohn-nach-den-romanfiguren-von-maj-sjoewall--per-wahloeoe-100"
+  },
+  {
+   "titel": "Terra X: Sebastian Ströbel – Meine Arktis: Im Bann der Polarnacht",
+   "sender": "ZDF",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Eine Reise durch die Polarnacht von Spitzbergen bis Nordnorwegen, mit samischen Rentierhirten und am Ende Nordlicht über einem Fjord. Genau das Richtige für einen dunklen Dezemberabend.",
+   "laenge": "44 Min.",
+   "bis": "2035-12-01",
+   "link": "https://www.zdf.de/video/dokus/terra-x-sebastian-stroebel-meine-arktis-dokureihe-100/terra-x-sebastian-stroebel-meine-arktis-im-bann-der-polarnacht-doku-100"
+  },
+  {
+   "titel": "Abenteuer Lappland: Die Husky-Tour des Lebens (1/3)",
+   "sender": "3sat",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Fünf Schweizer fahren mit Hundeschlitten durch die verschneite Wildnis im finnischen Lappland, Musher Juho führt sie an. Weite, Stille und Huskys, verteilt auf drei Teile.",
+   "laenge": "44 Min.",
+   "bis": "2027-05-24",
+   "link": "https://www.zdf.de/video/dokus/abenteuer-lappland-102/abenteuer-lappland-1-102"
+  }
+ ],
+ "fernsehen": [
+  {
+   "titel": "Tatort: Heilung",
+   "sender": "Das Erste",
+   "datum": "2026-12-13",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Neuer Fall aus Dortmund: Faber und sein früherer Kollege Kossik suchen nach einem zweiten Mord, der genau wie der erste aussieht. Alle Spuren führen zu einem Start-up mit dem Namen Healing.",
+   "link": "https://www.fernsehserien.de/tatort"
+  },
+  {
+   "titel": "Smillas Gespür für Schnee (Folgen 4–6)",
+   "sender": "Das Erste",
+   "datum": "2026-12-14",
+   "zeit": "00:05",
+   "art": "Serie",
+   "genre": "Krimi",
+   "text": "Die neue deutsch-dänische Fassung von Peter Høegs Roman spielt im Jahr 2040, zwischen Kopenhagen und Grönland. In der Nacht laufen die drei letzten Folgen am Stück, gut zum Aufnehmen.",
+   "link": "https://www.fernsehserien.de/smillas-gespuer-fuer-schnee"
+  },
+  {
+   "titel": "SOKO Potsdam: Schatten der Vergangenheit",
+   "sender": "ZDF",
+   "datum": "2026-12-14",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "In einem Feinkostladen in der Nördlichen Vorstadt fallen Schüsse. Die neue Staffel beginnt mit einem 90-minütigen Fall, der ganz in der Nachbarschaft spielt.",
+   "link": "https://www.zdf.de/video/serien/soko-potsdam-100/schatten-der-vergangenheit---teil-1-100"
+  },
+  {
+   "titel": "Der Kommissar und das Meer: Lichterfest",
+   "sender": "3sat",
+   "datum": "2026-12-17",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Gotland kurz vor Weihnachten: Beim Luciafest fängt der Umhang der jungen Lucia Feuer, und Robert Anders rettet sie. Ein Gotland-Krimi mit viel schwedischer Adventsstimmung.",
+   "link": "https://www.zdf.de/serien/der-kommissar-und-das-meer"
+  },
+  {
+   "titel": "Der Zürich-Krimi: Borchert und der Tod auf dem Gleis",
+   "sender": "Das Erste",
+   "datum": "2026-12-17",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein junger Mann wird nachts von einer S-Bahn erfasst. Sein Vater glaubt nicht an einen Unfall, und Borchert findet Lücken im Polizeibericht. Läuft zur selben Zeit wie Lichterfest auf 3sat, also eins von beiden aufnehmen.",
+   "link": "https://www.zdf.de/video/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93ojk0njg5m2u1ngmzotzjyta-186/page-video-ard-borchert-und-der-tod-auf-dem-gleis-100"
+  },
+  {
+   "titel": "die nordstory: Weihnachten im Watt – Festtage auf Amrum, Föhr und Oland",
+   "sender": "NDR",
+   "datum": "2026-12-18",
+   "zeit": "20:15",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Ein neuer Film darüber, wie die Menschen auf den nordfriesischen Inseln und Halligen Weihnachten feiern. Weites Watt, Winterlicht und Inselleben.",
+   "link": "https://www.fernsehserien.de/die-nordstory"
+  },
+  {
+   "titel": "Erlebnis Erde: Tierische Weihnachten – Zwischen Tannenzweigen und Tierpfoten",
+   "sender": "MDR",
+   "datum": "2026-12-19",
+   "zeit": "13:15",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Ein Tierfilm für einen ruhigen Samstagmittag, ganz in winterlicher Stimmung.",
+   "link": "https://www.tvmovie.de/tv/erlebnis-erde-epg-240071885"
+  },
+  {
+   "titel": "Rebecka Martinsson: Denn die Gier wird euch verderben",
+   "sender": "MDR",
+   "datum": "2026-12-19",
+   "zeit": "23:35",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Schwedenkrimi nach Åsa Larsson: Die Stockholmer Anwältin Rebecka Martinsson ermittelt in ihrer Heimat Kiruna, hoch oben im Norden Lapplands. Läuft spät, also am besten aufnehmen.",
+   "link": "https://www.fernsehserien.de/rebecka-martinsson"
+  },
+  {
+   "titel": "Bach: Goldberg-Variationen – Víkingur Ólafsson trifft Olafur Eliasson",
+   "sender": "arte",
+   "datum": "2026-12-20",
+   "zeit": "18:05",
+   "art": "Konzert",
+   "genre": "Musik",
+   "text": "Der isländische Pianist Víkingur Ólafsson spielt Bachs Goldberg-Variationen in einer Marmorkirche am Vierwaldstättersee. Dazu lässt der Künstler Olafur Eliasson das Licht auf den Wänden passend zur Musik wandern.",
+   "link": "https://www.prisma.de/tv-programm/Bach-Goldberg-Variationen,58454328"
+  },
+  {
+   "titel": "Terra X: Faszination Erde – Sambia, Wächter der Wildnis",
+   "sender": "ZDF",
+   "datum": "2026-12-20",
+   "zeit": "19:30",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Hannah Emde reist zu den Viktoriafällen und trifft Menschen, die Nashörner wieder ansiedeln und verwaiste Elefantenkälber großziehen. Große Bilder und eine hoffnungsvolle Geschichte.",
+   "link": "https://www.zdf.de/dokus/faszination-erde-mit-hannah-emde-dokureihe-100"
+  },
+  {
+   "titel": "Tatort: Murot und das Gespenst",
+   "sender": "Das Erste",
+   "datum": "2026-12-20",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Ein neuer Murot-Fall mit Ulrich Tukur: Eine junge Frau wird tot aufgefunden, und ihr Geist will bei der Aufklärung mithelfen. Wie immer bei Murot etwas verspielt und eigenwillig.",
+   "link": "https://www.fernsehserien.de/tatort"
+  },
+  {
+   "titel": "Tatort: Stille Nacht",
+   "sender": "Das Erste",
+   "datum": "2026-12-20",
+   "zeit": "21:45",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Gleich nach Murot noch ein Weihnachts-Tatort aus Bremen: Am ersten Feiertag wird ein Kapitän erschossen aufgefunden, und Moormann und Selb schauen sich die scheinbar so harmonische Familie genauer an.",
+   "link": "https://www.tvmovie.de/tv/tatort-stille-nacht-epg-240212535"
+  }
+ ]
 }
