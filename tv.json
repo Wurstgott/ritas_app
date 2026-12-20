@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13",
+ "stand": "2026-12-20",
  "mediathek": [
   {
    "titel": "Kommissar Beck – Vilhelm",
@@ -200,16 +200,6 @@
    "laenge": "91 Min.",
    "bis": "2027-04-10",
    "link": "https://www.zdf.de/video/serien/unter-verdacht-104/unter-verdacht-180"
-  },
-  {
-   "titel": "Prisoner 951",
-   "sender": "arte",
-   "art": "Miniserie",
-   "genre": "Drama",
-   "text": "Die wahre Geschichte der Britin Nazanin Zaghari-Ratcliffe, die 2016 bei einem Familienbesuch im Iran als angebliche Spionin festgenommen wird, und ihres Mannes, der in London jahrelang für sie kämpft. Bewegend, hervorragend gespielt und britisches Fernsehen von seiner besten Seite.",
-   "laenge": "4 Folgen, die erste 70 Min.",
-   "bis": "2026-12-16",
-   "link": "https://www.zdf.de/serien/collection-index-page-artede-collection-artede-rc-028037-144"
   },
   {
    "titel": "Ku'damm 56",
@@ -454,86 +444,6 @@
  ],
  "fernsehen": [
   {
-   "titel": "Tatort: Heilung",
-   "sender": "Das Erste",
-   "datum": "2026-12-13",
-   "zeit": "20:15",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "Neuer Fall aus Dortmund: Faber und sein früherer Kollege Kossik suchen nach einem zweiten Mord, der genau wie der erste aussieht. Alle Spuren führen zu einem Start-up mit dem Namen Healing.",
-   "link": "https://www.fernsehserien.de/tatort"
-  },
-  {
-   "titel": "Smillas Gespür für Schnee (Folgen 4–6)",
-   "sender": "Das Erste",
-   "datum": "2026-12-14",
-   "zeit": "00:05",
-   "art": "Serie",
-   "genre": "Krimi",
-   "text": "Die neue deutsch-dänische Fassung von Peter Høegs Roman spielt im Jahr 2040, zwischen Kopenhagen und Grönland. In der Nacht laufen die drei letzten Folgen am Stück, gut zum Aufnehmen.",
-   "link": "https://www.fernsehserien.de/smillas-gespuer-fuer-schnee"
-  },
-  {
-   "titel": "SOKO Potsdam: Schatten der Vergangenheit",
-   "sender": "ZDF",
-   "datum": "2026-12-14",
-   "zeit": "20:15",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "In einem Feinkostladen in der Nördlichen Vorstadt fallen Schüsse. Die neue Staffel beginnt mit einem 90-minütigen Fall, der ganz in der Nachbarschaft spielt.",
-   "link": "https://www.zdf.de/video/serien/soko-potsdam-100/schatten-der-vergangenheit---teil-1-100"
-  },
-  {
-   "titel": "Der Kommissar und das Meer: Lichterfest",
-   "sender": "3sat",
-   "datum": "2026-12-17",
-   "zeit": "20:15",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "Gotland kurz vor Weihnachten: Beim Luciafest fängt der Umhang der jungen Lucia Feuer, und Robert Anders rettet sie. Ein Gotland-Krimi mit viel schwedischer Adventsstimmung.",
-   "link": "https://www.zdf.de/serien/der-kommissar-und-das-meer"
-  },
-  {
-   "titel": "Der Zürich-Krimi: Borchert und der Tod auf dem Gleis",
-   "sender": "Das Erste",
-   "datum": "2026-12-17",
-   "zeit": "20:15",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "Ein junger Mann wird nachts von einer S-Bahn erfasst. Sein Vater glaubt nicht an einen Unfall, und Borchert findet Lücken im Polizeibericht. Läuft zur selben Zeit wie Lichterfest auf 3sat, also eins von beiden aufnehmen.",
-   "link": "https://www.zdf.de/video/serien/collection-index-page-ard-collection-ard-dxjuomfyzdpzag93ojk0njg5m2u1ngmzotzjyta-186/page-video-ard-borchert-und-der-tod-auf-dem-gleis-100"
-  },
-  {
-   "titel": "die nordstory: Weihnachten im Watt – Festtage auf Amrum, Föhr und Oland",
-   "sender": "NDR",
-   "datum": "2026-12-18",
-   "zeit": "20:15",
-   "art": "Doku",
-   "genre": "Natur",
-   "text": "Ein neuer Film darüber, wie die Menschen auf den nordfriesischen Inseln und Halligen Weihnachten feiern. Weites Watt, Winterlicht und Inselleben.",
-   "link": "https://www.fernsehserien.de/die-nordstory"
-  },
-  {
-   "titel": "Erlebnis Erde: Tierische Weihnachten – Zwischen Tannenzweigen und Tierpfoten",
-   "sender": "MDR",
-   "datum": "2026-12-19",
-   "zeit": "13:15",
-   "art": "Doku",
-   "genre": "Natur",
-   "text": "Ein Tierfilm für einen ruhigen Samstagmittag, ganz in winterlicher Stimmung.",
-   "link": "https://www.tvmovie.de/tv/erlebnis-erde-epg-240071885"
-  },
-  {
-   "titel": "Rebecka Martinsson: Denn die Gier wird euch verderben",
-   "sender": "MDR",
-   "datum": "2026-12-19",
-   "zeit": "23:35",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "Schwedenkrimi nach Åsa Larsson: Die Stockholmer Anwältin Rebecka Martinsson ermittelt in ihrer Heimat Kiruna, hoch oben im Norden Lapplands. Läuft spät, also am besten aufnehmen.",
-   "link": "https://www.fernsehserien.de/rebecka-martinsson"
-  },
-  {
    "titel": "Bach: Goldberg-Variationen – Víkingur Ólafsson trifft Olafur Eliasson",
    "sender": "arte",
    "datum": "2026-12-20",
@@ -542,6 +452,16 @@
    "genre": "Musik",
    "text": "Der isländische Pianist Víkingur Ólafsson spielt Bachs Goldberg-Variationen in einer Marmorkirche am Vierwaldstättersee. Dazu lässt der Künstler Olafur Eliasson das Licht auf den Wänden passend zur Musik wandern.",
    "link": "https://www.prisma.de/tv-programm/Bach-Goldberg-Variationen,58454328"
+  },
+  {
+   "titel": "Zu Tisch in … Jämtland",
+   "sender": "arte",
+   "datum": "2026-12-20",
+   "zeit": "18:50",
+   "art": "Doku",
+   "genre": "Skandinavien",
+   "text": "Eine Familie in Jämtland deckt das schwedische Julbord, mit allem, was dazugehört. Schön zum Mitgucken, bevor bei dir die Kerzen angehen.",
+   "link": "https://www.fernsehserien.de/zu-tisch-in"
   },
   {
    "titel": "Terra X: Faszination Erde – Sambia, Wächter der Wildnis",
@@ -572,6 +492,96 @@
    "genre": "Krimi",
    "text": "Gleich nach Murot noch ein Weihnachts-Tatort aus Bremen: Am ersten Feiertag wird ein Kapitän erschossen aufgefunden, und Moormann und Selb schauen sich die scheinbar so harmonische Familie genauer an.",
    "link": "https://www.tvmovie.de/tv/tatort-stille-nacht-epg-240212535"
+  },
+  {
+   "titel": "Terra Mater: Lappland – im Reich der Rentiere",
+   "sender": "ServusTV",
+   "datum": "2026-12-21",
+   "zeit": "13:00",
+   "art": "Doku",
+   "genre": "Natur",
+   "text": "Rentiere, Bären und Nordlichter im hohen Norden. Eine ruhige Stunde Natur zur Mittagszeit.",
+   "link": "https://www.fernsehserien.de/terra-mater"
+  },
+  {
+   "titel": "Ostseereport: Winter in Nordschweden",
+   "sender": "NDR",
+   "datum": "2026-12-23",
+   "zeit": "16:15",
+   "art": "Doku",
+   "genre": "Skandinavien",
+   "text": "Winterbaden, Eisforschung und Läufer auf dem Eis im Norden Schwedens. Passt gut zu einer Tasse Tee am Nachmittag.",
+   "link": "https://www.fernsehserien.de/ostseereport"
+  },
+  {
+   "titel": "Abenteuer Schweden – Der Norden",
+   "sender": "phoenix",
+   "datum": "2026-12-24",
+   "zeit": "13:30",
+   "art": "Doku",
+   "genre": "Skandinavien",
+   "text": "Lappland, seine Tiere und das Eishotel. Direkt davor um 12:45 läuft der Teil über den Süden mit Stockholm.",
+   "link": "https://www.fernsehserien.de/abenteuer-schweden"
+  },
+  {
+   "titel": "Nordseereport Spezial: Weihnachtsbräuche in Skandinavien",
+   "sender": "NDR",
+   "datum": "2026-12-24",
+   "zeit": "17:35",
+   "art": "Doku",
+   "genre": "Skandinavien",
+   "text": "Wie in Dänemark, Norwegen und Schweden Weihnachten gefeiert wird. Vielleicht entdeckst du einen Brauch, den du noch nicht kanntest.",
+   "link": "https://www.fernsehserien.de/nordseereport"
+  },
+  {
+   "titel": "Inga Lindström: Liebe verjährt nicht",
+   "sender": "ZDF",
+   "datum": "2026-12-26",
+   "zeit": "15:15",
+   "art": "Film",
+   "genre": "Schweden",
+   "text": "Ein geschenktes Gemälde bringt eine Familie durcheinander, und Maren geht der Geschichte des Malers nach. Leichte Schwedenkost für den Feiertagsnachmittag.",
+   "link": "https://www.fernsehserien.de/inga-lindstroem"
+  },
+  {
+   "titel": "Tatort: Die guten Leute",
+   "sender": "Das Erste",
+   "datum": "2026-12-26",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Neuer Fall aus Köln: Ballauf und Schenk ermitteln rund um eine Bio-Bäckerei, die nach außen wie ein Vorzeige-Familienbetrieb wirkt.",
+   "link": "https://www.fernsehserien.de/tatort"
+  },
+  {
+   "titel": "Maria Wern, Kripo Gotland: Der letzte Vorhang",
+   "sender": "Das Erste",
+   "datum": "2026-12-26",
+   "zeit": "21:45",
+   "art": "Film",
+   "genre": "Schwedenkrimi",
+   "text": "Maria Wern ist zurück! Ein Schauspieler stirbt auf der Bühne, angeblich durch eigene Hand, doch Maria findet Ungereimtheiten im Ensemble.",
+   "link": "https://www.fernsehserien.de/maria-wern-kripo-gotland"
+  },
+  {
+   "titel": "Tatort: Dann sind wir Helden",
+   "sender": "Das Erste",
+   "datum": "2026-12-27",
+   "zeit": "20:15",
+   "art": "Film",
+   "genre": "Krimi",
+   "text": "Einer der letzten Fälle für Eisner und Fellner aus Wien. Die beiden verabschieden sich bald, also lieber nicht verpassen.",
+   "link": "https://www.fernsehserien.de/tatort"
+  },
+  {
+   "titel": "Maria Wern, Kripo Gotland: Blutsbande",
+   "sender": "Das Erste",
+   "datum": "2026-12-27",
+   "zeit": "21:45",
+   "art": "Film",
+   "genre": "Schwedenkrimi",
+   "text": "Diesmal führt die Spur in einen Golfclub auf Gotland, wo alte Verbindungen und Machtspiele aufeinandertreffen.",
+   "link": "https://www.fernsehserien.de/maria-wern-kripo-gotland"
   }
  ]
 }
