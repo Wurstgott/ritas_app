@@ -23,3 +23,7 @@ nav.tabs button > .tab-zahl.tz-neu::after { animation: tz-ring 1.2s ease-out 1; 
 :root[data-motion="ruhig"] nav.tabs button > .tab-zahl.tz-neu, :root[data-motion="ruhig"] nav.tabs button > .tab-zahl.tz-neu::after { animation: none; }
 /* Wortmarke „Ritas App“ ist antippbar (→ Heute) und steht in HAPSEL: Bezugssystem fürs iOS-label.hap */
 .wm-text { position: relative; cursor: pointer; }
+/* 27.12.: Reiter „Rückblick“ entfernt – drei Laschen, gleich breit, mit etwas mehr Luft; bei Schrift 3 bleibt jedes Wort ganz */
+nav.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-left: 12px; padding-right: 12px; }
+nav.tabs span { font-size: clamp(.78rem, 3.8vw, .95rem); overflow: visible; white-space: nowrap; }
+html[data-size="3"] nav.tabs span { font-size: clamp(.8rem, 4vw, 1rem); }

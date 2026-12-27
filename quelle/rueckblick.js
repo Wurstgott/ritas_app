@@ -1,5 +1,9 @@
 /* ============================================================
-   Rückblick (Umbau nach Feinkonzept vom 22.10., Nachtrag und Blindvergleich)
+   Tagebuch (früher Reiter „Rückblick“; Umbau nach Feinkonzept vom 22.10., Nachtrag und Blindvergleich)
+   27.12. (Ritas Wunsch): Der Reiter ist weg, Tagesfarbe und Wochenansicht auch. Das Tagebuch ist ein Blatt,
+   erreichbar über das Fach „Tagebuch“ unter „Ideen“ und die Leiste auf „Heute“ (abends, oder wenn es ein paar Tage wartet).
+   Inhalt des Blatts: Für dein Tagebuch (Frage, „Was war heute schön?“, Merkzettel) · Zum Nachlesen (Schöne Momente, Alle Tage).
+   Alles im Spielstand bleibt (S.jf, S.rueckblick, …), es wird nur nicht mehr gezeigt. rbAnsicht() bleibt als toter Weg stehen.
    Reihenfolge fest: Kopf · Für dein Tagebuch (#abend) · Diese Woche · Deine Tage · Postkarte · Zum Nachlesen.
    Nur der Inhalt der ersten Karte wechselt mit der Uhrzeit (Morgen 4–10:59, Tag 11–16:59, Abend 17–3:59).
    „Was war heute schön?“ (Sieger im Blindvergleich, Basis „Schönster Moment“): ein Satz, ein Knopf.
@@ -47,8 +51,8 @@ function rbZustand() {
   const std = jetzt().getHours(), h = heute();
   if ((typeof RUNDGANG !== "undefined" && RUNDGANG && RUNDGANG.aktiv) || RB.offen === h) return "abend";
   if (std >= 17 || std < 4) return "abend";
-  if (std < 11) return rbTagHatWas(tagPlus(h, -1)) ? "morgen" : "tag";
-  return "tag";
+  if (std < 11 && rbTagHatWas(tagPlus(h, -1)) && !rbGeschrieben([tagPlus(h, -1)])) return "morgen"; // morgens: die Frage zu gestern
+  return "abend";
 }
 function rbKurzDatum(t) { const d = tagDatum(t); return `${d.getDate()}. ${RB_KURZMONAT[d.getMonth()]}`; }
 
@@ -134,8 +138,8 @@ function rbSchoenSpeichern() {
   const erstes = f.some(x => x.v) && !bezahlt;
   if (erstes) dankS().taler[t] = 1;
   sheetZu(); render({ halteScroll: true, ohneAnim: true });
-  // Karte so zeigen, dass der Eintrag frei steht (nicht unter der Tab-Leiste); kein Toast über dem Text
-  const k = $("#ab-schoen"); if (k) k.scrollIntoView({ block: "nearest", behavior: "auto" });
+  // das Tagebuch-Blatt darunter frischt render() auf (siehe unten); den Eintrag im Blatt zeigen
+  const k = $("#ab-schoen"); if (k && typeof imBlattZeigen === "function") try { imBlattZeigen(k, "nearest"); } catch (e) { }
   haptik("erfolg");
   if (erstes) rbTalerFlug(RB_SCHOEN_TALER);
   else if (geaendert) speichern();
@@ -173,7 +177,6 @@ function rbAbendKarte() {
     </div></section>`;
   }
   const morgen = z === "morgen", t = morgen ? tagPlus(h, -1) : rbAbendTag(), wort = morgen ? "Gestern" : "Heute";
-  const l = rbFarben(t);
   const frueher = S.tbModus === "frueher";
   const fr = frueher ? tbFrueherFragen() : rbFragen(t); RB_FRAGEN = fr;
   const f = fr[(S.tbDreh || 0) % fr.length] || "";
@@ -184,25 +187,16 @@ function rbAbendKarte() {
        <p class="klein ab-huhn">${S.huhn ? "Hühnchen liest nicht mit, Ehrenwort." : "Die App liest nicht mit."}</p>
        <div class="zeile ab-knoepfe"><button class="knopf klein leise" data-act="tb-andere">Andere Frage</button></div></div>`
     : `<div class="zeile ab-knoepfe stapel-mitte"><button class="knopf haupt" data-act="tb-geschrieben">${ic("feder")} Ins Tagebuch geschrieben</button><button class="knopf klein leise" data-act="tb-andere">Andere Frage</button></div>`;
-  // Farbe: abends für heute (jfFrageHTML, eingebettet), morgens „Farbe für gestern“ nachtragen (aufklappbar)
-  let farbe = "";
-  if (rbJfAn()) {
-    if (morgen) {
-      farbe = l.length || RB.farbeNach === t
-        ? jfFrageHTML({ tag: t, titel: "Farbe für gestern", rahmen: false })
-        : `<div class="ab-zeile"><span class="ab-zeile-titel">Farbe für gestern</span><button class="knopf klein leise" data-act="rb-farbe-nach" data-tag="${t}">Farbe nachtragen</button></div>`;
-    } else farbe = jfFrageHTML({ tag: t, titel: t === h ? "Farbe für heute" : "Farbe für gestern", rahmen: false });
-  }
+  // Tagesfarbe entfällt (27.12.): S.jf bleibt gespeichert, gefragt wird nicht mehr
   const merkOffen = (S.tbMerk || []).length > 0 || morgen;
   return `<section class="abschnitt" id="abend"><div class="bogen tb-karte abendblatt zustand-${z}">
-    <div class="ab-kopf"><span class="ab-kicker">Für dein Tagebuch <span class="ab-kicker-zeit">· ${morgen ? "Gestern" : "Heute Abend"}</span></span>${l.length ? jfFeld(l, "klein ab-feld") : ""}</div>
+    <div class="ab-kopf"><span class="ab-kicker">${morgen ? "Gestern" : jetzt().getHours() >= 17 || jetzt().getHours() < 4 ? "Heute Abend" : "Heute"}</span></div>
     ${rbStichworteHTML(t, wort, morgen)}
     <div class="chips tb-modus" role="group" aria-label="Frage zu">${chip(!frueher, wort, `data-act="tb-modus" data-v="heute"`)}${chip(frueher, "Früher", `data-act="tb-modus" data-v="frueher"`)}</div>
     <p class="serif tb-frage ab-frage">${esc(f)}</p>
     ${frueher ? `<p class="ab-frueher-link"><button class="link-knopf" data-act="lebensbuch">Mehr Fragen von früher</button></p>` : ""}
     ${knoepfe}
     ${morgen ? "" : `<div class="ab-trenn punkt" aria-hidden="true"></div>${rbSchoenHTML(t)}`}
-    ${farbe ? `<div class="ab-trenn punkt" aria-hidden="true"></div><div class="ab-farbe">${farbe}</div>` : ""}
     <div class="ab-trenn perfo" aria-hidden="true"></div>
     ${rbMerkHTML(merkOffen)}
   </div></section>`;
@@ -259,7 +253,7 @@ function rbNachlesenHTML() {
   const karte = (icon, titel, vor, act) => `<button class="rb-karteikarte" data-act="${act}"><span class="rb-kk-ic" aria-hidden="true">${ic(icon)}</span><span class="rb-kk-text"><span class="rb-kk-titel">${esc(titel)}</span><span class="rb-kk-vor">${esc(vor)}</span></span></button>`;
   // ohne Zähler (Vorgabe Psychologin): Vorschau ist der letzte Satz
   if (schoen.length) { const s = rbSchoen(schoen[0])[0] || ""; k.push(karte("stern", "Schöne Momente", `„${s.length > 34 ? s.slice(0, 32) + "…" : s}“`, "rb-nl-schoen")); }
-  if (zul.length) k.push(karte("uhr", "Wann war das zuletzt?", `${zul[0][0].replace(/^Ausflug: .*/, "Ausflug")} · ${rbWann(zul[0][1])}`, "rb-nl-zuletzt"));
+  // „Wann war das zuletzt?“ entfällt mit dem Rückblick (27.12.); rbZuletztSheet bleibt für alte Knöpfe
   if (alle) k.push(karte("buch", "Alle Tage", "Einträge ansehen und ändern", "rb-nl-alle"));
   if (!k.length) return "";
   return `<section class="abschnitt rb-nachlesen"><h2>Zum Nachlesen</h2><div class="rb-kartei">${k.join("")}</div></section>`;
@@ -307,23 +301,74 @@ function rbAnsicht() {
   return html;
 }
 
-/* ---------- Leiste auf „Heute“ (ab 17 Uhr bis 3:59) ---------- */
+/* ---------- Leiste auf „Heute“: ab 17 Uhr bis 3:59, tagsüber nur, wenn das Tagebuch ein paar Tage wartet ---------- */
 function abendLeisteAn() { const s = jetzt().getHours(); return s >= 17 || s < 4; }
+/* Wie viele Tage seit dem letzten „Ins Tagebuch geschrieben“? 0 = heute (oder nie geschrieben: dann wird nicht gemahnt) */
+function tbWarteTage() {
+  try {
+    const l = S.eintraege.filter(e => e && e.t === "tagebuch" && /^\d{4}-\d{2}-\d{2}$/.test(e.tag || "")).map(e => e.tag).sort().pop();
+    if (!l) return 0;
+    return Math.max(0, Math.round((tagDatum(heute()) - tagDatum(l)) / 864e5));
+  } catch (e) { return 0; }
+}
+// ab drei Tagen ohne Tagebuch eine sanfte Erinnerung (Ritas Wunsch: „schon 3–4 Tage nicht geschrieben“). Nur Funktionen, kein var/const:
+// abendLeisteHTML läuft schon beim ersten render(), bevor diese Datei ausgewertet ist.
+function tbWartet() { return tbWarteTage() >= 3; }
+function tbZahlwort(n) { return ["", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben"][n] || String(n); }
+function tbWarteText() {
+  const n = tbWarteTage();
+  if (n >= 8) return A("Dein Tagebuch wartet seit über einer Woche. Magst du heute eine Frage?", "Ihr Tagebuch wartet seit über einer Woche. Mögen Sie heute eine Frage?");
+  return A(`Dein Tagebuch wartet seit ${tbZahlwort(n)} Tagen. Magst du heute eine Frage?`, `Ihr Tagebuch wartet seit ${tbZahlwort(n)} Tagen. Mögen Sie heute eine Frage?`);
+}
+/* Untertitel des Fachs „Tagebuch“ unter „Ideen“ (views.js cFunde) */
+function tbKachelText() {
+  try {
+    if (rbGeschrieben([heute()])) return "Heute schon geschrieben";
+    if (tbWartet()) return `Wartet seit ${tbWarteTage() >= 8 ? "über einer Woche" : tbZahlwort(tbWarteTage()) + " Tagen"}`;
+    return abendLeisteAn() ? "Deine Frage für heute Abend" : "Abends eine Frage, dazu der Merkzettel";
+  } catch (e) { return "Eine Frage für heute Abend"; }
+}
 function abendLeisteHTML() {
   try {
-    if (!abendLeisteAn() || !S.onboard) return "";
-    const t = rbAbendTag(), h = heute(), l = rbFarben(t);
+    if (!S.onboard) return "";
+    const wartet = tbWartet();
+    if (!abendLeisteAn() && !wartet) return "";
+    const t = rbAbendTag(), h = heute();
     const erledigt = [];
     if (rbGeschrieben([t, h])) erledigt.push("Ins Tagebuch geschrieben");
     if (rbSchoen(t).length) erledigt.push("Schönes aufgeschrieben ✓");
-    if (l.length) erledigt.push(`Farbe: ${jfNamen(l)}`);
     const unter = erledigt.length ? erledigt.join(" · ")
-      : S.tf[h] === "D" ? (rbJfAn() ? A("Wenn du magst: eine Frage und eine Farbe", "Wenn Sie mögen: eine Frage und eine Farbe") : A("Wenn du magst: eine Frage", "Wenn Sie mögen: eine Frage"))
-      : `Eine Frage für heute Abend, was schön war${rbJfAn() ? ", Farbe für den Tag" : ""}`;
-    const bild = l.length ? jfFeld(l, "klein abend-leiste-feld") : ic("feder");
-    return `<section class="abschnitt"><div class="liste"><button class="liste-zeile k-geist abend-leiste" data-act="abend-zu">${bild}<span class="text"><span class="titel">Für dein Tagebuch</span><br><span class="unter">${esc(unter)}</span></span>${ic("pfeil", "pfeil")}</button></div></section>`;
+      : wartet ? tbWarteText()
+      : S.tf[h] === "D" ? A("Wenn du magst: eine Frage", "Wenn Sie mögen: eine Frage")
+      : "Eine Frage für heute Abend und was heute schön war";
+    return `<section class="abschnitt"><div class="liste"><button class="liste-zeile k-geist abend-leiste" data-act="abend-zu">${ic("feder")}<span class="text"><span class="titel">Für dein Tagebuch</span><br><span class="unter">${esc(unter)}</span></span>${ic("pfeil", "pfeil")}</button></div></section>`;
   } catch (e) { console.warn(e); return ""; }
 }
+
+/* ---------- Das Tagebuch-Blatt ---------- */
+function tbBlattInhalt() {
+  RB_FRAGEN = null;
+  return rbAbendKarte() + (rbHatDaten() ? rbNachlesenHTML() : "");
+}
+function tagebuchSheet() {
+  RB.offen = ""; // morgens darf die Karte nach gestern fragen (rbZustand)
+  // aus einem anderen Blatt heraus (z. B. Max-Brief): sauber darüberlegen, aus der Leiste: allein
+  sheet({ titel: "Tagebuch", id: "tagebuch", inhalt: tbBlattInhalt() });
+}
+function tbBlattAuffrischen() {
+  const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "tagebuch") return;
+  sheetInhalt(tbBlattInhalt());
+}
+/* render() frischt das Blatt mit auf: alle Tagebuch-Aktionen (extras.js tbAktion, „Schön“ speichern …) rufen render() */
+(function () {
+  const alt = render;
+  render = function (opt) { const r = alt(opt); try { tbBlattAuffrischen(); } catch (e) { console.warn(e); } return r; };
+})();
+/* Alte Wege zum Reiter „tagebuch“ (Rundgang-Reste, ältere Knöpfe) führen zum Blatt */
+(function () {
+  const alt = wechsleTab;
+  wechsleTab = function (id) { if (id === "tagebuch") { tagebuchSheet(); return; } return alt(id); };
+})();
 
 /* ---------- Zuhause: Kurze Post und Fundstücke ---------- */
 function kurzePostZeile() {
@@ -351,10 +396,8 @@ function rbBlattAuffrischen() {
   else if (sh.dataset.id === "rb-alle") sheetInhalt(`<p class="klein" style="margin-top:0">Antippen zum Ändern oder Löschen.</p>${rbAlleInhalt()}`);
 }
 function rbZuAbend() {
-  RB.offen = heute();
-  if (SHEETS.length) alleSheetsZu();
-  if (TAB !== "tagebuch") wechsleTab("tagebuch"); else render({ halteScroll: true, ohneAnim: true });
-  setTimeout(() => { const el = $("#abend"); if (el) el.scrollIntoView({ block: "start", behavior: "auto" }); rbNichtHalb(); }, 120);
+  const offen = SHEETS.length > 0;
+  if (offen) { alleSheetsZu(); setTimeout(tagebuchSheet, 260); } else tagebuchSheet();
 }
 /* Kein Knopf halb unter der Tab-Leiste: ragt „Aufschreiben“ teilweise darunter, ein Stück weiter schieben */
 function rbNichtHalb() {
@@ -365,6 +408,8 @@ function rbNichtHalb() {
 function rbAktion(a, d, el) {
   switch (a) {
     case "abend-zu": rbZuAbend(); return true;
+    case "tagebuch-auf": tagebuchSheet(); return true;
+    case "rueckblick": tagebuchSheet(); return true; // Wochenrückblick entfällt (27.12.); alte Knöpfe führen zum Tagebuch
     case "abend-auf": RB.offen = heute(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return true;
     case "moment": rbSchoenSheet(); return true; // alter Weg (Hinweise, ältere Knöpfe) → dasselbe Blatt
     case "rb-schoen": rbSchoenSheet(!!(d && d.mehr)); return true;

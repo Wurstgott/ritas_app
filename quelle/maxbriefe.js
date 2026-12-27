@@ -182,7 +182,7 @@ const MB_FUNKTIONEN = [
   { id: "buecher", text: "dass du dir in der App ein Bücherregal einrichten kannst? Mit Lesezeichen für Harry Potter und ein paar Tipps von mir.", knopf: "Zum Bücherregal" },
   { id: "winter", text: "dass es eine Ecke „Gut durch den Winter“ gibt? Tees, Ingwer-Tricks und solche Sachen. Mama hat ihren Teil beigesteuert, man merkt’s.", knopf: "Gut durch den Winter", m: [10, 11, 12, 1, 2, 3] },
   { id: "angebote", text: "dass die App jeden Sonntag neue Angebote in Spandau raussucht? Konzerte, Feste, Treffs. Mit einem Tipp steht’s auf deiner Liste.", knopf: "Angebote ansehen" },
-  { id: "tagebuch", text: "dass unter „Rückblick“ jeden Abend eine Frage fürs Tagebuch wartet? Wahlweise auch eine von früher. Fürs Papier-Tagebuch, die App liest nicht mit.", knopf: "Zur Tagebuchfrage" },
+  { id: "tagebuch", text: "dass unter „Ideen“ dein Tagebuch liegt? Jeden Abend wartet da eine Frage, wahlweise auch eine von früher. Fürs Papier-Tagebuch, die App liest nicht mit.", knopf: "Zur Tagebuchfrage" },
   { id: "kramladen", text: "dass du mit deinen Talern im Kramladen einkaufen kannst? Sachen fürs Bild, kleine Spiele, Klänge. Hühnchen hat sich auch schon was ausgeguckt.", knopf: "Zum Kramladen" },
   { id: "kleiderschrank", text: "dass es unter „Zuhause“ einen Kleiderschrank gibt? Hühnchen als Detektiv, du mit Sonnenhut. Ich sag nur: Wikingerhelm.", knopf: "Zum Kleiderschrank" },
   { id: "goennen", text: "dass ab und zu eine Gönn-Karte für dich auftaucht? Kleine Sachen, die einfach nur schön sind. Ohne Grund, ohne Haken. Alle liegen unter „Zuhause“ in deiner Sammlung.", knopf: "Gönn-Karten" },
@@ -194,7 +194,7 @@ const MB_FUNKTIONEN = [
 ];
 /* … und wenn schon alles entdeckt ist: Max’ Lieblings-Tipps */
 const MB_LIEBLING = [
-  { id: "l-moment", text: "Mein Lieblingsding in der App ist „Was war heute schön?“ im Rückblick. Ein Satz am Abend, und nach einem Monat hast du eine kleine Sammlung.", knopf: "Was war heute schön?" },
+  { id: "l-moment", text: "Mein Lieblingsding in der App ist „Was war heute schön?“ im Tagebuch unter „Ideen“. Ein Satz am Abend, und nach einem Monat hast du eine kleine Sammlung.", knopf: "Was war heute schön?" },
   { id: "l-lebensbuch", text: "Mein Lieblingstipp gerade: die Erzählfragen unter „Ideen“. Such dir eine aus und erzähl sie mir beim nächsten Telefonat. Ich hab Zeit mitgebracht.", knopf: "Erzählfragen" },
   { id: "l-wissen", text: "Ich les selbst gern die Wissen-Häppchen unter „Ideen“. Mein Liebling ist der mit den Staunspaziergängen.", knopf: "Wissen" },
   { id: "l-bingo", text: "Das Forst-Bingo ist mein heimlicher Favorit. Eichhörnchen, Specht, Pilz: Wer zuerst eine Reihe hat, darf angeben.", knopf: "Forst-Bingo" },
@@ -350,7 +350,7 @@ function mbWusstest(key) {
   const offen = MB_FUNKTIONEN.filter(f => !mbHat(f.id) && (!f.m || f.m.includes(mon)) && f.id !== M.letzteEmpf && mbZiel(f.id));
   let w = offen.length ? offen[hash32("wd" + key + S.seed) % offen.length] : null;
   if (w) { M.letzteEmpf = w.id; return { id: w.id, text: "Wusstest du eigentlich, " + w.text, knopf: w.knopf }; }
-  const lieb = MB_LIEBLING.filter(f => f.id !== M.letzteEmpf);
+  const lieb = MB_LIEBLING.filter(f => f.id !== M.letzteEmpf && (!f.knopf || mbZiel(f.id))); // ohne Ziel (z. B. Wochenrückblick) kein Tipp
   w = lieb[hash32("wl" + key + S.seed) % lieb.length]; M.letzteEmpf = w.id;
   return { id: w.id, text: w.text, knopf: w.knopf, lieb: true };
 }
@@ -508,14 +508,14 @@ function mbZiel(id) {
   const tab = (t, sel) => () => { wechsleTab(t); setTimeout(() => { const el = sel && $(sel); if (el) { el.scrollIntoView({ block: "center", behavior: REDUCED() ? "auto" : "smooth" }); el.classList.add("mb-zeig"); setTimeout(() => el.classList.remove("mb-zeig"), 2600); } }, 120); };
   const akt = a => () => aktion(a, {}, null);
   const Z = {
-    plaudern: typeof telAktion === "function" && akt("tel-auf"), karin: typeof bvAktion === "function" && akt("bv-auf"), tv: typeof tvAktion === "function" && akt("tv-auf"),
+    plaudern: false, /* „Kurz plaudern“ entfernt (27.12.): kein Tipp, kein Knopf */ karin: typeof bvAktion === "function" && akt("bv-auf"), tv: typeof tvAktion === "function" && akt("tv-auf"),
     buecher: typeof lesebegleiterSheet === "function" && akt("lesebegleiter"), winter: typeof winterAktion === "function" && akt("wi-auf"), angebote: akt("angebote"),
-    tagebuch: typeof tbAktion === "function" && (() => { if (typeof RB === "object") RB.offen = heute(); if (TAB === "tagebuch") render({ ohneAnim: true }); tab("tagebuch", "#abend")(); }), kramladen: () => ladenSheet(),
+    tagebuch: typeof tagebuchSheet === "function" && (() => tagebuchSheet()), kramladen: () => ladenSheet(),
     kleiderschrank: typeof skAktion === "function" && (() => skAktion("sk-schrank", {}, null)), goennen: typeof gkSheet === "function" && (() => (typeof sammlungFach === "function" ? sammlungFach(gkSheet) : gkSheet())),
     gesicht: typeof avatarEditor === "function" && (() => { const m = (S.menschen || []).find(x => x.id === "nachbarin" && !personFest(x)) || (S.menschen || []).find(x => x.id !== "daniel" && !personFest(x)); if (m) avatarEditor(m.id); else { EINST_OFFEN = new Set(["menschen"]); einstellungenSheet(); } }), notfall: typeof ruheAktion === "function" && akt("ruhe-plan"),
     huhn: S.huhn !== false && (() => tab("heute", ".huhn-karte")()), bild: () => tab("lichtung", "#buehne-gross")(), wetter: typeof skAktion === "function" && (() => skAktion("sk-wetter", {}, null)),
     "l-moment": typeof rbSchoenSheet === "function" ? (() => rbSchoenSheet()) : akt("moment"), "l-lebensbuch": akt("lebensbuch"), "l-wissen": akt("wissen"), "l-bingo": typeof bingoSheet === "function" && (() => bingoSheet()), "l-vorhaben": akt("missionen"),
-    "l-setzkasten": () => (typeof sammlungFach === "function" ? sammlungFach(setzkastenSheet) : akt("setzkasten")()), "l-stufen": () => (typeof sammlungFach === "function" ? sammlungFach(stufenSheet) : akt("stufen")()), "l-woche": akt("rueckblick"), "l-hp": akt("lesebegleiter"), "l-ausflug": akt("ausflug")
+    "l-setzkasten": () => (typeof sammlungFach === "function" ? sammlungFach(setzkastenSheet) : akt("setzkasten")()), "l-stufen": () => (typeof sammlungFach === "function" ? sammlungFach(stufenSheet) : akt("stufen")()), "l-woche": false, /* Wochenrückblick entfällt (27.12.) */ "l-hp": akt("lesebegleiter"), "l-ausflug": akt("ausflug")
   };
   return Z[id] || null;
 }

@@ -1,5 +1,8 @@
 /* ============================================================
    Spaß-Telefon: mit Hühnchen, Max oder Christiane plaudern.
+   27.12. (Ritas Wunsch): „Kurz plaudern“ ist raus – keine Auswahl mehr (telAuswahlSheet wird nirgends mehr geöffnet,
+   „tel-auf“ schließt nur noch), kein „Jemand anderen anrufen“, kein „Nochmal anrufen“ (außer bei Elsbeth, Akte).
+   Die Gesprächs-Maschine bleibt: Anrufe aus Besuchen (ereignisse.js „tel:…“), Elsbeth (hp.js) und Sebastian (fitness.js).
    Gespräche aus D.anrufe; noch nicht geführte kommen zuerst.
    Bei Max endet jedes Gespräch im Tschüss-Duell.
    ============================================================ */
@@ -44,7 +47,7 @@ function telAnsicht() {
   const sp = T.sprecher || T.g.wer;
   let unten = "";
   if (T.duell) unten = telDuellHTML();
-  else if (T.ende) unten = `<p class="klein" style="text-align:center;margin:12px 0 4px">Aufgelegt.</p><div class="stapel"><button class="knopf zweit voll" data-act="tel-nochmal" data-wer="${T.g.wer}">Nochmal anrufen</button>${T.g.wer !== "elsbeth" ? `<button class="knopf zweit voll" data-act="tel-auf">Jemand anderen anrufen</button>` : ""}<button class="knopf leise" data-act="sheet-zu">Fertig</button></div>`;
+  else if (T.ende) unten = `<p class="klein" style="text-align:center;margin:12px 0 4px">Aufgelegt.</p><div class="stapel">${T.g.wer === "elsbeth" ? `<button class="knopf zweit voll" data-act="tel-nochmal" data-wer="${T.g.wer}">Nochmal anrufen</button>` : ""}<button class="knopf zweit voll" data-act="sheet-zu">Fertig</button></div>`;
   else if (k) unten = `<div class="tel-antworten">${k.antworten.map((a, i) => `<button class="knopf zweit voll" data-act="tel-antwort" data-i="${i}">${esc(a.text)}</button>`).join("")}</div>`;
   return `<div class="tel-kopf"><span class="tel-figur fig-idle">${telBild(sp, 44)}</span><span class="klein">${sp !== T.g.wer ? `${esc(TEL_WER[sp] || "")} ist kurz dran` : "im Gespräch"}</span></div><div class="tel-verlauf" id="tel-verlauf">${bubbles}</div>${unten}`;
 }
@@ -68,12 +71,12 @@ function telEnde() {
 }
 function telDuellHTML() {
   const d = TEL.duell;
-  if (d.fertig) return `<p class="klein" style="text-align:center;margin:12px 0 4px">${d.fertig === "rita" ? "Aufgelegt. Runde an dich!" : "Max hat aufgelegt. Aus Versehen, sagt er. Zählt nicht – Revanche!"}</p><div class="stapel"><button class="knopf zweit voll" data-act="tel-nochmal" data-wer="max">Nochmal anrufen</button><button class="knopf zweit voll" data-act="tel-auf">Jemand anderen anrufen</button><button class="knopf leise" data-act="sheet-zu">Fertig</button></div>`;
+  if (d.fertig) return `<p class="klein" style="text-align:center;margin:12px 0 4px">${d.fertig === "rita" ? "Aufgelegt. Runde an dich!" : "Max hat aufgelegt. Aus Versehen, sagt er. Zählt nicht. Revanche beim nächsten Besuch!"}</p><div class="stapel"><button class="knopf zweit voll" data-act="sheet-zu">Fertig</button></div>`;
   return `<div class="tel-antworten"><button class="knopf zweit voll" data-act="tel-tschuess">Tschüss!</button>${d.n >= 2 ? `<button class="knopf haupt voll" data-act="tel-auflegen">Ich leg jetzt auf. Tschüss!</button>` : ""}</div>`;
 }
 function telAktion(a, d) {
   switch (a) {
-    case "tel-auf": telAuswahlSheet(); return true;
+    case "tel-auf": while (SHEETS.some(s => s.id === "tel-gespraech" || s.id === "telefon")) sheetZu(); return true; // Auswahl entfernt (27.12.)
     case "tel-ruf": case "tel-nochmal": telStarten(d.wer); return true;
     case "tel-ab": if (TEL) telAbheben(); return true;
     case "tel-antwort": {

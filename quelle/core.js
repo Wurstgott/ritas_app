@@ -64,7 +64,8 @@ function frisch() {
     size: 2, theme: "auto", vib: true, ton: false, motion: "normal", huhn: true,
     tf: {},                 // { "JJJJ-MM-TT": "A".."D" } – nur für Vorschläge und ✱, keine Auswertung
     tm: {},                 // Tagesmodus in der Mitte (essen.js): { "JJJJ-MM-TT": "sport" | "pause" }, nur zusammen mit tf "B"
-    essen: { tage: {}, gemerkt: [], an: true, wt: 0, ab: 16, ek2: 4, frageWeg: "", lohn: {} }, // Essensplan (essen.js)
+    mw: { tage: {}, zuletzt: null }, // Morgenwahl zum Selbst-Zusammenstellen (morgenwahl.js, 27.12.): { tage: { "JJJJ-MM-TT": { e, t, l, p } }, zuletzt: { e, t, l, p } }
+    essen: { tage: {}, gemerkt: [], an: true, wt: 0, ab: 16, ek2: 4, frageWeg: "", lohn: {}, kcal: false, autoHinweis: "", huhnSuess: "" }, // Essensplan (essen.js); kcal-Anzeige, erster Auto-Einkauf-Hinweis, letzter „Finger weg“-Tag
     einkauf: { liste: [], lohn: {} }, // Einkaufsliste neben der To-do-Liste (essen.js)
     jf: { an: true, tage: {}, weg: "" }, // Deine Tage (jahrfarben.js): abends gewählte Tagesfarben, unabhängig von tf
     eintraege: [], geloescht: [],
@@ -95,6 +96,8 @@ function frisch() {
     sterne: { kennen: {}, gefunden: {}, taler: {}, echt: {}, wege: {}, stufe: 1 }, // Sternbilder lernen (sterne.js): je Sternbild „JJJJ-MM-TT“, taler einmal je Sternbild
     ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} }, // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
     zauber2: { funde: {}, ueber: "" }, // Zauber im Bild (zauber2.js): gefundene Stellen { id: "JJJJ-MM-TT" }, Überraschung ab 10 Funden
+    zauber3: { funde: {} }, // Neue Kleinigkeiten im Bild (zauber3.js, 27.12.): { id: "JJJJ-MM-TT" } erster Fund; die alten Funde oben bleiben unverändert
+    atimer: { tag: "", n: 0 }, freuden: { kaeufe: [] }, // Kleine Uhr: Anfangs-Taler je Tag (aufgabenuhr.js) · Kleine Freuden im Laden (laden3.js)
     zauber: { tausch: { stufe: 0, ding: "", zuletzt: "", weg: "", zettel: "", verlauf: [] }, kauz: { tage: [], saetze: [], heute: "", weg: "" }, meta: { zuletzt: "", gesagt: [] } } // Tauschkette, Waldkauz, leise Hühnchen-Sätze (zauber.js)
   };
 }
@@ -214,7 +217,11 @@ function migrieren() {
   if (typeof mtMigrieren === "function") try { mtMigrieren(); } catch (e) { } // Mein Tag, Ort in der To-do-Liste (meintag.js)
   if (typeof fitMigrieren === "function") try { fitMigrieren(); } catch (e) { } // Fitnessraum im Keller (fitness.js)
   if (typeof essenMigrieren === "function") try { essenMigrieren(); } catch (e) { } // Tagesmodus, Essensplan, Einkaufsliste (essen.js)
+  if (typeof mwMigrieren === "function") try { mwMigrieren(); } catch (e) { } // Morgenwahl mit Schaltern, aus alten tf/tm abgeleitet (morgenwahl.js)
   if (typeof zauberMigrieren === "function") try { zauberMigrieren(); } catch (e) { } // Tauschkette, Waldkauz, Meta-Sätze (zauber.js)
+  if (typeof bvMigrieren === "function") try { bvMigrieren(); } catch (e) { } // Karins Briefe: Stufen Anfänger/Fortgeschritten, alte Felder als Spiegel (brevvan.js)
+  if (typeof atMigrieren === "function") try { atMigrieren(); } catch (e) { S.atimer = { tag: "", n: 0 }; } // Kleine Uhr (aufgabenuhr.js)
+  if (typeof freudenMigrieren === "function") try { freudenMigrieren(); } catch (e) { S.freuden = { kaeufe: [] }; } // Kleine Freuden (laden3.js)
   speichern();
 }
 

@@ -51,14 +51,15 @@
     { id: "liste", titel: "Deine Liste", tab: "heute", ziel: [["[data-act=liste-neu]"], ["#liste-neu"]], bereich: el => el.closest("section") || el.parentElement,
       max: "Das ist deine Liste. Was ansteht, schreibst du hier rein. Erledigt? Einmal antippen, Haken dran.",
       huhn: "Und ich? Steh nie auf der Liste. Frechheit." },
-    { id: "telefon", titel: "Kurz plaudern", tab: "heute", ziel: [["[data-act=tel-auf]"], ["[data-ziel=tel-auf]"]],
-      max: "Das alte Telefon: Kurz plaudern, nur zum Spaß – mit Hühnchen und Co. Ab und zu klingelt’s von selbst. Rangehen musst du nicht.", },
+    // Station „Kurz plaudern“ entfernt (27.12., Ritas Wunsch)
     { id: "ideen", titel: "Ideen", tab: "ideen", ziel: [["h2.c-ort-drinnen"], [".c-fach[data-act=fenster]"], ["[data-act=stoeberkiste]"]], bereich: el => el.matches("h2") ? (el.closest("section") || el) : el,
       max: "Unter „Ideen“ gibt’s Futter für die Neugier: erst alles für drinnen, darunter für draußen. Ein Tipp, und du bist da. Ganz unten wartet die Stöberkiste mit über 200 kleinen Ideen.", },
     { id: "notfall", titel: "Notfallplan", tab: "ideen", ziel: [["[data-act=ruhe-plan]"], ["[data-ziel=ruhe-plan]"], ["[data-act=ruhe-jetzt]"]],
       max: "Dein Notfallplan. Wenn’s mal eng wird, geht er Schritt für Schritt mit dir durch. Was drinsteht, bestimmst du – in Ruhe, wann du magst." },
     { id: "post", titel: "Post aus Vimmerby", tab: "ideen", ziel: [["[data-act=bv-auf]"], [".c-fach[data-ziel=bv-auf]"], ["[data-ziel=bv-auf]"]],
       max: "Und Post aus Vimmerby: Karin schreibt dir auf Schwedisch, die Übersetzung klappst du auf. Karin hab ich mir ausgedacht – ihr Schwedisch ist echt.", },
+    { id: "tagebuch", titel: "Tagebuch", tab: "ideen", ziel: [["#main .c-fach[data-ziel=tagebuch-auf]"], ["#main [data-ziel=tagebuch-auf]"]], ueberspringen: true, // seit 27.12. unter „Ideen“ (rueckblick.js)
+      max: "Hier liegt dein Tagebuch. Abends wartet eine Frage für dein Papier-Tagebuch, von heute oder von früher. Und was war heute schön?", },
     { id: "bild", titel: "Dein Zuhause", tab: "lichtung", ziel: [["#buehne-gross"], ["#bild-gross"], ["[data-act=sk-wetter]"]], durch: "#bild-gross",
       max: "Das ist dein Zuhause. Tipp aufs Bild, dann erfährst du was. Halt den Finger drauf und fahr herum – das ist die Lupe. Probier’s ruhig, hier geht das schon.",
       huhn: "Ich bin auch irgendwo drin. Such mich." },
@@ -67,8 +68,6 @@
     { id: "sammlung", titel: "Meine Sammlung", tab: "lichtung", ziel: [["[data-act=sammlung]"]],
       max: "Und hier liegt deine Sammlung: meine Briefe, der Setzkasten mit den Andenken von Ausflügen, Fundstücke und Gönn-Karten. Alles an einem Ort.",
       huhn: "Hab ich aufgeräumt. Gern geschehen." },
-    { id: "rueckblick", titel: "Rückblick", tab: "tagebuch", ziel: [["#abend [data-act=tb-geschrieben]", "#abend [data-act=tb-andere]", "#abend [data-act=tb-modus]"], ["#abend"]], bereich: el => el.closest(".abendblatt") || el, // Karte steht während des Rundgangs immer im Abend-Zustand (rueckblick.js: rbZustand)
-      max: "Im Rückblick wartet jeden Abend eine Frage für dein Papier-Tagebuch – von heute oder von früher. Darunter: was heute schön war, die Farbe für den Tag und alle deine Tage im Kalender.", },
     { id: "einst", titel: "Einstellungen", tab: "heute", ziel: [["[data-act=go][data-go=einstellungen]"], ["[data-go=einstellungen]"], ["#knopf-einst"]],
       max: "Am Zahnrad machst du die Schrift größer. Und unter „Wunsch an Max“ schreibst du mir, was fehlt oder nervt. Ich nehm’s sportlich." },
     { id: "ende", titel: "Geschafft", tab: "heute", ziel: [["[data-act=sk-taler]"], ["#taler-plakette"]], rund: true, pad: 5, mitmach: "muenze",

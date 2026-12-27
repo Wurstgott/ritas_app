@@ -24,21 +24,21 @@ const TEILEN_KENNUNG = "Ritas App – Nutzung";
 
 /* Blätter, deren Öffnen gezählt wird (nur feste Kennungen, nie Inhalte) */
 const TEILEN_BLAETTER = {
-  telefon: "Kurz plaudern", "tel-gespraech": "Plauder-Gespräch", brevvan: "Post von Karin", "bv-brief": "Karin-Brief",
+  "tel-gespraech": "Telefon-Gespräch", brevvan: "Post von Karin", "bv-brief": "Karin-Brief",
   tv: "Film & Fernsehen", lesen: "Lesen", "buch-neu": "Buch eintragen", winter: "Gut durch den Winter", angebote: "Angebote",
   laden: "Kramladen", ware: "Kramladen-Ware", "fh-ware": "Für Hühnchen", "fh-album": "Hühnchen-Album", schrank: "Kleiderschrank",
   goennen: "Gönn-Karten", avatar: "Gesichter basteln", ruhe: "Notfallplan", "ruhe-flow": "Notfallplan-Ablauf", "ruhe-edit": "Notfallplan bearbeiten",
   bildwetter: "Wetter im Bild", wetter: "Wetter", spiel: "Waldpatience", memory: "Memory", bingo: "Forst-Bingo", hilft: "Was hilft",
   eintragen: "Eintragen", ausflug: "Ausflug", "mb-brief": "Brief von Max", "mb-ablage": "Briefe von Max", "kurze-post": "Kurze Post",
-  "rb-schoen": "Was war heute schön", "rb-archiv": "Rückblick-Archiv", "rb-alle": "Rückblick alle", "rb-zuletzt": "Zuletzt",
-  "jf-tag": "Tagesfarbe", "hp-pinnwand": "Akte Pinnwand", funde: "Fundstücke", rede: "Redensarten", einst: "Einstellungen",
+  "rb-schoen": "Was war heute schön", "rb-alle": "Tagebuch: alle Tage", tagebuch: "Tagebuch",
+  timerneu: "Kleine Uhr", timer: "Kleine Uhr läuft", "bv-quiz": "Schwedisch: Wörter üben", freude: "Kleine Freuden", "hp-pinnwand": "Akte Pinnwand", funde: "Fundstücke", rede: "Redensarten", einst: "Einstellungen",
   helfer: "Technik & Sicherung", wunsch: "Wunsch an Max", eigenes: "Eigene Tätigkeit", tuer: "Ideen-Tür", thema: "Ideen-Thema",
   fenster: "Schaufenster", takt: "Takt", spotify: "Spotify-Info", teilen: "Nutzung teilen",
   sammlung: "Meine Sammlung", stoeber: "Stöberkiste", kurse: "Kurse", kurs: "Kurs", lektion: "Kurs-Lektion", sterne: "Sternbilder", "st-himmel": "Sternbilder: Himmel", "st-finde": "Sternbilder: Finde", "st-wege": "Sternbilder: Wegweiser", "st-weg": "Sternbilder: Lektion", "st-heft": "Sternbilder: Sternenheft", "st-bild": "Sternbild",
   "idee-art": "Idee in der Art", wuerfel: "Ideen-Würfel", ini: "Ich lade ein", "ini-idee": "Ich lade ein: Unternehmung", salon: "Salon", tattoo: "Tattoo-Studio",
   keller: "Fitnessraum", "fit-uebung": "Fitness-Übung"
 };
-const TEILEN_TABS = { heute: "Heute", ideen: "Ideen", lichtung: "Zuhause", tagebuch: "Rückblick" };
+const TEILEN_TABS = { heute: "Heute", ideen: "Ideen", lichtung: "Zuhause" }; // Reiter „Rückblick“ entfällt seit 27.12.
 
 /* Max erklärt es – immer derselbe Kern: nur, was du wie oft benutzt */
 const TEILEN_ERINNERN = [
@@ -70,8 +70,9 @@ function teilenGeoeffnet(id) { try { if (!TEILEN_BLAETTER[id]) return; const T =
 /* Tabs und Plauder-Anrufe mitzählen (nur Kennungen) */
 document.addEventListener("click", ev => {
   try {
-    const el = ev.target && ev.target.closest && ev.target.closest("[data-tab],[data-act=tel-ruf],[data-act=tel-nochmal]"); if (!el) return;
+    const el = ev.target && ev.target.closest && ev.target.closest("[data-tab],[data-act=tel-ruf],[data-act=tel-nochmal],[data-act=timer-start]"); if (!el) return;
     const T = teilenS();
+    if (el.dataset.act === "timer-start") { if (!S.timer) T.z.uhr = (T.z.uhr || 0) + 1; speichern(); return; } // Kleine Uhr gestartet (aufgabenuhr.js)
     if (el.dataset.tab && TEILEN_TABS[el.dataset.tab]) T.tabs[el.dataset.tab] = (T.tabs[el.dataset.tab] || 0) + 1;
     else if (el.dataset.wer && /^[a-z]+$/.test(el.dataset.wer)) T.z["tel:" + el.dataset.wer] = (T.z["tel:" + el.dataset.wer] || 0) + 1;
     speichern();
@@ -102,10 +103,10 @@ function teilenDaten() {
   const kats = Object.entries(kat).sort((a, b) => b[1].g - a[1].g);
   const dunkel = S.theme === "dark" || (S.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
   const B = {}; // Bereiche: { label, ja, info, kurz }
-  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch-Frage", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", plaudern: "Plaudern", goennen: "Gönn-Karten", sammlung: "Sammlung", tagesfarben: "Tagesfarben", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch", meintag: "Mein Tag", kurse: "Kurse", sterne: "Sternbilder", ideenart: "Ideen in der Art", initiativ: "Ich lade ein", salon: "Salon", tattoo: "Tattoo", fitness: "Fitnessraum" };
+  const KL = { mitbringsel: "Mitbringsel", lupe: "Lupe/Funkeln", rundgang: "Rundgang", tv: "TV", winter: "Winter", gesicht: "Gesichter", huhn: "Hühnchen halten", maxbriefe: "Max-Briefe", raetsel: "Rätsel", rede: "Redensarten", ereignisse: "Besuch", buecher: "Bücherregal", tagebuch: "Tagebuch", wetter: "Wetter", akte: "Akte", bingo: "Bingo", dank: "Dankbar", schoen: "Schön-Momente", kramladen: "Kramladen", kleiderschrank: "Kleiderschrank", karin: "Karin", patience: "Patience", anrufe: "Anrufe", goennen: "Gönn-Karten", sammlung: "Sammlung", notfall: "Notfallplan", angebote: "Angebote", memory: "Memory", wunsch: "Wunsch", meintag: "Mein Tag", kurse: "Kurse", sterne: "Sternbilder", ideenart: "Ideen in der Art", initiativ: "Ich lade ein", salon: "Salon", tattoo: "Tattoo", fitness: "Fitnessraum", morgenwahl: "Morgenwahl", kleineuhr: "Kleine Uhr", freuden: "Kleine Freuden", schwedischfort: "Schwedisch-Stufen", woerterueben: "Wörter üben", neuimbild: "Neu im Bild", kalender: "Kalender" };
   const add = (k, label, ja, info, kurz) => { B[k] = { label, kl: KL[k], ja: !!ja, info: info || "", kurz: kurz == null ? (ja ? 1 : 0) : kurz }; };
   const ent = tlObj(S.entdeckt), off = T.offen, z = T.z;
-  // Kurz plaudern: Anrufe pro Figur (gezählt) und verschiedene Gespräche (aus dem Telefon-Zähler)
+  // Anrufe pro Figur (gezählt) und verschiedene Gespräche – seit 27.12. ohne „Kurz plaudern“, nur noch aus Besuchen, Akte und Fitnessraum
   try {
     const gef = tlObj(S.anrufeGefuehrt), proWer = {};
     let alle = (D.anrufe || []).slice(); try { if (typeof hpAnrufe === "function") alle = alle.concat(hpAnrufe() || []); } catch (x) { }
@@ -113,9 +114,9 @@ function teilenDaten() {
     for (const k in z) if (k.startsWith("tel:")) { const w = k.slice(4); proWer[w] = proWer[w] || { g: 0, a: 0 }; proWer[w].a += tlN(z[k]); }
     const wl = typeof TEL_WER === "object" ? TEL_WER : {};
     const teile = Object.entries(proWer).sort((a, b) => (b[1].a + b[1].g) - (a[1].a + a[1].g)).map(([w, v]) => `${wl[w] || "Andere"} ${v.a}× (${v.g} Gespr.)`);
-    add("plaudern", "Kurz plaudern", teile.length || ent.plaudern, teile.join(", "), Object.values(proWer).reduce((s, v) => s + v.a, 0));
+    add("anrufe", "Anrufe (Besuch, Akte, Keller)", teile.length, teile.join(", "), Object.values(proWer).reduce((s, v) => s + v.a, 0));
     T._tel = Object.entries(proWer).map(([w, v]) => `${tlId(w)}:${v.a}/${v.g}`).join(",");
-  } catch (e) { add("plaudern", "Kurz plaudern", ent.plaudern); }
+  } catch (e) { add("anrufe", "Anrufe (Besuch, Akte, Keller)", false); }
   const kv = Object.keys(tlObj(S.brevGelesen)).length; add("karin", "Briefe von Karin", kv || ent.karin, `${kv} gelesen`, kv);
   try {
     const a = S.akte && S.akte.b && S.akte.b[4], kap = (D.hpAkte && D.hpAkte.baende && D.hpAkte.baende[4] && D.hpAkte.baende[4].kapitel) || 37;
@@ -152,7 +153,18 @@ function teilenDaten() {
   } catch (e) { add("mitbringsel", "Mitbringsel für Hühnchen", false); }
   const gkn = S.goenn && Array.isArray(S.goenn.karten) ? S.goenn.karten.length : 0; add("goennen", "Gönn-Karten", gkn || ent.goennen, `${gkn} gesammelt`, gkn);
   add("sammlung", "Meine Sammlung (Zuhause)", tlN(off.sammlung), `${tlN(off.sammlung)}× geöffnet`, tlN(off.sammlung));
-  const jfn = S.jf && S.jf.tage && typeof S.jf.tage === "object" ? Object.keys(S.jf.tage).length : 0; add("tagesfarben", "Tagesfarben", jfn, `${tlTagen(jfn)} gewählt${S.jf && S.jf.an === false ? " (ausgeschaltet)" : ""}`, jfn);
+  // 27.12.: Tagesfarben entfallen (jahrfarben.js stillgelegt). Neu: Morgenwahl, Kleine Uhr, Kleine Freuden, Schwedisch-Stufen, neue Fundstücke, Kalender
+  try {
+    const mw = tlObj(tlObj(S.mw).tage), mwn = Object.keys(mw).length, eig = Object.values(mw).filter(w => w && !(w.e && w.t && w.l && !w.p) && !(!w.e && !w.t && !w.l && w.p)).length;
+    add("morgenwahl", "Morgenwahl mit Schaltern", mwn, `${tlTagen(mwn)} gewählt, davon ${eig} selbst zusammengestellt`, eig);
+    const uhr = tlN(z.uhr); add("kleineuhr", "Kleine Uhr", uhr || off.timerneu, `${uhr}× gestartet · ${tlN(off.timerneu)}× geöffnet`, uhr);
+    const frk = Array.isArray(tlObj(S.freuden).kaeufe) ? S.freuden.kaeufe.length : 0; add("freuden", "Kleine Freuden", frk || off.freude, `${frk} gegönnt`, frk);
+    const bv = tlObj(S.brev), bvA = Object.keys(tlObj(tlObj(bv.anfang).gelesen)).length, bvF = Object.keys(tlObj(tlObj(bv.fort).gelesen)).length, bvQ = tlN(tlObj(bv.quiz).runden);
+    add("schwedischfort", "Schwedisch Fortgeschritten", bvF || bv.stufe === "fort", `Anfänger ${bvA}, Fortgeschritten ${bvF} gelesen · ${bvQ}× Wörter geübt${bv.stufe === "fort" ? " · Stufe: Fortgeschritten" : ""}`, bvF);
+    if (bvQ) add("woerterueben", "Wörter üben (Karin)", bvQ, `${bvQ} Runden`, bvQ);
+    const z3 = typeof z3Zahl === "function" ? z3Zahl() : 0, z3g = typeof Z3_DINGE !== "undefined" ? Z3_DINGE.length : 0; add("neuimbild", "Neu im Bild (27.12.)", z3, `${z3} von ${z3g} gefunden`, z3);
+    const kal = tlObj(tlObj(S.fitness).kal); add("kalender", "Kraftrunde im Handy-Kalender", !!kal.tag, kal.tag ? `geholt am ${tlDatum(kal.tag)} für ${String(kal.uhrZuletzt || kal.uhr || "").replace(/[^0-9:]/g, "")}` : "", kal.tag ? 1 : 0);
+  } catch (e) { }
   const rg = S.rundgang && typeof S.rundgang === "object" ? S.rundgang : null;
   add("rundgang", "Rundgang mit Max", rg && (rg.fertig || rg.gesehen), rg ? (rg.fertig ? "abgeschlossen" : rg.gesehen ? "angefangen, nicht beendet" : "eingeladen, nicht gestartet") : "noch nie", rg && rg.fertig ? 2 : rg && rg.gesehen ? 1 : 0);
   const geu = tlN(S.ruhe && S.ruhe.geuebt); add("notfall", "Notfallplan", geu || ent.notfall || off.ruhe, `geübt: ${geu ? "ja, " + geu + "×" : "nein"} · ${tlN(off.ruhe)}× geöffnet`, geu);
@@ -160,7 +172,7 @@ function teilenDaten() {
   let en = 0, eg = 0; try { en = entdecktZahl(); eg = entdeckFest().length; } catch (e) { }
   const fu = tlN(z.funkeln);
   add("lupe", "Lupe und Funkeln im Bild", (S.halte && S.halte.lupe) || en || fu || ent.bild, `Lupe benutzt: ${S.halte && S.halte.lupe ? "ja" : "nein"} · entdeckt ${en} von ${eg} · Funkeln angetippt ${fu}×`, fu);
-  add("tagebuch", "Tagebuch-Frage", ent.tagebuch || off["rb-schoen"], "", ent.tagebuch ? 1 : 0);
+  add("tagebuch", "Tagebuch", ent.tagebuch || off["rb-schoen"] || off.tagebuch, `${tlN(off.tagebuch)}× geöffnet`, ent.tagebuch ? 1 : 0);
   add("buecher", "Bücherregal", ent.buecher || off.lesen, `${(S.buecherEigen || []).length} Bücher eingetragen`, (S.buecherEigen || []).length);
   add("tv", "Film & Fernsehen", ent.tv || off.tv, `${tlN(off.tv)}× geöffnet, ${(S.tvMerk || []).length || Object.keys(tlObj(S.tvMerk)).length} gemerkt`, tlN(off.tv));
   add("winter", "Gut durch den Winter", ent.winter || off.winter, `${tlN(off.winter)}× geöffnet`, tlN(off.winter));

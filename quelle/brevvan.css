@@ -1,0 +1,19 @@
+/* Karins Briefe, Stufen und „Wörter üben“ (27.12., brevvan.js) */
+.bv-stufen { margin: 2px 0 4px; }
+.bv-stufe-text { margin: 4px 0 12px; }
+.bv-lust { display: block; margin-top: 4px; font-weight: 700; color: var(--moos); }
+.bv-umschlag.fort .bv-marke { background-color: #B0303E; outline-color: #B0303E; }
+.bv-ord.fort { border-left-color: #B0303E; background: color-mix(in srgb, #B0303E 9%, var(--bogen)); }
+.bv-ueben { margin-top: 14px; justify-content: center; gap: 8px; }
+.bv-ueben-n { font-weight: 500; opacity: .75; }
+.bv-ueben-bald { margin: 12px 0 0; }
+.bv-q-stand { margin: 0 0 8px; }
+.bv-q-karte { padding: 16px; border-radius: 14px; background: color-mix(in srgb, #2F5E8E 10%, var(--bogen)); text-align: center; margin-bottom: 14px; }
+.bv-q-wort { margin: 6px 0 0; font: 600 1.45rem/1.3 var(--f-stimme); overflow-wrap: anywhere; hyphens: manual; }
+.bv-q-opts .knopf { justify-content: flex-start; text-align: left; hyphens: manual; }
+.bv-q-opt.richtig { background: color-mix(in srgb, var(--moos) 22%, var(--bogen)); border-color: var(--moos); }
+.bv-q-opt.daneben { opacity: .7; text-decoration: line-through; text-decoration-thickness: 1px; }
+.bv-q-opt[aria-disabled="true"] { pointer-events: none; }
+.bv-q-rueck { margin: 12px 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--mulde); }
+.bv-q-rueck.gut { background: color-mix(in srgb, var(--moos) 16%, var(--bogen)); }
+.bv-q-rueck [lang] { font: 600 1.05rem var(--f-stimme); }

@@ -1,0 +1,46 @@
+/* ============================================================
+   Morgenwahl mit Schaltern (morgenwahl.js, 27.12.). Nur Dorfladen-Tokens, hell und dunkel über die Tokens.
+   Jede Zeile ist ein großer Knopf (≥ 64 px) mit Bild, Wort und An/Aus-Schalter; keine Bewegung außer dem
+   Schalter-Gleiten aus app.css (unter „ruhig“ / reduzierter Bewegung sofort).
+   ============================================================ */
+.mw-wahl { gap: 8px; }
+.mw-schalter { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.mw-teil { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 12px 8px 10px; text-align: left; cursor: pointer; }
+.mw-teil .mw-wort { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.mw-teil .mw-name { font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
+.mw-teil .mw-unter { overflow-wrap: break-word; }
+.mw-teil .mw-zu { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mw-teil .mw-anaus { font-size: .74rem; font-weight: 600; color: var(--tinte-2); }
+/* „an“: hell getönt mit Moos-Rand statt voller Moos-Fläche – so bleibt der Schalter darin gut zu sehen */
+.tf.mw-teil[aria-pressed="true"] { background: color-mix(in srgb, var(--moos) 13%, var(--bogen)); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--moos), var(--kante, none); }
+.tf.mw-teil[aria-pressed="true"] svg { color: var(--moos); }
+.tf.mw-teil[aria-pressed="true"] .tf-text { color: var(--tinte-2); }
+.tf.mw-teil[aria-pressed="true"] svg.ic-f { background: var(--bogen); }
+.tf.mw-teil[aria-pressed="true"] .mw-anaus { color: var(--moos); }
+.tf.mw-teil[aria-pressed="false"] svg.ic-f { filter: saturate(.55); opacity: .8; }
+.mw-los { margin-top: 4px; min-height: 56px; }
+/* Nach der Wahl: kleine Zeichen der eingeschalteten Teile */
+.mw-gewaehlt .mw-marken { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.mw-gewaehlt .mw-marke { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--tinte); white-space: nowrap; }
+.mw-gewaehlt .mw-marke svg { width: 22px; height: 22px; flex: none; }
+.mw-gewaehlt .mw-marke svg.ic-f { padding: 0; background: none; }
+/* Training → Fitnessraum (Blindtest 27.12.) */
+.mw-gewaehlt .mw-marke-knopf { position: relative; min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--tinte); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--moos); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bogen.mulde.tm-gewaehlt:has(.mw-fit) { grid-template-areas: "ic name knopf" "ic text knopf" "fit fit fit"; }
+html[data-size="3"] .bogen.mulde.tm-gewaehlt:has(.mw-fit) { grid-template-areas: "ic name knopf" "text text text" "fit fit fit"; }
+.tm-gewaehlt > .mw-fit { grid-area: fit; position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 8px; padding: 6px 10px;
+  border: 0; border-radius: 12px; background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie); color: var(--tinte); font: inherit; font-weight: 600; text-align: left; cursor: pointer; hyphens: manual; -webkit-hyphens: manual; }
+.tm-gewaehlt > .mw-fit > svg { width: 28px; height: 28px; flex: none; }
+.tm-gewaehlt > .mw-fit > svg.ic-f { padding: 0; background: none; }
+.tm-gewaehlt > .mw-fit > span { flex: 1; min-width: 0; }
+.tm-gewaehlt > .mw-fit > .mw-fit-pfeil { width: 20px; height: 20px; color: var(--moos); }
+.mw-gewaehlt .mw-zeile { display: block; }
+.mw-gewaehlt .mw-zeile + .mw-zeile { margin-top: 2px; }
+/* Schrift 3: Bild kleiner, Schalter bleibt groß */
+html[data-size="3"] .mw-teil { gap: 10px; padding: 8px 10px 8px 8px; }
+html[data-size="3"] .mw-teil svg.ic-f { width: 42px; height: 42px; padding: 4px; }
+html[data-size="3"] .mw-teil .mw-unter { font-size: .78rem; }
+html[data-size="3"] .mw-gewaehlt .mw-marke svg { width: 20px; height: 20px; }
+:root[data-motion="ruhig"] .mw-teil .schalter, :root[data-motion="ruhig"] .mw-teil .schalter::after { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mw-teil .schalter, .mw-teil .schalter::after { transition: none; } }

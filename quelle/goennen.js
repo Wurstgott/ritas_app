@@ -11,7 +11,7 @@ const GK_SCHRITT = 150;
 const GK_VORSCHLAEGE = [
   { t: "Ein Strauß vom Markt", z: "Der, der dir als Erstes ins Auge fällt." },
   { t: "Ein neues Buch", z: "Einfach eins, auf das du Lust hast." },
-  { t: "Kuchen vom Lieblingsbäcker", z: "Zum Mitnehmen. Ein Stück mehr als geplant." },
+  { t: "Kuchen vom Lieblingsbäcker", z: "Ein Stück, auf dem schönsten Teller, ganz in Ruhe." },
   { t: "Eine Taxifahrt zu einem schönen Ort", z: "Hin und zurück, ohne Umsteigen." },
   { t: "Was richtig Gutes vom Hofladen", z: "Hühnchen muss ja nicht alles wissen." },
   { t: "Ein Konzert vom Sofa aus", z: "Von vorn bis hinten, mit Tee und Decke." },
@@ -20,7 +20,7 @@ const GK_VORSCHLAEGE = [
   { t: "Ein schöner Stift fürs Tagebuch" },
   { t: "Ein Ausflug an einem ruhigen Wochentag", z: "Wenn die anderen alle arbeiten müssen." },
   { t: "Ein Schwedenkrimi, den du noch nicht kennst" },
-  { t: "Eine richtig gute Tafel Schokolade", z: "Nicht die aus dem Angebot." },
+  { t: "Richtig gute Äpfel vom Markt", z: "Die alte Sorte, die noch nach Apfel schmeckt." },
   { t: "Neue Farben oder gutes Aquarellpapier" },
   { t: "Eine Teesorte, die du noch nie hattest" },
   { t: "Ein Vormittag ganz ohne Plan" },

@@ -5,12 +5,13 @@
           → die getippte Fläche leuchtet kurz auf (0,45 s, „ruhig“: steht still), dann öffnet GENAU ihr Blatt.
    WESEN  (Rita mit Besuch, Hühnchen, Gäste aus zauber2.js) → eine kleine Sprechblase vor Ort, nie ein Blatt.
    FUNKELN (Spielereien des Tages, scene.js) → kleine Szene mit Sprechblase vor Ort (wie bisher).
-   KLEINIGKEITEN (versteckte Fundstücke, zauber2.js) → Funkeln + „Gefunden“. Liegt eins in einem Ort, zählt nur ein Tipp
+   KLEINIGKEITEN (27.12.: nur noch die neuen aus zauber3.js; die alten aus zauber2.js/ENTDECKEN sind sichtbar, aber still) → Funkeln + „Gefunden“. Liegt eins in einem Ort, zählt nur ein Tipp
           genau darauf (Fingerkuppe, 44 px); daneben gewinnt der Ort, den man sieht.
    Finger halten oder ziehen → Lupe (scene.js, unverändert). Leere Fläche → nichts.
    Treffer: jede Fläche mindestens 44 × 44 px; liegen zwei übereinander, entscheidet eine feste Rangfolge (WB_PRIO),
    nicht mehr die kleinere Fläche (vorher lagen z. B. die Glühwürmchen über der ganzen Wiese und dem Fuß der Eiche).
-   Hilfe: Knopf „Was kann ich antippen?“ unter dem Bild beschriftet einmal alle Orte und Wesen (nie die Fundstücke).
+   Hilfe: Knopf „Was kann ich antippen?“ unter dem Bild beschriftet einmal alle Orte und Wesen, dazu die neuen Fundstücke
+   (gefundene mit Namen, versteckte als „?“), nie die alten. Darunter der Zähler „Neu im Bild: x von y gefunden“.
    Geladen nach zauber2.js/fitness.js (umwickelt bildRegion, ortSheet, z2StelleBei, aktion, bildListeSheet), vor main.js.
    ============================================================ */
 // Rangfolge bei Überlappung: das kleine, feste Ziel vor dem großen (Kellerfenster vor Rita, Hühnchen vor Rita, Weg vor dem Rand der Quelle …)
@@ -128,6 +129,7 @@ function wbTippPunkt(g) { // Punkt (Szenen-Koordinaten) nahe der Mitte, an dem e
     if (FXs.some(a => Math.hypot(a[0] - x, a[1] - y) * SZ.sk < FUNKEL_TREFFER() + 4)) continue;
     if (typeof z2GastBei === "function" && z2GastBei(x, y)) continue;
     if (typeof z2StelleBei === "function" && z2StelleBei(x, y)) continue;
+    if (typeof z3DingBei === "function" && z3DingBei(x, y)) continue; // neue Fundstücke (zauber3.js) behalten ihren Fleck
     const d = Math.hypot(x - zx, y - zy); if (d < bd) { bd = d; best = [x, y]; }
   }
   return best;
@@ -142,6 +144,9 @@ function wbZiele() {
     schon.add(key); out.push({ g, name, p, wesen: wbIstWesen(g) });
   }
   if (SZ.z2Gast) { const G = Z2_GAESTE.find(x => x.id === SZ.z2Gast.id); if (G) out.push({ name: G.name, p: SZ.z2Gast.mitte, wesen: true }); }
+  // Neue Fundstücke (zauber3.js): gefundene mit Namen, noch versteckte als „?“ – die alten Fundstücke nie
+  if (typeof z3Heute === "function") for (const d of z3Heute()) { if (typeof z3DingBei === "function" && z3DingBei(d.x, d.y) !== d) continue;
+    out.push({ name: z3Gefunden(d.id) ? d.name : "?", p: [d.x, d.y], ding: true, frage: !z3Gefunden(d.id), z3: d }); }
   return out;
 }
 function wbHilfeWeg() { clearTimeout(WB.hilfeT); document.querySelectorAll(".wb-hilfe").forEach(e => { e.classList.add("weg"); setTimeout(() => e.remove(), REDUCED() ? 0 : 300); }); }
@@ -154,11 +159,12 @@ function wbHilfe() {
   // Punkte zuerst (sie liegen fest), dann die Schilder: je Schild der erste freie Platz – über, unter, links, rechts vom Punkt …
   const P = z => [SZ.ox + z.p[0] * SZ.sk, SZ.oy + z.p[1] * SZ.sk];
   const belegt = ziele.map(z => { const [px, py] = P(z); return { x: px - 8, y: py - 8, w: 16, h: 16 }; });
-  for (const z of ziele) { const [px, py] = P(z), pk = document.createElement("span"); pk.className = "wb-punkt"; pk.style.left = px + "px"; pk.style.top = py + "px"; lage.appendChild(pk); }
+  for (const z of ziele) { if (z.frage) continue; const [px, py] = P(z), pk = document.createElement("span"); pk.className = "wb-punkt"; pk.style.left = px + "px"; pk.style.top = py + "px"; lage.appendChild(pk); }
   // Wesen zuerst (sie stehen eng beieinander), dann die Orte
-  for (const z of ziele.slice().sort((a, b) => b.wesen - a.wesen)) {
-    const el = document.createElement("span"); el.className = "wb-schild" + (z.wesen ? " wesen" : ""); el.textContent = z.name; el._ziel = z; lage.appendChild(el);
+  for (const z of ziele.slice().sort((a, b) => (b.frage ? 3 : b.wesen ? 2 : b.ding ? 1 : 0) - (a.frage ? 3 : a.wesen ? 2 : a.ding ? 1 : 0))) {
+    const el = document.createElement("span"); el.className = "wb-schild" + (z.wesen ? " wesen" : "") + (z.ding ? " ding" : "") + (z.frage ? " frage" : ""); el.textContent = z.name; if (z.frage) el.setAttribute("aria-label", "Hier steckt etwas Neues"); el._ziel = z; lage.appendChild(el);
     const pw = el.offsetWidth, ph = el.offsetHeight, [px, py] = P(z);
+    if (z.frage) { const x = clamp(px - pw / 2, 4, W - pw - 4), y = clamp(py - ph / 2, 4, H - ph - 4); belegt.push({ x, y, w: pw, h: ph }); el.style.left = x + "px"; el.style.top = y + "px"; continue; } // „?“ sitzt genau auf dem Ding
     const kand = [[px - pw / 2, py - ph - 9], [px - pw / 2, py + 9], [px - pw - 10, py - ph / 2], [px + 10, py - ph / 2]];
     for (let dy = -150; dy <= 150; dy += 5) for (let dx = -180; dx <= 180; dx += 8) kand.push([px - pw / 2 + dx, py - ph / 2 + dy]); // sonst: nächster freier Platz
     kand.forEach(k => { k[0] = clamp(k[0], 4, W - pw - 4); k[1] = clamp(k[1], 4, H - ph - 4); });
@@ -170,8 +176,8 @@ function wbHilfe() {
     if (d > 16) { const li = document.createElement("span"); li.className = "wb-linie"; // weiter weg: dünne Linie vom Schild zum Punkt
       li.style.cssText = `left:${px}px;top:${py}px;width:${d}px;transform:rotate(${Math.atan2(qy - py, qx - px)}rad)`; lage.insertBefore(li, lage.firstChild); }
   }
-  const satz = ziele.map(z => z.name).join(", ");
-  if (typeof sag === "function") sag("Antippen kannst du: " + satz + ".");
+  const fr = ziele.filter(z => z.frage).length, satz = ziele.filter(z => !z.frage).map(z => z.name).join(", ");
+  if (typeof sag === "function") sag("Antippen kannst du: " + satz + "." + (fr ? ` Dazu ${fr === 1 ? "steckt ein neues Ding" : "stecken " + fr + " neue Dinge"} im Bild, mit Fragezeichen markiert.` : ""));
   WB.hilfeT = setTimeout(wbHilfeWeg, 6000);
 }
 // Ein Tipp irgendwohin (auch ins Bild) räumt die Schilder weg; Scrollen auch
@@ -180,7 +186,7 @@ document.addEventListener("pointerdown", ev => { if (!document.querySelector(".w
 document.addEventListener("click", ev => {
   const s = ev.target && ev.target.closest ? ev.target.closest(".wb-schild") : null; if (!s || !s._ziel) return;
   ev.stopImmediatePropagation(); ev.preventDefault(); const z = s._ziel; wbHilfeWeg();
-  if (z.g) ortSheet(z.g); else if (SZ.z2Gast && typeof z2GastSagen === "function") z2GastSagen(SZ.z2Gast);
+  if (z.z3 && typeof z3Tippen === "function") z3Tippen(z.z3); else if (z.g) ortSheet(z.g); else if (SZ.z2Gast && typeof z2GastSagen === "function") z2GastSagen(SZ.z2Gast);
 }, true);
 (function () {
   const alt = aktion;
@@ -190,7 +196,7 @@ document.addEventListener("click", ev => {
   };
 })();
 /* Der Knopf unter dem Bild (neben „Das Bild in Worten“) */
-function wbHilfeKnopf() { return `<button class="link-knopf" data-act="wb-hilfe">Was kann ich antippen?</button>`; }
+function wbHilfeKnopf() { return `<button class="link-knopf" data-act="wb-hilfe">Was kann ich antippen?</button>${typeof z3ZaehlerHTML === "function" && S.onboard ? z3ZaehlerHTML() : ""}`; }
 
 /* ---------- Das Bild in Worten: ein Satz zur Regel ---------- */
 (function () {
@@ -200,8 +206,8 @@ function wbHilfeKnopf() { return `<button class="link-knopf" data-act="wb-hilfe"
     alt();
     const sh = typeof aktuellesSheet === "function" && aktuellesSheet(), ul = sh && sh.querySelector("ul"); if (!ul) return;
     const p = document.createElement("p"); p.className = "klein wb-regel";
-    p.textContent = A("So geht das Bild: Tippst du auf einen Ort – Haus, Kellerfenster, Eiche, Wiese –, geht genau sein Blatt auf. Tippst du auf dich, Hühnchen oder Besuch, sagen sie kurz etwas. Wo’s funkelt, passiert was. Finger halten: Lupe.",
-      "So geht das Bild: Tippen Sie auf einen Ort – Haus, Kellerfenster, Eiche, Wiese –, geht genau sein Blatt auf. Tippen Sie auf sich, Hühnchen oder Besuch, sagen sie kurz etwas. Wo’s funkelt, passiert was. Finger halten: Lupe.");
+    p.textContent = A("So geht das Bild: Tippst du auf einen Ort – Haus, Kellerfenster, Eiche, Wiese –, geht genau sein Blatt auf. Tippst du auf dich, Hühnchen oder Besuch, sagen sie kurz etwas. Wo’s funkelt, passiert was. Und ein paar neue kleine Dinge liegen im Bild – tipp genau drauf. Finger halten: Lupe.",
+      "So geht das Bild: Tippen Sie auf einen Ort – Haus, Kellerfenster, Eiche, Wiese –, geht genau sein Blatt auf. Tippen Sie auf sich, Hühnchen oder Besuch, sagen sie kurz etwas. Wo’s funkelt, passiert was. Und ein paar neue kleine Dinge liegen im Bild – tippen Sie genau drauf. Finger halten: Lupe.");
     ul.insertAdjacentElement("afterend", p);
   };
 })();

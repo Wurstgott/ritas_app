@@ -1013,7 +1013,7 @@ function entdeckbar() {
     .map(h => { const a = h.anker && A0[h.anker]; return { ...h, x: a ? a[0] + (h.dx || 0) : h.x, y: a ? a[1] + (h.dy || 0) : h.y }; });
 }
 /* Feste Funde zählen; Jahreszeiten-Funde (saison: true) kommen obendrauf und zählen nicht mit (FUN-16) */
-const entdeckFest = () => ENTDECKEN.filter(h => !h.saison);
+function entdeckFest() { return ENTDECKEN.filter(h => !h.saison); } // zauber3.js überschreibt (zählt dann die neuen Dinge)
 function entdecktZahl() { const E = S.entdeckt && typeof S.entdeckt === "object" ? S.entdeckt : {}; return entdeckFest().filter(h => E[h.id]).length; }
 function entdecktText() {
   const n = entdecktZahl(), g = entdeckFest().length, E = S.entdeckt && typeof S.entdeckt === "object" ? S.entdeckt : {};

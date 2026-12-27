@@ -358,7 +358,8 @@ for (const s of D_SKINS) if (s.variante && SKIN_REAKTION[s.variante]) SKIN_REAKT
    Zustand, Regeln, Feste
    ============================================================ */
 const SK_WETTER = ["echt", "sonne", "wolken", "regen", "schnee", "nebel"];
-/* nur noch die Gutscheine, die Zeit mit Max „verkauft“ hätten – die gibt’s ohne Taler. Postkarte und Halloren bleiben (Regal „Aus Halle“). */
+/* nur noch die Gutscheine, die Zeit mit Max „verkauft“ hätten – die gibt’s ohne Taler. Postkarte und Halloren bleiben (Regal „Aus Halle“).
+   Ausnahme seit 27.12., von Max selbst gewünscht: „Max kocht für dich“ (g-kochen, data-eier2.js). */
 const SK_GUTSCHEINE = { "g-klatsch-telefon": 500, "g-tschuess-revanche": 700, "g-handy-besuch": 800, "g-spaziergang": 900 };
 const skObj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 function skinsMigrieren() {
@@ -522,7 +523,7 @@ function geschenkePruefen() {
 /* ---------- Als Nächstes ---------- */
 function skWaren() {
   return [...D_SKINS.filter(s => skinKaufbar(s) && !s.laden && !(s.geschenk === "start" && !(S.skins && S.skins.intro))).map(s => ({ id: s.id, name: s.naechst || s.name, fuer: s.fuer, preis: s.preis, skin: true })),
-    ...(D.laden || []).filter(x => !SK_GUTSCHEINE[x.id] && !/^fh-/.test(x.id) && x.preis && !(S.gekauft || {})[x.id] && !(x.gutschein && typeof halleGesperrt === "function" && halleGesperrt(x))).map(x => ({ id: x.id, name: x.name, preis: x.preis }))];
+    ...(D.laden || []).filter(x => !SK_GUTSCHEINE[x.id] && !x.aus && !/^fh-/.test(x.id) && x.preis && !(S.gekauft || {})[x.id] && !(x.gutschein && typeof halleGesperrt === "function" && halleGesperrt(x))).map(x => ({ id: x.id, name: x.name, preis: x.preis }))];
 }
 function alsNaechstes() {
   const t = talerStand(), w = skWaren();
@@ -829,7 +830,7 @@ function wareBild(x, gr = 64) {
 }
 const LADEN_FRONT = `<svg class="laden-front-svg" viewBox="0 0 96 64" aria-hidden="true"><rect x="10" y="20" width="76" height="42" fill="#E8DCC0"/><rect x="10" y="20" width="76" height="42" fill="none" stroke="#B5A486" stroke-width="2"/><path d="M6 10h84l-4 12H10Z" fill="#B5532F"/><path d="M18 10l-3 12M30 10l-2 12M42 10l-1 12M54 10l1 12M66 10l2 12M78 10l3 12" stroke="#F3E6CF" stroke-width="5"/><path d="M10 22 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 4 0" fill="#B5532F"/><rect x="16" y="32" width="34" height="22" rx="2" fill="#BFD3DC"/><rect x="58" y="30" width="20" height="32" rx="2" fill="#6B4A30"/><circle cx="74" cy="47" r="1.4" fill="#E2A93B"/><g><circle cx="24" cy="48" r="4" fill="#C8363A"/><rect x="31" y="42" width="7" height="10" fill="#3E7FB8"/><path d="M40 52 l4-10 l4 10Z" fill="#E2A93B"/></g></svg>`;
 /* Hühnchen hilft im Laden aus: ein Satz pro Tag an der Kasse */
-const LADEN_HUHN = ["Anfassen erlaubt. Kaufen auch.", "Ich krieg keine Provision. Sag ich nur.", "Die Sternbilder hab ich nachts schon mal angeguckt. Leuchten gut.", "Halloren? Ich hab nichts gesehen. Und nichts gegessen.", "Na? Ich hab extra Staub gewischt.", "Das Rotkehlchen hat gefragt, ob’s bei dir einziehen darf. Ich hab gesagt: Frag die Chefin.", "Rabatt gibt’s nicht. Aber ich halt dir die Tür auf.", "Schau mal ins Schaufenster. Hab ich selbst dekoriert."];
+const LADEN_HUHN = ["Anfassen erlaubt. Kaufen auch.", "Ich krieg keine Provision. Sag ich nur.", "Die Sternbilder hab ich nachts schon mal angeguckt. Leuchten gut.", "Wenn du was suchst: Ich weiß, wo alles steht.", "Na? Ich hab extra Staub gewischt.", "Das Rotkehlchen hat gefragt, ob’s bei dir einziehen darf. Ich hab gesagt: Frag die Chefin.", "Rabatt gibt’s nicht. Aber ich halt dir die Tür auf.", "Schau mal ins Schaufenster. Hab ich selbst dekoriert."];
 /* Fortschritt statt ausgegrautem Knopf */
 function skFortschritt(preis, t, satz) {
   const n = Math.max(0, Math.ceil(preis - t)), pct = Math.min(100, Math.round(t / preis * 100));
@@ -856,12 +857,12 @@ function wareKachel(x, t) {
 }
 function kramladenInhalt() {
   const t = talerStand();
-  const abt = []; for (const x of D.laden || []) { if (SK_GUTSCHEINE[x.id]) continue; const a = LADEN_ABT[x.gruppe] || { id: "x" + hash32(x.gruppe), name: x.gruppe, icon: "stern" }; let e = abt.find(y => y.id === a.id); if (!e) { e = { ...a, waren: [] }; abt.push(e); } e.waren.push(x); }
+  const abt = []; for (const x of D.laden || []) { if (SK_GUTSCHEINE[x.id] || (typeof ladenWareAus === "function" && ladenWareAus(x))) continue; const a = LADEN_ABT[x.gruppe] || { id: "x" + hash32(x.gruppe), name: x.gruppe, icon: "stern" }; let e = abt.find(y => y.id === a.id); if (!e) { e = { ...a, waren: [] }; abt.push(e); } e.waren.push(x); }
   const teile = ladenTeile(), an = ladenTeilAktiv(), bekannt = new Set(LADEN_TEILE.flatMap(x => x.abt || []).concat("halle"));
   const regal = a => `<section class="laden-abt" id="abt-${a.id}"><h3 class="abt-schild">${ic(a.icon)} ${esc(a.name)}</h3><div class="regal">${a.waren.map(x => wareKachel(x, t)).join("")}</div><div class="regal-brett" aria-hidden="true"></div></section>`;
   const teil = (id, inhalt) => `<div class="laden-teil" id="teil-${id}" data-teil="${id}"${id === an ? "" : " hidden"}>${inhalt}</div>`;
   const halle = abt.find(a => a.id === "halle");
-  const halleBlock = halle ? `<section class="laden-abt halle-block" id="abt-halle"><h3 class="abt-schild">${ic("brief")} Aus Halle</h3><p class="klein halle-erklaer">Kleine echte Überraschungen von Max, mit der Post. Eingelöst wird mit einer Signal-Nachricht an ihn.</p><div class="regal">${halle.waren.map(x => wareKachel(x, t)).join("")}</div></section>` : "";
+  const halleBlock = halle ? `<section class="laden-abt halle-block" id="abt-halle"><h3 class="abt-schild">${ic("brief")} Aus Halle</h3><p class="klein halle-erklaer">Echte Überraschungen von Max, per Post oder beim nächsten Besuch. Eingelöst wird mit einer Signal-Nachricht an ihn.</p><div class="regal">${halle.waren.map(x => wareKachel(x, t)).join("")}</div></section>` : "";
   const satz = LADEN_HUHN[hash32("laden" + heute()) % LADEN_HUHN.length];
   let h = `<div class="laden-front"><div class="markise" aria-hidden="true"></div><div class="laden-kasse"><button class="muenze-knopf" data-act="sk-muenze" aria-label="Münze drehen">${MUENZE("muenze gross")}</button><span><span class="zahl" style="font-weight:700;font-size:1.25em">${t} Taler</span><br><span class="klein">Gibt’s für alles, was du einträgst, und fürs Spielen im Bild. Verfallen nie – anders als Quark.</span></span></div>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> ${esc(satz)}</span></p>` : ""}<p class="laden-naechst">${ic("stern")}<span>${esc(naechstesText())}</span></p></div>`;
   // Reiter (goennen.js hängt seit dem Umbau V2 nichts mehr davor ein)

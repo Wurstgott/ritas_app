@@ -1,5 +1,8 @@
 /* ============================================================
-   Deine Tage (Rückblick): abends freiwillig „Wie war dein Tag?“
+   Deine Tage – STILLGELEGT 27.12. (Ritas Wunsch: Rückblick und Tagesfarbe bringen ihr nichts).
+   Die App fragt nicht mehr nach einer Farbe und zeigt keinen Kalender; S.jf bleibt im Spielstand und in der Sicherung
+   (jfMigrieren in core.js läuft weiter). Die Funktionen bleiben, damit alte Aufrufe nichts kaputt machen.
+   Früher: abends freiwillig „Wie war dein Tag?“
    – sechs gleichrangige, klare Wörter mit je einer warmen Farbe, ein Tipp reicht, höchstens zwei.
    – Anzeige NUR im Rückblick: Monatsblatt wie mit Buntstift ausgemalt, aufklappbar das ganze Jahr (Flickenteppich).
    – Bewusst NICHT: Tagesform (S.tf) auswerten, Zahlen, Häufigkeiten, Linien, Vergleiche, Taler, Serien,
@@ -53,6 +56,7 @@ function jfWahlHTML(tag) {
    tag: Standard heute (erst ab 17 Uhr), sonst einer der letzten 7 Tage (still nachtragen).
    rahmen: false = ohne eigenen Bogen (zum Einbetten in eine fremde Karte, z. B. „Für dein Tagebuch“). */
 function jfFrageHTML(opt = {}) {
+  return ""; // stillgelegt (27.12.)
   try {
     const h = heute(), t = JF_TAG.test(opt.tag || "") ? opt.tag : h;
     if (!jfAn() || !jfDarf(t)) return "";
@@ -108,6 +112,7 @@ function jfJahr(y) {
   return `<div class="jf-jahr" id="jf-jahr">${nav}<div class="jf-teppich">${flicken}</div></div>`;
 }
 function jfRueckblickHTML(h) {
+  return ""; // stillgelegt (27.12.)
   try {
     const an = jfAn(); // ausgeschaltet: Kalender ohne Farben (Punkte für Tage mit Einträgen), ohne Legende und Jahr
     const jetztM = (h || heute()).slice(0, 7), erst = jfErsterMonat();
@@ -147,6 +152,7 @@ function jfTagSheet(t) { if (!JF_TAG.test(t || "")) return; sheet({ titel: datum
 
 /* ---------- Einstellungen ---------- */
 function jfEinstGruppe() {
+  return ""; // stillgelegt (27.12.): kein Schalter mehr für eine Frage, die nicht mehr kommt
   if (typeof einstGruppe !== "function") return "";
   return einstGruppe("jf", "pinsel", "Deine Tage", jfAn() ? "Abendfrage an" : "Abendfrage aus",
     `${schalter(jfAn(), "Abends fragen: Farbe für den Tag", `data-act="jf-an"`, "Ab 17 Uhr im Rückblick unter ‚Für dein Tagebuch‘. Ausgeschaltet verschwinden die Farben, der Kalender bleibt. Alles bleibt gespeichert.")}`);

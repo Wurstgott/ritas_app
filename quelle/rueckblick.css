@@ -184,3 +184,5 @@ html[data-size="3"] .ab-merk-neu input { flex-basis: 100%; }
 @media (prefers-reduced-motion: reduce) { .rb-stempel.neu { animation: none; } .ab-merk-zeile { transition: none; } }
 html[data-motion="ruhig"] .rb-stempel.neu { animation: none; }
 html[data-motion="ruhig"] .ab-merk-zeile { transition: none; }
+/* 27.12. Kreuzprüfung: im schmaleren Tagebuch-Blatt bricht der Stempel nur zwischen Wörtern um */
+.rb-stempel { hyphens: manual; -webkit-hyphens: manual; }

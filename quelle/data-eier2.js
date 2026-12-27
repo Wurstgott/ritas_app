@@ -18,7 +18,7 @@ D.eier2 = [
 { id: "e2-hoerbuch-schluss", wer: "huhn", form: "toast", selten: 0.5, wann: {typ:"eintrag", t:"hoerbuch"},
   text: "Ich hab mitgehört. Den Schluss behalt ich für mich. Ich kann schweigen." },
 { id: "e2-besuch-kuchen", wer: "christiane", form: "zettel", selten: 0.5, wann: {typ:"eintrag", t:"besuch"},
-  text: "Besuch gehabt? Hoffentlich gab’s Kuchen dazu. Sonst schick ich nächstes Mal welchen mit." },
+  text: "Besuch gehabt? Ruf mich nachher an, ich will alles hören." },
 { id: "e2-pflanzen-streng", wer: "huhn", form: "sprechblase", selten: 0.5, wann: {typ:"eintrag", t:"pflanzen"},
   text: "Du gießt, ich guck streng. So wachsen sie am besten, hab ich selbst bewiesen." },
 { id: "e2-raetsel-20", wer: "huhn", form: "zettel", selten: 1, wann: {typ:"zaehler", t:"raetsel", n:20},
@@ -48,7 +48,7 @@ D.eier2 = [
 { id: "e2-hak-termin", wer: "huhn", form: "sprechblase", selten: 0.4, wann: {typ:"hak", re:"termin"},
   text: "Termin abgehakt. Ich hätte ihn ja für dich behalten, aber ich hab keinen Kalender." },
 { id: "e2-hak-kaffee", wer: "christiane", form: "toast", selten: 0.5, wann: {typ:"hak", re:"kaffee"},
-  text: "Kaffee abgehakt, super. Hoffentlich stand ein Stück Kuchen daneben. Sonst muss ich einschreiten." },
+  text: "Kaffee abgehakt, super. Hast du dich dafür richtig hingesetzt, mit Blick aus dem Fenster?" },
 { id: "e2-hak-einkauf", wer: "huhn", form: "toast", selten: 0.5, wann: {typ:"hak", re:"einkauf|einkaufen|markt"},
   text: "Einkauf erledigt. Für mich war wieder nichts dabei. Ich tu so, als wär’s mir egal." },
 { id: "e2-hak-waesche", wer: "huhn", form: "sprechblase", selten: 0.5, wann: {typ:"hak", re:"wäsche|waschen|bügeln"},
@@ -192,7 +192,10 @@ D.raetsel = [
   { frage: "Brötchen, Semmel, Weck. Und wie sagt man in Berlin?", antwort: "Schrippe", tipp: "Weil sie oben eingeschnitten, also „geschrippt“ ist." }
 ];
 
-/* Kleine Überraschungen aus Halle für Taler – bewusst keine gemeinsame Zeit (die gibt’s sowieso, ganz ohne Taler) */
+/* Kleine Überraschungen aus Halle für Taler – bewusst keine gemeinsame Zeit (die gibt’s sowieso, ganz ohne Taler).
+   Einzige Ausnahme, von Max selbst gewünscht (27.12.): „Max kocht für dich“ beim nächsten Besuch.
+   Preise 27.12. (Team IDEEN): Rita verdient grob 150–250 Taler die Woche (im Mittel ~200) – Max 27.12. „was dazwischen“: Poster 1400 ≈ 7 Wochen
+   (ab 1300 Taler zeigt das Regal einen Sparbalken, laden3.js), Kochen 1200 ≈ 6 Wochen, die kleinen Sachen 1½–2½ Wochen. */
 D.gutscheine = [
   { id: "g-karte-halle", name: "Postkarte aus Halle", preis: 300, icon: "brief", jedenMonat: true,
     text: "Max schickt dir eine echte Postkarte aus Halle, mit Briefmarke und Klatsch auf der Rückseite. Gibt’s immer wieder, eine im Monat.",
@@ -202,8 +205,27 @@ D.gutscheine = [
     nachricht: "Lieber Max, ich löse meinen Beweisfoto-Gutschein ein! Hühnchen will Händel kennenlernen. Bitte mit Papier-Hühnchen und ohne Ausreden." },
   { id: "g-halloren", name: "Halloren-Kugeln per Post", preis: 600, icon: "geschenk",
     text: "Max schickt dir eine Schachtel Halloren-Kugeln mit der Post, aus Halle, seit 1804. Hühnchen bekommt keine.",
-    nachricht: "Lieber Max, ich löse meinen Halloren-Gutschein ein! Ab in die Post damit. Ich zähl nach, ob unterwegs welche verschwunden sind." }
+    nachricht: "Lieber Max, ich löse meinen Halloren-Gutschein ein! Ab in die Post damit. Ich zähl nach, ob unterwegs welche verschwunden sind." },
+  { id: "g-vorlesen", name: "Max liest dir vor", preis: 350, icon: "kopfhoerer",
+    text: "Eine kurze Geschichte als Sprachnachricht, von Max vorgelesen. Zum Anhören auf dem Sofa, mit Tee, und die Versprecher bleiben drin.",
+    nachricht: "Lieber Max, ich löse meinen Vorlese-Gutschein ein! Ich hätte gern eine Geschichte als Sprachnachricht. Der Tee steht schon da, du darfst anfangen." },
+  { id: "g-raetsel", name: "Ein Rätsel von Max", preis: 450, icon: "raetsel",
+    text: "Ein Kreuzworträtsel, das Max selbst baut, über Dinge, die nur ihr beide wisst. Es kommt mit der Post, die Lösung behält er noch eine Weile für sich.",
+    nachricht: "Lieber Max, ich löse meinen Rätsel-Gutschein ein! Bau mir ein Kreuzworträtsel, gern knifflig. Der Bleistift ist schon gespitzt." },
+  { id: "g-zeichnung", name: "Eine Zeichnung von Max", preis: 500, icon: "pinsel",
+    text: "Max zeichnet dir etwas Kleines und schickt es mit der Post: Hühnchen, den Forst oder dich mit Lesebrille. Was es wird, verrät erst der Umschlag.",
+    nachricht: "Lieber Max, ich löse meinen Zeichnungs-Gutschein ein! Ich bin gespannt, was du malst. Hühnchen hofft natürlich auf ein Porträt." },
+  { id: "g-kochen", name: "Max kocht für dich", preis: 1200, icon: "topf",
+    text: "Beim nächsten Besuch steht Max am Herd: ein gesundes Gericht aus deinem Essensplan, das du aussuchst. Der Abwasch gehört diesmal auch ihm.",
+    nachricht: "Lieber Max, ich löse meinen Koch-Gutschein ein! Beim nächsten Besuch kochst du für mich. Was es gibt, such ich mir aus meinem Essensplan aus." },
+  { id: "g-poster", name: "Dein Zuhause-Bild als Poster im Rahmen", preis: 1400, icon: "lichtung",
+    text: "Max lässt dein Bild aus der App drucken und rahmen, so, wie es an dem Tag aussieht: Wald, Haus und alle Wege, die du dir erlaufen hast. Hängt es dann im Flur oder überm Sofa?",
+    nachricht: "Lieber Max, ich löse meinen Poster-Gutschein ein! Ich schick dir gleich ein Bildschirmfoto von meinem Zuhause-Bild. Bitte mit schönem Rahmen, der Nagel ist schon in der Wand." }
 ];
 /* im Kramladen als eigenes Regal „Aus Halle“ */
 D.laden = D.laden || [];
 for (const g of D.gutscheine) if (!D.laden.some(x => x.id === g.id)) D.laden.push({ id: g.id, name: g.name, preis: g.preis, text: g.text, icon: g.icon, gruppe: "Aus Halle", gutschein: true, jedenMonat: !!g.jedenMonat });
+/* Max 27.12.: Süßes als Belohnung passt nicht mehr (Leber, Cholesterin) – Halloren-Kugeln nicht mehr im Regal.
+   ID bleibt: schon Gekauftes/Eingelöstes bleibt sichtbar und einlösbar (skins.js kramladenInhalt, alsNaechstes). */
+for (const x of D.laden) if (x.id === "g-halloren") x.aus = true;
+function ladenWareAus(x) { return !!(x && x.aus && !(S.gekauft || {})[x.id] && !(typeof halleVerlauf === "function" && halleVerlauf(x.id).length)); }

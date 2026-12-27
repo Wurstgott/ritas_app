@@ -129,7 +129,7 @@ const U2_STATIONEN = [
     huhn: "Ich hab beim Umbau zugeguckt. Sehr anstrengend." },
   { id: "u2-morgen", titel: "Am Morgen", tab: "heute", ueberspringen: true,
     ziel: [["#main .tm-wahl .tm-gross"], [".tm-wahl", ".tm-anders"], [".tm-gewaehlt"]], alle: true, // die zwei neuen Knöpfe, frei neben der Karte
-    max: () => { const m = U2_MITTEN(); return m ? `Morgens gibt’s jetzt zwei neue große Knöpfe: ${m}. Die Ideen richten sich danach.` : "Morgens tippst du an, was ansteht. Dafür gibt’s jetzt zwei neue große Knöpfe, die Ideen richten sich danach."; },
+    max: "Morgens stellst du dir deinen Tag jetzt selbst zusammen: Erledigungen, Training, Laufen und Pausen, jedes mit eigenem Schalter. Die Ideen richten sich danach.",
     huhn: "Ich frag trotzdem weiter jeden Morgen. Das ist mein Job." },
   { id: "u2-essen", titel: "Einkauf und Essensplan", tab: "heute", ueberspringen: true,
     ziel: [["#einkauf-heute .es-knopf"], ["[data-act=ek-auf]", "[data-act=es-auf]"]], alle: true,
@@ -393,8 +393,9 @@ addEventListener("resize", () => { try { (typeof SHEETS !== "undefined" ? SHEETS
   const altEinst = einstellungenInhalt;
   einstellungenInhalt = function () {
     const html = altEinst.apply(this, arguments);
-    const zeile = (act, titel) => `<button class="rg-einst u2-einst" data-act="${act}"><span class="rg-einst-bild">${maxSVG(48)}</span><span class="rg-einst-text"><span class="titel">${titel}</span><span class="unter">Rundgang nochmal ansehen</span></span>${ic("pfeil", "rg-einst-pfeil")}</button>`;
-    const knopf = zeile("u2-rundgang", "Neuigkeiten mit Max") + zeile("u3-rundgang", "Noch mehr Neues mit Max");
+    // Unterzeile mit Monat, damit die Rundgänge unterscheidbar sind (Blindtest 27.12.; 2.2 in update4.js: „· Dezember 2026“)
+    const zeile = (act, titel, wann) => `<button class="rg-einst u2-einst" data-act="${act}"><span class="rg-einst-bild">${maxSVG(48)}</span><span class="rg-einst-text"><span class="titel">${titel}</span><span class="unter">Rundgang nochmal ansehen · ${wann}</span></span>${ic("pfeil", "rg-einst-pfeil")}</button>`;
+    const knopf = zeile("u2-rundgang", "Neuigkeiten mit Max", "Herbst 2026") + zeile("u3-rundgang", "Noch mehr Neues mit Max", "November 2026");
     const i = html.indexOf('data-act="rundgang"'), e = i >= 0 ? html.indexOf("</button>", i) : -1;
     return e >= 0 ? html.slice(0, e + 9) + knopf + html.slice(e + 9) : knopf + html;
   };

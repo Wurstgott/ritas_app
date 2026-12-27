@@ -62,6 +62,11 @@ var FIT_HUHN_KRAFT = ["Kraft getankt! Ich hab im Keller nur zugeguckt. Mit Respe
 var FIT_SITZ = { hx: 50, hy: 80 }, FIT_SITZ_HOCH = 77.3; // Sitzen auf dem Stuhl (Seitenansicht), Sitzfläche oben bei y 81.5
 var FIT_ERGO = { sattel: [47.5, 58], kurbel: [62, 92], r: 6.6, lenker: [67.8, 52.6] }; // Sattel hoch genug: Knie unten ~147°, Hüfte oben ~94° (kein Druck auf den Bauch)
 var FIT_WAND = { x: 87, hand: [85.4, 45.2], ballen: [46.8, 105.1] };
+/* Wandsitzen: Füße bei x 70; unten Schienbein senkrecht und Knie 105° → Hüfte bei hx; oben Knie 165° bei gleicher Hüft-x (Rücken bleibt an der Wand).
+   Die Wandfläche liegt auf der Linie des Rückenstabs (5,15 hinter der Hüftachse): Hinterkopf, Brustwirbelsäule und Kreuzbein berühren sie. */
+var FIT_WANDSITZ = (function () { const fuss = 70, k = 105 * Math.PI / 180, B = 19, knie = [fuss, 100.4 - B], hx = knie[0] - B * Math.sin(k), yUnten = knie[1] - B * -Math.cos(k);
+  const D = B * Math.sqrt(2 - 2 * Math.cos(165 * Math.PI / 180)), yOben = 100.4 - Math.sqrt(D * D - (fuss - hx) * (fuss - hx));
+  return { fuss, hx, yUnten, yOben, wand: hx - 5.15 }; })();
 var FIT_LEHNE = [76, 55.4];     // Oberkante der Stuhllehne beim Fersenheben (sie steht hinter dem Stuhl)
 var FIT_TREPPE = { kante: 64, tritt: 16, hoch: 9.3, boden: 104.5, gel: [72.6, 54.8], steig: .58 };
 function fitStufeY(n) { return FIT_TREPPE.boden - FIT_TREPPE.hoch * n; }
@@ -112,6 +117,24 @@ var FIT_UEB = {
       const hand = i => { const oben = fitMisch(h, L.knie, .42 + .04 * i), hang = [top[0] + .6, top[1] + FIT_L.A1 + FIT_L.A2 - .6]; const s = [top[0], top[1]], z = fitMisch([oben[0] - .4, oben[1] - 2.6], hang, q.hd), d = Math.hypot(z[0] - s[0], z[1] - s[1]), m = FIT_L.A1 + FIT_L.A2 - .2;
         return { z: d > m ? [s[0] + (z[0] - s[0]) * m / d, s[1] + (z[1] - s[1]) * m / d] : z, k: 1 }; };
       return { h, t, a: [hand(0), hand(1)], b: [{ z: A0, k: -1 }, { z: A1, k: -1 }], hd: q.hd < .5 ? ["auf", "auf"] : ["locker", "locker"] }; } },
+  /* Wandsitzen (Rita, Interview 27.12.): Rücken an der Wand hinuntergleiten wie auf einen Stuhl, kurz halten, ruhig weiteratmen.
+     Fachlich (Physio-Sicht): Unten Knie ~105° (nicht tiefer als 90°), Schienbein senkrecht (Knie über der Ferse), Rumpf senkrecht,
+     Hinterkopf, Brustwirbelsäule und Kreuzbein an der Wand (Wandfläche = Linie des Rückenstabs), Füße flach. Oben fast gestreckt angelehnt.
+     Halteübung: kurz (≤ 30 s), mit Atem statt Pressen; Hinweis zur Ärztin wegen des Blutdrucks. */
+  wandsitz: { name: "Wandsitzen", teil: "kraft", geraet: "",
+    text: "Mit dem Rücken flach an eine freie Wand lehnen, die Füße hüftbreit und etwa anderthalb Fußlängen vor der Wand. Langsam an der Wand hinuntergleiten, als wolltest du dich auf einen Stuhl setzen – nur so tief, wie es gut geht, die Knie höchstens im rechten Winkel, lieber etwas höher. Die Knie stehen über den Fersen. Kurz halten, ruhig weiteratmen, dann langsam an der Wand wieder hochschieben.",
+    arbeitet: "Oberschenkel vorn und Gesäß, der Bauch arbeitet leicht mit.",
+    dosis: { start: "1× bis 15 Sekunden", aufbau: "2× bis 20 Sekunden", weiter: "2× bis 30 Sekunden" },
+    achte: "Höchstens eine halbe Minute. Beim Halten weiteratmen und nicht pressen – zählst du laut mit, atmest du von selbst. Die Knie zeigen nach vorn, nicht nach innen. Rutschen die Schuhe, lieber auf Teppich oder mit Hausschuhen ohne Glattsohle.",
+    hinweis: "Mit deiner Ärztin abstimmen – Halteübungen heben kurz den Blutdruck.",
+    sicht: "seite", props: "wandRuecken", gipfel: 1, atem: [1, 2], atemArt: "ruhig", ziel: ["bein1"], muskeln: ["quad1", "gesaess1"],
+    kf: [{ s: 0 }, { s: 1 }, { s: 1 }, { s: 0 }], takt: [1500, 1700, 1500], zwei: [{ s: 0 }, { s: 1 }], pfeil: { glied: "schulter1", bis: 1, off: [7.4, -1], min: 7 },
+    // Füße stehen fest; die Hüfte gleitet senkrecht an der Wand (gleiches x) von „fast gestreckt“ (Knie 165°) hinunter bis Knie 105°, Schienbein senkrecht
+    pose: q => { const W = FIT_WANDSITZ, A1 = [W.fuss, 100.4], A0 = [W.fuss - 1.4, 100.4], h = [W.hx, W.yOben + (W.yUnten - W.yOben) * q.s];
+      const knie = fitIK(h, A1, FIT_L.B1, FIT_L.B2, -1)[0], top = [h[0], h[1] - FIT_L.T];
+      const hand = i => { const auf = fitMisch(h, knie, .38 + .05 * i), z = [auf[0] - .4, auf[1] - 2.7], d = Math.hypot(z[0] - top[0], z[1] - top[1]), m = FIT_L.A1 + FIT_L.A2 - .25;
+        return { z: d > m ? [top[0] + (z[0] - top[0]) * m / d, top[1] + (z[1] - top[1]) * m / d] : z, k: 1 }; };
+      return { h, t: 0, a: [hand(0), hand(1)], b: [{ z: A0, k: -1 }, { z: A1, k: -1 }], fuss: [0, 0], hd: ["auf", "auf"] }; } },
   wand: { name: "Wandliegestütz", teil: "kraft", geraet: "",
     text: "Eine gute Armlänge vor der Wand stehen, Füße hüftbreit. Hände schulterbreit flach an die Wand, etwa auf Schulterhöhe, Finger nach oben. Ellbogen langsam beugen – sie zeigen dabei schräg nach unten-hinten, nicht zur Seite –, bis die Nase eine Handbreit vor der Wand ist. Ausatmend zurückdrücken. Der Körper bleibt eine Linie vom Kopf bis zur Ferse, die Fersen dürfen sich leicht heben.",
     arbeitet: "Brust, Rückseite der Oberarme und vordere Schulter.",
@@ -222,9 +245,9 @@ function fitUebIds() { return Object.keys(FIT_UEB).filter(id => !FIT_UEB[id].aus
 function fitUebId(id) { const ex = FIT_UEB[id]; return ex && ex.aus && ex.statt ? ex.statt : id; }
 (function () { for (const ex of Object.values(FIT_UEB)) if (ex.takt) ex.dauer = 400 + ex.takt.reduce((a, b) => a + b, 0); })();
 var FIT_PLAENE = {
-  start: { name: "Start", dauer: "ca. 15 Min.", unter: "Zum Reinkommen, zweimal die Woche (Di und Fr).", ids: ["ergo", "aufstehen", "wand", "bizeps", "ferse", "seitbein", "ausklang"] },
-  aufbau: { name: "Aufbau", dauer: "ca. 20 Min.", unter: "Wenn Start nach zwei, drei Wochen leicht geht. Dreimal die Woche.", ids: ["ergo", "marsch", "aufstehen", "wand", "bizeps", "schulter", "schulterblaetter", "ferse", "seitbein", "ausklang"] },
-  weiter: { name: "Weiter", dauer: "ca. 25 Min.", unter: "Wenn sich Aufbau richtig gut anfühlt. Dreimal die Woche.", ids: ["ergo", "marsch", "aufstehen", "wand", "bizeps", "schulter", "schulterblaetter", "beinstrecken", "ferse", "seitbein", "treppe", "ausklang"] }
+  start: { name: "Start", dauer: "ca. 15 Min.", unter: "Zum Reinkommen, zweimal die Woche (Di und Fr).", ids: ["ergo", "aufstehen", "wandsitz", "wand", "bizeps", "ferse", "seitbein", "ausklang"] },
+  aufbau: { name: "Aufbau", dauer: "ca. 20 Min.", unter: "Wenn Start nach zwei, drei Wochen leicht geht. Dreimal die Woche.", ids: ["ergo", "marsch", "aufstehen", "wandsitz", "wand", "bizeps", "schulter", "schulterblaetter", "ferse", "seitbein", "ausklang"] },
+  weiter: { name: "Weiter", dauer: "ca. 25 Min.", unter: "Wenn sich Aufbau richtig gut anfühlt. Dreimal die Woche.", ids: ["ergo", "marsch", "aufstehen", "wandsitz", "wand", "bizeps", "schulter", "schulterblaetter", "beinstrecken", "ferse", "seitbein", "treppe", "ausklang"] }
 };
 var FIT_TEIL = { auf: "Aufwärmen", kraft: "Kraft", aus: "Ausklang" };
 /* Erinnerungstage in Mein Tag passend zum Plan (0 = So, 1 = Mo …); ändern kann Rita sie frei unter Mein Tag › Ändern */
@@ -275,7 +298,9 @@ function fitS() {
   if ("mein" in F) F.mein = Array.isArray(F.mein) ? [...new Set(F.mein.filter(u => typeof u === "string").map(u => typeof fitUebId === "function" ? fitUebId(u) : u))] : [];
   return F;
 }
-function fitMigrieren() { fitS(); fitAutoHaken(true); }
+function fitMigrieren() { fitS(); fitAutoHaken(true); fitWandsitzDazu(); }
+/* 27.12.: Wandsitzen kommt einmal in einen schon angelegten eigenen Plan („Meiner“); nimmt Rita es wieder raus, bleibt es draußen (F.wsDazu) */
+function fitWandsitzDazu() { const F = fitS(); if (F.wsDazu || !Array.isArray(F.mein) || !F.mein.length) return; if (!F.mein.includes("wandsitz")) F.mein.push("wandsitz"); F.wsDazu = heute(); }
 function fitHeuteTrainiert() { try { const h = heute(); return (S.eintraege || []).some(e => e && e.tag === h && e.t === "krafttraining"); } catch (e) { return false; } }
 function fitFlaschenHeute() { const h = heute(); return (S.eintraege || []).some(e => e && e.tag === h && e.t === "flaschen"); }
 function fitGewohnheit() { const F = fitS(); return (S.gewohnheiten || []).find(g => g && !g.aus && (g.id === F.gw || g.t === "krafttraining")) || null; }
@@ -524,6 +549,8 @@ function fitProps(art, q, G) {
     case "stuhlHoch": return { hinten: boden + stuhlY(FIT_SITZ_HOCH + 1.5), vorn: "" }; // Aufstehen: etwas höherer Stuhl (leichter, Knie ~95°)
     case "stuhlVorn": return { hinten: boden + vornStuhl, vorn: "" };
     case "hocker": return { hinten: boden, vorn: `<g><rect x="46" y="78.6" width="28" height="4.4" rx="2" fill="${holz}"/><rect x="47.6" y="83" width="3.4" height="21.5" rx="1.2" fill="${holz2}"/><rect x="69" y="83" width="3.4" height="21.5" rx="1.2" fill="${holz2}"/><rect x="50" y="94" width="20" height="2.4" rx="1" fill="${holz2}"/></g>` };
+    case "wandRuecken": { const x = fitR(FIT_WANDSITZ.wand); // Wand hinter dem Rücken (Figur schaut nach rechts), Sockelleiste, Wandfarbe wie beim Wandliegestütz
+      return { hinten: boden + `<rect x="4" y="6" width="${fitR(x - 4)}" height="98.5" fill="#E3D8C2"/><path d="M4 76 H${x}" stroke="#CFDCCF" stroke-width="28" opacity=".7"/><rect x="4" y="100.6" width="${fitR(x - 4)}" height="3.9" fill="#CDBF9F"/><path d="M${x} 6 V104.5" stroke="#B9AC92" stroke-width="1.4"/>`, vorn: "" }; }
     case "wand": return { hinten: boden + `<rect x="${FIT_WAND.x}" y="6" width="30" height="98.5" fill="#E3D8C2"/><path d="M${FIT_WAND.x} 6 V104.5" stroke="#B9AC92" stroke-width="1.4"/><path d="M${FIT_WAND.x} 76 H117" stroke="#CFDCCF" stroke-width="28" opacity=".7"/>`, vorn: "" };
     case "lehne": { const [x, y] = FIT_LEHNE, o = y + 1.6;
       return { hinten: boden + `<g fill="${holz}"><rect x="${x - 2}" y="${o}" width="4" height="${104.5 - o}" rx="1.6"/><rect x="${x - 2}" y="81.5" width="25" height="3.6" rx="1.4"/><rect x="${x + 19.6}" y="83" width="3.2" height="21.5" rx="1.2" fill="${holz2}"/><rect x="${x - 1}" y="${o + 2.6}" width="1.2" height="20" fill="${holz2}" opacity=".45"/></g>`, vorn: "" }; }
@@ -638,7 +665,7 @@ function fitAtemSVG(ex, G, text) { // kleine Sprechblase am Mund
   return `<g class="fit-atem" data-hilfe="atem" data-text="${text}"><path d="M${fitR(x + 3)} ${fitR(y + 7.6)} L${fitR(m[0] + 1)} ${fitR(m[1] - 3)} L${fitR(x + 7)} ${fitR(y + 7.6)}Z" fill="${FIT_F.papier}" stroke="${FIT_F.hilfe}" stroke-width=".5"/><rect x="${fitR(x)}" y="${fitR(y)}" width="${fitR(w)}" height="7.8" rx="3.4" fill="${FIT_F.papier}" stroke="${FIT_F.hilfe}" stroke-width=".5"/><path d="M${fitR(x + 2.6)} ${fitR(y + 7.6)} H${fitR(x + 7.4)}" stroke="${FIT_F.papier}" stroke-width="1"/>`
     + `<text x="${fitR(x + w / 2)}" y="${fitR(y + 5.4)}" text-anchor="middle" font-size="4.2" font-weight="700" font-family="sans-serif" fill="#7A4A12">${text}</text></g>`;
 }
-function fitAtemText(ex, x) { if (!ex.atem || x < ex.atem[0] || x > ex.atem[1] + (ex.atemArt === "einaus" ? 1 : 0)) return ""; return ex.atemArt === "einaus" ? (x <= ex.atem[1] ? "ein" : "aus") : "ausatmen"; }
+function fitAtemText(ex, x) { if (ex.atemArt === "ruhig") return ex.atem && x >= ex.atem[0] - .05 && x <= ex.atem[1] + .05 ? "ruhig atmen" : ""; if (!ex.atem || x < ex.atem[0] || x > ex.atem[1] + (ex.atemArt === "einaus" ? 1 : 0)) return ""; return ex.atemArt === "einaus" ? (x <= ex.atem[1] ? "ein" : "aus") : "ausatmen"; }
 function fitSzene(ex, q, opt = {}) {
   const P = ex.pose(q), G = fitGelenke(P, ex.sicht), pr = fitProps(ex.props, q, G);
   let hinten = "", vorn = "";
@@ -659,7 +686,8 @@ function fitLegendeTeile(ex) {
   if (ex.ruecken) t.push(["ruecken", "⋯", "Rücken lang"]);
   if (ex.linie) t.push(["linie", "⋯", "nicht höher"]);
   if ((ex.muskeln || []).length) t.push(["muskel", "●", "diese Muskeln arbeiten"]);
-  if (ex.atem) t.push(["atem", ex.atemArt === "einaus" ? "„ein“ · „aus“" : "„ausatmen“", ex.atemArt === "einaus" ? "= so atmest du" : "= dabei ausatmen"]);
+  if (ex.atem && ex.atemArt === "ruhig") t.push(["atem", "„ruhig atmen“", "= nicht pressen"]);
+  else if (ex.atem) t.push(["atem", ex.atemArt === "einaus" ? "„ein“ · „aus“" : "„ausatmen“", ex.atemArt === "einaus" ? "= so atmest du" : "= dabei ausatmen"]);
   return t;
 }
 function fitLegendeHTML(ex) {
@@ -938,7 +966,7 @@ function fitRegelnHTML() {
 function fitKellerInhalt() {
   return `${fitRaumHTML()}${fitNaechstHTML()}${fitStomaHinweisHTML()}
     <section class="fit-abschnitt">${fitSebastianHTML()}</section>
-    <section class="fit-abschnitt" id="fit-plan"><h2 class="fit-h">Mein Trainingsplan</h2><div id="fit-plan-inhalt">${fitPlanHTML(FIT_PLAN_SICHT)}</div></section>
+    <section class="fit-abschnitt" id="fit-plan"><h2 class="fit-h">Mein Trainingsplan</h2>${typeof fkKarteHTML === "function" ? `<button class="fk-link" data-act="fk-zeig">${ic("glocke")}<span>Erinnerung im Kalender</span></button>` : ""}<div id="fit-plan-inhalt">${fitPlanHTML(FIT_PLAN_SICHT)}</div>${typeof fkKarteHTML === "function" ? fkKarteHTML() : ""}</section>
     <section class="fit-abschnitt">${fitRegelnHTML()}</section>
     <section class="fit-abschnitt" id="fit-kuemmer"><h2 class="fit-h">Was noch fehlt</h2><div id="fit-kuemmer-inhalt">${fitKuemmerHTML()}</div></section>`;
 }
@@ -967,6 +995,7 @@ function fitUebungSheet(id) {
     <p style="margin-top:12px">${esc(ex.text)}</p>${ex.arbeitet ? `<p class="fit-arbeitet"><span style="font-weight:700">Das arbeitet:</span> ${esc(ex.arbeitet)}</p>` : ""}
     <h3 class="fit-teil">So oft</h3><ul class="fit-dosis">${stufen}</ul>
     <div class="bogen mulde fit-achte"><span class="c-kicker">Worauf achten</span><p style="margin:4px 0 0">${esc(ex.achte)}</p></div>
+    ${ex.hinweis ? `<p class="fit-hinweis">${ic("herz")}<span>${esc(ex.hinweis)}</span></p>` : ""}
     ${geraet && geraet.ok !== "nein" && ex.geraet !== "trampolin" ? `<p class="klein">Im Keller: ${esc(geraet.name)}.</p>` : ""}
     ${fitMeinKnopf(id)}`,
     fuss: `<div class="stapel">${fitHeuteTrainiert() ? `<p class="fit-schon" style="justify-content:center">${ic("haken")} Training heute schon eingetragen</p>` : `<button class="knopf haupt voll" data-act="eintragen" data-t="krafttraining">${ic("hantel")} Heute gemacht – Training eintragen</button>`}</div>` });

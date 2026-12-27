@@ -18,7 +18,7 @@ D.ereignisse2 = [
   { id: "e2-huhn-tagebuch", wer: "huhn", zeilen: ["Ich hab gesehen, dass du Tagebuch schreibst.", "Komm ich da drin vor? Ehrlich jetzt."],
     antworten: [{ text: "Jeden Tag", sagt: "Ich wusste es! Ich bin eine Berühmtheit.", effekt: "herzen" }, { text: "Das ist geheim", sagt: "Dann tippe ich auf: Hauptrolle." }] },
   { id: "e2-huhn-butter", wer: "huhn", zeilen: ["Ich hab im Prospekt Butter im Angebot gesehen.", "Ich sag ja nichts. Ich sag nur: Butter."],
-    antworten: [{ text: "Zeig mal!", sagt: "Hier. Ich hab sie schon markiert. Mit Schnabel.", aktion: "angebote" }, { text: "Ich backe heute nicht", sagt: "Dann … kauf einfach Kuchen? Nur ein Vorschlag." }] },
+    antworten: [{ text: "Zeig mal!", sagt: "Hier. Ich hab sie schon markiert. Mit Schnabel.", aktion: "angebote" }, { text: "Ich backe heute nicht", sagt: "Dann riechen wir eben am Zimtglas, das ist auch gemütlich." }] },
   { id: "e2-huhn-korb", wer: "huhn", selten: .5, wenn: () => S.eintraege.some(e => (e.t === "hofladen" || e.t === "ausflug") && e.tag >= tagPlus(heute(), -1)), zeilen: ["Du warst heute früh weg. Mit Korb.", "Wo warst du? Ich frag nur aus … Neugier."],
     antworten: [{ text: "Nur Gemüse holen", sagt: "Gemüse. Aha. Ich glaub dir. Ein bisschen." }, { text: "Geheimmission", sagt: "Ohne mich?! Nächstes Mal komm ich mit." }] },
 

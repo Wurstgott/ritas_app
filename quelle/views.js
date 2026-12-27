@@ -5,8 +5,8 @@ let TAB = "heute";
 const TABS = [
   { id: "heute", name: "Heute", icon: "heute" },
   { id: "ideen", name: "Ideen", icon: "ideen" },
-  { id: "lichtung", name: "Zuhause", icon: "lichtung" },
-  { id: "tagebuch", name: "Rückblick", icon: "tagebuch" }
+  { id: "lichtung", name: "Zuhause", icon: "lichtung" }
+  // Rückblick-Reiter entfernt (27.12., Ritas Wunsch): das Tagebuch liegt jetzt unter „Ideen“ (rueckblick.js tagebuchSheet)
 ];
 
 /* ---------- kleine Bausteine ---------- */
@@ -120,6 +120,8 @@ function viewHeute() {
     ? `<section class="abschnitt"><div class="brief-papier"${post.gefuehl ? ` data-gefuehl="${esc(post.gefuehl)}"` : ""}><span class="brief-marke" aria-hidden="true">${post.wer === "max" ? maxSVG(52) : post.wer === "christiane" ? janeSVG(52) : post.wer === "micha" ? michaSVG(52) : huhnSVG({ gr: 52, kopf: true })}</span><p class="brief-anrede">${post.anrede ? esc(post.anrede) : `Liebe ${esc(S.name)},`}</p><p class="brief-text">${esc(post.text)}</p><p class="brief-gruss">${gruss} <span aria-hidden="true">♥</span></p>${post.antworten && post.wer === "max" ? `<button class="knopf haupt voll pg-antworten" data-act="post-antworten">${ic("brief")} Max antworten</button>` : ""}${post.extra ? `<button class="knopf klein leise" style="padding-left:0" data-act="post-gelesen">Zumachen</button>` : tschuessHTML()}</div></section>`
     : `<section class="abschnitt"><button class="umschlag" data-act="post-auf" aria-label="Post von ${von} – zum Öffnen antippen">${umschlagSVG(von)}<span class="umschlag-hinweis">Post von ${von} · zum Öffnen antippen</span></button></section>`; }
   if (typeof mbHeutePost === "function") html += mbHeutePost(); // Brief von Max (maxbriefe.js)
+  const tbAbend = typeof abendLeisteAn === "function" && abendLeisteAn();
+  if (tbAbend && typeof abendLeisteHTML === "function") html += abendLeisteHTML(); // abends: Tagebuch weit oben (Blindtest 27.12.)
   if (ruhig) html += `<section class="abschnitt"><button class="kachel breit k-ruhe" data-act="hilft">${ic("windrad")}<span><span class="titel">Ablenkung?</span><br><span class="unter">Wenn der Rücken zwickt oder das Handyspiel lockt.</span></span></button></section>`;
   // Morgenseite (V1): Eintragen gleich nach Hühnchen und Post, die Rückmeldung „Heute eingetragen“ direkt darunter,
   // dann EIN Platz „Neu für dich“ (Beschluss U2: direkt vor der To-do-Liste) und die Liste – danach Bild und der Rest
@@ -129,6 +131,7 @@ function viewHeute() {
   if (ohneHaken.length) {
     html += `<section class="abschnitt"><h2>Heute eingetragen</h2><div class="liste">${ohneHaken.slice().reverse().map(e => eintragZeile(e, true, true)).join("")}</div></section>`;
   }
+  if (!tbAbend && typeof abendLeisteHTML === "function") html += abendLeisteHTML(); // tagsüber nur, wenn das Tagebuch ein paar Tage wartet
   if (typeof meinTagHTML === "function") html += meinTagHTML(); // Mein Tag: feste Gewohnheiten zum Abhaken (meintag.js)
   html += neuFuerDichHTML(tf);
   html += listeHTML();
@@ -139,11 +142,10 @@ function viewHeute() {
   html += raetselHTML();
   html += tvHeuteHTML();
   html += abendkarteHTML(tf);
-  // ab 17 Uhr eine schlanke Leiste: Frage, Schönes und Farbe stehen in der Karte „Für dein Tagebuch“ im Rückblick (rueckblick.js)
-  if (typeof abendLeisteHTML === "function") html += abendLeisteHTML();
+  // Tagebuch-Leiste (rueckblick.js) sitzt seit dem Blindtest 27.12. weiter oben: abends vor „Eintragen“, tagsüber (wenn es wartet) nach „Eintragen“
   if (tf === "A") html += draussenVorschlagHTML();
   if (!ruhig) html += `<section class="abschnitt"><button class="kachel breit k-ruhe" data-act="hilft">${ic("windrad")}<span><span class="titel">Ablenkung?</span><br><span class="unter">Wenn der Rücken zwickt oder das Handyspiel lockt.</span></span></button></section>`;
-  html += telKarteHTML();
+  // „Kurz plaudern“ (telKarteHTML) entfernt (27.12.); Anrufe aus Besuchen, Akte und Fitnessraum laufen weiter über telefon.js
   html += `<p style="text-align:center;margin:18px 0 6px"><button class="link-knopf" data-act="wunsch-auf">Wunsch oder Idee für die App? Schreib Max!</button></p>`;
   html += `<p class="ersteller-fuss">Mit Liebe ausgedacht von Carlo Maximilian Engeländer für seine Patentante Rita</p>`;
   return html;
@@ -321,10 +323,7 @@ function hinweisDesTages() {
   if (S.hinweis.tag === h && S.hinweis.zu) return null;
   const n = S.eintraege.length;
   const kandidaten = [];
-  // Sonntag: Wochenrückblick
-  const kw = kwVon(h);
-  if (d.getDay() === 0 && jetzt().getHours() >= 14 && !S.rueckblick[kw] && n >= 3)
-    kandidaten.push({ id: "rueckblick", html: "Sonntag. Lust auf einen kurzen Blick auf die Woche?", knopf: `<button class="knopf klein zweit" data-act="rueckblick">Wochenrückblick</button>` });
+  // Sonntags-Wochenrückblick entfällt mit dem Rückblick-Reiter (27.12.); S.rueckblick bleibt im Spielstand
   // Pacing an weiten Tagen
   const bew = eintraegeAm(h).filter(e => tat(e.t).feld === "bewegung").reduce((s, e) => s + minutenVon(e), 0);
   if (bew >= 100 || eintraegeAm(h).some(e => e.t === "ausflug" && e.leiter >= 5)) kandidaten.push({ id: "pacing", html: "Ganz schön viel geschafft heute. Jetzt hat sich das Sofa einen Besuch verdient." });
@@ -339,12 +338,13 @@ function hinweisDesTages() {
    ============================================================ */
 /* Ideen als Schaufenster (Gestaltung C2, Umbau V4): „Heute entdecken“ (neuer Karin-Brief hat Vorrang) · Jetzt vielleicht ·
    Notfallplan · EIN Raster mit den Überschriften „Drinnen“ und „Draußen“ (früher Türen UND Kacheln) · Stöberkiste hinter einem Knopf.
-   Kramladen und Tagebuch stehen nicht mehr hier: Sie haben ihren Platz unter „Zuhause“ bzw. „Rückblick“. */
+   Der Kramladen steht unter „Zuhause“. Das Tagebuch ist seit 27.12. wieder hier (Fach „Tagebuch“, rueckblick.js). */
 function cFunde() {
   const neuPost = typeof bvHeuteNeu === "function" && bvHeuteNeu();
   const f = [
     { id: "buch", ort: "drinnen", act: `data-act="fenster" data-ziel="lesebegleiter"`, icon: "buch", ton: "pflaume", titel: "Lesen & Akte", text: "Bücherregal, Harry Potter, Akte Feuerkelch" },
-    { id: "tel", ort: "drinnen", act: `data-act="fenster" data-ziel="tel-auf"`, icon: "telefon", ton: "falu", titel: "Kurz plaudern", text: "Mit Hühnchen, Christiane, Max und Co." },
+    // 27.12.: „Kurz plaudern“ ist raus, an seinem Platz liegt das Tagebuch (früher im Rückblick-Reiter; rueckblick.js)
+    { id: "tagebuch", ort: "drinnen", act: `data-act="fenster" data-ziel="tagebuch-auf"`, icon: "tagebuch", ton: "falu", titel: "Tagebuch", text: typeof tbKachelText === "function" ? tbKachelText() : "Eine Frage für heute Abend", marke: typeof tbWartet === "function" && tbWartet() ? "Wartet" : "" },
     { id: "post", ort: "drinnen", act: `data-act="fenster" data-ziel="bv-auf"`, icon: "briefkasten", ton: "dala", titel: "Post aus Vimmerby", text: neuPost ? "Karin hat geschrieben – mit Übersetzung" : "Karin schreibt auf Schwedisch", marke: neuPost ? "Neu" : "" },
     { id: "tv", ort: "drinnen", act: `data-act="fenster" data-ziel="tv-auf"`, icon: "fernseher", ton: "senf", titel: "Film & Fernsehen", text: "Krimis und Filme aus der Mediathek" },
     { id: "winter", ort: "drinnen", act: `data-act="fenster" data-ziel="wi-auf"`, icon: "tasse", ton: "petrol", titel: "Gut durch den Winter", text: "Tees, Ingwer, Heizen und Lüften" },
@@ -380,7 +380,7 @@ function viewIdeen() {
   const F = cFunde(), post = F.find(x => x.id === "post" && x.marke), wahl = F.filter(x => x.id !== "timer" && x.id !== "praktisch"), top = post || wahl[cTag() % wahl.length];
   const topTon = top.ton === "senf" || top.ton === "moos" ? "dala" : top.ton; // Drinnen = Senf, Draußen = Moos
   let html = `<div class="gruss c-kopf"><span class="c-kicker">Schaufenster</span><h1>Ideen</h1><div class="datum">${S.tf[heute()] ? `${A("Passend zu deinem Tag", "Passend zu Ihrem Tag")}: ${esc((typeof tmName === "function" && tmName()) || form.name)}` : A("Für einen gemächlichen Tag", "Für einen gemächlichen Tag")}</div></div>`;
-  html += `<section class="abschnitt"><button class="c-entdecken c-ton-${topTon}" ${top.act}>${top.marke ? `<span class="ks-marke c-entdecken-marke">Neuer Brief</span>` : ""}
+  html += `<section class="abschnitt"><button class="c-entdecken c-ton-${topTon}" ${top.act}>${top.marke ? `<span class="ks-marke c-entdecken-marke">${top.id === "post" ? "Neuer Brief" : esc(top.marke)}</span>` : ""}
     <span class="c-kicker">Heute entdecken</span>
     <span class="c-teller" aria-hidden="true">${ic(top.icon)}</span>
     <span class="c-titel">${esc(top.titel)}</span><span class="c-text">${esc(top.text)}</span>
@@ -388,7 +388,7 @@ function viewIdeen() {
   const vorschl = vorschlaege(tf, 3, "ideen" + heute() + (S._mischen || 0));
   html += `<section class="abschnitt"><h2>Jetzt vielleicht</h2><div class="liste kurz-liste">${vorschl.map(v => zeileBtn(katIcon(v.kat, v), v.titel, ideeKurz(v), `data-act="idee" data-id="${v.id}"`, "k-geist")).join("")}</div>
     <p class="c-mitte"><button class="knopf leise" data-act="mischen">Andere Ideen zeigen</button></p>${notfallLeiste("ruhe-plan")}</section>`;
-  const raster = ort => F.filter(x => x.ort === ort && x !== top).map(cFachHTML).join("");
+  const raster = ort => F.filter(x => x.ort === ort && (x !== top || x.id === "post")).map(cFachHTML).join(""); // Karins Briefe haben immer ihr Fach (Blindtest 27.12.), auch wenn sie oben stehen
   // C3: Im Winter (Nov–Feb) steht „Ich lade ein“ direkt unter „Jetzt vielleicht“, sonst nach „Draußen“
   const iniWinter = [11, 12, 1, 2].includes(tagDatum(heute()).getMonth() + 1), ini = typeof iniKachel === "function" ? iniKachel() : "";
   if (iniWinter) html += ini;
@@ -421,7 +421,7 @@ function tuerSheet(was) {
   if (hp) html += `<h3 style="margin-top:4px">Lesen</h3><div class="bogen streifen k-geist"><h3>${esc(hp.titel)}</h3><p class="klein">${S.hp.kapitel ? `Kapitel ${S.hp.kapitel} von ${hp.kapitel}` : A("Wo bist du gerade? Stell dein Kapitel ein.", "Wo sind Sie gerade? Stellen Sie Ihr Kapitel ein.")}</p><div class="fortschritt" aria-hidden="true"><i style="width:${Math.round(S.hp.kapitel / hp.kapitel * 100)}%;background:var(--flieder)"></i></div>
     <div class="zeile" style="margin-top:12px;flex-wrap:wrap"><button class="knopf klein zweit" data-act="kapitel">${ic("plus")} Ein Kapitel gelesen</button></div>${typeof hpKnopf === "function" ? hpKnopf(true) : ""}</div>`;
   html += `${S.buecherEigen.filter(x => x.status === "liest").map(x => `<div class="buch-zeile">${buchCover(x.titel, x.autor, 48)}<div style="flex:1;min-width:0"><div style="font-weight:700">${esc(x.titel)}</div><div class="zeile" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="knopf klein zweit" data-act="buch-stueck" data-id="${x.id}">${ic("plus")} Ein Stück gelesen</button></div></div></div>`).join("")}<button class="knopf zweit voll" style="margin-top:10px" data-act="lesebegleiter">${ic("buch")} Bücherregal, Tipps, neues Buch</button>`;
-  html += `<h3 style="margin-top:20px">Zum Vergnügen</h3><div class="liste">${zeileBtn("plaudern", "Kurz plaudern", "Mit Hühnchen, Christiane, Max und Co. – nur zum Spaß", `data-act="tel-auf"`, "k-menschen")}${zeileBtn("fernseher", "Film & Fernsehen", "Krimis und gute Filme aus der Mediathek, Tipps der Woche", `data-act="tv-auf"`, "k-geist")}${zeileBtn("tasse", "Gut durch den Winter", "Tees, Ingwer-Tricks, Heizen & Lüften, Besuch", `data-act="wi-auf"`, "k-ruhe")}${zeileBtn("funke", "Wissen", "Kurze Häppchen mit Quelle", `data-act="wissen"`, "k-geist")}${zeileBtn("sprechen", "Erzählfragen", "Zum Plaudern, mit Max oder beim Kaffee", `data-act="lebensbuch"`, "k-geist")}</div>
+  html += `<h3 style="margin-top:20px">Zum Vergnügen</h3><div class="liste">${zeileBtn("fernseher", "Film & Fernsehen", "Krimis und gute Filme aus der Mediathek, Tipps der Woche", `data-act="tv-auf"`, "k-geist")}${zeileBtn("tasse", "Gut durch den Winter", "Tees, Ingwer-Tricks, Heizen & Lüften, Besuch", `data-act="wi-auf"`, "k-ruhe")}${zeileBtn("funke", "Wissen", "Kurze Häppchen mit Quelle", `data-act="wissen"`, "k-geist")}${zeileBtn("sprechen", "Erzählfragen", "Zum Plaudern, mit Max oder beim Kaffee", `data-act="lebensbuch"`, "k-geist")}</div>
     <p class="klein" style="margin-top:8px">${WOCHENPLAN}</p>`;
   const aktiv = S.missionen.aktiv.map(a => ({ a, m: (D.missionen || []).find(x => x.id === a.id) })).filter(x => x.m);
   html += `<h3 style="margin-top:20px">Kleine Vorhaben</h3>${aktiv.length ? `<div class="liste">${aktiv.map(({ a, m }) => zeileBtn("funke", m.titel, `${a.tage?.length || 0} von ${m.tage} Tagen`, `data-act="mission" data-id="${m.id}"`, "k-mut")).join("")}</div>` : `<p class="klein">Ein Vorhaben für ein paar Tage – mit Kästchen zum Abhaken.</p>`}
@@ -472,7 +472,7 @@ function viewLichtung() {
   const anteil = naechste ? clamp((w - S0.w) / (naechste.w - S0.w), 0, 1) : 1;
   let html = `<div class="gruss"><h1>Zuhause</h1><div class="datum">${A("Dein Bild. Es wächst mit allem, was du einträgst.", "Ihr Bild. Es wächst mit allem, was Sie eintragen.")}</div></div>`;
   // Unter dem Bild: der Lupen-Tipp, bis zum ersten Fund (danach zählt die Sammlung) – und das Bild in Worten (Barrierefreiheit)
-  html += `<section class="abschnitt"><div class="buehne" id="buehne-gross"><canvas id="bild-gross" role="img" aria-label="${esc(bildBeschreibung(M).join(" "))}"></canvas></div>${entdecktZahl() ? "" : `<p class="klein entdeck-hinweis" id="entdeck-hinweis">${esc(A("Tipp aufs Bild, dann erfährst du mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr.", "Tippen Sie aufs Bild, dann erfahren Sie mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr."))}</p>`}<p class="bild-worte"><button class="link-knopf" data-act="bildliste">Das Bild in Worten</button>${typeof wbHilfeKnopf === "function" ? wbHilfeKnopf() : ""}</p></section>`;
+  html += `<section class="abschnitt"><div class="buehne" id="buehne-gross"><canvas id="bild-gross" role="img" aria-label="${esc(bildBeschreibung(M).join(" "))}"></canvas></div>${entdecktZahl() || Object.keys(S.entdeckt && typeof S.entdeckt === "object" ? S.entdeckt : {}).length ? "" : `<p class="klein entdeck-hinweis" id="entdeck-hinweis">${esc(A("Tipp aufs Bild, dann erfährst du mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr.", "Tippen Sie aufs Bild, dann erfahren Sie mehr – wo’s funkelt, passiert was. Finger drauf halten und herumfahren: Da versteckt sich noch mehr."))}</p>`}<p class="bild-worte"><button class="link-knopf" data-act="bildliste">Das Bild in Worten</button>${typeof wbHilfeKnopf === "function" ? wbHilfeKnopf() : ""}</p></section>`;
   // Zuhause-Gliederung (ux-gemeinsam C2): Funkel-Zeile am Bild · „Im Haus“ · „Ladenzeile, gleich um die Ecke“ · Stufe · Wetter im Bild (skins.js)
   const mitEinstiegen = typeof zuhauseEinstiege === "function";
   if (mitEinstiegen) html += zuhauseBildUnter() + zuhauseEinstiege();
@@ -681,7 +681,7 @@ function notizUndTag(notizId = "notiz") {
 }
 function personWahl() {
   return `<label class="feld">Mit wem?</label><div class="chips">${S.menschen.filter(m => !(E.t === "telefon" && m.id === "micha")).map(m => personChip(m)).join("")}${chip(E.person === "_", "Jemand anderes", `data-act="setz" data-f="person" data-v="_"`, "k-menschen")}</div>
-    ${E.person === "_" ? `<div class="zeile" style="margin-top:10px"><input id="person-neu" class="text" maxlength="30" placeholder="Name – bleibt dann in der Auswahl" aria-label="Name der Person, wird gemerkt"><button class="knopf zweit" data-act="person-dazu" aria-label="Person dauerhaft hinzufügen">${ic("plus")}</button></div><p class="klein" style="margin-top:4px">Leer lassen geht auch.</p>` : ""}`;
+    ${E.person === "_" ? `<div class="zeile" style="margin-top:10px"><input id="person-neu" class="text" maxlength="30" placeholder="Name, z. B. Erika" aria-label="Name der Person, wird gemerkt"><button class="knopf zweit" data-act="person-dazu" aria-label="Person dauerhaft hinzufügen">${ic("plus")}</button></div><p class="klein" style="margin-top:4px">Leer lassen geht auch.</p>` : ""}`;
 }
 function alleSheet() {
   const eig = (S.eigeneT || []).filter(x => !x.weg);
@@ -698,7 +698,7 @@ function hilftSheet() {
   if (tf === "C" || tf === "D") { const lind = ideenPool().filter(x => /Körper|Hören/.test(x.kat) && x.tf.includes(tf)); if (lind.length && !v.some(x => lind.includes(x))) v = [lind[Math.floor(Math.random() * lind.length)], ...v.slice(0, 2)]; }
   let html = `${notfallLeiste("ruhe-jetzt")}<p>${A("Drei Ideen für jetzt. Oder keine – auch gut.", "Drei Ideen für jetzt. Oder keine – auch gut.")}</p><div class="liste kurz-liste">${v.map(x => zeileBtn(katIcon(x.kat, x), x.titel, ideeKurz(x), `data-act="idee" data-id="${x.id}"`, "k-geist")).join("")}</div>`;
   if (S.spiel.an && S.gekauft.patience && (tf === "C" || tf === "D")) html += `<div class="bogen mulde" style="margin-top:14px"><p style="margin:0 0 8px">Spiel ruhig eine Runde Patience – nach 10 Minuten ist sie vorbei.</p><button class="knopf zweit voll" data-act="spiel">${ic("karten")} Waldpatience</button></div>`;
-  html += `<button class="knopf leise" data-act="hilft-neu">Andere Ideen</button><div class="liste" style="margin-top:12px">${zeileBtn("plaudern", "Kurz plaudern – zum Spaß", "Mit Hühnchen, Christiane, Max und Co.", `data-act="tel-auf"`, "k-menschen")}${zeileBtn("briefkasten", "Post von Karin aus Vimmerby", "Briefwechsel auf Schwedisch", `data-act="bv-auf"`, "k-menschen")}${zeileBtn("fernseher", "Film & Fernsehen", "Krimis und gute Filme aus der Mediathek", `data-act="tv-auf"`, "k-geist")}</div>`;
+  html += `<button class="knopf leise" data-act="hilft-neu">Andere Ideen</button><div class="liste" style="margin-top:12px">${zeileBtn("briefkasten", "Post von Karin aus Vimmerby", "Briefwechsel auf Schwedisch", `data-act="bv-auf"`, "k-menschen")}${zeileBtn("fernseher", "Film & Fernsehen", "Krimis und gute Filme aus der Mediathek", `data-act="tv-auf"`, "k-geist")}</div>`;
   sheet({ titel: "Ablenkung?", inhalt: html, id: "hilft" });
 }
 function ideeSheet(id) {
@@ -1102,7 +1102,7 @@ function onboardingInhalt() {
   // Schritt 1: kurzer Brief, darunter gleich das Namensfeld (nicht hinter „Weiter“); der Rest zum Aufklappen
   if (ONB === 1) return kaestchen + `<div class="onb1"><div class="onb1-brief">` + maxZettel(`<p>Liebe ${esc(S.name)},</p><p>das ist deine App. Du schreibst auf, was ansteht, und trägst ein, was du gemacht hast. Davon wächst ein Bild von deinem Zuhause.</p><p style="margin:0">Zwei Sachen noch, dann geht’s los. Dein Max</p>`) + `</div>
     <div class="onb1-name"><label class="feld" for="o-name" style="margin-top:14px">So nennt dich die App</label><input id="o-name" class="text" data-einst="name" value="${esc(S.name)}" aria-describedby="o-name-h"><p class="klein onb-hinweis" id="o-name-h">Lieber „Sie“? Geht später in den Einstellungen.</p></div>
-    <details class="onb-mehr"><summary>Was es sonst noch gibt</summary><p>Dazu gibt’s Ideen, ein Telefon zum Plaudern, Post aus Småland, dein Tagebuch und ab und zu Besuch. Im Bild funkelt’s manchmal – antippen bringt Taler, und im Kleiderschrank ziehst du dir und Hühnchen damit was Verrücktes an.</p></details></div>`;
+    <details class="onb-mehr"><summary>Was es sonst noch gibt</summary><p>Dazu gibt’s Ideen, Post aus Småland, dein Tagebuch und ab und zu Besuch. Im Bild funkelt’s manchmal – antippen bringt Taler, und im Kleiderschrank ziehst du dir und Hühnchen damit was Verrücktes an.</p></details></div>`;
   if (ONB === 2) return kaestchen + maxZettel(`<p style="margin:0">Kannst du das gut lesen? Tippe die Größe an, die du bequem lesen kannst.</p>`) +
     `<div class="liste" style="margin-top:14px">${[[1, "Normal", 18], [2, "Groß", 21], [3, "Sehr groß", 27]].map(([v, l, px]) => `<button class="liste-zeile" data-act="einst" data-k="size" data-v="${v}" aria-pressed="${S.size === v}">${ic(S.size === v ? "boxhaken" : "box")}<span class="text"><span class="titel">${l}</span><br><span style="font-size:${px}px">Heute 3 km gegangen.</span></span></button>`).join("")}</div>
     <h3 style="margin-top:20px">Hell oder dunkel?</h3><div class="chips">${[["auto", "Wie das Handy"], ["light", "Hell"], ["dark", "Dunkel"]].map(([v, l]) => chip(S.theme === v, l, `data-act="einst" data-k="theme" data-v="${v}"`)).join("")}</div>`;
@@ -1319,7 +1319,7 @@ function tschuessHTML() {
 }
 
 function listeHilfeSheet() {
-  sheet({ titel: "Meine To-do-Liste", inhalt: maxZettel(`<p>Das ist ganz einfach deine To-do-Liste – wie ein Zettel am Kühlschrank.</p><p>Schreib rein, was du vorhast: Blumen gießen, Christiane anrufen, Rezept abholen, das nächste Kapitel. Ist es erledigt, tippst du drauf. Dann ist es abgehakt, zählt im Bild mit und steht im Rückblick.</p><p style="margin:0">Was nicht klappt, bleibt einfach stehen. Kein Stress, keine Frist.</p>`) });
+  sheet({ titel: "Meine To-do-Liste", inhalt: maxZettel(`<p>Das ist ganz einfach deine To-do-Liste – wie ein Zettel am Kühlschrank.</p><p>Schreib rein, was du vorhast: Blumen gießen, Christiane anrufen, Rezept abholen, das nächste Kapitel. Ist es erledigt, tippst du drauf. Dann ist es abgehakt und zählt im Bild mit.</p><p style="margin:0">Was nicht klappt, bleibt einfach stehen. Kein Stress, keine Frist.</p>`) });
 }
 
 function postHeute() {

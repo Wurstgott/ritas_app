@@ -518,7 +518,7 @@ function timerBeenden() {
   const sek = timerGelaufen() + (T.vorher || 0);
   const min = Math.round(sek / 60);
   S.timer = null; klangStopp(); clearInterval(timerIv); wachLos();
-  S.taler += 2; speichern();
+  speichern(); // Taler gibt’s jetzt beim Anfangen (aufgabenuhr.js, höchstens 3× am Tag) und am Ende über den Eintrag
   if (min < 1) { alleSheetsZu(); render({ halteScroll: true }); toast("Timer beendet."); return; }
   const t = tat(T.t);
   const eigen = T.name && T.name !== t.name && !D.timerVorlagen.some(v => v.name === T.name);

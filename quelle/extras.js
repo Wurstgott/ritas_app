@@ -288,7 +288,13 @@ function tbAktion(a, d) {
   if (a === "tb-geschrieben") {
     const fr = typeof rbFragenAktuell === "function" ? rbFragenAktuell() : S.tbModus === "frueher" ? tbFrueherFragen() : tbFragen(tbTag(heute())), f = fr[(S.tbDreh || 0) % fr.length];
     const r = eintragSpeichern({ t: "tagebuch", tag: heute(), min: 15, notiz: f });
-    if (r) { S.huhnSagt = { tag: heute(), text: ["Steht drin! Ich hab nicht reingeguckt.", "Tagebuch geschrieben? Dann hast du heute mehr geschafft als ich.", "Wieder eine Seite voll. Ich hab nur auf den Stift geguckt."][Math.floor(Math.random() * 3)] }; speichern(); nachEintrag(r); }
+    if (r) { S.huhnSagt = { tag: heute(), text: ["Steht drin! Ich hab nicht reingeguckt.", "Tagebuch geschrieben? Dann hast du heute mehr geschafft als ich.", "Wieder eine Seite voll. Ich hab nur auf den Stift geguckt."][Math.floor(Math.random() * 3)] }; speichern();
+      // Aus dem Tagebuch-Blatt (rueckblick.js) heraus: das Blatt bleibt offen (Stempel sichtbar), nur Blätter darüber gehen zu; der Taler-Toast kommt trotzdem
+      if (SHEETS.some(s => s.id === "tagebuch")) {
+        const altZu = alleSheetsZu;
+        alleSheetsZu = function () { while (SHEETS.length && SHEETS[SHEETS.length - 1].id !== "tagebuch") sheetZu(true); histPlanen(); };
+        try { nachEintrag(r); } finally { alleSheetsZu = altZu; }
+      } else nachEintrag(r); }
     render({ halteScroll: true, ohneAnim: true });
   }
 }

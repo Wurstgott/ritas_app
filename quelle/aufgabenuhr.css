@@ -1,0 +1,33 @@
+/* ===== Kleine Uhr (aufgabenuhr.js) und Laden 3 (laden3.js), Team IDEEN 27.12. ===== */
+.at-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.at-knoepfe .knopf { min-height: 52px; justify-content: center; white-space: nowrap; hyphens: none; }
+.at-bonus { margin: 8px 0 0; text-align: center; }
+.at-laenger { margin: 10px 0 0; text-align: center; }
+.at-laenger .link-knopf { min-height: 44px; padding: 0 6px; }
+.at-einstieg { margin-top: 0; font-family: var(--f-stimme, inherit); }
+.at-anfang { margin-top: 16px; }
+.at-idee { width: 100%; }
+.at-idee-kopf { margin: 0 0 6px; text-align: center; }
+.at-eintrag { padding: 12px 14px; margin: 0 0 14px; }
+.at-eintrag-kopf { margin: 0 0 8px; font-weight: 700; hyphens: none; }
+.at-eintrag .at-knoepfe .knopf { min-height: 46px; }
+.at-eintrag .at-bonus { margin-bottom: 0; }
+/* ruhiger Ring: dünn, Moos statt Flieder, sanftes Glimmen am Ende */
+.at-kreis { --at-ring: var(--moos); }
+.at-kreis.at-pause .at-ring { opacity: .45; }
+.at-kreis .was { hyphens: none; padding: 0 18%; }
+.at-kreis svg { overflow: visible; }
+.at-kreis.at-glimmt svg { animation: at-glimm 1.2s ease-out 1; }
+@keyframes at-glimm { 0% { filter: drop-shadow(0 0 0 transparent); } 45% { filter: drop-shadow(0 0 9px color-mix(in srgb, var(--moos) 70%, transparent)); } 100% { filter: drop-shadow(0 0 0 transparent); } }
+@media (prefers-reduced-motion: reduce) { .at-kreis.at-glimmt svg { animation: none; } }
+.at-frage { hyphens: none; -webkit-hyphens: none; text-align: center; font-family: var(--f-stimme, inherit); margin: 4px 0 14px; }
+.at-bonus-da { text-align: center; margin: 10px 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.at-bonus-da .muenze { width: 18px; height: 18px; }
+
+/* Laden 3 */
+.l3-erklaer { margin: 0 0 10px; }
+.ware-kachel .l3-schon { display: block; margin-top: 2px; }
+.l3-spar-liste { display: grid; gap: 8px; margin: 0 0 12px; }
+.l3-spar { display: grid; gap: 6px; text-align: left; width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: var(--mulde); color: inherit; border: 0; font: inherit; position: relative; }
+.l3-spar-name { font-weight: 700; hyphens: none; }
+.l3-spar .gk-balken { width: 100%; }

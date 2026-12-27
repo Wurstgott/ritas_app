@@ -147,3 +147,94 @@ html[data-size="3"] .ek-leer { align-items: flex-start; }
 html[data-size="3"] .knopf.es-zv { min-width: 58px; padding: 6px 6px; font-size: .7rem; }
 html[data-size="3"] .knopf.es-zv svg { width: 24px; height: 24px; }
 .ek-vs-kopf .klein, .ek-vs-intro, .ek-vs-frisch { hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---------- Auftrag 27.12.: Farbmarken, Zutaten-Hinweise, kcal, Tausch ----------
+   Grünes Blatt (Moos) = leicht, gut für Leber und Cholesterin · ockerfarbener Punkt = lieber ab und zu. Klein, neben dem Namen. */
+.es-marke { display: inline-flex; align-items: center; justify-content: center; vertical-align: -.12em; margin-left: .35em; width: 1.05em; height: 1.05em; flex: none; }
+.es-marke svg { width: 100%; height: 100%; }
+.es-marke-gut { color: var(--moos); }
+.es-marke-selten { color: var(--ocker); width: .8em; height: .8em; vertical-align: -.02em; }
+.es-tag.es-m-selten .titel, .es-wahl.es-m-selten .titel { color: color-mix(in srgb, var(--tinte) 85%, var(--ocker)); }
+.es-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 10px 0 2px; color: var(--tinte-2); }
+.es-legende .es-marke { margin-left: 0; }
+.es-leg { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.es-nw { white-space: nowrap; }
+.es-jetzt-name { font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
+.es-z-kopf { margin: 10px 0 6px; color: var(--tinte-2); }
+.es-zchips { gap: 6px; }
+.es-zchip { min-height: 44px; }
+.chip.es-zchip { background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie); text-decoration: underline dotted color-mix(in srgb, var(--moos) 70%, transparent); text-underline-offset: 4px; }
+.chip.es-zchip[aria-pressed="true"] { background: var(--moos); color: var(--auf-moos); text-decoration: none; }
+.es-zchip-still { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; color: var(--tinte-2); font-size: .9rem; box-shadow: inset 0 0 0 1px var(--linie-fein, var(--linie)); }
+.es-zinfo { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--moos) 12%, var(--bogen)); line-height: 1.4; }
+.es-zinfo .es-zinfo-ic { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--moos); }
+.es-tipp { margin: 10px 0 0; line-height: 1.4; }
+.es-tipp-wer { font-weight: 700; color: var(--tinte); }
+.knopf.es-tausch-knopf { margin-top: 8px; min-height: 44px; text-align: left; hyphens: manual; -webkit-hyphens: manual; gap: 6px; }
+.knopf.es-tausch-knopf .es-marke { margin-left: 0; width: 20px; height: 20px; }
+.es-auf-liste { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--tinte-2); }
+.es-auf-liste svg { width: 20px; height: 20px; flex: none; }
+.es-kcal { margin-top: 18px; }
+.es-wissen { margin-top: 18px; border-radius: 14px; background: var(--mulde); }
+.es-wissen > summary { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.es-wissen > summary::-webkit-details-marker { display: none; }
+.es-wissen > summary svg { width: 20px; height: 20px; }
+.es-wissen ul { margin: 0; padding: 0 16px 12px 34px; line-height: 1.45; }
+.es-wissen li + li { margin-top: 6px; }
+
+/* ---------- Hühnchen: „Finger weg von den Süßigkeiten!“ ----------
+   Einmal: Karte springt in 0,4 s auf, Hühnchen lacht 1,3 s (huhnlacht.js). Unter „ruhig“ sofort das Endbild. Antippen schließt. */
+.es-hs { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(17,25,22,.55); }
+.es-hs-karte { position: relative; width: min(100%, 380px); padding: 18px 20px 20px; border-radius: 28px; background: var(--bogen); color: var(--tinte);
+  text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.es-hs-huhn { display: flex; justify-content: center; margin: -6px 0 2px; }
+.es-hs-huhn svg.huhn { width: min(190px, 52vw); height: auto; }
+.es-hs-ruf { margin: 0; font-size: 1.7rem; line-height: 1.15; font-weight: 800; color: var(--ziegel); hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
+.es-hs-satz { margin: 10px 0 0; hyphens: manual; -webkit-hyphens: manual; font-size: 1.05rem; line-height: 1.4; color: var(--tinte-2); text-wrap: pretty; }
+.knopf.es-hs-knopf { margin-top: 16px; min-height: 56px; width: 100%; }
+html[data-size="3"] .es-hs-ruf { font-size: 1.5rem; }
+html[data-size="3"] .es-hs-huhn svg.huhn { width: min(150px, 42vw); }
+.es-hs.es-hs-auf { animation: es-hs-schleier .25s ease-out 1 both; }
+.es-hs.es-hs-auf .es-hs-karte { animation: es-hs-auf .4s cubic-bezier(.2,1.3,.4,1) 1 both; }
+@keyframes es-hs-schleier { from { opacity: 0; } }
+@keyframes es-hs-auf { from { transform: scale(.7) translateY(30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .es-hs.es-hs-auf, .es-hs.es-hs-auf .es-hs-karte { animation: none; } }
+html[data-motion="ruhig"] .es-hs.es-hs-auf, html[data-motion="ruhig"] .es-hs.es-hs-auf .es-hs-karte { animation: none; }
+
+/* ---------- Prüfteam Essen-Fach 27.12.: kurzes Rezept im „Jetzt geplant“, eigenes Gericht zuklappbar ---------- */
+.es-so { margin-top: 10px; border-radius: 14px; background: var(--bogen); box-shadow: inset 0 0 0 1.5px var(--linie-fein); }
+.es-so > summary, .es-eigen > summary { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.es-so > summary::-webkit-details-marker, .es-eigen > summary::-webkit-details-marker { display: none; }
+.es-so > summary svg, .es-eigen > summary svg { width: 24px; height: 24px; flex: none; }
+.es-so > summary::after, .es-eigen > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); opacity: .6; }
+.es-so[open] > summary::after, .es-eigen[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.es-so-fuer { font-weight: 500; font-size: .86rem; color: var(--tinte-2); white-space: nowrap; }
+.es-so ol { margin: 0; padding: 0 14px 12px 34px; line-height: 1.45; }
+.es-so li + li { margin-top: 8px; }
+.es-eigen { margin: 4px 0 6px; border-radius: 14px; background: var(--mulde); }
+.es-eigen[open] { padding-bottom: 12px; }
+.es-eigen > summary { font-weight: 600; color: var(--tinte); }
+.es-eigen > .feld, .es-eigen > input, .es-eigen > .knopf { margin-left: 12px; margin-right: 12px; width: calc(100% - 24px); }
+/* ---------- Nachbesserung Blindtest 27.12. ---------- */
+/* Titel der Gerichte und Einkaufszeilen: keine Silbentrennung, nur an Leerzeichen/Bindestrichen umbrechen */
+.liste-zeile.es-wahl .titel, .es-jetzt-name, .liste-zeile.ek-zeile .titel, .es-tag .titel { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; }
+/* „schnell verbrauchen“ / Haltbarkeit: neutral, nicht in den Farben der Marken (Braun = lieber ab und zu, Grün = Blatt) */
+.es-halt-frisch, .es-halt-mittel, .es-halt-lang { color: var(--tinte-2); font-weight: 600; }
+.es-halt-frisch { white-space: nowrap; }
+/* Bauch-Hinweis */
+.es-bauch { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--tinte-2); font-weight: 600; }
+.es-bauch-ic { width: 1em; height: 1em; flex: none; color: var(--tinte-2); }
+.es-leg-bauch .es-bauch-ic { width: 1.05em; height: 1.05em; }
+.es-bauch-satz { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; color: var(--tinte); }
+.es-bauch-satz .es-bauch-ic { width: 20px; height: 20px; margin-top: 1px; }
+/* Zutaten mit Hinweis: kleines i */
+.es-zi-ic { width: 1em; height: 1em; vertical-align: -.15em; margin-left: 4px; color: var(--moos); flex: none; }
+.chip.es-zchip .es-zi-ic { width: 18px; height: 18px; margin-left: 6px; }
+.chip.es-zchip[aria-pressed="true"] .es-zi-ic { color: var(--auf-moos); }
+.es-z-kopf .es-zi-ic { margin: 0 1px; }
+.es-z-kopf, .es-zi-weg { display: flex; gap: 6px; align-items: flex-start; }
+.es-z-kopf .es-zi-ic, .es-zi-weg .es-zi-ic { width: 18px; height: 18px; margin: 2px 0 0; fill: var(--moos); }
+.es-zi-weg { margin: 8px 0 0; color: var(--tinte-2); }
+/* „frisch – besser gleich nach dem Einkauf“: neutral statt Braun */
+.liste-zeile .unter.es-hinweis, .es-hinweis { color: var(--tinte); font-weight: 700; }
