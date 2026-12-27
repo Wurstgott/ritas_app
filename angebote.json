@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20",
+ "stand": "2026-12-27",
  "kategorien": [
   "Tanz & Musik",
   "Mitmachen",
@@ -245,20 +245,6 @@
    "letzter_termin": "2027-01-03"
   },
   {
-   "name": "Ausstellung „THRESHOLDS“ – Vitalii Shupliak",
-   "kategorie": "Kultur",
-   "wann": "bis Mi 23.12.2026, Di–Sa 10:00–18:00, So 12:00–18:00",
-   "wo": "Galerie Gotisches Haus, Breite Straße 32, 13597 Berlin",
-   "text": "Der ukrainische Künstler verbindet sakrale Bilder mit digitaler Kultur, mitten im ältesten Bürgerhaus Spandaus. Danach lockt der Weihnachtsmarkt direkt vor der Tür.",
-   "kosten": "Eintritt frei",
-   "wc": null,
-   "tel": "030 333 93 88",
-   "quelle": "https://www.visitberlin.de/en/event/vitalii-shupliak-thresholds",
-   "pruefen": false,
-   "luft": "weitläufig",
-   "letzter_termin": "2026-12-23"
-  },
-  {
    "name": "Krippenausstellung „Von Alabaster bis Zinn“ in der Spandovia Sacra",
    "kategorie": "Kultur",
    "wann": "28.11.2026–31.1.2027, Fr–So 15:00–18:00 (geschlossen 24.12.–4.1.); Finissage So 31.1.2027, 15:45",
@@ -289,7 +275,7 @@
   {
    "name": "Seniorentag im Cineplex Spandau",
    "kategorie": "Kino",
-   "wann": "montags (z. B. Mo 21.12. und 28.12.2026) – Wochenprogramm steht meist erst kurz vorher online",
+   "wann": "montags (z. B. Mo 28.12.2026 und 4.1.2027) – Wochenprogramm steht meist erst kurz vorher online",
    "wo": "Cineplex Spandau, Havelstraße 20, 13597 Berlin",
    "text": "Montags gibt’s den Seniorenpreis – also einfach mal spontan in die Altstadt und schauen, was um zwei läuft. Werktags nachmittags hast Du den Saal fast für Dich allein, Popcornrascheln inklusive optional.",
    "kosten": "8,50 € Parkett, 10,00 € Hochparkett (ab 60 J., nur montags)",
@@ -460,48 +446,6 @@
    "letzter_termin": "2027-01-10"
   },
   {
-   "name": "Spandauer Weihnachtsmarkt in der Altstadt",
-   "kategorie": "Feste & Märkte",
-   "wann": "23.11.–22.12.2026; So–Do 11–20, Fr/Sa 11–22 Uhr",
-   "wo": "Altstadt Spandau, Markt / Reformationsplatz, 13597 Berlin",
-   "text": "Einer der größten Märkte Berlins, vom Rathaus bis zur Nikolaikirche – alles unter freiem Himmel. Werktags gleich ab 11 Uhr ist am meisten Platz.",
-   "kosten": "Eintritt frei",
-   "wc": null,
-   "tel": "",
-   "quelle": "https://www.visitberlin.de/de/spandauer-weihnachtsmarkt",
-   "pruefen": false,
-   "luft": "draußen",
-   "letzter_termin": "2026-12-22"
-  },
-  {
-   "name": "„Adventsingen“ mit Feuerschale",
-   "kategorie": "Feste & Märkte",
-   "wann": "Di 22.12.2026, 14:00–15:00",
-   "wo": "Seniorenklub Hakenfelde, Helen-Keller-Weg 10, 13587 Berlin",
-   "text": "Weihnachtslieder an der Feuerschale, mit Glühwein und Grill – draußen und ganz in deiner Nähe.",
-   "kosten": "Eintritt frei",
-   "wc": null,
-   "tel": "030 335 50 20",
-   "quelle": "https://www.berlin.de/ba-spandau/politik-und-verwaltung/aemter/amt-fuer-soziales/artikel.459768.php",
-   "pruefen": false,
-   "luft": "draußen",
-   "letzter_termin": "2026-12-22"
-  },
-  {
-   "name": "Spandauer Winterland mit Riesenrad",
-   "kategorie": "Feste & Märkte",
-   "wann": "bis So 27.12.2026; Mo–Do 14–21, Fr/Sa 14–22, So 12–21 Uhr (27.12. 12–20 Uhr; geschlossen am 24.12.)",
-   "wo": "Ehemaliges Postgelände, Klosterstr. 38, 13581 Berlin (gegenüber Spandau Arcaden)",
-   "text": "Eine Runde Riesenrad bei Dämmerung, und du siehst ganz Spandau im Lichterglanz – den Autoscooter darfst du gern den Enkeln überlassen. Nachmittags unter der Woche ist es noch entspannt.",
-   "kosten": "Eintritt frei (Fahrgeschäfte kosten extra)",
-   "wc": null,
-   "tel": "",
-   "quelle": "https://www.berlin.de/weihnachtsmarkt/10000126-3496862-spandauer-winterland.html",
-   "pruefen": false,
-   "luft": "draußen",
-   "letzter_termin": "2026-12-27"
-  },
-  {
    "name": "Zitadellensonntag – freier Eintritt",
    "kategorie": "Ausflug in Spandau",
    "wann": "So 3.1.2027, 10:00–17:00 (szenische Führung „Eine Festung für den Kurfürsten“ 14:00; Familiensonntag 15:00–17:00)",
@@ -518,7 +462,7 @@
   {
    "name": "Öffentliche Führung durch die Zitadelle",
    "kategorie": "Ausflug in Spandau",
-   "wann": "Sa und So 14:00: 27.12.2026, 2./3./9./10./16./17./23./24./31.1.2027",
+   "wann": "Sa und So 14:00: 2./3./9./10./16./17./23./24./30./31.1.2027",
    "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
    "text": "Eine Stunde Festungsgeschichte vom 16. Jahrhundert bis heute, großenteils unter freiem Himmel. Ohne Anmeldung – einfach hinkommen.",
    "kosten": "4,50 € plus Museumseintritt",
@@ -612,7 +556,7 @@
   {
    "name": "Naturschutz-Einsatz im Glühwürmchengrund (NABU Spandau)",
    "kategorie": "Ehrenamt",
-   "wann": "immer am letzten Sonntag im Monat, tagsüber (27.12.2026, 31.1.2027; Uhrzeit bitte erfragen)",
+   "wann": "immer am letzten Sonntag im Monat, tagsüber (31.1. und 28.2.2027; Uhrzeit bitte erfragen)",
    "wo": "Treffpunkt Wildunger Weg, 13587 Berlin-Hakenfelde (Naturdenkmal Immenweide/Glühwürmchengrund)",
    "text": "Ein Stück Moor an der Havel in Hakenfelde freihalten, gemeinsam mit dem NABU – frische Luft und das gute Gefühl, für Glühwürmchen geschuftet zu haben.",
    "kosten": "kostenlos",
@@ -621,21 +565,6 @@
    "quelle": "https://www.umweltkalender-berlin.de/ehrenamt/details/510",
    "pruefen": true,
    "luft": "draußen"
-  },
-  {
-   "name": "Weihnachtsblasen am „Gleis 5“",
-   "kategorie": "Tanz & Musik",
-   "wann": "Di 22.12.2026, 16–20 Uhr",
-   "wo": "Bahnstraße, 14612 Falkensee",
-   "text": "Das Jugendblasorchester der Musik- und Kunstschule spielt Weihnachtslieder unter freiem Himmel – Mitsingen ausdrücklich erwünscht.",
-   "kosten": "kostenlos",
-   "wc": null,
-   "tel": "",
-   "quelle": "https://www.falkensee.de/weihnachten",
-   "pruefen": false,
-   "luft": "draußen",
-   "letzter_termin": "2026-12-22",
-   "ort": "Falkensee"
   },
   {
    "name": "Silvesterkonzert der Berliner Philharmoniker im ALA-Kino Falkensee",
@@ -668,21 +597,6 @@
    "ort": "Spandau"
   },
   {
-   "name": "Weihnachtliche Orgelmusik mit Christoph Schoener",
-   "kategorie": "Tanz & Musik",
-   "wann": "Fr 25.12.2026, 16:00–17:15",
-   "wo": "Konzerthaus Berlin, Großer Saal, Gendarmenmarkt, 10117 Berlin",
-   "text": "Am ersten Feiertag festliche Orgelmusik von Bach, Mozart und Brahms. Gut eine Stunde ohne Pause, ein ruhiger Feiertagsausklang.",
-   "kosten": "ab 36,20 €",
-   "wc": null,
-   "tel": "",
-   "quelle": "https://www.berlin.de/tickets/vermischtes/weihnachtliche-orgelmusik/2026-12-25-weihnachtliche-orgelmusik-8f1123eb-8a24-4150-851b-10d7fbc8672b/",
-   "pruefen": false,
-   "luft": "weitläufig",
-   "letzter_termin": "2026-12-25",
-   "ort": "Berlin"
-  },
-  {
    "name": "Neujahrskonzert mit dem Konzerthausorchester",
    "kategorie": "Tanz & Musik",
    "wann": "Fr 1.1.2027, 16:00–18:00",
@@ -709,21 +623,6 @@
    "quelle": "https://www.berlin.de/en/tickets/classical-music/neujahrskonzert-der-volkssolidaritaet/2027-01-10-n-a-9b4af500-a302-4642-9dbc-4d3f178a6d57/",
    "pruefen": true,
    "luft": "weitläufig",
-   "letzter_termin": "2027-01-10",
-   "ort": "Berlin"
-  },
-  {
-   "name": "TanzTanz – Workshop mit Tänzern des Staatsballetts",
-   "kategorie": "Mitmachen",
-   "wann": "So 10.1.2027, 11:00 (ca. 4 Stunden)",
-   "wo": "Ballettsäle des Staatsballetts in der Deutschen Oper, Bismarckstraße 35, 10627 Berlin",
-   "text": "Tänzerinnen und Tänzer des Staatsballetts studieren mit einer kleinen Gruppe Original-Choreografien ein, auch aus dem „Nussknacker“. Etwas Tanzerfahrung wünscht sich der Veranstalter.",
-   "kosten": "28 € (laut Seite evtl. ausgebucht)",
-   "wc": null,
-   "tel": "",
-   "quelle": "https://www.staatsballett-berlin.de/en/spielplan/event-detail/stid/tanz-tanz-en/57.html",
-   "pruefen": true,
-   "luft": "drinnen voll",
    "letzter_termin": "2027-01-10",
    "ort": "Berlin"
   },
@@ -758,16 +657,16 @@
    "ort": "Falkensee"
   },
   {
-   "name": "Neujahrskonzert mit Saxophon und Orgel in der Gethsemanekirche",
+   "name": "Neujahrskonzert mit Orgel in der Gethsemanekirche",
    "kategorie": "Tanz & Musik",
    "wann": "Fr 1.1.2027, 18:00",
    "wo": "Gethsemanekirche, Stargarder Str. 77, 10437 Berlin",
-   "text": "Clemens Hofmann am Saxophon und Oliver Vogt an der Orgel wechseln zwischen schwungvoll und ganz leise. Ein schöner, ruhiger Start ins neue Jahr unter hohem Kirchendach.",
-   "kosten": "",
+   "text": "Kantor Oliver Vogt begrüßt das neue Jahr mit Orgelmusik aus mehreren Jahrhunderten. Das Saxophon fällt aus, dafür ist der Eintritt jetzt frei.",
+   "kosten": "Eintritt frei",
    "wc": null,
    "tel": "",
-   "quelle": "https://www.visitberlin.de/de/node/2297262",
-   "pruefen": true,
+   "quelle": "https://www.berlin.de/en/tickets/classical-music/neujahrskonzert-2027-30799433-3300-4b2f-970a-c924aefbd5f5/",
+   "pruefen": false,
    "luft": "weitläufig",
    "letzter_termin": "2027-01-01",
    "ort": "Berlin"
@@ -775,31 +674,16 @@
   {
    "name": "Planetarium: Sternstunde – der Sternenhimmel über Berlin",
    "kategorie": "Kultur",
-   "wann": "Mo 28.12.2026, 13:30 (weitere: Di 29.12., 15:30; Mi 30.12., 15:15)",
+   "wann": "Mo 28.12., 13:30 · Di 29.12., 15:30 · Mi 30.12., 15:15 · Do 31.12., 16:45 · Fr 1.1.2027, 17:00 (Zeiss-Großplanetarium); dazu Di 29.12. und Do 31.12., je 13:00, in der Archenhold-Sternwarte",
    "wo": "Zeiss-Großplanetarium, Prenzlauer Allee 80, 10405 Berlin",
    "text": "Zwischen den Jahren unter der Kuppel sitzen und dir zeigen lassen, welche Sternbilder gerade über Berlin stehen. Die Moderatoren beantworten unterwegs auch Fragen.",
-   "kosten": "12 €, ermäßigt 8 €",
+   "kosten": "12 € (ermäßigt 8 €)",
    "wc": null,
    "tel": "030 42184510",
-   "quelle": "https://www.berlin.de/tickets/vermischtes/sternstunde-7668277a-3137-48e3-b1ae-3321561f4d6c/",
+   "quelle": "https://www.planetarium.berlin/veranstaltungen/sternstunde",
    "pruefen": false,
    "luft": "drinnen voll",
-   "letzter_termin": "2026-12-30",
-   "ort": "Berlin"
-  },
-  {
-   "name": "Planetarium: Charles Dickens: Ein Weihnachtslied – Lesung im Planetarium",
-   "kategorie": "Kultur",
-   "wann": "Mi 23.12.2026, 19:30–21:55",
-   "wo": "Zeiss-Großplanetarium, Prenzlauer Allee 80, 10405 Berlin",
-   "text": "Monika Staesche liest die Geschichte vom alten Scrooge und den drei Geistern, über dir der Sternenhimmel, dazu Bilder und weihnachtliche Musik. Ein gemütlicher Abend kurz vor dem Fest.",
-   "kosten": "14 €, ermäßigt 10 €",
-   "wc": null,
-   "tel": "030 42184510",
-   "quelle": "https://www.berlin.de/en/tickets/education-lectures/charles-dickens-a-christmas-carol-87d358ed-ab11-4792-9e92-d650bdbad7a8/",
-   "pruefen": false,
-   "luft": "drinnen voll",
-   "letzter_termin": "2026-12-23",
+   "letzter_termin": "2027-01-01",
    "ort": "Berlin"
   },
   {
@@ -818,21 +702,6 @@
    "ort": "Berlin"
   },
   {
-   "name": "Christvesper mit Krippenspiel in der Falkenhagener Kirche",
-   "kategorie": "Kultur",
-   "wann": "Do 24.12.2026, 16:30",
-   "wo": "Ev. Kirche Falkensee-Falkenhagen, Kirchstraße, 14612 Falkensee",
-   "text": "Heiligabend in der kleinen Dorfkirche am Falkenhagener See, mit Krippenspiel und Weihnachtsliedern. Wenn du früh da bist, findest du leichter einen Platz am Rand.",
-   "kosten": "kein Eintritt (Gottesdienst)",
-   "wc": null,
-   "tel": "03322 215531",
-   "quelle": "https://www.kirche-falkenhagen.de/b/christvesper-mit-krippenspiel-46186651",
-   "pruefen": false,
-   "luft": "drinnen voll",
-   "letzter_termin": "2026-12-24",
-   "ort": "Falkensee"
-  },
-  {
    "name": "Ausstellung „Bilderbuch Falkensee“ – Fotografien und Postkarten",
    "kategorie": "Kultur",
    "wann": "ab Di 15.12.2026 bis 21.4.2027; Di+Mi 10–16 Uhr, Do, Sa, So 14–18 Uhr",
@@ -845,21 +714,6 @@
    "pruefen": true,
    "luft": "weitläufig",
    "letzter_termin": "2027-04-21",
-   "ort": "Falkensee"
-  },
-  {
-   "name": "Kuratorenführung durch „Bilderbuch Falkensee“ mit Gabriele Helbig",
-   "kategorie": "Kultur",
-   "wann": "Do 14.1.2027, 16:30",
-   "wo": "Museum und Galerie Falkensee, Falkenhagener Straße 77, 14612 Falkensee",
-   "text": "Die Kuratorin führt selbst durch die Postkarten-Ausstellung und erzählt, was hinter den alten Ansichten steckt. Eine kleine Runde, gut zum Nachfragen.",
-   "kosten": "frei (laut Terminkalender)",
-   "wc": null,
-   "tel": "03322 22288",
-   "quelle": "https://www.falkensee.de/veranstaltungen/3014978/2027/01/14/kuratorenfuehrung-mit-gabriele-helbig",
-   "pruefen": true,
-   "luft": "weitläufig",
-   "letzter_termin": "2027-01-14",
    "ort": "Falkensee"
   },
   {
@@ -968,21 +822,6 @@
    "ort": "Spandau"
   },
   {
-   "name": "Juldagens högmässa in der Schwedischen Kirche",
-   "kategorie": "Kultur",
-   "wann": "Fr 25.12.2026, 11:00",
-   "wo": "Schwedische Victoriagemeinde, Landhausstraße 26–28, 10717 Berlin",
-   "text": "Der Weihnachtsgottesdienst auf Schwedisch, danach gibt es noch Weihnachtskaffee (kyrkfika). Ein Stück schwedische Weihnacht mitten in Wilmersdorf.",
-   "kosten": "frei",
-   "wc": null,
-   "tel": "030 8649590",
-   "quelle": "https://www.svenskakyrkan.se/berlin/nyheter/jul-i-berlin",
-   "pruefen": false,
-   "luft": "drinnen voll",
-   "letzter_termin": "2026-12-25",
-   "ort": "Berlin"
-  },
-  {
    "name": "Tisdagslunch im Café Victoria",
    "kategorie": "Mitmachen",
    "wann": "dienstags 12:15, wieder ab Di 12.1.2027",
@@ -1043,36 +882,6 @@
    "ort": "Spandau"
   },
   {
-   "name": "„Farewell, Glienicke“ – Schlossführung zum Jahresausklang",
-   "kategorie": "Kultur",
-   "wann": "So 27.12.2026, 11:00",
-   "wo": "Schloss Glienicke, Königstraße 36, 14109 Berlin",
-   "text": "Schlossleiter Andreas Woche führt durch die Räume des Sommersitzes von Prinz Carl und erzählt von Schinkel, Lenné und Humboldt. Davor oder danach lohnt ein Gang durch den winterlichen Park an der Havel.",
-   "kosten": "10 €, ermäßigt 8 €",
-   "wc": null,
-   "tel": "0331 96 94-200",
-   "quelle": "https://www.berlin.de/en/tickets/education-lectures/farewell-glienicke-a-tour-of-the-castle-to-ring-in-the-new-year/2026-12-27-n-a-ab18db0e-a385-4f97-85e0-9077c510a436/",
-   "pruefen": false,
-   "luft": "weitläufig",
-   "letzter_termin": "2026-12-27",
-   "ort": "Berlin"
-  },
-  {
-   "name": "Hofgärtner-Special im Schlossgarten Glienicke",
-   "kategorie": "Natur & Draußen",
-   "wann": "So 20.12.2026, 15:00",
-   "wo": "Schlossgarten Glienicke, Königstraße 36 A, 14109 Berlin",
-   "text": "Barbara Feldt erzählt von den preußischen Hofgärtnern – wie sie ausgebildet wurden, wie sie lebten und was man von ihrer Arbeit heute noch im Park sieht. Anmeldung ab vier Wochen vorher.",
-   "kosten": "10 €, ermäßigt 8 €",
-   "wc": null,
-   "tel": "0331 96 94-200",
-   "quelle": "https://www.berlin.de/en/tickets/education-lectures/court-gardener-special-exciting-and-entertaining-facts-about-the-prussian-court-gardeners-b42430b8-a1d3-46f5-8754-6f6a5df57d0b/",
-   "pruefen": true,
-   "luft": "draußen",
-   "letzter_termin": "2026-12-20",
-   "ort": "Berlin"
-  },
-  {
    "name": "Winterabend am Wannsee in der Liebermann-Villa",
    "kategorie": "Natur & Draußen",
    "wann": "Do 14.1.2027, 17:00–20:00 (Führungen um 17, 18 und 19 Uhr)",
@@ -1131,6 +940,81 @@
    "luft": "drinnen voll",
    "letzter_termin": "2027-01-23",
    "ort": "Spandau"
+  },
+  {
+   "name": "Planetarium: Astronomische Jahresvorschau 2027",
+   "kategorie": "Kultur",
+   "wann": "Sa 16.1.2027 – Uhrzeit bitte beim Planetarium erfragen",
+   "wo": "Zeiss-Großplanetarium, Prenzlauer Allee 80, 10405 Berlin",
+   "text": "Planetariumsleiter Tim Florian Horn zeigt dir unter der Kuppel, was 2027 am Himmel los ist: Finsternisse, Planetentreffen und Sternschnuppen. Danach weißt du, wann sich der Blick nach oben lohnt.",
+   "kosten": "bitte erfragen",
+   "wc": true,
+   "tel": "030 42184510",
+   "quelle": "https://www.visitberlin.de/de/node/2297987",
+   "pruefen": true,
+   "luft": "drinnen voll",
+   "letzter_termin": "2027-01-16",
+   "ort": "Berlin"
+  },
+  {
+   "name": "„Einspruch!“ – Gespräch über die Rettung des Spandauer Forsts",
+   "kategorie": "Kultur",
+   "wann": "Do 21.1.2027, 18:00",
+   "wo": "Zitadelle Spandau, Am Juliusturm 64, 13599 Berlin",
+   "text": "Reiner Geulen, damals Anwalt der Bürgerinitiative, erzählt, wie Protest und Klage 1976/77 ein Kraftwerk im Spandauer Forst verhindert haben. Dein Wald vor der Haustür hat eine spannende Geschichte.",
+   "kosten": "bitte erfragen",
+   "wc": true,
+   "tel": "030 354944-200",
+   "quelle": "https://www.visitberlin.de/de/node/2297465",
+   "pruefen": true,
+   "luft": "weitläufig",
+   "letzter_termin": "2027-01-21",
+   "ort": "Spandau"
+  },
+  {
+   "name": "Puzzle- und Spieletauschbörse in der Bezirkszentralbibliothek",
+   "kategorie": "Mitmachen",
+   "wann": "Fr 22.1.2027, 14:00–18:00 (ohne Anmeldung)",
+   "wo": "Bezirkszentralbibliothek Spandau, Foyer, Carl-Schurz-Str. 13, 13597 Berlin",
+   "text": "Bring ein fertig gelegtes Puzzle oder ein Spiel mit und nimm dir ein neues mit nach Hause. Bitte nur vollständige Sachen.",
+   "kosten": "kostenlos",
+   "wc": true,
+   "tel": "030 90279-5511",
+   "quelle": "https://www.berlin.de/stadtbibliothek-spandau/aktuelles/veranstaltungen/",
+   "pruefen": false,
+   "luft": "weitläufig",
+   "letzter_termin": "2027-01-22",
+   "ort": "Spandau"
+  },
+  {
+   "name": "Ausstellung „Sicher ist sicher“ im Felleshus",
+   "kategorie": "Kultur",
+   "wann": "Mi 27.1.–So 4.4.2027; Öffnungszeiten bitte vorher prüfen (sonst meist Mo–Fr 11–19, Sa/So 11–16 Uhr)",
+   "wo": "Nordische Botschaften, Felleshus, Rauchstr. 1, 10787 Berlin",
+   "text": "Die schwedische Botschaft zeigt mit Filmen und Mitmach-Stationen, wie man in Schweden gemeinsam vorsorgt und zusammenhält. Schön, um zwischendurch ein bisschen Schwedisch zu lesen.",
+   "kosten": "Eintritt frei",
+   "wc": true,
+   "tel": "030 50506000",
+   "quelle": "https://www.swedenabroad.se/de/botschaften/deutschland-berlin/aktuelles/kalender/27.01.-04.04.2027-sicher-ist-sicher--eine-schwedische-ausstellung-%C3%BCber-krisenbereitschaft-und-resilienz",
+   "pruefen": true,
+   "luft": "weitläufig",
+   "letzter_termin": "2027-04-04",
+   "ort": "Berlin"
+  },
+  {
+   "name": "„Elvis – Die Story“ in der Stadthalle Falkensee",
+   "kategorie": "Tanz & Musik",
+   "wann": "Di 19.1.2027, 20:03",
+   "wo": "Stadthalle Falkensee, Scharenbergstr. 15, 14612 Falkensee",
+   "text": "Oliver Steinhoff und Band erzählen das Leben von Elvis mit seinen großen Hits nach. Ein Abend zum Mitsummen, gleich hinter der Stadtgrenze.",
+   "kosten": "ab 53 €",
+   "wc": true,
+   "tel": "",
+   "quelle": "https://www.berlin.de/en/tickets/rock-pop/elvis-die-story-oliver-steinhoff-band/2027-01-19-elvis-die-story-feat-oliver-steinhoff-sam-budja-band-92e46b16-ef24-4881-bcb3-82a254a56bae/",
+   "pruefen": false,
+   "luft": "drinnen voll",
+   "letzter_termin": "2027-01-19",
+   "ort": "Falkensee"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20",
+ "stand": "2026-12-27",
  "mediathek": [
   {
    "titel": "Kommissar Beck – Vilhelm",
@@ -200,16 +200,6 @@
    "laenge": "91 Min.",
    "bis": "2027-04-10",
    "link": "https://www.zdf.de/video/serien/unter-verdacht-104/unter-verdacht-180"
-  },
-  {
-   "titel": "Ku'damm 56",
-   "sender": "ZDF",
-   "art": "Miniserie",
-   "genre": "Drama",
-   "text": "Berlin 1956: Monika Schöllack rebelliert in der Tanzschule ihrer strengen Mutter gegen die Konventionen der Zeit, mit Rock 'n' Roll. Westberliner Fünfziger zum Wiedererkennen, und danach warten noch Ku'damm 59, 63 und 77.",
-   "laenge": "3 Teile à ca. 90 Min.",
-   "bis": "2026-12-27",
-   "link": "https://www.zdf.de/serien/kudamm-104"
   },
   {
    "titel": "Unterleuten – Das zerrissene Dorf",
@@ -444,144 +434,84 @@
  ],
  "fernsehen": [
   {
-   "titel": "Bach: Goldberg-Variationen – Víkingur Ólafsson trifft Olafur Eliasson",
+   "titel": "Festkonzert aus der Semperoper",
+   "sender": "ZDF",
+   "datum": "2026-12-30",
+   "zeit": "22:15",
+   "art": "Konzert",
+   "genre": "Musik",
+   "text": "Marie Jacquot dirigiert die Staatskapelle Dresden, Igor Levit spielt Beethovens 5. Klavierkonzert. Dazu Chansons und Filmmusik von Michel Legrand – ein schöner Jahresausklang.",
+   "link": "https://www.zdf.de/konzerte/festkonzert-aus-der-semperoper-2026-movie-100"
+  },
+  {
+   "titel": "Silvesterkonzert der Berliner Philharmoniker",
    "sender": "arte",
-   "datum": "2026-12-20",
+   "datum": "2026-12-31",
    "zeit": "18:05",
    "art": "Konzert",
    "genre": "Musik",
-   "text": "Der isländische Pianist Víkingur Ólafsson spielt Bachs Goldberg-Variationen in einer Marmorkirche am Vierwaldstättersee. Dazu lässt der Künstler Olafur Eliasson das Licht auf den Wänden passend zur Musik wandern.",
-   "link": "https://www.prisma.de/tv-programm/Bach-Goldberg-Variationen,58454328"
+   "text": "Kirill Petrenko und der junge Pianist Alexander Malofeev verabschieden das Jahr aus der Philharmonie. Zeitversetzt, also ganz entspannt vor dem Abendessen.",
+   "link": "https://www.berliner-philharmoniker.de/en/concerts/broadcasts/radio-and-tv-broadcasts/"
   },
   {
-   "titel": "Zu Tisch in … Jämtland",
-   "sender": "arte",
-   "datum": "2026-12-20",
-   "zeit": "18:50",
-   "art": "Doku",
-   "genre": "Skandinavien",
-   "text": "Eine Familie in Jämtland deckt das schwedische Julbord, mit allem, was dazugehört. Schön zum Mitgucken, bevor bei dir die Kerzen angehen.",
-   "link": "https://www.fernsehserien.de/zu-tisch-in"
+   "titel": "Dinner for One",
+   "sender": "rbb",
+   "datum": "2026-12-31",
+   "zeit": "18:55",
+   "art": "Sketch",
+   "genre": "Komödie",
+   "text": "Miss Sophie und Butler James, „same procedure as every year“. Gehört einfach dazu.",
+   "link": "https://www.kino.de/film/dinner-for-one-im-tv-alle-sendetermine-an-silvester-2026--01K2C4YYV3C6WMB9AS788DYCCG"
   },
   {
-   "titel": "Terra X: Faszination Erde – Sambia, Wächter der Wildnis",
+   "titel": "Neujahrskonzert der Wiener Philharmoniker",
    "sender": "ZDF",
-   "datum": "2026-12-20",
-   "zeit": "19:30",
-   "art": "Doku",
-   "genre": "Natur",
-   "text": "Hannah Emde reist zu den Viktoriafällen und trifft Menschen, die Nashörner wieder ansiedeln und verwaiste Elefantenkälber großziehen. Große Bilder und eine hoffnungsvolle Geschichte.",
-   "link": "https://www.zdf.de/dokus/faszination-erde-mit-hannah-emde-dokureihe-100"
+   "datum": "2027-01-01",
+   "zeit": "11:15",
+   "art": "Konzert",
+   "genre": "Musik",
+   "text": "Live aus dem Goldenen Saal in Wien, zum ersten Mal mit Tugan Sochijew. Walzer und Polkas, viel Josef Strauss zum 200. Geburtstag und natürlich der Radetzky-Marsch.",
+   "link": "https://www.zdf.de/konzerte/neujahrskonzert-der-wiener-philharmoniker-2027-movie-100"
   },
   {
-   "titel": "Tatort: Murot und das Gespenst",
+   "titel": "Tatort: Schützenfest",
    "sender": "Das Erste",
-   "datum": "2026-12-20",
+   "datum": "2027-01-01",
    "zeit": "20:15",
    "art": "Film",
    "genre": "Krimi",
-   "text": "Ein neuer Murot-Fall mit Ulrich Tukur: Eine junge Frau wird tot aufgefunden, und ihr Geist will bei der Aufklärung mithelfen. Wie immer bei Murot etwas verspielt und eigenwillig.",
-   "link": "https://www.fernsehserien.de/tatort"
+   "text": "Charlotte Lindholm ermittelt in Hannover: Eine Frau wird tot im See gefunden, kurz vorher hatte sie einen rätselhaften Notruf abgesetzt. Droht beim Schützenfest noch Schlimmeres?",
+   "link": "https://www.prisma.de/tv-programm/Tatort,58536511"
   },
   {
-   "titel": "Tatort: Stille Nacht",
+   "titel": "Maria Wern, Kripo Gotland: In dunkler Nacht",
    "sender": "Das Erste",
-   "datum": "2026-12-20",
+   "datum": "2027-01-01",
    "zeit": "21:45",
    "art": "Film",
    "genre": "Krimi",
-   "text": "Gleich nach Murot noch ein Weihnachts-Tatort aus Bremen: Am ersten Feiertag wird ein Kapitän erschossen aufgefunden, und Moormann und Selb schauen sich die scheinbar so harmonische Familie genauer an.",
-   "link": "https://www.tvmovie.de/tv/tatort-stille-nacht-epg-240212535"
-  },
-  {
-   "titel": "Terra Mater: Lappland – im Reich der Rentiere",
-   "sender": "ServusTV",
-   "datum": "2026-12-21",
-   "zeit": "13:00",
-   "art": "Doku",
-   "genre": "Natur",
-   "text": "Rentiere, Bären und Nordlichter im hohen Norden. Eine ruhige Stunde Natur zur Mittagszeit.",
-   "link": "https://www.fernsehserien.de/terra-mater"
-  },
-  {
-   "titel": "Ostseereport: Winter in Nordschweden",
-   "sender": "NDR",
-   "datum": "2026-12-23",
-   "zeit": "16:15",
-   "art": "Doku",
-   "genre": "Skandinavien",
-   "text": "Winterbaden, Eisforschung und Läufer auf dem Eis im Norden Schwedens. Passt gut zu einer Tasse Tee am Nachmittag.",
-   "link": "https://www.fernsehserien.de/ostseereport"
-  },
-  {
-   "titel": "Abenteuer Schweden – Der Norden",
-   "sender": "phoenix",
-   "datum": "2026-12-24",
-   "zeit": "13:30",
-   "art": "Doku",
-   "genre": "Skandinavien",
-   "text": "Lappland, seine Tiere und das Eishotel. Direkt davor um 12:45 läuft der Teil über den Süden mit Stockholm.",
-   "link": "https://www.fernsehserien.de/abenteuer-schweden"
-  },
-  {
-   "titel": "Nordseereport Spezial: Weihnachtsbräuche in Skandinavien",
-   "sender": "NDR",
-   "datum": "2026-12-24",
-   "zeit": "17:35",
-   "art": "Doku",
-   "genre": "Skandinavien",
-   "text": "Wie in Dänemark, Norwegen und Schweden Weihnachten gefeiert wird. Vielleicht entdeckst du einen Brauch, den du noch nicht kanntest.",
-   "link": "https://www.fernsehserien.de/nordseereport"
-  },
-  {
-   "titel": "Inga Lindström: Liebe verjährt nicht",
-   "sender": "ZDF",
-   "datum": "2026-12-26",
-   "zeit": "15:15",
-   "art": "Film",
-   "genre": "Schweden",
-   "text": "Ein geschenktes Gemälde bringt eine Familie durcheinander, und Maren geht der Geschichte des Malers nach. Leichte Schwedenkost für den Feiertagsnachmittag.",
-   "link": "https://www.fernsehserien.de/inga-lindstroem"
-  },
-  {
-   "titel": "Tatort: Die guten Leute",
-   "sender": "Das Erste",
-   "datum": "2026-12-26",
-   "zeit": "20:15",
-   "art": "Film",
-   "genre": "Krimi",
-   "text": "Neuer Fall aus Köln: Ballauf und Schenk ermitteln rund um eine Bio-Bäckerei, die nach außen wie ein Vorzeige-Familienbetrieb wirkt.",
-   "link": "https://www.fernsehserien.de/tatort"
-  },
-  {
-   "titel": "Maria Wern, Kripo Gotland: Der letzte Vorhang",
-   "sender": "Das Erste",
-   "datum": "2026-12-26",
-   "zeit": "21:45",
-   "art": "Film",
-   "genre": "Schwedenkrimi",
-   "text": "Maria Wern ist zurück! Ein Schauspieler stirbt auf der Bühne, angeblich durch eigene Hand, doch Maria findet Ungereimtheiten im Ensemble.",
+   "text": "Auf Gotland verschwindet ein zwölfjähriger Pfadfinder, und Maria Wern läuft die Zeit davon. Schwedenkrimi mit viel Insel-Stimmung.",
    "link": "https://www.fernsehserien.de/maria-wern-kripo-gotland"
   },
   {
-   "titel": "Tatort: Dann sind wir Helden",
+   "titel": "Tatort: Im Nebel",
    "sender": "Das Erste",
-   "datum": "2026-12-27",
+   "datum": "2027-01-03",
    "zeit": "20:15",
    "art": "Film",
    "genre": "Krimi",
-   "text": "Einer der letzten Fälle für Eisner und Fellner aus Wien. Die beiden verabschieden sich bald, also lieber nicht verpassen.",
-   "link": "https://www.fernsehserien.de/tatort"
+   "text": "Lena Odenthal und Johanna Stern suchen in Ludwigshafen, wer einen jungen Mann an einer nebligen Bushaltestelle überfahren hat. Die Spur führt zu seiner Ex-Freundin.",
+   "link": "https://www.prisma.de/tv-programm/Tatort,58549686"
   },
   {
-   "titel": "Maria Wern, Kripo Gotland: Blutsbande",
+   "titel": "Maria Wern, Kripo Gotland: Die Falle",
    "sender": "Das Erste",
-   "datum": "2026-12-27",
+   "datum": "2027-01-03",
    "zeit": "21:45",
    "art": "Film",
-   "genre": "Schwedenkrimi",
-   "text": "Diesmal führt die Spur in einen Golfclub auf Gotland, wo alte Verbindungen und Machtspiele aufeinandertreffen.",
-   "link": "https://www.fernsehserien.de/maria-wern-kripo-gotland"
+   "genre": "Krimi",
+   "text": "Der letzte der vier neuen Gotland-Fälle: Maria Wern ermittelt in einem Fall, der im Internet seinen Anfang nimmt.",
+   "link": "https://www.joyn.de/bts/themen/krimi-filme/nach-drei-jahren-pause-maria-wern-kehrt-mit-vier-neuen-faellen-zurueck-212148"
   }
  ]
 }
