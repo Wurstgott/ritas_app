@@ -143,7 +143,7 @@ function teilenDaten() {
     const schrank = gek.filter(id => !map[id].laden), sa = gek.filter(id => map[id].laden === "salon"), ta = gek.filter(id => map[id].laden === "tattoo");
     add("kleiderschrank", "Kleiderschrank", schrank.length || ent.kleiderschrank || off.schrank, `${schrank.length} gekauft, ${bes.length - gek.length} geschenkt${traegt.length ? " · trägt gerade " + traegt.join(", ") : ""}`, schrank.length);
     add("salon", "Salon Hahnenkamm", sa.length || off.salon, `${sa.length} gekauft · ${tlN(off.salon)}× geöffnet`, sa.length);
-    add("tattoo", "Tattoo-Studio", ta.length || off.tattoo, `${ta.length} gekauft · ${tlN(off.tattoo)}× geöffnet`, ta.length);
+    add("tattoo", "Tattoos (im Salon)", ta.length || off.tattoo, `${ta.length} gekauft · ${tlN(off.tattoo)}× geöffnet`, ta.length);
     T._sk = `${schrank.length}/${bes.length}`; T._sa = `${sa.length}/${ta.length}/${anL("rita").length}`;
   } catch (e) { add("kleiderschrank", "Kleiderschrank", ent.kleiderschrank); }
   try {

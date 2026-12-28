@@ -148,9 +148,9 @@ const U2_STATIONEN = [
     max: "Im Kleiderschrank verschwindet nichts mehr. Unter „Meine Sachen“ liegt alles, was dir gehört, und du kombinierst, wie du magst. Deine Perlen hängen wieder dran.",
     huhn: "Meine Schleife auch. Ich hab nachgeguckt." },
   { id: "u2-laeden", titel: "Ladenzeile", tab: "lichtung", ueberspringen: true,
-    // umrahmt werden die neuen Läden (Friseur, Tattoo-Studio); mit dem Kramladen dazu passte das Ziel bei Schrift 3 nicht neben die Karte
+    // umrahmt wird der Salon (seit 27.12. mit den Tattoos als Abteilung); mit dem Kramladen dazu passte das Ziel bei Schrift 3 nicht neben die Karte
     ziel: [["#main [data-act=sa-auf]"], ["#main [data-act=laden]"]], alle: true,
-    max: "Gleich um die Ecke gibt’s jetzt eine Ladenzeile: neben dem Kramladen ein Friseur und ein Tattoo-Studio. Anprobieren kostet nichts.",
+    max: "Gleich um die Ecke gibt’s jetzt eine Ladenzeile: neben dem Kramladen der Salon Hahnenkamm, mit Frisuren, Farben und kleinen Tattoos zum Aufkleben. Anprobieren kostet nichts.",
     huhn: "Tattoo? Ich überleg noch." },
   { id: "u2-einladen", titel: "Ich lade ein", tab: "ideen", ueberspringen: true,
     ziel: [[".ini-kachel"], ["[data-act=ini-auf]"]], bereich: el => el.closest(".ini-abschnitt") || el,

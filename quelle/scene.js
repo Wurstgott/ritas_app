@@ -512,6 +512,8 @@ function zeichneSzene(canvas, opt = {}) {
         const bl = new Path2D(); for (let k = 0; k < 11; k++) kreis(bl, hl + 22 + k * 15, y - 8 - (k % 2) * 3, 4.2); papier(ctx, bl, SA.blume[1], 1); } }
   }
 
+  // Gekauftes am Haus (talerbild.js; ohne Kauf zeichnet der Haken nichts)
+  try { if (typeof tbEbene === "function") tbEbene("haus", ctx, { canvas, nacht, gold, schnee, d, M, SA, saison }); } catch (e) { }
   // ===== Parkplatz: Autos in zwei Reihen, Laterne, Hecken =====
   { const r = R("autos" + tagVon(d)), farben = ["#7E93A8", "#B5534A", "#D8CFB8", "#4F6656", "#C9A24A", "#5A5F6E", "#9A6A8A", "#E6E1D6"], dichte = nacht > .3 ? .92 : .7;
     [512, 560, 608, 656].forEach((ax, i) => { if (i === 2 || r() < dichte) auto(ctx, ax, 668, .9, farben[(i * 3 + Math.floor(r() * 8)) % 8], nacht, false); });
@@ -574,6 +576,8 @@ function zeichneSzene(canvas, opt = {}) {
     SZ.regionen.push({ ort: "eiche", x: x - 110, y: y - h - 20, w: 230, h: h + 30 });
   }
 
+  // Gekauftes hinten auf der Wiese (talerbild.js; ohne Kauf zeichnet der Haken nichts)
+  try { if (typeof tbEbene === "function") tbEbene("wiese", ctx, { canvas, nacht, gold, schnee, d, M, SA, saison }); } catch (e) { }
   // ===== Quelle → Bach → Weiher (Ruhe): rechts vorn auf der Wiese =====
   { const qx = QUELLE[0], qy = QUELLE[1], n = M.ruhe, [wx, wy] = WEIHER;
     const len = clamp(n / 10, 0, 1), weiher = clamp((n - 8) / 40, 0, 1);

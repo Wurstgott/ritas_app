@@ -24,7 +24,8 @@ var ES_MO = "";         // Montag der Woche im Plan-Blatt
 var ES_RUECK = null;    // Rückgängig für „Frisches nach vorn“
 var EK_EDIT = false;    // Einkaufsliste: Entfernen-Knöpfe zeigen
 var EK_RUECK = null;    // Rückgängig: { ids: [...], art: "weg" }
-var EK_R2_RUECK = null; // Rückgängig für „Schweres in Runde 2 schieben“ (ids)
+var EK_R2_RUECK = null; // Rückgängig für „Schweres in Runde 2 schieben“ ([{ id, in?, von?, au? }])
+var ES_WEG_RUECK = null; // Rückgängig für „Entfernen“ im Plan
 var EK_GLANZ = "";      // Tag, an dem der Stern im Einkaufsblatt einmal glänzt
 var ES_ID = 0;
 
@@ -32,7 +33,46 @@ var ES_ID = 0;
 function esObj(x) { return x && typeof x === "object" && !Array.isArray(x); }
 /* Vergleichsform: klein, Leerzeichen glatt, Mehrzahl am letzten Wort grob angeglichen (Tomate/Tomaten, Zwiebel/Zwiebeln, Champignon/Champignons) */
 /* Blindtest K1: frei eingetragene „Milch“ nimmt die „H-Milch“ eines Gerichts mit auf (nur beim Zusammenlegen mit Freiem) */
-function esKern(s) { return esNorm(s).replace(/^h-(?=milch|sahne)/, ""); }
+/* Runde 2: Synonyme zusammen (Milch, H-Milch, fettarme Milch → milch; festkochende/große Kartoffeln → kartoffel) */
+function esKern(s) {
+  return esNorm(s).replace(/^h-(?=milch|sahne)/, "").replace(/^(fettarme|frische|h-)\s?milch\b.*$|^milch\b.*$/, "milch")
+    .replace(/^(festkochende|mehligkochende|vorwiegend festkochende|große|kleine)\s+(?=kartoffel)/, "").replace(/^kartoffeln?$/, "kartoffel");
+}
+/* So steht eine Zutat auf der Einkaufsliste (Milch einheitlich) */
+function esAnzeige(z) { return esKern(z) === "milch" ? "Milch (fettarm)" : esGross(z); }
+/* Name mitten im Satz: „fettarme Milch“, „gehackte Mandeln“ – Nomen bleiben groß */
+function esImSatz(t) {
+  t = String(t || ""); if (esKern(t) === "milch") return "Milch";
+  const w = t.split(" ");
+  if (w.length > 1 && /^[A-ZÄÖÜ][a-zäöüß]+(e|er|es|en)$/.test(w[0]) && /^[A-ZÄÖÜ]/.test(w[1]) && !/^(Wiener|Berliner|Nürnberger|Thüringer)$/.test(w[0])) w[0] = w[0].toLowerCase();
+  return w.join(" ");
+}
+/* Kurzname eines Gerichts für die Einkaufsliste („Lachs“, „Fischsuppe“) */
+function esKurzName(n, b) {
+  if (b && b.kurz) return b.kurz;
+  let t = String(n || "").replace(/\s*\(.*?\)/g, "").split(/,| mit | in | aus | und | natur\b/)[0].trim();
+  t = t.replace(/^(Gebratene[rs]?|Leichte[rs]?|Schnelle[rs]?|Warme[rs]?|Überbackene[rs]?|Nordische[rs]?|Schwedische[rs]?|Kleine[rs]?)\s+/, "");
+  return t.length > 22 ? t.slice(0, 21) + "…" : t || String(n || "");
+}
+/* ---------- Feiertage in Berlin (Läden zu): Einkauf auf den Werktag davor ---------- */
+var ES_FEI = {};
+function esOstern(j) { // Gauß/Meeus (gregorianisch)
+  const a = j % 19, b = Math.floor(j / 100), c = j % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const mon = Math.floor((h + l - 7 * m + 114) / 31), tag = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${j}-${String(mon).padStart(2, "0")}-${String(tag).padStart(2, "0")}`;
+}
+function esFeiertage(j) {
+  if (ES_FEI[j]) return ES_FEI[j];
+  const o = esOstern(j), F = { [`${j}-01-01`]: "Neujahr", [`${j}-03-08`]: "Frauentag", [`${j}-05-01`]: "1. Mai", [`${j}-10-03`]: "Tag der Deutschen Einheit", [`${j}-12-25`]: "1. Weihnachtstag", [`${j}-12-26`]: "2. Weihnachtstag" };
+  F[tagPlus(o, -2)] = "Karfreitag"; F[tagPlus(o, 1)] = "Ostermontag"; F[tagPlus(o, 39)] = "Himmelfahrt"; F[tagPlus(o, 50)] = "Pfingstmontag";
+  return ES_FEI[j] = F;
+}
+function esFeiertag(t) { return esFeiertage(Number(String(t).slice(0, 4)))[t] || ""; }
+function esLadenZu(t) { return tagDatum(t).getDay() === 0 || !!esFeiertag(t); }
+/* Tatsächlicher Einkaufstag einer Runde: der planmäßige Tag oder, wenn die Läden zu sind, der Werktag davor */
+function esEinkaufTag(mo, r) { let t = esRundeStart(mo, r), n = 0; while (esLadenZu(t) && n++ < 6) t = tagPlus(t, -1); return t; }
+function esTageZwischen(a, b) { return Math.round((tagDatum(b) - tagDatum(a)) / 864e5); }
 function esNorm(s) {
   return String(s || "").toLowerCase().replace(/\s+/g, " ").trim()
     .replace(/([a-zäöüß]{3,}e)n$/, "$1").replace(/([a-zäöüß]{3,}[lr])n$/, "$1").replace(/([a-zäöüß]{4,}[^s])s$/, "$1");
@@ -94,6 +134,7 @@ function essenMigrieren() {
     .map(x => { if (x.au !== undefined) { x.au = Array.isArray(x.au) ? x.au.filter(a => esObj(a) && typeof a.k === "string" && typeof a.n === "string").slice(0, 12) : []; } if (x.auto !== undefined) x.auto = !!x.auto; if (x.da !== undefined && !(TAG.test(x.da || "") && x.an)) delete x.da; if (x.am !== undefined && !TAG.test(x.am || "")) delete x.am; return x; }) // Auto-Zutaten (esSetzen)
     .filter(x => !((x.weg && x.weg < grenze) || (x.an && x.an < grenze))); // Weggeräumtes nach 60 Tagen
   for (const k of Object.keys(K.lohn)) if (!TAG.test(k)) delete K.lohn[k];
+  try { ekAufraeumen(); } catch (e) { } // Runde 2: Offenes aus vergangenen Wochen still weg
 }
 
 /* ============================================================
@@ -180,14 +221,15 @@ function esRundeKlemm(r) { const R = esRunden(); return R.includes(r) ? r : R[R.
 function esRundeTitel(mo, r) {
   r = esRundeKlemm(Number(r) || 1);
   let t = esRundeTage(mo, r); if (!t.length) { r = 1; t = esRundeTage(mo, 1); }
-  const s = esRundeStart(mo, r);
+  const plan = esRundeStart(mo, r), s = esEinkaufTag(mo, r), fei = esFeiertag(plan), md = tagDatum(s).getMonth() + 1, tg = tagDatum(s).getDate();
+  const hinweis = s !== plan ? `${WOCHENTAG[tagDatum(plan).getDay()]}, ${esKurzDatum(plan)} ist ${fei || "Sonntag"}, die Läden sind zu.` : md === 12 && tg === 31 ? "Silvester: Die Läden schließen früh." : md === 12 && tg === 24 ? "Heiligabend: Die Läden schließen früh." : "";
   // Blindtest S7: bei zwei Einkäufen nummeriert („1. Einkauf · Montag, 30.11.“), damit „2. Einkauf“ überall dasselbe meint
-  return { titel: `${esRunden().length > 1 ? r + ". Einkauf · " : "Einkauf "}${WOCHENTAG[tagDatum(s).getDay()]}, ${esKurzDatum(s)}`, tag: WOCHENTAG[tagDatum(s).getDay()], fuer: `für ${esWtKurz(t[0])}–${esWtKurz(t[t.length - 1])}` };
+  return { titel: `${esRunden().length > 1 ? r + ". Einkauf · " : "Einkauf "}${WOCHENTAG[tagDatum(s).getDay()]}, ${esKurzDatum(s)}`, tag: WOCHENTAG[tagDatum(s).getDay()], fuer: `für ${esWtKurz(t[0])}–${esWtKurz(t[t.length - 1])}`, hinweis };
 }
 /* Die Einkaufsrunde, deren Einkaufstag heute ist oder als nächster kommt: { mo, r, start } */
 function esNaechsteRunde(h = heute()) {
   const mo = esMontag(h), L = [];
-  for (const m of [mo, tagPlus(mo, 7)]) for (const r of esRunden()) L.push({ mo: m, r, start: esRundeStart(m, r) });
+  for (const m of [mo, tagPlus(mo, 7)]) for (const r of esRunden()) L.push({ mo: m, r, start: esEinkaufTag(m, r) });
   return L.filter(x => x.start >= h).sort((a, b) => a.start < b.start ? -1 : 1)[0];
 }
 /* Zweiter Einkauf umgestellt: offene Plan-Zutaten neu einsortieren (Runde aus dem Plan), Doppeltes zusammenlegen (versteckt, nicht gelöscht) */
@@ -207,7 +249,7 @@ function ekNeuEinsortieren() {
     f.von = [...new Set([...(f.von || []), ...(x.von || [])])].slice(0, 8); x.weg = h; x.ww = "plan";
   }
 }
-function esOffset(tag) { return esIdx(tag) - (esRunde(tag) === 1 ? 0 : esZweiterIdx()); }
+function esOffset(tag) { return Math.max(0, esTageZwischen(esEinkaufTag(esMontag(tag), esRunde(tag)), tag)); } // ab dem echten Einkaufstag (Feiertage)
 function esGericht(g) { return g && g.g ? (D.gerichte || []).find(x => x.id === g.g) : null; }
 function esGemerkt(g) { return g && g.e ? esS().gemerkt.find(x => x.id === g.e) : null; }
 function esHalt(g) { const b = esGericht(g); if (b) return b.halt; const m = esGemerkt(g); return m ? m.halt || "" : ""; }
@@ -259,6 +301,7 @@ function esSheet(mo) {
 }
 function esNeuZeichnen() {
   const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "essen") return;
+  ES_AUF = [...sh.querySelectorAll("details.es-gruppe[data-g]")].filter(d => d.open).map(d => d.dataset.g);
   sheetInhalt(esInhalt()); const f = sh.querySelector(".sheet-fuss"); if (f) f.innerHTML = esFuss();
   const k = sh.querySelector(".sheet-kopf h2"); if (k) k.textContent = ES_E ? `${WOCHENTAG[tagDatum(ES_E.tag).getDay()]}, ${esKurzDatum(ES_E.tag)}` : "Essensplan";
   if (ES_E) { const sc = sh.querySelector(".sheet-inhalt"); if (sc) sc.scrollTop = 0; }
@@ -267,26 +310,30 @@ function esNeuZeichnen() {
 function esInhalt() { return ES_E ? esWahlInhalt() : esWocheInhalt(); }
 function esWocheInhalt() {
   const E = esS(), h = heute(), mo = ES_MO, diese = esMontag(h), naechste = tagPlus(diese, 7);
-  const wahl = `<div class="chips es-woche" role="group" aria-label="Welche Woche?">${chip(mo === diese, "Diese Woche", `data-act="es-woche" data-mo="${diese}"`)}${chip(mo === naechste, "Nächste Woche", `data-act="es-woche" data-mo="${naechste}"`)}</div>`;
-  let html = `<p class="klein" style="margin-top:0">Pro Tag ein Gericht – oder keins. Frisches gleich nach dem Einkauf, Haltbares später. Die Zutaten wandern von selbst auf die Einkaufsliste.</p>${wahl}`, markiert = false;
+  const wahl = `<div class="chips es-woche" role="group" aria-label="Welche Woche?">${chip(mo === diese, "Diese Woche", `data-act="es-woche" data-mo="${diese}"`)}${chip(mo === naechste, "Nächste", `data-act="es-woche" data-mo="${naechste}" aria-label="Nächste Woche"`)}</div>`;
+  // UX Runde 2: Kopf kurz – ein Satz, Knöpfe nebeneinander
+  let html = `<p class="klein es-kopf-satz" style="margin-top:0">Die Zutaten kommen von selbst auf die Einkaufsliste.</p>${wahl}`, blatt = false, bauch = false, geplant = false;
   for (const r of esRunden()) {
     const rt = esRundeTitel(mo, r);
-    html += `<h3 class="es-runde">${ic("tasche")}<span>${esc(rt.titel)} <span class="es-runde-fuer">${esc(rt.fuer)}</span></span></h3><div class="liste es-tage">`;
+    html += `<h3 class="es-runde">${ic("tasche")}<span>${esc(rt.titel)} <span class="es-runde-fuer">${esc(rt.fuer)}</span></span></h3>`;
+    if (rt.hinweis) html += `<p class="klein es-fei">${ic("info", "icon es-zi-ic")}<span>${esc(rt.hinweis)}</span></p>`;
+    html += `<div class="liste es-tage">`;
     for (const t of esRundeTage(mo, r)) {
-      const G = E.tage[t] || [], vorbei = t < h;
+      const G = E.tage[t] || [], vorbei = t < h, fei = esFeiertag(t);
       const kopf = `<span class="es-wt${t === h ? " es-heute-wt" : ""}" aria-hidden="true">${esWtKurz(t)}<small>${esKurzDatum(t)}</small></span>`;
-      if (!G.length) { html += `<button class="liste-zeile es-tag es-leer${vorbei ? " es-vorbei" : ""}" data-act="es-tag" data-tag="${t}" data-i="0" aria-label="${WOCHENTAG[tagDatum(t).getDay()]}: Gericht wählen">${kopf}<span class="text"><span class="titel">Gericht wählen</span></span>${ic("plus", "pfeil")}</button>`; continue; }
+      if (!G.length) { html += `<button class="liste-zeile es-tag es-leer${vorbei ? " es-vorbei" : ""}" id="es-tag-${t}-0" data-act="es-tag" data-tag="${t}" data-i="0" aria-label="${WOCHENTAG[tagDatum(t).getDay()]}${fei ? " (" + fei + ")" : ""}: Gericht wählen">${kopf}<span class="text"><span class="titel">Gericht wählen</span>${fei ? `<br><span class="unter">${esc(fei)}</span>` : ""}</span>${ic("plus", "pfeil")}</button>`; continue; }
+      geplant = true;
       G.forEach((g, i) => {
-        const halt = esHalt(g), hw = esHinweis(t, g), b = esInfo(g), kc = esKcalText(b);
-        const unter = [hw || (halt ? D.gerichtHalt[halt].kurz : esZutaten(g).length ? `${esZutaten(g).length} Zutaten` : ""), kc].filter(Boolean).join(" · ");
-        if (b.mark) markiert = true;
-        html += `<button class="liste-zeile es-tag${i ? " es-zweit" : ""}${vorbei ? " es-vorbei" : ""}${b.mark ? " es-m-" + b.mark : ""}" data-act="es-tag" data-tag="${t}" data-i="${i}" aria-label="${WOCHENTAG[tagDatum(t).getDay()]}: ${esc(g.n)}${b.mark === "gut" ? ", leicht" : b.mark === "selten" ? ", lieber ab und zu" : ""}${hw ? " – " + hw : ""}">${i ? `<span class="es-wt" aria-hidden="true"></span>` : kopf}<span class="text"><span class="titel">${esMitMarke(g.n, b.mark)}</span>${unter ? `<br><span class="unter${hw ? " es-hinweis" : ""}">${esc(unter)}</span>` : ""}</span>${ic("pfeil", "pfeil")}</button>`;
+        const halt = esHalt(g), hw = esHinweis(t, g), b = esInfo(g), kc = esKcalText(b), bz = esBlaeht(g);
+        const teile = [hw ? `<span class="es-hinweis">${esc(hw)}</span>` : halt ? esc(D.gerichtHalt[halt].kurz) : esZutaten(g).length ? `${esZutaten(g).length} Zutaten` : "", b.mark === "selten" ? ES_ABZU : "", kc ? esc(kc) : "", bz ? esBauchKurzHTML(g) : ""].filter(Boolean);
+        if (b.mark === "gut") blatt = true; if (bz) bauch = true;
+        html += `<button class="liste-zeile es-tag${i ? " es-zweit" : ""}${vorbei ? " es-vorbei" : ""}${b.mark ? " es-m-" + b.mark : ""}" id="es-tag-${t}-${i}" data-act="es-tag" data-tag="${t}" data-i="${i}" aria-label="${WOCHENTAG[tagDatum(t).getDay()]}: ${esc(g.n)}${b.mark === "gut" ? ", leicht" : b.mark === "selten" ? ", lieber ab und zu" : ""}${hw ? " – " + hw : ""}">${i ? `<span class="es-wt" aria-hidden="true"></span>` : kopf}<span class="text"><span class="titel">${esMitMarke(g.n, b.mark)}</span>${teile.length ? `<br><span class="unter">${teile.join(" · ")}</span>` : ""}</span>${ic("pfeil", "pfeil")}</button>`;
       });
     }
     html += `</div>`;
   }
-  if (markiert) html += esLegendeHTML();
-  if (Object.values(E.tage || {}).some(G => (G || []).length)) html += `<p class="klein es-zi-weg">${ic("info", "icon es-zi-ic")}<span>Tipp auf ein geplantes Gericht: Dort gibt’s kleine Hinweise zu den Zutaten.</span></p>`;
+  if (blatt || bauch) html += esLegendeHTML({ blatt, bauch });
+  if (geplant) html += `<p class="klein es-zi-weg">${ic("info", "icon es-zi-ic")}<span>Tipp auf ein geplantes Gericht: Dort gibt’s kleine Hinweise zu den Zutaten.</span></p>`;
   return html + esKcalSchalter();
 }
 function esKcalSchalter() { return `<div class="es-kcal">${schalter(esS().kcal, "Kalorien zeigen", `data-act="es-kcal"`, "grob, pro Portion")}</div>`; }
@@ -295,62 +342,93 @@ function esFuss() {
   const mo = ES_MO, n = esWocheZutaten(mo).length && esUnversorgt(mo), sortiert = esOrdnenVorschau(mo), off = ekOffen().length;
   return `<div class="stapel">${n ? `<button class="knopf haupt voll" data-act="es-liste">${ic("tasche")} Einkaufsliste machen</button>` : `<button class="knopf zweit voll" data-act="ek-auf">${ic("tasche")} Zur Einkaufsliste${off ? ` (${off} offen)` : ""}</button>`}${sortiert ? `<button class="knopf leise voll" data-act="es-ordnen">Frisches nach vorn</button>` : ""}</div>`;
 }
+var ES_ABZU = `<span class="es-abzu">ab und zu</span>`; // UX Runde 2: Wort statt braunem Punkt
+var ES_HALT_KURZ = { frisch: "frisch", mittel: "hält 2–3 Tage", lang: "hält lange" };
+var ES_KAT = [["fisch", "Fisch"], ["gefluegel", "Geflügel"], ["suppe", "Suppen und Eintöpfe"], ["ohne", "Ohne Fleisch"]];
+function esKat(g) {
+  if (g.kat && ES_KAT.some(k => k[0] === g.kat)) return g.kat;
+  const t = (g.name + " " + (g.z || []).join(" ")).toLowerCase();
+  return /lachs|fisch|kabeljau|seelachs|hering|scholle|rotbarsch/.test(t) ? "fisch" : /suppe|eintopf|topf\b/.test(t) ? "suppe" : /hähnchen|huhn|hühner|pute/.test(t) ? "gefluegel" : "ohne";
+}
+/* Schnittstelle Kramladen (data-rezepte2.js): premium-Gerichte nur, wenn gekauft */
+function esPremiumFrei(g) { return !g.premium || !!(S.gekauft || {})[g.ware || g.id]; }
+var ES_AUF = []; // offene Gruppen in der Auswahl (bleiben beim Neuzeichnen offen)
+function esGruppeHTML(key, titel, zahl, inhalt, unter) {
+  return `<details class="es-gruppe" data-g="${key}"${ES_AUF.includes(key) ? " open" : ""}><summary><span class="es-gruppe-titel">${esc(titel)} <span class="es-gruppe-zahl">(${zahl})</span>${unter ? `<br><span class="es-runde-fuer">${esc(unter)}</span>` : ""}</span></summary><div class="liste">${inhalt}</div></details>`;
+}
 /* Auswahl für einen Tag */
 function esWahlInhalt() {
-  const E = esS(), { tag, i } = ES_E, G = E.tage[tag] || [], akt = G[i], off = esOffset(tag), r = esRunde(tag);
+  const E = esS(), { tag, i } = ES_E, G = E.tage[tag] || [], akt = G[i], off = esOffset(tag), r = esRunde(tag), h = heute();
   const rang = off <= 1 ? { frisch: 0, mittel: 1, lang: 2 } : { lang: 0, mittel: 1, frisch: 2 };
-  const passt = off <= 1 ? "frisch" : "lang";
-  const liste = (D.gerichte || []).filter(g => !g.aus).map((g, k) => ({ g, k })).sort((a, b) => rang[a.g.halt] - rang[b.g.halt] || a.k - b.k).map(x => x.g);
+  const alle = (D.gerichte || []).filter(g => !g.aus && esPremiumFrei(g)).map((g, k) => ({ g, k })).sort((a, b) => (rang[a.g.halt] ?? 1) - (rang[b.g.halt] ?? 1) || a.k - b.k).map(x => x.g);
+  const liste = alle.filter(g => !g.premium), besondere = alle.filter(g => g.premium);
   const eigene = E.gemerkt.filter(g => !g.aus).slice(-12).reverse();
   const rt = esRundeTitel(esMontag(tag), r);
-  let html = `<p class="klein" style="margin-top:0">${off === 0 ? `Einkaufstag${esRunden().length > 1 ? ` (${r}. Einkauf)` : ""}` : `${esc(rt.titel)} · ${off + 1}. Tag nach dem Einkauf`}. ${off <= 1 ? "Gut für Frisches." : "Gut für Haltbares."}</p>`;
-  if (akt) html += esJetztHTML(tag, i, akt, G);
+  const wann = off === 0 ? `Einkaufstag${esRunden().length > 1 ? ` (${r}. Einkauf)` : ""}` : `${rt.titel} · ${off === 1 ? "am Tag danach" : `${off} Tage danach`}`;
+  let html = `<p class="klein" style="margin-top:0">${esc(wann)}. ${off <= 1 ? "Gut für Frisches." : "Gut für Haltbares."}</p>`;
+  if (rt.hinweis && tag <= esRundeStart(esMontag(tag), r) && tag >= h) html += `<p class="klein es-fei">${ic("info", "icon es-zi-ic")}<span>${esc(rt.hinweis)}</span></p>`;
+  if (akt) html += esJetztHTML(tag, i, akt, G) + esRezeptHTML(esInfo(akt));
+  const eigenZeile = g => { const bz = esBlaeht(g);
+    return esZvPaar(`<button class="liste-zeile es-wahl" data-act="es-wahl" data-e="${esc(g.id)}" aria-label="${esc(g.n)}${bz ? ", " + esc(esBauchKurz(g)) : ""}">${ic("topf")}<span class="text"><span class="titel">${esc(g.n)}</span>${g.z.length || bz ? `<br><span class="unter">${[g.z.length ? esc(g.z.join(", ")) : "", bz ? esBauchKurzHTML(g) : ""].filter(Boolean).join(" · ")}</span>` : ""}</span>${ic("plus", "pfeil")}</button>`, g.z.length ? `data-e="${esc(g.id)}"` : "", g.n); };
+  const zeile = g => { const kc = esKcalText(g), bz = esBlaeht(g);
+    const teile = [`${g.min} Min.${g.dauer ? `, dann ${g.dauer} ${g.dauerWo || "von allein"}` : ""}`, `<span class="es-halt es-halt-${g.halt}">${esc(ES_HALT_KURZ[g.halt] || "")}</span>`, g.mark === "selten" ? ES_ABZU : "", kc ? esc(kc) : "", bz ? esBauchKurzHTML(g) : ""].filter(Boolean);
+    return esZvPaar(`<button class="liste-zeile es-wahl${g.mark ? " es-m-" + g.mark : ""}" data-act="es-wahl" data-g="${g.id}" aria-label="${esc(g.name)}${g.mark === "gut" ? ", leicht" : g.mark === "selten" ? ", lieber ab und zu" : ""}${bz ? ", " + esc(esBauchKurz(g)) : ""}">${ic("topf")}<span class="text"><span class="titel">${esMitMarke(g.name, g.mark)}</span><br><span class="unter">${teile.join(" · ")}</span></span>${ic("plus", "pfeil")}</button>`, (g.z || []).length ? `data-g="${g.id}"` : "", g.name); };
+  // B6: Legende und kcal-Schalter oben
+  html += `<div class="es-wahl-kopf">${esLegendeHTML({ blatt: true, bauch: true })}<button class="chip es-kcal-chip" data-act="es-kcal" aria-pressed="${esS().kcal}">${E.kcal ? ic("haken") + " " : ""}Kalorien zeigen</button></div>`;
+  // C1: Zuletzt gekocht (höchstens 4), offen
+  const zuletzt = [], seen = new Set();
+  for (const t of Object.keys(E.tage).filter(t => t < h).sort().reverse()) for (const g of E.tage[t] || []) {
+    const k = g.g || g.e || ""; if (!k || seen.has(k) || zuletzt.length >= 4) continue; seen.add(k);
+    const d = g.g ? (D.gerichte || []).find(x => x.id === g.g && !x.aus && esPremiumFrei(x)) : null, m = g.e ? E.gemerkt.find(x => x.id === g.e && !x.aus) : null;
+    if (d) zuletzt.push(zeile(d)); else if (m) zuletzt.push(eigenZeile(m));
+  }
+  if (zuletzt.length) html += `<h3 class="es-ueber">Zuletzt gekocht</h3><div class="liste">${zuletzt.join("")}</div>`;
   html += `<details class="es-eigen"${ES_EIGEN_AUF ? " open" : ""}><summary>${ic("plus")}<span>Eigenes Gericht eintragen</span></summary>
     <label class="feld" for="es-frei">Eigenes Gericht</label><input id="es-frei" class="text" maxlength="60" autocomplete="off" placeholder="z. B. Kohlrouladen">
     <label class="feld" for="es-zut">Zutaten dafür (wenn du magst, mit Komma)</label><input id="es-zut" class="text" maxlength="200" autocomplete="off" placeholder="z. B. Weißkohl, Hackfleisch, Reis">
     <button class="knopf zweit voll es-frei-knopf" data-act="es-frei">${ic("plus")} Gericht nehmen</button></details>`;
-  if (eigene.length) html += `<h3 class="es-ueber">Deine Gerichte</h3><div class="liste">${eigene.map(g => esZvPaar(`<button class="liste-zeile es-wahl" data-act="es-wahl" data-e="${esc(g.id)}">${ic("topf")}<span class="text"><span class="titel">${esc(g.n)}</span>${g.z.length ? `<br><span class="unter">${esc(g.z.join(", "))}</span>` : ""}</span>${ic("plus", "pfeil")}</button>`, g.z.length ? `data-e="${esc(g.id)}"` : "", g.n)).join("")}</div>`;
-  const zeile = g => { const kc = esKcalText(g);
-    return esZvPaar(`<button class="liste-zeile es-wahl${g.mark ? " es-m-" + g.mark : ""}" data-act="es-wahl" data-g="${g.id}" aria-label="${esc(g.name)}${g.mark === "gut" ? ", leicht" : g.mark === "selten" ? ", lieber ab und zu" : ""}${esBlaeht(g) ? ", " + esc(D.blaehtKurz || "kann blähen") : ""}">${ic("topf")}<span class="text"><span class="titel">${esMitMarke(g.name, g.mark)}</span><br><span class="unter">${g.min} Min.${g.dauer ? `, dann ${g.dauer} Min. ${g.dauerWo || "von allein"}` : ""} · <span class="es-halt es-halt-${g.halt}">${esc(D.gerichtHalt[g.halt].kurz)}</span>${g.halt === passt ? " · passt gut" : ""}${kc ? " · " + esc(kc) : ""}${esBlaeht(g) ? " · " + esBauchKurzHTML() : ""}</span></span>${ic("plus", "pfeil")}</button>`, (g.z || []).length ? `data-g="${g.id}"` : "", g.name); };
-  // Auftrag 27.12.: Leichtes zuerst. Danach der Rest wie bisher (schnell, dann mit mehr Zeit); die Marke sagt leise, was lieber ab und zu ist.
+  // Auftrag 27.12.: Leichtes zuerst, mit Zwischenzeilen (Gremium Runde 2). Die anderen Gruppen zugeklappt mit Anzahl (UX Runde 2).
   const klein = liste.filter(g => g.art === "klein"), gross = liste.filter(g => g.art !== "klein");
   const leicht = gross.filter(g => g.mark === "gut"), rest = gross.filter(g => g.mark !== "gut");
   const schnell = rest.filter(g => g.min <= 25 && !g.dauer), laenger = rest.filter(g => g.min > 25 || g.dauer);
-  html += esLegendeHTML();
-  html += `<h3 class="es-ueber">Leicht und warm <span class="es-runde-fuer">höchstens 30 Minuten am Herd</span></h3><div class="liste">${leicht.map(zeile).join("")}</div>`;
-  if (klein.length) html += `<h3 class="es-ueber">Fürs Frühstück oder Abendbrot</h3><div class="liste">${klein.map(zeile).join("")}</div>`;
-  html += `<h3 class="es-ueber">Schnell und einfach <span class="es-runde-fuer">10–25 Minuten</span></h3><div class="liste">${schnell.map(zeile).join("")}</div>`;
-  if (laenger.length) html += `<h3 class="es-ueber">Mit etwas mehr Zeit</h3><div class="liste">${laenger.map(zeile).join("")}</div>`;
+  html += `<h3 class="es-ueber">Leicht und warm <span class="es-runde-fuer">höchstens 30 Minuten am Herd</span></h3>`;
+  for (const [k, n] of ES_KAT) { const xs = leicht.filter(g => esKat(g) === k); if (xs.length) html += `<h4 class="es-zwischen">${esc(n)}</h4><div class="liste">${xs.map(zeile).join("")}</div>`; }
+  if (eigene.length) html += esGruppeHTML("eigen", "Deine Gerichte", eigene.length, eigene.map(eigenZeile).join(""));
+  if (besondere.length) html += esGruppeHTML("besonders", "Besondere Rezepte", besondere.length, besondere.map(zeile).join(""));
+  if (klein.length) html += esGruppeHTML("klein", "Fürs Frühstück oder Abendbrot", klein.length, klein.map(zeile).join(""));
+  if (schnell.length) html += esGruppeHTML("schnell", "Schnell und einfach", schnell.length, schnell.map(zeile).join(""), "10–25 Minuten");
+  if (laenger.length) html += esGruppeHTML("laenger", "Mit etwas mehr Zeit", laenger.length, laenger.map(zeile).join(""));
   const W = D.essenWissen || [];
   if (W.length) html += `<details class="es-wissen"><summary>${ic("info")}<span>Gut zu wissen</span></summary><ul>${W.map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>`;
-  return html + esKcalSchalter();
+  return html;
 }
 /* „Jetzt geplant“: Name mit Marke, Zutaten zum Antippen (ein Satz je Zutat), leichterer Tausch, Stand der Einkaufsliste */
 function esJetztHTML(tag, i, akt, G) {
   const b = esInfo(akt), Z = esZutaten(akt), kc = esKcalText(b), h = heute();
-  const alt = b.alt ? (D.gerichte || []).find(x => x.id === b.alt && !x.aus) : null;
+  const alt = b.alt ? (D.gerichte || []).find(x => x.id === b.alt && !x.aus && esPremiumFrei(x)) : null;
   const zi = ES_ZI >= 0 && ES_ZI < Z.length ? esZutatInfo(Z[ES_ZI]) : "";
-  let html = `<div class="bogen mulde es-jetzt"><p style="margin:0"><span class="klein">Jetzt geplant</span><br><span class="es-jetzt-name">${esMitMarke(akt.n, b.mark)}</span>${kc ? `<br><span class="klein">${esc(kc)}</span>` : ""}</p>`;
+  const unter = [b.mark === "selten" ? ES_ABZU : "", kc ? esc(kc) : ""].filter(Boolean).join(" · ");
+  let html = `<div class="bogen mulde es-jetzt"><p style="margin:0"><span class="klein">Jetzt geplant</span><br><span class="es-jetzt-name">${esMitMarke(akt.n, b.mark)}</span>${unter ? `<br><span class="klein">${unter}</span>` : ""}</p>`;
   if (Z.length) {
     html += `<p class="klein es-z-kopf">${ic("info", "icon es-zi-ic")}<span>Tipp auf eine unterstrichene Zutat, dann gibt’s einen kleinen Hinweis:</span></p><div class="chips es-zchips">${Z.map((z, k) => esZutatInfo(z)
       ? `<button class="chip es-zchip" data-act="es-zi" data-i="${k}" aria-pressed="${ES_ZI === k}" aria-expanded="${ES_ZI === k}">${esc(z)}</button>`
       : `<span class="es-zchip es-zchip-still">${esc(z)}</span>`).join("")}</div>`;
     if (zi) html += `<p class="es-zinfo" role="status"><svg class="es-zinfo-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${IC.blatt}"/></svg><span>${esc(zi)}</span></p>`;
   }
-  if (esBlaeht(akt) && D.blaehtSatz) html += `<p class="klein es-bauch-satz">${ES_BAUCH_SVG}<span>${esc(D.blaehtSatz)}</span></p>`;
+  if (esBlaeht(akt)) html += `<p class="klein es-bauch-satz">${ES_BAUCH_SVG}<span>${esc(esBauchSatz(akt))}</span></p>`;
   if (b.tipp) html += `<p class="klein es-tipp"><span class="es-tipp-wer">${b.mark === "gut" ? "Tipp:" : "Leichter:"}</span> ${esc(b.tipp)}</p>`;
-  html += esRezeptHTML(b);
   if (alt && alt.id !== akt.g) html += `<button class="knopf klein zweit es-tausch-knopf" data-act="es-tausch" data-g="${alt.id}">${esMarkeHTML("gut")}<span>Oder lieber: ${esc(alt.name)}?</span></button>`;
   if (tag >= h && Z.length) { const n = ekAutoZahl(tag, akt); html += `<p class="klein es-auf-liste">${ic("tasche")}<span>${n ? `${n} ${n === 1 ? "Zutat steht" : "Zutaten stehen"} auf der Einkaufsliste.` : "Alles abgehakt oder Vorrat."}</span></p>`; }
   html += `<div class="zeile" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="knopf klein zweit" data-act="es-weg">Entfernen</button>${tag >= h && Z.length ? `<button class="knopf klein leise" data-act="ek-auf">Zur Einkaufsliste</button>` : ""}${i === 0 && G.length < 2 ? `<button class="knopf klein leise" data-act="es-zweites">Noch ein Gericht für den Tag</button>` : ""}</div></div>`;
   return html;
 }
-/* Kurzes Rezept zum Aufklappen (Prüfteam Essen-Fach 27.12.): Mengen, Garzeiten, Temperaturen; „fuer“ = Portionen (0 = ein Blech) */
+/* Kurzes Rezept zum Aufklappen, unter „Jetzt geplant“ (UX Runde 2: kein Kasten im Kasten, Mengen fett) */
 function esRezeptHTML(b) {
   const so = b && Array.isArray(b.so) ? b.so : []; if (!so.length) return "";
   const fuer = b.fuer === 0 ? "ein Blech" : b.fuer === 2 ? "für 2 Portionen" : "für 1 Portion";
-  return `<details class="es-so"><summary>${ic("topf")}<span>So geht’s <span class="es-so-fuer">${esc(fuer)}</span></span></summary><ol>${so.map(x => `<li>${esc(x)}</li>`).join("")}</ol></details>`;
+  return `<details class="es-so"><summary>${ic("topf")}<span>So geht’s <span class="es-so-fuer">${esc(fuer)}</span></span></summary><ol>${so.map(x => `<li>${esMengenFett(x)}</li>`).join("")}</ol></details>`;
 }
+function esMengenFett(t) { return esc(t).replace(/(\d+(?:[,–-]\d+)?|½|¼)\s(?:gestrichene[n]?\s|gehäufte[n]?\s)?(?:g|kg|ml|l|Liter|EL|TL)(?![A-Za-zäöüß])/g, "<b>$&</b>"); }
 /* Gericht-Zeile mit Knopf daneben: „Zutaten …“ öffnet den Vorschlag (ekVsOeffnen). Ohne Zutaten bleibt die Zeile allein. */
 function esZvPaar(zeile, attr, name) {
   if (!attr || ES_ZV_AUS) return zeile;
@@ -363,38 +441,87 @@ function esSetzen(tag, i, g) {
   // Auftrag 27.12. (Rita): Zutaten kommen von selbst auf die Einkaufsliste; ein getauschtes Gericht nimmt seine offenen Auto-Zutaten mit
   if (alt && tag >= h) ekAutoWeg(tag, alt);
   const ek = tag >= h ? ekAutoDazu(tag, g) : { neu: 0, dazu: 0 };
+  ekAufraeumen(); // Runde 2: Auto-Zutaten, die kein Gericht mehr braucht, verschwinden (versteckt)
   const mo = esMontag(tag), lohn = esLohnPruefen(mo), erstes = (ek.neu + ek.dazu) > 0 && !E.autoHinweis;
   if (erstes) E.autoHinweis = h;
   ES_E = null; speichern(); haptik("auswahl"); esNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
-  const wt = WOCHENTAG[tagDatum(tag).getDay()], zl = ek.neu ? `${ek.neu} ${ek.neu === 1 ? "Zutat" : "Zutaten"} auf der Einkaufsliste` : ek.dazu ? "Die Zutaten standen schon auf der Einkaufsliste" : "";
-  const melden = () => {
-    if (lohn) { haptik("erfolg"); toast(`Essensplan steht.\n${S.huhn ? "Hühnchen: „Steht irgendwo Hühnchen drauf? Nein? Dann bin ich zufrieden.“" : "Gut geplant ist halb gekocht."}${zl ? "\n" + zl + "." : ""}\n+${lohn} Taler`, { erfolg: true }); }
-    else if (erstes) toast(`${g.n} am ${wt}.\nDie Zutaten stehen jetzt von selbst auf der Einkaufsliste. Was du schon da hast, streichst du dort einfach durch.`);
-    else sag(`${g.n} am ${wt}.${zl ? " " + zl + "." : ""}`);
+  esZumTag(tag, Math.min(i, E.tage[tag].length - 1)); // UX Runde 2: nach dem Wählen zum Tag
+  const wt = WOCHENTAG[tagDatum(tag).getDay()], kurz = esKurzName(g.n, esGericht(g));
+  const zl = ek.neu ? `${ek.neu} ${ek.neu === 1 ? "Zutat" : "Zutaten"} auf der Liste` : ek.dazu ? "steht schon alles auf der Liste" : "";
+  const suess = esIstSuess(g);
+  const melden = leise => {
+    const L = leise ? "\n" + leise : "";
+    // UX Runde 2: Taler und Hühnchens Spruch nur bei „Essensplan steht“, sonst eine Zeile; die Erklärung nur beim ersten Mal
+    if (lohn) { haptik("erfolg"); toast(`Essensplan steht. +${lohn} Taler\n${S.huhn ? "Hühnchen: „Steht irgendwo Hühnchen drauf? Nein? Dann bin ich zufrieden.“" : "Gut geplant ist halb gekocht."}${L}`, { erfolg: true }); }
+    else if (erstes) toast(`${g.n} am ${wt}.\nDie Zutaten stehen jetzt von selbst auf der Einkaufsliste. Was du schon da hast, streichst du dort einfach durch.${L}`);
+    else toast(`${kurz} am ${wt}${zl ? " – " + zl : ""}.${L}`);
   };
-  if (!esHuhnSuess(esIstSuess(g), melden)) melden();
+  // Blindtest Runde 2: Hat Hühnchens großes „Finger weg“ gerade Pause, kommt bei Süßem wenigstens eine leise Zeile
+  if (!esHuhnSuess(suess, () => melden(""))) melden(suess && S.huhn ? esLeiseSatz() : "");
+}
+function esLeiseSatz() { const V = D.huhnSuessLeise || []; return V.length ? V[hash32("hsl" + S.seed + heute() + Date.now()) % V.length] : ""; }
+function esZumTag(tag, i) {
+  setTimeout(() => { const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "essen") return; const el = sh.querySelector(`#es-tag-${tag}-${Math.max(0, i)}`); if (el) imBlattZeigen(el, "center"); }, 40);
 }
 /* ---------- Auto-Einkauf (Auftrag 27.12.): Gericht im Plan → Zutaten auf die Liste der passenden Einkaufsrunde ----------
    Vorrat (Salz, Mehl, Zimt, Brühe …) bleibt weg wie im Vorschlag. Steht eine Zutat in der Runde schon offen drauf (auch frei
    eingetragen), kommt nur „für: Gericht“ dazu. Jeder Eintrag merkt sich in au: [{ k: Tag|Gericht, n: Name, neu: Name von uns }],
    neue tragen auto: true. Abwählen nimmt nur, was noch nicht abgehakt ist und nur von diesem Gericht kam (versteckt, nicht gelöscht). */
 function ekAutoKey(tag, g) { return tag + "|" + (g.g || g.e || esNorm(g.n)); }
+/* Runde, in der ein Eintrag gerade steht: „In Runde 2“ geschoben (r2) zählt als Runde 2 */
+function ekRundeVon(x) { return ekR2(x) ? { wo: x.r2, r: 2 } : { wo: x.wo, r: esRundeKlemm(Number(x.r) || 1) }; }
+/* Haltbares, das Rita in dieser Woche schon als „hab ich da“ durchgestrichen hat, kommt nicht noch einmal auf die Liste (Blindtest Runde 2) */
+const EK_HALTBAR = /reis|nudel|spaghetti|haferflocken|graupen|linsen|couscous|senf|tk-|\(tk\)|dose|glas\)|passierte|pesto|honig|rosinen|kakao|knäcke|preiselbeer|apfelmus|suppennudeln|mandeln|lorbeer/i;
+function ekSchonDa(z, wo) {
+  if (!EK_HALTBAR.test(String(z || ""))) return null;
+  const k = esKern(z), h = heute();
+  return ekS().liste.find(x => x.da && esKern(x.text) === k && (x.wo === wo || x.da >= tagPlus(h, -6))) || null;
+}
+/* Menge grob aus dem Rezept („250 g Kartoffeln“), sonst "" */
+function esMenge(g, z) {
+  const b = esGericht(g); if (!b || !Array.isArray(b.so)) return "";
+  const w = esKern(z).split(/[\s(]/).filter(x => x.length >= 4 && !/^(fettarm|frisch|oder)/.test(x)).pop(); if (!w) return "";
+  const stamm = w.replace(/(en|e|n|s)$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(\\d+)\\s?(g|ml)\\s+(?:[a-zäöüß-]+\\s+){0,2}?[a-zäöüß-]*${stamm}`, "i");
+  for (const s of b.so) { const m = re.exec(s); if (m) return `${m[1]} ${m[2]}`; }
+  return "";
+}
+function ekMengeText(x) {
+  const M = (x.au || []).map(a => a.m || "").filter(Boolean); if (!M.length || M.length !== (x.au || []).length) return "";
+  const e = M[0].split(" ")[1]; if (!M.every(m => m.split(" ")[1] === e)) return "";
+  const s = M.reduce((a, m) => a + Number(m.split(" ")[0]), 0);
+  return e === "g" && s >= 1000 ? `${String(s / 1000).replace(".", ",")} kg` : e === "ml" && s >= 1000 ? `${String(s / 1000).replace(".", ",")} l` : `${s} ${e}`;
+}
 function ekAutoDazu(tag, g) {
-  const R = { neu: 0, dazu: 0 }; if (!g || !tag || tag < heute()) return R;
-  const K = ekS(), ziel = ekVsZiel(tag), key = ekAutoKey(tag, g), schon = new Set();
+  const R = { neu: 0, dazu: 0, da: 0 }; if (!g || !tag || tag < heute()) return R;
+  const K = ekS(), ziel = ekVsZiel(tag), key = ekAutoKey(tag, g), schon = new Set(), h = heute();
   for (const z of esZutaten(g)) {
     const k = esKern(z); if (ekVorrat(z) || schon.has(k)) continue; schon.add(k);
-    // offen in dieser Runde – oder heute schon abgehakt (dann nicht noch einmal auf die Liste)
-    const da = ekVsDa(z, ziel) || ekSichtbar().find(x => x.an && !x.frei && esKern(x.text) === k && x.wo === ziel.wo && esRundeKlemm(Number(x.r) || 1) === ziel.r);
+    if (ekSchonDa(z, ziel.wo)) { R.da++; continue; }
+    const m = esMenge(g, z);
+    // offen in dieser Runde (auch nach Runde 2 geschoben) – oder heute schon abgehakt (dann nicht noch einmal auf die Liste)
+    const da = ekVsDa(z, ziel) || ekSichtbar().find(x => { if (!x.an || x.frei || esKern(x.text) !== k) return false; const rv = ekRundeVon(x); return rv.wo === ziel.wo && rv.r === ziel.r; });
     if (da) {
       if (!Array.isArray(da.au)) da.au = [];
       if (da.au.some(a => a.k === key)) continue;
       const neu = !(da.von || []).includes(g.n); if (neu) da.von = [...(da.von || []), g.n].slice(0, 8);
-      da.au.push({ k: key, n: g.n, neu }); R.dazu++; continue;
+      da.au.push({ k: key, n: g.n, neu, m }); R.dazu++; continue;
     }
-    K.liste.push({ id: esNeueId("k"), text: esGross(z), r: ziel.r, wo: ziel.wo, von: [g.n], an: "", weg: "", frei: false, auto: true, am: heute(), au: [{ k: key, n: g.n, neu: true }] }); R.neu++;
+    K.liste.push({ id: esNeueId("k"), text: esAnzeige(z), r: ziel.r, wo: ziel.wo, von: [g.n], an: "", weg: "", frei: false, auto: true, am: h, au: [{ k: key, n: g.n, neu: true, m }] }); R.neu++;
   }
   return R;
+}
+/* Runde 2: offene Auto-Zutaten ohne Gericht (z. B. Senf nach dem Tausch) und Offenes aus vergangenen Wochen still wegräumen (versteckt, nicht gelöscht) */
+function ekAufraeumen() {
+  const K = ekS(), E = esS(), h = heute(); let n = 0;
+  for (const x of K.liste) {
+    if (x.weg || x.an || x.frei || x.vs || !x.wo) continue;
+    if (tagPlus(x.wo, 6) < h) { x.weg = h; x.ww = "alt"; n++; continue; }
+    if (!x.auto) continue;
+    const k = esKern(x.text), braucht = esWoche(x.wo).some(t => (E.tage[t] || []).some(g => esZutaten(g).some(z => esKern(z) === k)));
+    if (!braucht) { x.weg = h; x.ww = "auto"; n++; }
+  }
+  return n;
 }
 function ekAutoWeg(tag, g) {
   if (!g || !tag || tag < heute()) return 0;
@@ -420,34 +547,41 @@ function ekAutoZahl(tag, g) { const key = ekAutoKey(tag, g); return ekOffen().fi
 /* Fehlt für geplante Tage ab heute noch etwas auf der Liste (z. B. Plan von vor dem Update)? Dann bleibt „Einkaufsliste machen“. */
 function esUnversorgt(mo) {
   const E = esS(), h = heute(), L = ekS().liste.filter(x => !x.weg);
-  return esWoche(mo).filter(t => t >= h).some(t => (E.tage[t] || []).some(g => esZutaten(g).some(z => !ekVorrat(z) && !L.some(x => esKern(x.text) === esKern(z) && (x.von || []).includes(g.n)))));
+  return esWoche(mo).filter(t => t >= h).some(t => (E.tage[t] || []).some(g => esZutaten(g).some(z => !ekVorrat(z) && !ekSchonDa(z, mo) && !L.some(x => esKern(x.text) === esKern(z) && (x.von || []).includes(g.n)))));
 }
 
 /* ---------- Marken, kcal, Zutaten-Hinweise (Auftrag 27.12.) ---------- */
 function esInfo(g) { return esGericht(g) || {}; }
 function esMarkeHTML(mark) {
-  if (mark === "gut") return `<span class="es-marke es-marke-gut" role="img" aria-label="leicht, gut für Leber und Cholesterin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${IC.blatt}"/></svg></span>`;
+  if (mark === "gut") return `<span class="es-marke es-marke-gut" role="img" aria-label="leicht, passt gut zu Leber und Cholesterin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${IC.blatt}"/></svg></span>`;
   if (mark === "selten") return `<span class="es-marke es-marke-selten" role="img" aria-label="lieber ab und zu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="currentColor"/></svg></span>`;
   return "";
 }
 /* Name mit Marke: das letzte Wort bleibt mit dem Zeichen zusammen (kein einsames Blatt in der nächsten Zeile) */
 function esMitMarke(name, mark) {
-  const m = esMarkeHTML(mark); if (!m) return esc(name);
+  const m = mark === "gut" ? esMarkeHTML(mark) : ""; // „ab und zu“ steht seit Runde 2 als Wort in der Unterzeile if (!m) return esc(name);
   const t = String(name || ""), i = Math.max(t.lastIndexOf(" "), t.lastIndexOf("-"));
   return `${esc(t.slice(0, i + 1))}<span class="es-nw">${esc(t.slice(i + 1))}${m}</span>`;
 }
 function esKcalText(b) { if (!esS().kcal || !b || !b.kcal) return ""; return `ca.\u00a0${b.kcal}\u00a0kcal${b.kcalStueck ? " das Stück" : ""}`; }
-function esLegendeHTML() { return `<p class="klein es-legende"><span class="es-leg">${esMarkeHTML("gut")}<span>leicht, gut für Leber und Cholesterin</span></span><span class="es-leg">${esMarkeHTML("selten")}<span>lieber ab und zu</span></span><span class="es-leg es-leg-bauch">${ES_BAUCH_SVG}<span>kann blähen – kleine Portion, gut kauen</span></span></p>`; }
+function esLegendeHTML(o = { blatt: true, bauch: true }) { return `<p class="klein es-legende">${o.blatt ? `<span class="es-leg">${esMarkeHTML("gut")}<span>leicht, passt gut zu Leber und Cholesterin</span></span>` : ""}${o.bauch ? `<span class="es-leg es-leg-bauch">${ES_BAUCH_SVG}<span>für den Bauch: kleine Portion, gut kauen</span></span>` : ""}</p>`; }
 function esZutatInfo(z) { const t = String(z || ""); for (const [re, satz] of D.zutatInfo || []) if (re.test(t)) return satz; return ""; }
 /* Bauch-Hinweis (Blindtest 27.12.): Gericht aus der Liste per id, eigenes nach Name und Zutaten */
-function esBlaeht(x) {
-  if (!x) return false;
-  const id = x.g || (x.name && x.id) || ""; if (id && (D.gerichte || []).some(g => g.id === id)) return (D.blaehtIds || []).includes(id);
-  if (!D.blaehtRe) return false;
-  return new RegExp(D.blaehtRe, "i").test([x.n || x.name || "", ...(Array.isArray(x.z) ? x.z : [])].join(" "));
+/* Runde 2: Art des Bauch-Hinweises – "blaeht" (Liste D.blaehtIds / D.blaehtRe), sonst Feld bauch am Gericht ("pilz" | "nuss" | "zwiebel"); eigene nach Name und Zutaten */
+function esBauchArt(x) {
+  if (!x) return "";
+  const id = x.g || (x.name && x.id) || "", d = id ? (D.gerichte || []).find(g => g.id === id) : null;
+  if (d) return (D.blaehtIds || []).includes(id) ? "blaeht" : d.bauch || "";
+  const z = Array.isArray(x.z) && x.z.length ? x.z : x.e ? ((esGemerkt(x) || {}).z || []) : [];
+  const t = [x.n || x.name || "", ...z].join(" ");
+  if (D.blaehtRe && new RegExp(D.blaehtRe, "i").test(t)) return "blaeht";
+  return /champignon|pilz/i.test(t) ? "pilz" : /mandel|nüsse|nuss/i.test(t) ? "nuss" : "";
 }
+function esBlaeht(x) { return !!esBauchArt(x); }
+function esBauchKurz(x) { const a = (D.bauchArten || {})[esBauchArt(x)]; return a ? a.kurz : D.blaehtKurz || "kann blähen"; }
+function esBauchSatz(x) { const a = (D.bauchArten || {})[esBauchArt(x)]; return a ? a.satz : D.blaehtSatz || ""; }
 var ES_BAUCH_SVG = `<svg class="es-bauch-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>`;
-function esBauchKurzHTML() { return `<span class="es-bauch">${ES_BAUCH_SVG}${esc(D.blaehtKurz || "kann blähen")}</span>`; }
+function esBauchKurzHTML(x) { return `<span class="es-bauch">${ES_BAUCH_SVG}${esc(x ? esBauchKurz(x) : D.blaehtKurz || "kann blähen")}</span>`; }
 /* liefert "" | "haupt" (süßes Hauptgericht) | true (Süßes zum Naschen) – wahr/falsch wie bisher */
 function esIstSuess(g) {
   if (!g) return false; const b = esGericht(g); if (b) return b.suess ? (b.fuer > 0 ? "haupt" : true) : false;
@@ -550,7 +684,7 @@ function ekAusPlan(mo) {
   }
   return neu;
 }
-function ekSheet() { EK_EDIT = false; sheet({ titel: "Einkaufsliste", inhalt: ekInhalt(), fuss: ekFuss(), id: "einkauf" }); }
+function ekSheet() { EK_EDIT = false; if (ekAufraeumen()) speichern(); sheet({ titel: "Einkaufsliste", inhalt: ekInhalt(), fuss: ekFuss(), id: "einkauf" }); }
 function ekNeuZeichnen() {
   const sh = aktuellesSheet(); if (!sh || sh.dataset.id !== "einkauf") return;
   sheetInhalt(ekInhalt()); const f = sh.querySelector(".sheet-fuss"); if (f) f.innerHTML = ekFuss(); armHaptics();
@@ -560,9 +694,9 @@ function ekGruppen() {
   const L = ekSichtbar(), g = new Map(), h = heute();
   for (const x of L) { const k = ekR2(x) ? x.r2 + "|2" : x.frei || !x.wo ? "frei" : x.wo + "|" + esRundeKlemm(Number(x.r) || 1); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
   const G = [...g.entries()].map(([k, xs]) => {
-    let titel = "Frei eingetragen", fuer = "", start = "";
-    if (k !== "frei") { const [wo, r] = k.split("|"); const rt = esRundeTitel(wo, Number(r)); titel = rt.titel; fuer = rt.fuer; start = esRundeStart(wo, esRundeKlemm(Number(r))); }
-    return { k, titel, fuer, start, xs };
+    let titel = "Frei eingetragen", fuer = "", start = "", hinweis = "";
+    if (k !== "frei") { const [wo, r] = k.split("|"); const rt = esRundeTitel(wo, Number(r)); titel = rt.titel; fuer = rt.fuer; start = esEinkaufTag(wo, esRundeKlemm(Number(r))); hinweis = rt.hinweis; }
+    return { k, titel, fuer, start, hinweis, xs };
   });
   const runden = G.filter(x => x.k !== "frei").sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
   const bisher = runden.filter(x => x.start <= h && x.xs.some(y => !y.an)), jetzt = bisher.length ? bisher[bisher.length - 1] : runden.find(x => x.start > h) || runden[runden.length - 1];
@@ -571,34 +705,76 @@ function ekGruppen() {
 }
 /* Lücken-Team C: Schweres aufteilen. „In Runde 2“ ist nur eine Anzeige (x.r2 = Montag der Woche); x.r und der Plan bleiben,
    damit ekAusPlan die Zutat weiter erkennt. Nur, wenn es einen zweiten Einkauf gibt und der noch kommt. */
-const EK_SCHWER = /kartoffel(?!püree)|milch(?!reis)|mehl|zucker|konserve|suppe \(dose\)|waschmittel|kürbis|kohl|äpfel|apfel(?!saft)|saft|wasser|sprudel|reis|nudeln|katzenstreu|blumenerde|erde\b/i;
+const EK_SCHWER = /kartoffel(?!püree)|milch(?!reis)|mehl|konserve|suppe \(dose\)|waschmittel|kürbis|kohl|steckrübe|äpfel|apfel(?!saft|mus)|saft|wasser|sprudel|\breis\b|nudeln|katzenstreu|blumenerde|erde\b/i; // Runde 2: Zucker und Puderzucker nicht mehr schwer
 function ekSchwer(x) { return !!x && EK_SCHWER.test(x.text || ""); }
 function ekR2(x) { return !!(x && typeof x.r2 === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.r2) && esRunden().length > 1); }
 /* Wohin „In Runde 2“ schiebt: Woche der Runde, die als Nächstes eingekauft wird – nur, wenn das Runde 1 ist und Runde 2 noch kommt */
 function ekZiel2() {
   const nr = esNaechsteRunde(heute()); if (!nr || nr.r !== 1 || esRunden().length < 2) return "";
-  return esRundeStart(nr.mo, 2) > heute() ? nr.mo : "";
+  return esEinkaufTag(nr.mo, 2) > heute() ? nr.mo : "";
 }
-function ekSchiebbar(x) { return !!ekZiel2() && x && !x.an && !ekR2(x) && (x.frei || !x.wo || (x.wo === ekZiel2() && esRundeKlemm(Number(x.r) || 1) === 1)); }
+/* Für welche Tage wird ein Eintrag gebraucht? (Tage aus au, sonst die Plan-Tage der Gerichte in von) */
+function ekNutzerTage(x, wo) {
+  const E = esS(), T = new Set((x.au || []).map(a => String(a.k).split("|")[0]).filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t)));
+  const w = x.wo || wo, k = esKern(x.text);
+  if (w) for (const n of x.von || []) for (const t of esWoche(w)) if ((E.tage[t] || []).some(g => g.n === n && esZutaten(g).some(z => esKern(z) === k))) T.add(t);
+  return [...T].sort();
+}
+/* Blindtest Runde 2: Nur verschieben, was nicht schon vor dem 2. Einkauf gebraucht wird (frei Eingetragenes oder erst in Runde 2 Gebrauchtes) */
+function ekSchiebbar(x) {
+  const z = ekZiel2(); if (!z || !x || x.an || ekR2(x)) return false;
+  if (!(x.frei || !x.wo || (x.wo === z && esRundeKlemm(Number(x.r) || 1) === 1))) return false;
+  const s2 = esRundeStart(z, 2); return ekNutzerTage(x, z).every(t => t >= s2);
+}
+/* Verschieben in den 2. Einkauf; steht dort dieselbe Zutat schon, wird zusammengelegt. Gibt die Daten fürs Rückgängig zurück. */
+function ekR2Schieben(xs, z) {
+  const R = [], h = heute();
+  for (const x of xs) {
+    x.r2 = z; const k = esKern(x.text);
+    const y = ekOffen().find(o => o !== x && esKern(o.text) === k && !o.frei && (() => { const rv = ekRundeVon(o); return rv.wo === z && rv.r === 2; })());
+    if (y) { R.push({ id: x.id, in: y.id, von: (y.von || []).slice(), au: (y.au || []).slice() }); y.von = [...new Set([...(y.von || []), ...(x.von || [])])].slice(0, 8); y.au = [...(y.au || []), ...(x.au || [])].slice(0, 12); x.weg = h; x.ww = "r2"; }
+    else R.push({ id: x.id });
+  }
+  return R;
+}
+function ekR2Zurueck(R) {
+  const L = ekS().liste;
+  for (const r of R || []) { const x = L.find(y => y.id === r.id); if (!x) continue; delete x.r2; if (r.in) { x.weg = ""; delete x.ww; const y = L.find(o => o.id === r.in); if (y) { y.von = r.von; y.au = r.au; } } }
+}
+/* UX Runde 2: eine Zeile am Listenende */
 function ekSchwerHTML() {
-  const schwer = ekOffen().filter(x => ekSchwer(x) && !ekR2(x)); if (schwer.length < 2) return ""; // Essen-Fach 27.12.: Zwiebel und Möhre aus dem Rezept zählen nicht mehr als schwer
-  const schieb = schwer.filter(ekSchiebbar), namen = [...new Map(schwer.map(x => [esKern(x.text), x.text])).values()].slice(0, 2);
-  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schweres wie ${esc(namen.join(" und "))}: auf zwei Taschen verteilen, wie bei den Flaschen. Das schont deinen Bauch.</span></p>
-    ${schieb.length ? `<button class="knopf klein zweit" data-act="ek-r2-schwer">Schweres erst am ${esc(esRundeTitel(ekZiel2(), 2).tag)} kaufen</button>` : ""}</div>`;
+  const schwer = ekOffen().filter(x => ekSchwer(x) && !ekR2(x)); if (schwer.length < 2) return "";
+  const schieb = schwer.filter(ekSchiebbar), namen = [...new Map(schwer.map(x => [esKern(x.text), esImSatz(x.text)])).values()].slice(0, 3);
+  return `<div class="bogen mulde ek-schwer" role="note"><p style="margin:0">${ic("tasche")}<span>Schwer: ${esc(namen.join(", "))} – auf zwei Taschen verteilen.</span></p>
+    ${schieb.length ? `<button class="knopf klein zweit" data-act="ek-r2-schwer">${schieb.length === 1 ? esc(esImSatz(schieb[0].text)) : "Schweres"} erst am ${esc(esRundeTitel(ekZiel2(), 2).tag)} kaufen</button>` : ""}</div>`;
+}
+/* UX Runde 2: „für Di · Lachs“ statt abgeschnittener langer Namen, dazu grob die Menge */
+function ekFuerText(x) {
+  const E = esS(), L = [], seen = new Set(), k = esKern(x.text);
+  const name = n => { const d = (D.gerichte || []).find(g => g.name === n), m = d ? null : E.gemerkt.find(g => g.n === n); return esKurzName(n, d || m); };
+  for (const a of x.au || []) { const t = String(a.k).split("|")[0], l = (/^\d{4}-\d{2}-\d{2}$/.test(t) ? esWtKurz(t) + " " : "") + name(a.n); if (!seen.has(l)) { seen.add(l); L.push(l); } }
+  for (const n of x.von || []) {
+    if ((x.au || []).some(a => a.n === n)) continue;
+    const w = x.wo || (esNaechsteRunde() || {}).mo, t = w ? esWoche(w).find(t => (E.tage[t] || []).some(g => g.n === n && esZutaten(g).some(z => esKern(z) === k))) : "";
+    const l = (t ? esWtKurz(t) + " " : "") + name(n); if (!seen.has(l)) { seen.add(l); L.push(l); }
+  }
+  if (!L.length) return "";
+  return L.length === 1 ? `für ${L[0].replace(/^(\S\S) /, "$1 · ")}` : `für ${L.length} Gerichte: ${L.join(", ")}`;
 }
 function ekZeile(x) {
-  const an = !!x.an, unter = an && x.da ? "hab ich schon da" : x.von && x.von.length ? (x.von.length > 1 ? `für ${x.von.length} Gerichte: ` : "für: ") + x.von.join(", ") : "";
-  const hak = `<button class="liste-zeile ek-zeile${an ? " ek-an" : ""}" data-act="ek-hak" data-id="${esc(x.id)}" data-fb="auswahl" aria-pressed="${an}" aria-label="${esc(x.text)} – ${an ? (x.da ? "schon da" : "abgehakt") + ", antippen zum Zurücknehmen" : "antippen zum Abhaken"}">${ic(an ? "boxhaken" : "box", "icon ek-box")}<span class="text"><span class="titel">${esc(x.text)}</span>${unter ? `<br><span class="unter">${esc(unter)}</span>` : ""}</span></button>`;
+  const an = !!x.an, menge = ekMengeText(x), fuer = ekFuerText(x);
+  const unter = an && x.da ? "hab ich schon da" : [menge, fuer].filter(Boolean).join(" · ");
+  const hak = `<button class="liste-zeile ek-zeile${an ? " ek-an" : ""}" data-act="ek-hak" data-id="${esc(x.id)}" data-fb="auswahl" aria-pressed="${an}" aria-label="${esc(x.text)}${menge ? ", " + esc(menge) : ""} – ${an ? (x.da ? "schon da" : "abgehakt") + ", antippen zum Zurücknehmen" : "antippen zum Abhaken"}">${ic(an ? "boxhaken" : "box", "icon ek-box")}<span class="text"><span class="titel">${esc(x.text)}</span>${unter ? `<br><span class="unter">${esc(unter)}</span>` : ""}</span></button>`;
   const r2 = EK_EDIT && (ekSchiebbar(x) || ekR2(x)) ? `<button class="knopf zweit ek-r2" data-act="ek-r2" data-id="${esc(x.id)}" aria-label="${esc(x.text)} ${ekR2(x) ? "zurück in den nächsten Einkauf" : "auf den 2. Einkauf legen"}">${ekR2(x) ? "1. Einkauf" : "2. Einkauf"}</button>` : "";
   return EK_EDIT ? `<div class="ek-edit">${hak}${r2}<button class="knopf zweit ek-weg" data-act="ek-weg" data-id="${esc(x.id)}" aria-label="${esc(x.text)} entfernen">${ic("schliessen")}</button></div>` : hak;
 }
 function ekInhalt() {
-  const G = ekGruppen(), h = heute(), alle = ekSichtbar(), offen = alle.filter(x => !x.an), fertig = alle.length > 0 && !offen.length;
+  const G = ekGruppen(), h = heute(), alle = ekSichtbar(), offen = alle.filter(x => !x.an), fertig = alle.length > 0 && !offen.length, ab = alle.length - offen.length;
   const eingabe = `<div class="zeile ek-neu" style="gap:8px"><input id="ek-neu" class="text" maxlength="80" autocomplete="off" placeholder="Was brauchst du?" aria-label="Neu auf die Einkaufsliste" style="flex:1;min-width:0"><button class="knopf zweit" data-act="ek-neu" aria-label="Auf die Einkaufsliste">${ic("plus")}</button></div>`;
-  const gruppe = g => `<h3 class="es-runde${g.jetzt ? " ek-jetzt" : ""}"><span>${esc(g.titel)}${g.fuer ? ` <span class="es-runde-fuer">${esc(g.fuer)}</span>` : ""}</span></h3><div class="liste ek-liste">${g.xs.map(ekZeile).join("")}</div>`;
+  const gruppe = g => `<h3 class="es-runde${g.jetzt ? " ek-jetzt" : ""}"><span>${esc(g.titel)}${g.fuer ? ` <span class="es-runde-fuer">${esc(g.fuer)}</span>` : ""}</span></h3>${g.hinweis ? `<p class="klein es-fei">${ic("info", "icon es-zi-ic")}<span>${esc(g.hinweis)}</span></p>` : ""}<div class="liste ek-liste">${g.xs.map(ekZeile).join("")}</div>`;
   let html = "";
   if (!alle.length) html += `${eingabe}<div class="ek-leer">${S.huhn ? `<span class="ek-leer-huhn" aria-hidden="true">${huhnSVG({ gr: 64, kopf: true })}</span>` : `<span class="ek-leer-huhn" aria-hidden="true">${ic("tasche")}</span>`}<p>${S.huhn ? "Hühnchen: „Korb ist leer. Ich hab schon nachgeguckt.“ " : ""}Trag oben ein, was fehlt, oder mach einen Essensplan, dann kommen die Zutaten von selbst.</p></div>`;
-  else { const erst = G[0] && G[0].k !== "frei" ? G[0] : null; html += ekSchwerHTML(); if (erst) html += gruppe(erst); html += `<div class="ek-neu-platz">${eingabe}</div>`; for (const g of G) if (g !== erst) html += gruppe(g); }
+  else { const erst = G[0] && G[0].k !== "frei" ? G[0] : null; if (erst) html += gruppe(erst); html += `<div class="ek-neu-platz">${eingabe}</div>`; for (const g of G) if (g !== erst) html += gruppe(g); html += ekSchwerHTML(); }
   if (fertig) {
     const glanz = EK_GLANZ === h && !REDUCED(); if (glanz) EK_GLANZ = "";
     const lohn = ekS().lohn[h], e = typeof lohn === "string" && S.eintraege.find(x => x.id === lohn);
@@ -606,21 +782,19 @@ function ekInhalt() {
     html += nurDa ? `<div class="ek-fertig" role="status"><span class="ek-stern" aria-hidden="true">${ic("haken")}</span><p style="margin:0">${S.huhn ? "Hühnchen: „Alles schon im Schrank? Dann bleibt die Tasche diesmal leicht.“" : "Alles schon da."}</p></div>`
       : `<div class="ek-fertig" role="status"><span class="ek-stern${glanz ? " ek-glanz" : ""}" aria-hidden="true">${ic("stern")}</span><p style="margin:0">${S.huhn ? `Hühnchen: „${esc(ekLohnSatz())}“` : "Alles abgehakt."}${e && e.taler ? ` <span class="ek-taler">+${e.taler} Taler</span>` : ""}</p></div>`;
   }
+  // UX Runde 2: Wegräumen und Entfernen ans Listenende, die Fußleiste hat nur „Essensplan“
+  if (alle.length) html += `<div class="ek-ende">${fertig ? `<button class="knopf haupt voll" data-act="ek-fertig">${ic("haken")} Alles erledigt, Abgehaktes wegräumen</button>` : ""}<div class="zeile ek-ende-zeile">${ab && !fertig ? `<button class="knopf leise" data-act="ek-fertig">Abgehaktes wegräumen</button>` : ""}<button class="knopf leise" data-act="ek-edit">${EK_EDIT ? "Fertig" : "Entfernen …"}</button></div></div>`;
   return html;
 }
-function ekFuss() {
-  const alle = ekSichtbar(), ab = alle.filter(x => x.an).length;
-  const alles = ab && ab === alle.length; // „Alles erledigt“ erst, wenn wirklich alles abgehakt ist; vorher nur ein leiser Link
-  return `<div class="stapel">${alles ? `<button class="knopf haupt voll" data-act="ek-fertig">${ic("haken")} Alles erledigt, Abgehaktes wegräumen</button>` : ab ? `<button class="link-knopf ek-wegraeumen" data-act="ek-fertig">Abgehaktes wegräumen</button>` : ""}<div class="zeile ek-fuss-zeile" style="gap:8px"><button class="knopf zweit" data-act="es-auf" style="flex:1">Essensplan</button>${alle.length ? `<button class="knopf leise" data-act="ek-edit" style="flex:1">${EK_EDIT ? "Fertig" : "Entfernen …"}</button>` : ""}</div></div>`;
-}
+function ekFuss() { return `<div class="stapel"><button class="knopf zweit voll" data-act="es-auf">${ic("topf")} Essensplan</button></div>`; }
 function ekLohnSatz() {
   const v = ["Alles im Korb. Ich hätte nur Körner gekauft.", "Zwei Taschen, gut verteilt. Genau wie bei den Flaschen.", "Einkauf geschafft. Jetzt erst mal hinsetzen.", "Liste leer, Tasche voll. So mag ich das.", "Fertig! Und an Obst gedacht? Nur so gefragt."];
   return v[hash32("ek" + S.seed + heute()) % v.length];
 }
 function ekNeu(text) {
   const t = esGross(String(text || "").replace(/\s+/g, " ").trim().slice(0, 80)); if (!t) return false;
-  const K = ekS(), h = heute(), n = esNorm(t);
-  const da = ekSichtbar().find(x => esNorm(x.text) === n);
+  const K = ekS(), h = heute(), n = esKern(t);
+  const da = ekSichtbar().find(x => esKern(x.text) === n);
   if (da && !da.an) { toast(`${da.text} steht schon drauf.`); return true; }
   if (da && da.an) { da.an = ""; delete da.da; speichern(); sag(`${da.text}: wieder auf der Liste.`); return true; }
   K.liste.push({ id: esNeueId("k"), text: t, r: 0, wo: "", von: [], an: "", weg: "", frei: true, neu: h });
@@ -667,7 +841,7 @@ function ekLohnPruefen(fertig) {
 function ekIstDa(x, gruppe) {
   const h = heute();
   if (x.auto && x.am === h) return true;
-  const start = gruppe && gruppe.start ? gruppe.start : (x.wo && !x.frei ? esRundeStart(x.wo, esRundeKlemm(Number(x.r) || 1)) : "");
+  const start = gruppe && gruppe.start ? gruppe.start : (x.wo && !x.frei ? esEinkaufTag(x.wo, esRundeKlemm(Number(x.r) || 1)) : "");
   return !!start && start > h;
 }
 function ekWegraeumen(ids) { const h = heute(); ekS().liste.forEach(x => { if (ids.includes(x.id)) x.weg = h; }); EK_RUECK = { ids }; }
@@ -686,7 +860,7 @@ function ekRueck() {
    kommt nur „für: Gericht“ dazu. Frei Eingetragenes zählt wie in ekAusPlan nur für die nächste Runde. Rückgängig im Toast. */
 var EK_VS = null;       // { q: { g } | { e }, n, tag, halt, zut: [], an: [bool] }
 var EK_VS_RUECK = null; // { neu: [ids], von: [{ id, von }] }
-const EK_VORRAT = /(^|[\s(-])(salz|pfeffer|(oliven|raps|sonnenblumen|speise)?öl|mehl|zucker|zimt|backpulver|essig|gewürz\w*|(gemüse|hühner|rinder)?brühe)(?![a-zäöüß])|getrocknet/i;
+const EK_VORRAT = /(^|[\s(-])(salz|pfeffer|(oliven|raps|sonnenblumen|speise)?öl|mehl|(puder|vanille)?zucker|zimt|backpulver|speisestärke|essig|majoran|muskat|kümmel|lorbeer\w*|paprika edelsüß|[a-zäöüß]*gewürz\w*|(gemüse|hühner|rinder)?brühe)(?![a-zäöüß])|getrocknet/i; // Runde 2: Gewürze und Zucker einheitlich Vorrat
 function ekVorrat(z) { return EK_VORRAT.test(String(z || "")); }
 function ekVsZiel(tag) {
   const h = heute();
@@ -695,7 +869,7 @@ function ekVsZiel(tag) {
 }
 function ekVsDa(z, ziel) {
   const nr = esNaechsteRunde(heute()), naechste = !!nr && nr.mo === ziel.wo && nr.r === ziel.r, k = esKern(z);
-  return ekOffen().find(x => esKern(x.text) === k && (x.frei || !x.wo ? naechste : x.wo === ziel.wo && esRundeKlemm(Number(x.r) || 1) === ziel.r)) || null;
+  return ekOffen().find(x => { if (esKern(x.text) !== k) return false; if (ekR2(x)) return x.r2 === ziel.wo && ziel.r === 2; if (x.frei || !x.wo) return naechste; return x.wo === ziel.wo && esRundeKlemm(Number(x.r) || 1) === ziel.r; }) || null;
 }
 /* Geplanter Tag des Gerichts: der offene Tag im Plan-Blatt, sonst der nächste geplante Tag ab heute (sonst ohne Tag) */
 function ekVsTagFuer(q) {
@@ -714,7 +888,7 @@ function ekVsOeffnen(q, tag) {
 }
 function ekVsInhalt() {
   const V = EK_VS; if (!V) return "";
-  const ziel = ekVsZiel(V.tag), start = esRundeStart(ziel.wo, ziel.r), nr = esRunden().length > 1 ? `${ziel.r}.\u00a0Einkauf` : "Einkauf";
+  const ziel = ekVsZiel(V.tag), start = esEinkaufTag(ziel.wo, ziel.r), nr = esRunden().length > 1 ? `${ziel.r}.\u00a0Einkauf` : "Einkauf";
   const wann = V.tag ? `Geplant für ${WOCHENTAG[tagDatum(V.tag).getDay()]}, ${esKurzDatum(V.tag)}` : "Noch nicht im Plan.";
   let html = `<div class="bogen mulde ek-vs-kopf"><p style="margin:0"><span class="ek-vs-gericht">${esc(V.n)}</span><br><span class="klein">${esc(wann)}</span><br><span class="klein">Kommt in den ${esc(nr)} am ${WOCHENTAG[tagDatum(start).getDay()]}, ${esKurzDatum(start)}</span></p></div>`;
   html += `<p class="klein ek-vs-intro">Nur ein Vorschlag – du entscheidest per Haken.</p>`;
@@ -777,10 +951,15 @@ function essenAktion(a, d, el) {
       if (m) { m.aus = false; if (z.length) m.z = z; } else { m = { id: esNeueId("eg"), n, z, halt: "", neu: h }; E.gemerkt.push(m); }
       esSetzen(ES_E.tag, ES_E.i, { n: m.n, e: m.id, z: [] }); return true; }
     case "es-weg": {
-      if (!ES_E) return true; const E = esS(), G = (E.tage[ES_E.tag] || []).slice(); const g = G.splice(ES_E.i, 1)[0];
-      if (G.length) E.tage[ES_E.tag] = G; else delete E.tage[ES_E.tag];
-      const w = g ? ekAutoWeg(ES_E.tag, g) : 0;
-      ES_E = null; speichern(); esNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); if (g) sag(`${g.n} entfernt.${w ? ` ${w} ${w === 1 ? "Zutat ist" : "Zutaten sind"} wieder von der Einkaufsliste.` : ""}`); return true; }
+      if (!ES_E) return true; const E = esS(), tag = ES_E.tag, vorTage = (E.tage[tag] || []).slice(), G = vorTage.slice(); const g = G.splice(ES_E.i, 1)[0];
+      // UX Runde 2: Meldung mit Rückgängig (Plan des Tages und die Liste von vorher)
+      ES_WEG_RUECK = { tag, i: ES_E.i, tage: JSON.parse(JSON.stringify(vorTage)), liste: JSON.parse(JSON.stringify(ekS().liste)) };
+      if (G.length) E.tage[tag] = G; else delete E.tage[tag];
+      const vorher = ekOffen().length; if (g) ekAutoWeg(tag, g); ekAufraeumen(); const w = Math.max(0, vorher - ekOffen().length);
+      ES_E = null; speichern(); esNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); esZumTag(tag, 0);
+      if (g) toast(`${g.n} entfernt${w ? `, ${w} ${w === 1 ? "Zutat" : "Zutaten"} wieder von der Liste` : ""}.`, { knopf: { act: "es-weg-rueck", text: "Rückgängig" } }); return true; }
+    case "es-weg-rueck": { $$(".toast").forEach(t => t.remove()); const R = ES_WEG_RUECK; ES_WEG_RUECK = null; if (!R) return true;
+      const E = esS(); E.tage[R.tag] = R.tage; ekS().liste = R.liste; speichern(); esNeuZeichnen(); render({ halteScroll: true, ohneAnim: true }); esZumTag(R.tag, R.i); toast("Rückgängig gemacht."); return true; }
     case "es-zi": { const i = Number(d.i); ES_ZI = ES_ZI === i ? -1 : i; esNeuZeichnen(); return true; }
     case "es-kcal": { const E = esS(); E.kcal = !E.kcal; speichern(); haptik("auswahl"); esNeuZeichnen(); sag(E.kcal ? "Kalorien werden gezeigt." : "Kalorien ausgeblendet."); return true; }
     case "es-tausch": { if (!ES_E) return true; const g = (D.gerichte || []).find(x => x.id === d.g && !x.aus); if (g) esSetzen(ES_E.tag, ES_E.i, { n: g.name, g: g.id, z: [] }); return true; }
@@ -817,11 +996,12 @@ function essenAktion(a, d, el) {
     case "ek-edit": EK_EDIT = !EK_EDIT; ekNeuZeichnen(); return true;
     case "ek-r2": { const x = ekS().liste.find(y => y.id === d.id); if (!x) return true;
       if (ekR2(x)) { delete x.r2; speichern(); ekNeuZeichnen(); sag(`${x.text}: wieder im nächsten Einkauf.`); return true; }
-      const z = ekZiel2(); if (!z || !ekSchiebbar(x)) return true; x.r2 = z; speichern(); haptik("auswahl"); ekNeuZeichnen(); sag(`${x.text}: kommt in den 2. Einkauf.`); return true; }
+      const z = ekZiel2(); if (!z || !ekSchiebbar(x)) return true; EK_R2_RUECK = ekR2Schieben([x], z); speichern(); haptik("auswahl"); ekNeuZeichnen();
+      if (EK_R2_RUECK[0].in) toast(`${x.text} kommt in den 2. Einkauf, dort stand es schon.`, { knopf: { act: "ek-r2-rueck", text: "Rückgängig" } }); else sag(`${x.text}: kommt in den 2. Einkauf.`); return true; }
     case "ek-r2-schwer": { const z = ekZiel2(), xs = ekOffen().filter(x => ekSchwer(x) && ekSchiebbar(x)); if (!z || !xs.length) return true;
-      xs.forEach(x => { x.r2 = z; }); EK_R2_RUECK = xs.map(x => x.id); speichern(); haptik("auswahl"); ekNeuZeichnen();
+      EK_R2_RUECK = ekR2Schieben(xs, z); speichern(); haptik("auswahl"); ekNeuZeichnen();
       const rt = esRundeTitel(z, 2); toast(`${xs.length === 1 ? xs[0].text + " wandert" : xs.length + " schwere Sachen wandern"} in den zweiten Einkauf (${rt.titel.replace(/^(2\. )?Einkauf (· )?/, "")}).\nHühnchen: „Zweimal leicht ist besser als einmal schwer.“`, { knopf: { act: "ek-r2-rueck", text: "Rückgängig" } }); return true; }
-    case "ek-r2-rueck": { $$(".toast").forEach(t => t.remove()); const ids = EK_R2_RUECK || []; EK_R2_RUECK = null; ekS().liste.forEach(x => { if (ids.includes(x.id)) delete x.r2; }); speichern(); ekNeuZeichnen(); toast("Rückgängig gemacht."); return true; }
+    case "ek-r2-rueck": { $$(".toast").forEach(t => t.remove()); const R = EK_R2_RUECK || []; EK_R2_RUECK = null; ekR2Zurueck(R); speichern(); ekNeuZeichnen(); toast("Rückgängig gemacht."); return true; }
     case "ek-weg": { const x = ekS().liste.find(y => y.id === d.id); if (!x) return true; ekWegraeumen([x.id]); speichern(); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
       toast(`Entfernt: ${x.text}.`, { knopf: { act: "ek-rueck", text: "Rückgängig" } }); return true; }
     case "ek-fertig": { const ids = ekSichtbar().filter(x => x.an).map(x => x.id); if (!ids.length) return true; ekWegraeumen(ids); EK_EDIT = false; speichern(); haptik("aktion"); ekNeuZeichnen(); render({ halteScroll: true, ohneAnim: true });
@@ -873,5 +1053,22 @@ document.addEventListener("keydown", ev => {
     const gruppe = typeof einstGruppe === "function" ? einstGruppe("essen", "topf", "Essensplan und Einkauf", E.an ? `Frage ${WOCHENTAG[E.wt]}s ab ${E.ab} Uhr` : "Ohne Frage", inhalt) : "";
     const i = html.indexOf(`<details class="einst-gruppe" data-einst-gruppe="menschen"`);
     return i >= 0 ? html.slice(0, i) + gruppe + html.slice(i) : html + gruppe;
+  };
+})();
+
+/* ---------- Blindtest Runde 2 (B5): Rita sucht den Essensplan unter „Ideen“ – dort eine schlichte Zeile, Heute bleibt, wie es ist ---------- */
+(function () {
+  if (typeof viewIdeen !== "function") return;
+  const alt = viewIdeen;
+  viewIdeen = function () {
+    const html = alt.apply(this, arguments);
+    try {
+      if (!S.onboard) return html;
+      const E = esS(), mo = esZielMontag(), n = esWocheTage(mo), off = ekOffen().length;
+      const unter = `${n ? `${n} ${n === 1 ? "Tag" : "Tage"} geplant` : "Woche planen"}${off ? ` · ${off} auf der Einkaufsliste` : ""}`;
+      const zeile = `<section class="abschnitt es-ideen"><button class="kachel breit ort-karte es-ideen-knopf" data-act="es-auf"><span class="ort-bild es-ideen-bild" aria-hidden="true">${ic("topf")}</span><span class="ort-text"><span class="titel">Essensplan und Einkauf</span><span class="unter">${esc(unter)}</span></span>${ic("pfeil", "pfeil")}</button></section>`;
+      const i = html.indexOf(`<section class="abschnitt c-raster-drinnen"`);
+      return i >= 0 ? html.slice(0, i) + zeile + html.slice(i) : html + zeile;
+    } catch (e) { return html; }
   };
 })();

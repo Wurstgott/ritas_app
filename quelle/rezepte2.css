@@ -1,0 +1,18 @@
+/* Besondere Rezepte (rezepte2.js): Satz im Regal, Inhalt im Waren-Blatt, Heft-Blatt */
+.rz-regal-satz { margin: -2px 4px 10px; text-align: center; }
+.rz-inhalt { margin-top: 10px; padding: 10px 14px; border-radius: 14px; background: var(--mulde); }
+.rz-inhalt-titel { margin: 0 0 4px; font-weight: 800; }
+.rz-inhalt-liste { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.rz-heft-satz { margin-top: 0; }
+.rz-heft-plan { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--moos) 12%, var(--bogen)); color: var(--tinte); }
+.rz-heft-plan .icon { width: 20px; height: 20px; flex: none; color: var(--moos); }
+.rz-rezept { margin-bottom: 14px; }
+.rz-titel { margin: 0 0 6px; hyphens: manual; -webkit-hyphens: manual; }
+.rz-herkunft { margin: 0 0 8px; font-family: var(--f-stimme); font-style: italic; font-size: .86rem; line-height: 1.5; color: var(--tinte-2); hyphens: manual; -webkit-hyphens: manual; }
+.rz-meta { margin: 0 0 10px; }
+.rz-zw { margin: 10px 0 4px; font-weight: 800; }
+.rz-zutaten, .rz-so { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; hyphens: manual; -webkit-hyphens: manual; }
+.rz-so { gap: 8px; }
+.rz-tipp { margin: 10px 0 0; }
+.rz-sicher { display: flex; align-items: flex-start; gap: 6px; color: var(--tinte-2); }
+.rz-sicher .icon { width: 18px; height: 18px; flex: none; margin-top: 2px; }

@@ -104,7 +104,7 @@ const U4_STATIONEN = [
   { id: "u4-fitness", titel: "Fitnessraum", tab: "lichtung",
     vor: U4_KELLER_AUF, nach: () => U3_SHEET_ZU("keller"),
     ziel: [[".sheet:not(.zu) #fk-karte"]],
-    max: "Dein Wandsitzen ist jetzt mit drin, so wie du’s mir gezeigt hast, höchstens eine halbe Minute. Sprich das ruhig nochmal mit deiner Ärztin ab, wegen dem Blutdruck. Und wenn du morgens nicht dazu kommst: Mit „In meinen Kalender“ erinnert dich dein Handy nachmittags nochmal.",
+    max: "Dein Wandsitzen ist jetzt mit drin, so wie du’s mir gezeigt hast, höchstens eine halbe Minute. Sprich das ruhig nochmal mit deiner Ärztin ab, wegen dem Blutdruck. Und wenn du morgens nicht dazu kommst: Hier unten trägst du die Kraftrunde in deinen Handy-Kalender ein, dann erinnert dich dein Handy nachmittags nochmal.",
     huhn: () => U2_HUHN() ? "Ich halt so lange die Wand fest." : null },
   { id: "u4-essen", titel: "Essensplan", tab: "heute",
     ziel: [["#einkauf-heute .es-knopf"], ["[data-act=es-auf]"], ["[data-act=ek-auf]"]], alle: true,

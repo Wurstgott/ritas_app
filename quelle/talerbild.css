@@ -1,0 +1,12 @@
+/* ===== Taler-Ausbau (talerbild.js): Hühnchens Stall im Kramladen, Sonderbriefe, Spendenziel ===== */
+.tw-stall-abt { margin-top: 22px; }
+.tw-stall-vorschau { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; padding: 10px 12px; border-radius: 14px; background: var(--mulde); color: var(--tinte-2); }
+.tw-stall-vorschau .tw-stall-svg { flex: none; width: 150px; height: auto; max-width: 45%; }
+.tw-stall-vorschau p { margin: 0; }
+.tw-stall-gross { display: grid; place-items: center; margin: 4px auto 12px; padding: 12px; border-radius: 18px; background: var(--mulde); color: var(--tinte-2); max-width: 280px; }
+.tw-stall-gross .tw-stall-svg { width: 100%; height: auto; }
+.tw-stall-ware.zu { opacity: .72; }
+.tw-zu { color: var(--tinte-2); font-weight: 600; }
+.tw-huhn { margin: 10px 0 4px; }
+.tw-sb-hinweis { margin: 12px 0 8px; }
+.tw-ziele { margin-bottom: 4px; }

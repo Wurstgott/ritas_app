@@ -1,0 +1,61 @@
+/* 27.12.: Erinnerung im Handy-Kalender – Schritt-Anleitung mit Handy-Skizzen und Hühnchens Frage auf Heute (fitkalender.js) */
+.fk-so { margin: 12px 0 6px; font: 700 1rem/1.3 var(--f-text); color: var(--tinte); }
+.fk-schritte { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.fk-schritt { display: flex; align-items: flex-start; gap: 12px; padding: 8px 10px; border-radius: 14px; background: var(--mulde, #EAE2CF); }
+.fk-schritt-bild { flex: 0 0 auto; width: 46px; }
+.fk-handy { display: block; width: 46px; height: auto; }
+.fk-schritt-text { flex: 1; min-width: 0; font: 500 1.02rem/1.4 var(--f-text); color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; }
+.fk-nr { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin-right: 6px; border-radius: 50%; background: var(--moos); color: var(--bogen, #fff); font: 700 .9em/1 var(--f-text); vertical-align: .05em; }
+.fk-ph-koerper { fill: var(--tinte, #1D2433); }
+.fk-ph-schirm { fill: var(--bogen, #FFFDF5); }
+.fk-ph-kamera { fill: var(--tinte-2, #555); }
+.fk-ph-zeile { fill: var(--linie-fein, #D8CDB4); }
+.fk-ph-zeile-hell { fill: var(--bogen, #fff); opacity: .85; }
+.fk-ph-leiste { fill: var(--mulde-2, #E0D6BF); }
+.fk-ph-titel { fill: var(--tinte-2, #555); }
+.fk-ph-knopf { fill: var(--moos, #2D6249); }
+.fk-ph-meldung { fill: var(--moos, #2D6249); }
+.fk-ph-glocke { fill: var(--bogen, #fff); }
+.fk-ph-tipp { fill: none; stroke: var(--ziegel, #C8463A); stroke-width: 2.2; }
+.fk-ph-tipp-punkt { fill: var(--ziegel, #C8463A); }
+:root[data-theme="dark"] .fk-ph-koerper { fill: #5B6B61; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fk-ph-koerper { fill: #5B6B61; } }
+.fk-knopf { text-decoration: none; }
+.fk-anders { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed var(--linie-fein, #D8CDB4); }
+.fk-anders .fk-ics { padding-left: 0; min-height: 44px; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.fk-anders .fk-anleitung { margin-top: 2px; }
+.fk-karte.fk-leuchtet { animation: fk-leuchten 1.3s ease-out 1; }
+@keyframes fk-leuchten { 0% { box-shadow: 0 0 0 0 rgba(45, 98, 73, .55); } 60% { box-shadow: 0 0 0 10px rgba(45, 98, 73, 0); } 100% { box-shadow: none; } }
+/* Heute: Hühnchens Frage */
+.fk-hinweis-text { display: block; }
+.fk-hinweis-knoepfe { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; }
+.fk-hinweis-knoepfe .knopf { min-height: 44px; }
+.fk-hinweis-knoepfe .icon, .fk-hinweis-knoepfe svg { width: 18px; height: 18px; fill: currentColor; }
+/* Probe, Status, Ändern (Ritas Wunsch: über den Kalender) */
+.fk-tage { margin: 0 0 4px; }
+.fk-tage .chip { min-width: 52px; justify-content: center; }
+.fk-probe-box { margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed var(--linie-fein, #D8CDB4); }
+.fk-probe-box .fk-so:first-child { margin-top: 0; }
+.fk-probe { margin-top: 10px; text-decoration: none; }
+.fk-probe-frage { margin-top: 10px; padding-top: 6px; }
+.fk-probe-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
+.fk-probe-knoepfe .knopf { min-height: 48px; flex: 1 1 40%; }
+.fk-probe-knoepfe svg { width: 18px; height: 18px; fill: currentColor; }
+.fk-tipps ul { margin: 4px 0 10px; padding-left: 1.2em; font: 500 1rem/1.45 var(--f-text); color: var(--tinte); }
+.fk-tipps li { margin: 0 0 6px; }
+.fk-tipps .knopf { text-decoration: none; }
+.fk-tipps svg { width: 18px; height: 18px; fill: currentColor; }
+.fk-weg2 { min-height: 44px; padding-left: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.fk-status { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 10px; font: 600 1.05rem/1.4 var(--f-text); color: var(--tinte); }
+.fk-status svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 3px; fill: var(--moos); }
+.fk-plan-neu { margin: 6px 0 12px; padding: 10px 12px; border-left: 4px solid var(--moos); border-radius: 0 12px 12px 0; background: var(--mulde, #EAE2CF); font: 500 1rem/1.45 var(--f-text); color: var(--tinte); }
+.fk-karte, .fk-karte *, .fk-hinweis, .fk-hinweis * { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+/* Welcher Kalender? (27.12.) */
+.fk-app-wahl { display: grid; gap: 10px; margin: 8px 0 10px; }
+.fk-app { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--mulde); background: var(--bogen); color: var(--tinte); text-align: left; font: inherit; cursor: pointer; position: relative; }
+.fk-app > span { display: flex; flex-direction: column; gap: 2px; hyphens: manual; -webkit-hyphens: manual; }
+.fk-app b { font-weight: 700; }
+.fk-app-bild { flex: 0 0 48px; }
+.fk-app:active { transform: scale(.99); }
+.fk-karte .fk-link { background: none; border: 0; padding: 0 2px; font: inherit; color: var(--moos); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.fk-app-zeile { margin-top: 2px; }

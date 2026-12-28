@@ -97,6 +97,7 @@ function frisch() {
     ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} }, // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
     zauber2: { funde: {}, ueber: "" }, // Zauber im Bild (zauber2.js): gefundene Stellen { id: "JJJJ-MM-TT" }, Überraschung ab 10 Funden
     zauber3: { funde: {} }, // Neue Kleinigkeiten im Bild (zauber3.js, 27.12.): { id: "JJJJ-MM-TT" } erster Fund; die alten Funde oben bleiben unverändert
+    talerBild: { stall: {}, wahl: "", gesagt: {} }, // Taler-Ausbau (talerbild.js, 27.12.): Hühnchens Stall { teil: "JJJJ-MM-TT" }, Spendenziel des Gutscheins, Hühnchens Kauf-Sätze
     atimer: { tag: "", n: 0 }, freuden: { kaeufe: [] }, // Kleine Uhr: Anfangs-Taler je Tag (aufgabenuhr.js) · Kleine Freuden im Laden (laden3.js)
     zauber: { tausch: { stufe: 0, ding: "", zuletzt: "", weg: "", zettel: "", verlauf: [] }, kauz: { tage: [], saetze: [], heute: "", weg: "" }, meta: { zuletzt: "", gesagt: [] } } // Tauschkette, Waldkauz, leise Hühnchen-Sätze (zauber.js)
   };

@@ -670,7 +670,7 @@ function figurMini(fig, id, gr) {
   return huhnSVG({ gr, kopf, skin: id || null });
 }
 /* Zuhause (ux-gemeinsam C2/D): „Im Haus“ (Fitnessraum, Kleiderschrank, Sammlung) und „Ladenzeile, gleich um die Ecke“
-   (Kramladen, Salon, Tattoo) – alle Einstiege im selben Kartenstil .ort-karte. Die Fitness-Karte liefert fitness.js (fitKarteHTML). */
+   (Kramladen und Salon Hahnenkamm mit Tattoo-Abteilung, seit 27.12.) – alle Einstiege im selben Kartenstil .ort-karte. Die Fitness-Karte liefert fitness.js (fitKarteHTML). */
 function ortKarte(o) {
   return `<button class="kachel breit ort-karte${o.laden ? " ort-laden" : ""}${o.k2 ? " " + o.k2 : ""}" ${o.act} style="--k:${o.k}"><span class="ort-bild" aria-hidden="true">${o.bild}</span><span class="ort-text">${o.neu ? `<span class="ks-marke ort-marke">Neu</span>` : ""}<span class="titel">${esc(o.titel)}</span><span class="unter">${esc(o.unter)}</span>${o.zusatz || ""}</span>${ic("pfeil", "pfeil")}</button>`;
 }
@@ -680,7 +680,7 @@ function zuhauseEinstiege() {
   let fit = ""; try { if (typeof fitKarteHTML === "function") fit = fitKarteHTML(); } catch (e) { }
   const schrank = ortKarte({ act: `data-act="sk-schrank"`, k: "var(--ocker)", laden: true, k2: "ort-schrank", bild: `${ritaSVG(50)}${huhnSVG({ gr: 46 })}`, titel: "Kleiderschrank", unter: "Hüte, Brillen, Outfits", neu });
   const sammlung = typeof sammlungKarteHTML === "function" ? sammlungKarteHTML() : "";
-  const laeden = [ortKarte({ act: `data-act="laden"`, k: "#B5532F", laden: true, k2: "ort-kram", bild: LADEN_FRONT, titel: "Kramladen", unter: "Bild, Spiele, Lesestoff, Post aus Halle" })];
+  const laeden = [ortKarte({ act: `data-act="laden"`, k: "#B5532F", laden: true, k2: "ort-kram", bild: LADEN_FRONT, titel: "Kramladen", unter: "Bild, Spiele, Lesen, Rezepte, Post aus Halle" })];
   if (typeof ladenzeileKarten === "function") laeden.push(...ladenzeileKarten());
   return `<section class="abschnitt zuhause-haus"><h2>Im Haus</h2><div class="ort-liste">${fit}${schrank}${sammlung}</div></section>
   <section class="abschnitt zuhause-ecke ladenzeile"><h2>Ladenzeile, gleich um die Ecke</h2><div class="ort-liste">${laeden.join("")}</div><p class="ks-naechst tueren-naechst">${MUENZE()}<span>${esc(naechstesText())}</span></p></section>`;

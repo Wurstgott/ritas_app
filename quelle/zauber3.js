@@ -8,7 +8,8 @@
      Orte, Wesen (Rita, Besuch, Hühnchen), Gäste und die Spielereien des Tages bleiben, wie sie sind.
    - Zähler: entdecktZahl()/entdeckFest()/entdecktText() zählen nur noch die neuen (Sammlung, Teilen, Hinweis unterm Bild).
      Der alte Fortschritt bleibt im Spielstand (S.entdeckt, S.zauber2, S.fundstuecke) unverändert.
-   - „Was kann ich antippen?“ (wimmelbild.js) zeigt gefundene neue Dinge mit Namen und noch versteckte als „?“.
+   - „Was kann ich antippen?“ (wimmelbild.js): Orte und Wesen, dazu ein Tipp-Satz (Feld wo) zu einem versteckten Ding mit einem „?“.
+   - Runde 2: kleine Dinge größer gemalt (gr), Trefferkreis 48 px, ein leiser Glanz am ersten Tag (S.zauber3.gesehen), Fundtexte ≤ 2 Sätze.
    Zustand: S.zauber3 = { funde: { id: "JJJJ-MM-TT" } } (core.js frisch()).
    Treffer: ein Ding gewinnt nur bei einem Tipp genau darauf (≤ 22 px); Wesen und Gäste gehen immer vor, ein Funkeln
    des Tages, wenn es näher liegt. Positionen liegen so, dass jedes Ding eine eigene 44-px-Fläche hat (test/zauber3.py).
@@ -18,69 +19,88 @@ const MD = (m, d) => m * 100 + d; // Monat/Tag als Zahl (1215 = 15.12.)
 const z3Zeit = (von, bis) => dt => { const x = MD(dt.getMonth() + 1, dt.getDate()); return von <= bis ? x >= von && x <= bis : x >= von || x <= bis; };
 const Z3_DINGE = [
   // ---- das ganze Jahr ----
-  { id: "wetterhahn", name: "Wetterhahn", x: 800, y: 436, anim: "wind",
-    t: "Auf dem Dach des Seitenflügels dreht sich ein kleiner Wetterhahn aus Blech und zeigt mit dem Schnabel in den Wind. Wohin würde er dich heute schicken?",
-    n: "Der Wetterhahn knarzt leise und dreht sich ein Stück weiter, als hätte er dir zugehört." },
+  { id: "wetterhahn", name: "Wetterhahn", x: 800, y: 436, anim: "wind", gr: 1.3,
+    t: "Auf dem Dach des Seitenflügels dreht sich ein kleiner Wetterhahn aus Blech in den Wind. Wohin würde er dich heute schicken?",
+    n: "Der Wetterhahn knarzt leise und dreht sich ein Stück weiter, als hätte er dir zugehört.",
+    wo: "Eins sitzt auf einem Dach." },
   { id: "drachen", name: "Papierdrachen", x: 652, y: 304, anim: "wind",
-    t: "Hinter dem Dach hat sich ein Papierdrachen in den Kiefern verfangen und raschelt im Wind. Ob er wohl seinen Schwanz aus bunten Schleifen sucht?",
-    n: "Der Drachen zuckt an seiner Schnur. Vielleicht wartet er nur auf den richtigen Wind." },
-  { id: "ballon", name: "Roter Luftballon", x: 884, y: 236, anim: "huepf",
-    t: "In der Kiefer rechts hängt ein roter Luftballon fest und wippt an seiner Schnur. Wem er wohl entwischt ist – und hat dort gerade jemand nach oben geschaut?",
-    n: "Der Ballon nickt dir zu, ganz langsam, im Takt des Windes." },
-  { id: "nistkasten", name: "Nistkasten", x: 96, y: 206, anim: "vogel",
-    t: "Aus dem Nistkasten hoch in der Kiefer lugt ein kleiner Kopf und ist sofort wieder verschwunden. Hast du ihn auch gesehen?",
-    n: "Drinnen raschelt es. Da richtet sich jemand gerade gemütlich ein." },
+    t: "In den Kiefern hinterm Dach hat sich ein Papierdrachen verfangen und raschelt im Wind. Ob er seinen Schwanz aus bunten Schleifen sucht?",
+    n: "Der Drachen zuckt an seiner Schnur und wartet vielleicht nur auf den richtigen Wind.",
+    wo: "Eins hat sich hinterm Haus in den Kiefern verfangen." },
+  { id: "ballon", name: "Roter Luftballon", gr: 1.15, x: 884, y: 236, anim: "huepf",
+    t: "In der Kiefer rechts wippt ein roter Luftballon an seiner Schnur. Wem er wohl entwischt ist?",
+    n: "Der Ballon nickt dir zu, ganz langsam, im Takt des Windes.",
+    wo: "Eins wippt rot in der Kiefer rechts." },
+  { id: "nistkasten", name: "Nistkasten", gr: 1.15, x: 96, y: 206, anim: "vogel",
+    t: "Aus dem Nistkasten hoch in der Kiefer lugt ein kleiner Kopf und ist sofort wieder weg. Hast du ihn auch gesehen?",
+    n: "Drinnen raschelt es, da richtet sich jemand gemütlich ein.",
+    wo: "Eins wohnt hoch oben in der Kiefer links." },
   { id: "flugzeug", name: "Flugzeug am Himmel", x: 470, y: 176, anim: "funken",
-    t: "Ganz oben zieht ein Flugzeug einen weißen Faden über den Himmel. Wohin würdest du heute mitfliegen, wenn du nur einen kleinen Koffer packen dürftest?",
-    n: "Der weiße Faden franst schon aus. Irgendwo landet gleich jemand und wird abgeholt." },
+    t: "Ganz oben zieht ein Flugzeug einen weißen Faden über den Himmel. Wohin würdest du mitfliegen, mit nur einem kleinen Koffer?",
+    n: "Der weiße Faden franst schon aus, und irgendwo wird gleich jemand abgeholt.",
+    wo: "Eins zieht ganz oben über den Himmel." },
   // ---- Winter und Jahreswechsel ----
-  { id: "gebaeck", name: "Blechdose mit Gebäck", x: 430, y: 516, mx: -16, my: -2, anim: "duft", zeit: z3Zeit(1115, 115),
-    t: "Auf einer Balkonbrüstung steht eine Blechdose, der Deckel einen Spalt offen: braune Rauten mit weißem Guss, ganze Mandeln drin. Hühnchen sagt, es passt nur auf. Riechst du den Zimt bis hier unten?",
-    n: "Irgendwo knackt eine Mandel. Hühnchen schaut sehr unschuldig in die andere Richtung." },
+  { id: "gebaeck", name: "Blechdose mit Gebäck", gr: 1.15, x: 430, y: 516, mx: -16, my: -2, anim: "duft", zeit: z3Zeit(1115, 115),
+    t: "Auf einem Balkon steht eine Blechdose mit Gebäck, der Deckel einen Spalt offen, und Hühnchen passt angeblich nur auf. Riechst du den Zimt bis hier unten?",
+    n: "Irgendwo knackt eine Mandel, und Hühnchen schaut sehr unschuldig in die andere Richtung.",
+    wo: "Eins steht auf einem Balkon und riecht nach Zimt." },
   { id: "kerzenbogen", name: "Kerzenbogen im Fenster", x: 905, y: 505, anim: "flacker", zeit: z3Zeit(1201, 106), leuchtet: true,
-    t: "Drüben im Fenster leuchtet ein Kerzenbogen. Die Lichter sind elektrisch und flackern trotzdem kurz, wenn du hinschaust. Ob sie sich an echte Flammen erinnern?",
-    n: "Wieder dieses kleine Flackern, ganz warm. Wer weiß, was in so einem Draht alles wohnt." },
+    t: "Drüben im Fenster leuchtet ein Kerzenbogen, elektrisch, und flackert trotzdem kurz, wenn du hinschaust. Ob er sich an echte Flammen erinnert?",
+    n: "Wieder dieses kleine Flackern, ganz warm. Wer weiß, was in so einem Draht alles wohnt.",
+    wo: "Eins leuchtet drüben in einem Fenster." },
   { id: "schornsteinfeger", name: "Schornsteinfeger", x: 442, y: 392, anim: "russ", zeit: z3Zeit(1227, 106),
-    t: "Oben auf dem Dach balanciert ein kleiner Schornsteinfeger mit Zylinder und Leiter. Zum neuen Jahr bringt er Glück, sagt man. Was wünschst du dir fürs nächste?",
-    n: "Er tippt sich an den Zylinder. Ein bisschen Ruß rieselt herunter und glitzert dabei." },
-  { id: "eiszapfen", name: "Eiszapfen", x: 150, y: 380, anim: "tropfen", zeit: z3Zeit(1201, 228),
-    t: "An einem kahlen Ast hängen Eiszapfen wie eine Reihe gläserner Flöten. Einer lässt gerade einen Tropfen fallen. Hörst du ihn unten aufschlagen?",
-    n: "Wieder ein Tropfen, und für einen Augenblick steckt der ganze Himmel darin." },
+    t: "Oben auf dem Dach balanciert ein kleiner Schornsteinfeger mit Zylinder und Leiter, der zum neuen Jahr Glück bringen soll. Was wünschst du dir fürs nächste?",
+    n: "Er tippt sich an den Zylinder, und ein bisschen Ruß rieselt glitzernd herunter.",
+    wo: "Eins balanciert ganz oben auf dem großen Haus." },
+  { id: "eiszapfen", name: "Eiszapfen", x: 150, y: 380, anim: "tropfen", gr: 1.3, zeit: z3Zeit(1201, 228),
+    t: "An einem kahlen Ast hängen Eiszapfen wie gläserne Flöten, und einer lässt gerade einen Tropfen fallen. Hörst du ihn unten aufschlagen?",
+    n: "Wieder ein Tropfen, und für einen Augenblick steckt der ganze Himmel darin.",
+    wo: "Eins hängt an einem kahlen Ast links und tropft." },
   // ---- Platz A: Waldrand rechts vorn, je Jahreszeit ein anderes Ding ----
   { id: "schlitten", name: "Alter Schlitten", x: 905, y: 852, anim: "flocken", zeit: z3Zeit(1201, 228),
-    t: "Am Waldrand lehnt ein alter Holzschlitten, die Kufen blank gefahren. Weißt du noch, wie kalt die Hände damals waren und wie warm der Kakao danach?",
-    n: "Ein bisschen Schnee rutscht von der Sitzfläche, als wollte er dir Platz machen." },
+    t: "Am Waldrand lehnt ein alter Holzschlitten mit blank gefahrenen Kufen. Weißt du noch, wie kalt die Hände damals waren und wie warm der Kakao danach?",
+    n: "Ein bisschen Schnee rutscht von der Sitzfläche, als wollte er dir Platz machen.",
+    wo: "Eins lehnt rechts vorn am Waldrand." },
   { id: "osterglocken", name: "Osterglocken", x: 905, y: 852, anim: "blatt", zeit: z3Zeit(301, 531),
     t: "Am Waldrand sind Osterglocken aufgegangen und nicken mit ihren gelben Köpfen. Wem nicken sie wohl zu, wenn keiner hinsieht?",
-    n: "Eine Hummel brummt hinein und kommt mit gelben Hosen wieder heraus." },
+    n: "Eine Hummel brummt hinein und kommt mit gelben Hosen wieder heraus.",
+    wo: "Eins nickt gelb rechts vorn am Waldrand." },
   { id: "erdbeeren", name: "Walderdbeeren", x: 905, y: 852, anim: "herz", zeit: z3Zeit(601, 831),
     t: "Unter den Farnen leuchten Walderdbeeren, klein wie Fingerkuppen. Wann hast du zuletzt eine direkt vom Stängel genascht?",
-    n: "Sie duften nach Sommerferien. Hühnchen tut so, als hätte es nicht mitgezählt." },
+    n: "Sie duften nach Sommerferien, und Hühnchen tut so, als hätte es nicht mitgezählt.",
+    wo: "Eins leuchtet rot unter den Farnen rechts vorn." },
   { id: "fliegenpilz", name: "Fliegenpilz", x: 905, y: 852, anim: "funken", zeit: z3Zeit(901, 1130),
     t: "Am Waldrand steht ein Fliegenpilz, rot wie ein Briefkasten, mit weißen Tupfen. Wer da wohl drunter wohnt, wenn es regnet?",
-    n: "Ein Käfer klettert auf den Hut und schaut sich die Aussicht an." },
+    n: "Ein Käfer klettert auf den Hut und schaut sich die Aussicht an.",
+    wo: "Eins steht rot getupft rechts vorn am Waldrand." },
   // ---- Platz B: unter der Kiefer links ----
-  { id: "rotkehlchen", name: "Rotkehlchen", x: 66, y: 692, anim: "noten", zeit: z3Zeit(1101, 228),
+  { id: "rotkehlchen", name: "Rotkehlchen", gr: 1.15, x: 66, y: 692, anim: "noten", zeit: z3Zeit(1101, 228),
     t: "Auf einem Pfosten am Waldrand plustert sich ein Rotkehlchen auf, die Brust orange wie Glut. Singt es für dich oder gegen die Kälte?",
-    n: "Es legt den Kopf schief und schaut dich an, als würdet ihr euch schon lange kennen." },
-  { id: "krokusse", name: "Krokusse", x: 66, y: 692, anim: "blatt", zeit: z3Zeit(301, 430),
+    n: "Es legt den Kopf schief und schaut dich an, als würdet ihr euch schon lange kennen.",
+    wo: "Eins sitzt auf einem Pfosten links am Waldrand." },
+  { id: "krokusse", name: "Krokusse", gr: 1.15, x: 66, y: 692, anim: "blatt", zeit: z3Zeit(301, 430),
     t: "Unter der Kiefer haben Krokusse ihre lila Kelche geöffnet, mitten in die erste Sonne. Spürst du, wie die Tage länger werden?",
-    n: "Eine Biene landet in einem Kelch und taucht ganz hinein." },
-  { id: "falter", name: "Zitronenfalter", x: 66, y: 692, anim: "falter", zeit: z3Zeit(501, 831),
-    t: "Ein Zitronenfalter rastet auf einem Halm und klappt die Flügel auf und zu. Wohin flattert er als Nächstes – vielleicht zu dir auf den Balkon?",
-    n: "Er bleibt sitzen, als hätte er heute alle Zeit der Welt." },
+    n: "Eine Biene landet in einem Kelch und taucht ganz hinein.",
+    wo: "Eins blüht lila unter der Kiefer links." },
+  { id: "falter", name: "Zitronenfalter", gr: 1.15, x: 66, y: 692, anim: "falter", zeit: z3Zeit(501, 831),
+    t: "Ein Zitronenfalter rastet auf einem Halm und klappt die Flügel auf und zu. Flattert er als Nächstes zu dir auf den Balkon?",
+    n: "Er bleibt sitzen, als hätte er heute alle Zeit der Welt.",
+    wo: "Eins rastet gelb auf einem Halm links." },
   { id: "spinnennetz", name: "Spinnennetz mit Tau", x: 66, y: 692, anim: "glitzer", zeit: z3Zeit(901, 1031),
     t: "Zwischen zwei Halmen hängt ein Spinnennetz voller Tautropfen, jeder ein kleines Licht. Wie lange die Spinne wohl daran gewebt hat?",
-    n: "Ein Tropfen rollt den Faden entlang und bleibt in der Mitte hängen." },
+    n: "Ein Tropfen rollt den Faden entlang und bleibt in der Mitte hängen.",
+    wo: "Eins glitzert zwischen zwei Halmen links." },
   // ---- Platz C: auf der Straße ----
   { id: "eispfuetze", name: "Gefrorene Pfütze", x: 296, y: 824, anim: "glitzer", zeit: z3Zeit(1201, 228),
     t: "Auf der Straße ist eine Pfütze zu Eis gefroren, und darin liegt der Himmel wie unter Glas. Würdest du hineinschliddern, nur ein kleines Stück?",
-    n: "Unter dem Eis wandert eine Luftblase, wenn man lange genug hinschaut." },
+    n: "Unter dem Eis wandert eine Luftblase, wenn man lange genug hinschaut.",
+    wo: "Eins liegt auf der Straße und spiegelt den Himmel." },
   { id: "kreidesonne", name: "Kreidesonne", x: 296, y: 824, anim: "strahlen", zeit: z3Zeit(301, 1130),
     t: "Jemand hat mit Kreide eine Sonne auf die Straße gemalt, mit krummen Strahlen. Ob sie die Füße wärmt, wenn man sich mitten hineinstellt?",
-    n: "Ein Strahl ist schon verwischt. Vielleicht kommt das Kind morgen mit neuer Kreide." }
+    n: "Ein Strahl ist schon verwischt, vielleicht kommt das Kind morgen mit neuer Kreide.",
+    wo: "Eins ist mit Kreide auf die Straße gemalt." }
 ];
-const Z3_PX = 22; // Treffer-Radius in Bildschirm-Pixeln (44-px-Kreis)
+const Z3_PX = 24; // Treffer-Radius in Bildschirm-Pixeln (48-px-Kreis; Blindtest 2: vorher 22, die kleinen Dinge waren schwer zu treffen; 26 griff schon auf alte Fundstellen über)
 
 /* ---------- Zustand ---------- */
 function z3S() {
@@ -97,7 +117,12 @@ function z3Zahl() { const F = z3S().funde; return Z3_DINGE.filter(s => F[s.id]).
 function z3JetztZahl() { const H = z3Heute(), F = z3S().funde; return { n: H.filter(s => F[s.id]).length, h: H.length, spaeter: Z3_DINGE.length > H.length }; }
 
 /* ---------- Zeichnen (Szenen-Koordinaten; x, y = Mitte des Dings) ---------- */
-function z3Malen(ctx, s, nacht) {
+function z3Malen(ctx, s, nacht) { // Blindtest 2: kleine Dinge (Wetterhahn, Eiszapfen …) etwas größer gemalt, um ihre Mitte
+  if (!s.gr || s.gr === 1) return z3MalenRoh(ctx, s, nacht);
+  const x = s.x + (s.mx || 0), y = s.y + (s.my || 0);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s.gr, s.gr); ctx.translate(-x, -y); try { z3MalenRoh(ctx, s, nacht); } finally { ctx.restore(); }
+}
+function z3MalenRoh(ctx, s, nacht) {
   const x = s.x + (s.mx || 0), y = s.y + (s.my || 0), P = (bau, f, t = 1) => { const p = new Path2D(); bau(p); papier(ctx, p, f, t); return p; };
   const strich = (f, w, bau) => { ctx.strokeStyle = f; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); bau(); ctx.stroke(); };
   switch (s.id) {
@@ -192,8 +217,30 @@ function z3Malen(ctx, s, nacht) {
     alt(ctx, o);
     if (!o || !o.canvas || o.canvas.id !== "bild-gross") return;
     for (const s of z3Heute(o.d)) { try { ctx.save(); if (o.nacht > .3 && !s.leuchtet) ctx.filter = `brightness(${1 - o.nacht * .3})`; z3Malen(ctx, s, o.nacht || 0); ctx.restore(); } catch (e) { ctx.restore(); } }
+    z3GlanzPlanen();
   };
 })();
+
+/* ---------- Am ersten Tag eines neuen Dings: ein einziger, leiser Glanz (Blindtest 2), nie bei „ruhig“ ----------
+   S.zauber3.gesehen[id] = Tag, an dem das Ding zum ersten Mal im Bild war. Glanz nur an diesem Tag und nur einmal je Öffnen der App. */
+const Z3_GLANZ = new Set();
+let z3GlanzT = 0;
+function z3GlanzPlanen() {
+  if (z3GlanzT || REDUCED()) return;
+  z3GlanzT = setTimeout(() => { z3GlanzT = 0; try { z3Glanz(); } catch (e) { } }, 900);
+}
+function z3Glanz() {
+  if (!FX.geo || REDUCED() || !document.getElementById("bild-gross")) return;
+  const Z = z3S(); if (!Z.gesehen || typeof Z.gesehen !== "object" || Array.isArray(Z.gesehen)) Z.gesehen = {};
+  const h = heute(); let neu = false;
+  const L = z3Heute().filter(s => { if (!Z.gesehen[s.id]) { Z.gesehen[s.id] = h; neu = true; } return Z.gesehen[s.id] === h && !Z.funde[s.id] && !Z3_GLANZ.has(s.id); });
+  if (neu) speichern();
+  L.forEach((s, i) => { Z3_GLANZ.add(s.id); const P = fxP([s.x + (s.mx || 0), s.y + (s.my || 0)]);
+    FX.anim.push({ id: "z3g-" + s.id, t0: performance.now() + i * 140, dauer: 1200, P, mal(g, t, [x, y], k) {
+      if (t <= 0 || t >= 1) return; const a = Math.sin(t * Math.PI) * .7; g.save(); g.globalAlpha = a; g.fillStyle = "#FFFFFF";
+      stern4(g, x + 6 * k, y - 8 * k, (2 + 3 * a) * k); g.globalAlpha = a * .6; stern4(g, x - 7 * k, y + 2 * k, (1.2 + 1.6 * a) * k); g.restore(); } }); });
+  if (L.length) { if (FX.raf) { cancelAnimationFrame(FX.raf); FX.raf = 0; } fxLos(); }
+}
 
 /* ---------- Treffer ---------- */
 function z3Geschuetzt(x, y) { // Wesen (Rita, Besuch, Hühnchen) und Gäste gehen immer vor
@@ -244,7 +291,7 @@ function z3Tippen(s) {
   const Z = z3S(), erstes = !Z.funde[s.id];
   if (erstes) { Z.funde[s.id] = heute(); S.fundstuecke = [{ id: "z3-" + s.id, tag: heute(), wer: "", text: s.t }, ...(S.fundstuecke || [])]; speichern(); }
   haptik(erstes ? "erfolg" : "auswahl");
-  if (typeof z2Funkeln === "function") z2Funkeln([s.x, s.y]);
+  if (typeof z2Funkeln === "function" && !REDUCED()) z2Funkeln([s.x, s.y]);
   z3Anim(s);
   const zj = z3JetztZahl(), n = zj.n, alle = zj.h;
   const kopf = erstes ? `<span class="wer">Gefunden <span class="z3-zahl">${n} von ${alle}</span></span>` : `<span class="wer">${esc(s.name)}</span>`;
@@ -275,13 +322,29 @@ entdeckFest = function () { return Z3_DINGE; };
 entdecktZahl = () => z3Zahl();
 entdecktText = function () {
   const { n, h, spaeter } = z3JetztZahl();
+  if (!h) return z3Still() ? "Ab morgen ist im Bild etwas Neues versteckt." : "";
   return n ? `Neu im Bild: ${n} von ${h} gefunden${spaeter ? ", weitere kommen mit den Jahreszeiten." : n < h ? "." : " – alle beisammen."}` : A("Neu im Bild: kleine Dinge, die vorher nicht da waren. Tipp drauf, wenn du eins entdeckst.", "Neu im Bild: kleine Dinge, die vorher nicht da waren. Tippen Sie drauf, wenn Sie eins entdecken.");
 };
 function z3ZaehlerHTML() {
-  const { n, h, spaeter } = z3JetztZahl();
-  const t = `Neu im Bild: ${n} von ${h} gefunden${spaeter ? ", weitere kommen mit den Jahreszeiten" : ""}`;
+  const { n, h } = z3JetztZahl();
+  // Blindtest 2: Rita hielt das Funkeln des Tages (Schneemann) für ein neues Ding – der Zähler sagt, was er zählt
+  const t = !h ? (z3Still() && S.onboard ? "Ab morgen ist im Bild etwas Neues versteckt." : "") : n >= h ? `Neu im Bild: alle ${h} gefunden. Mit der nächsten Jahreszeit kommen weitere.` : `Neu im Bild: ${n} von ${h} gefunden. Das Funkeln des Tages zählt nicht dazu.`;
+  if (!t) return `<span class="z3-zaehler" id="z3-zaehler" hidden></span>`;
   return `<span class="z3-zaehler" id="z3-zaehler">${esc(t)}</span>`;
 }
+/* Spielerei-Blase (scene.js fxBlase): beim ersten Tipp des Tages ein leiser Satz, dass das Funkeln nicht zu den neuen Dingen zählt */
+(function () {
+  if (typeof fxBlase !== "function") return;
+  const alt = fxBlase;
+  fxBlase = function (s, satz, taler) {
+    alt(s, satz, taler);
+    try { const { n, h } = z3JetztZahl(); if (!taler || !h || n >= h) return;
+      const b = FX.cv && FX.cv.parentElement, el = b && b.querySelector(".bild-blase:not(.z2-blase)"); if (!el) return;
+      el.insertAdjacentHTML("beforeend", `<span class="wb-unter z3-funkel-unter">Das Funkeln von heute. Die neuen Dinge im Bild zählen extra.</span>`);
+      if (el.getBoundingClientRect().top < b.getBoundingClientRect().top + 4 && !el.classList.contains("unten")) { el.classList.add("unten"); const [, y] = fxP(s.anker()); el.style.top = (y + 30) + "px"; }
+    } catch (e) { }
+  };
+})();
 function z3ZaehlerAuffrischen() { const el = document.getElementById("z3-zaehler"); if (el) el.outerHTML = z3ZaehlerHTML(); }
 /* Das Bild in Worten */
 (function () {

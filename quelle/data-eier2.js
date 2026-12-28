@@ -220,7 +220,18 @@ D.gutscheine = [
     nachricht: "Lieber Max, ich löse meinen Koch-Gutschein ein! Beim nächsten Besuch kochst du für mich. Was es gibt, such ich mir aus meinem Essensplan aus." },
   { id: "g-poster", name: "Dein Zuhause-Bild als Poster im Rahmen", preis: 1400, icon: "lichtung",
     text: "Max lässt dein Bild aus der App drucken und rahmen, so, wie es an dem Tag aussieht: Wald, Haus und alle Wege, die du dir erlaufen hast. Hängt es dann im Flur oder überm Sofa?",
-    nachricht: "Lieber Max, ich löse meinen Poster-Gutschein ein! Ich schick dir gleich ein Bildschirmfoto von meinem Zuhause-Bild. Bitte mit schönem Rahmen, der Nagel ist schon in der Wand." }
+    nachricht: "Lieber Max, ich löse meinen Poster-Gutschein ein! Ich schick dir gleich ein Bildschirmfoto von meinem Zuhause-Bild. Bitte mit schönem Rahmen, der Nagel ist schon in der Wand." },
+  /* Max 27.12. (Runde 2, D): Taler werden echt – höchstens einmal im Monat (jedenMonat, laden2.js), danach wieder kaufbar.
+     Spendenziel wählt Rita beim Einlösen (talerbild.js, S.talerBild.wahl); der Baum wächst nach dem Einlösen im Bild mit (bis 5). */
+  { id: "g-spende", name: "Taler für einen guten Zweck", preis: 2000, icon: "herz", jedenMonat: true,
+    text: "Aus deinen Talern werden 10 echte Euro, die Max spendet. Wohin sie gehen, suchst du beim Einlösen aus: Tierheim Spandau, Wald oder Tafel. Das geht einmal im Monat.",
+    get nachricht() { const w = (typeof S !== "undefined" && S && S.talerBild && S.talerBild.wahl) || ""; const z = { tierheim: "ans Tierheim Spandau", wald: "in den Wald, für neue Bäume", tafel: "an die Tafel" }[w];
+      return `Lieber Max, ich löse meinen Gutschein „Taler für einen guten Zweck“ ein! Die 10 Euro sollen bitte ${z || "dahin, wo du es für richtig hältst"} gehen. Sagst du mir Bescheid, wenn es erledigt ist?`; },
+    sperrText: ab => `Diesen Monat ist schon eine Spende unterwegs. Die nächste geht ab ${ab}.`, naechsteText: "Die nächste Spende geht ab dem nächsten Monat." },
+  { id: "g-baum", name: "Ein Baum für den Wald", preis: 2000, icon: "blatt", jedenMonat: true,
+    text: "Max lässt in deinem Namen ein, zwei Bäume pflanzen, bei einer Stiftung, die Wälder in Deutschland neu aufforstet. In deinem Bild wächst danach auch ein kleiner Baum. Das geht einmal im Monat.",
+    nachricht: "Lieber Max, ich löse meinen Baum-Gutschein ein! Lass bitte einen oder zwei Bäume für mich pflanzen. Wo stehen sie dann?",
+    sperrText: ab => `Diesen Monat wird schon ein Baum gepflanzt. Der nächste geht ab ${ab}.`, naechsteText: "Im Bild wächst jetzt ein kleiner Baum. Der nächste geht ab dem nächsten Monat." }
 ];
 /* im Kramladen als eigenes Regal „Aus Halle“ */
 D.laden = D.laden || [];

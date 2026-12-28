@@ -133,9 +133,9 @@ function viewHeute() {
   }
   if (!tbAbend && typeof abendLeisteHTML === "function") html += abendLeisteHTML(); // tagsüber nur, wenn das Tagebuch ein paar Tage wartet
   if (typeof meinTagHTML === "function") html += meinTagHTML(); // Mein Tag: feste Gewohnheiten zum Abhaken (meintag.js)
+  html += essenHeuteHTML(); // Einkauf und Essensplan (essen.js) – Max 27.12.: eine Stufe höher, vor „Neu für dich“ und der To-do-Liste
   html += neuFuerDichHTML(tf);
   html += listeHTML();
-  html += essenHeuteHTML(); // Einkaufsliste und Essensplan: zwei schlichte Zeilen, sonntagabends die Frage nach dem Plan (essen.js)
   const st = D.stufen[stufe()];
   html += `<section class="abschnitt"><div class="buehne flach" id="buehne-heute"><canvas id="bild-heute" role="img" aria-label="${esc(bildBeschreibung(modell()).join(" "))}"></canvas><button class="ueber" data-tab="lichtung" aria-label="Das Bild groß ansehen"></button></div>
     <p class="klein" style="margin-top:8px">${esc(st.name)}${!S.eintraege.some(x => (x.w || 0) > 0) ? " · bald wächst hier was" : modell().letzte && D.orte[modell().letzte] ? ` · zuletzt gewachsen: ${esc(D.orte[modell().letzte].name.replace(/^(Der|Die|Das) /, m => m.toLowerCase()))}` : ""}</p></section>`;

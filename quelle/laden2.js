@@ -45,7 +45,7 @@ function halleWare(x, t) {
   const nochmal = `<button class="knopf leise voll" data-act="halle-nochmal" data-id="${x.id}">Nachricht nochmal per Signal schicken</button>`;
   if (hat && ein) return { extra, fuss: `<div class="stapel"><p class="klein" style="margin:0;text-align:center">${ic("haken")} Gehört dir – eingelöst am ${esc(l2Datum(ein))}.</p>${nochmal}</div>` };
   const sperre = halleGesperrt(x);
-  if (sperre) return { extra, fuss: `<div class="stapel"><p class="klein" style="margin:0;text-align:center">Diesen Monat ist schon eine Postkarte unterwegs. Die nächste gibt’s ab ${esc(sperre)}.</p>${nochmal}</div>` };
+  if (sperre) return { extra, fuss: `<div class="stapel"><p class="klein" style="margin:0;text-align:center">${esc(g.sperrText ? g.sperrText(sperre) : `Diesen Monat ist schon eine Postkarte unterwegs. Die nächste gibt’s ab ${sperre}.`)}</p>${nochmal}</div>` };
   return { extra, fuss: "" };
 }
 function halleEinloesen(id) {
@@ -54,7 +54,7 @@ function halleEinloesen(id) {
   speichern(); haptik("erfolg");
   halleSignal(g.nachricht);
   const sh = aktuellesSheet(); if (sh && sh.dataset.id === "ware") { sheetZu(); setTimeout(() => { const l = aktuellesSheet(); if (l && l.dataset.id === "laden") sheetInhalt(ladenInhalt()); wareSheet(id); }, 240); }
-  toast(`Eingelöst am ${l2Datum(heute())}.\nIn Signal: lange ins Textfeld tippen, „Einfügen“, senden.${g.jedenMonat ? "\nDie nächste Postkarte gibt’s im nächsten Monat." : ""}`, { erfolg: true, dauer: 9000 });
+  toast(`Eingelöst am ${l2Datum(heute())}.\nIn Signal: lange ins Textfeld tippen, „Einfügen“, senden.${g.jedenMonat ? "\n" + (g.naechsteText || "Die nächste Postkarte gibt’s im nächsten Monat.") : ""}`, { erfolg: true, dauer: 9000 });
 }
 /* Signal kann keinen Text vorausfüllen: Rita kopiert, öffnet den Chat mit Max und fügt ein.
    Nummer wie in wunsch.js (MAX_WA, nicht im Klartext) */

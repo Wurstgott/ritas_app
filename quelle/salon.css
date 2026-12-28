@@ -116,3 +116,10 @@ html[data-size="3"] .sa-lupe { right: -40px; width: 72px; height: 72px; }
 @media (prefers-reduced-motion: reduce) { .tz-gross, .tz-gross * { animation: none !important; } }
 .tz-gross .mund, .tz-gross .mund *, .tz-gross .augen, .tz-gross .augen * { animation: none !important; }
 .sa-spiegel-text, .ks-traegt, .ks-probe-zeile { hyphens: manual; -webkit-hyphens: manual; }
+/* Runde 2: Tattoo-Studio als Abteilung im Salon – zwei Reiter unter der Kasse (bei jeder Schriftgröße nebeneinander, Text bricht ohne Trennung) */
+.sa-abt-reiter { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
+.sa-abt-knopf { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 8px 10px; border: 2px solid var(--linie, rgba(0,0,0,.12)); border-radius: 14px; background: var(--bogen); color: var(--tinte); font: inherit; text-align: center; cursor: pointer; hyphens: manual; -webkit-hyphens: manual; }
+.sa-abt-name { font: 700 1rem/1.2 var(--f-text); }
+.sa-abt-unter { font-size: .74rem; line-height: 1.25; color: var(--tinte-2); }
+.sa-abt-knopf[aria-pressed="true"] { border-color: #C8436A; background: color-mix(in srgb, #C8436A 12%, var(--bogen)); box-shadow: inset 0 -3px 0 #C8436A; }
+:root[data-theme="dark"] .sa-abt-knopf[aria-pressed="true"] { border-color: #E07A9A; box-shadow: inset 0 -3px 0 #E07A9A; }

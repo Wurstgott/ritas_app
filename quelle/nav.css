@@ -1,0 +1,27 @@
+/* ===== Navigation (nav.js): Sprungzeile Ideen, Ladenfronten Zuhause, Toast-Abstand ===== */
+.nav-sprung { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; margin: 6px 0 2px; }
+.nav-sprung-k { position: relative; min-height: 44px; padding: 6px 10px; border: 0; background: transparent; color: var(--moos); font: 700 1rem/1.2 var(--f-text);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; hyphens: none; -webkit-hyphens: none; white-space: nowrap; }
+.nav-sprung-punkt { color: var(--tinte-2); font-weight: 700; }
+html[data-size="3"] .nav-sprung-k { padding: 6px 6px; font-size: .95rem; }
+.nav-ziel { animation: nav-ziel 1.3s ease-out 1; }
+@keyframes nav-ziel { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--moos) 45%, transparent); } 40% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--moos) 25%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+:root[data-motion="ruhig"] .nav-ziel { animation: none; }
+@media (prefers-reduced-motion: reduce) { .nav-ziel { animation: none; } }
+
+/* Ladenzeile: kleine Ladenfronten nebeneinander (wie eine Häuserzeile) */
+.nav-laeden { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nav-laden { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-height: 44px;
+  padding: 10px 8px 10px; border: 0; border-radius: 14px; background: var(--bogen); color: var(--tinte); cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--linie-fein), var(--kante); text-align: center; }
+.nav-laden-bild { display: grid; place-items: center; width: 100%; max-width: 132px; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; line-height: 0;
+  background: color-mix(in srgb, var(--k, var(--moos)) 12%, var(--mulde)); }
+.nav-laden-bild > svg { width: 100%; height: 100%; }
+.nav-laden-name { font-family: var(--f-schild); font-size: 1.05rem; line-height: 1.15; hyphens: none; -webkit-hyphens: none; overflow-wrap: normal; text-wrap: balance; }
+.nav-laden-marke { position: absolute; top: 6px; right: 6px; z-index: 1; }
+html[data-size="2"] .nav-laden-name { font-size: .98rem; }
+html[data-size="3"] .nav-laden-name { font-size: .86rem; letter-spacing: -.01em; }
+html[data-size="3"] .nav-laden { padding: 8px 6px; }
+
+/* Toast: Abstand zur echten Oberkante der Reiterleiste (nav.js setzt --toast-unten) */
+.toast { bottom: var(--toast-unten, calc(86px + env(safe-area-inset-bottom))); }

@@ -10,8 +10,8 @@
    Finger halten oder ziehen → Lupe (scene.js, unverändert). Leere Fläche → nichts.
    Treffer: jede Fläche mindestens 44 × 44 px; liegen zwei übereinander, entscheidet eine feste Rangfolge (WB_PRIO),
    nicht mehr die kleinere Fläche (vorher lagen z. B. die Glühwürmchen über der ganzen Wiese und dem Fuß der Eiche).
-   Hilfe: Knopf „Was kann ich antippen?“ unter dem Bild beschriftet einmal alle Orte und Wesen, dazu die neuen Fundstücke
-   (gefundene mit Namen, versteckte als „?“), nie die alten. Darunter der Zähler „Neu im Bild: x von y gefunden“.
+   Hilfe: Knopf „Was kann ich antippen?“ unter dem Bild beschriftet einmal alle Orte und Wesen, dazu (Runde 2) ein Satz mit sanftem,
+   wechselndem Tipp zu EINEM noch nicht gefundenen neuen Ding und genau dort ein „?“; Gefundenes und alte Fundstücke nie. Darunter der Zähler „Neu im Bild: x von y gefunden“.
    Geladen nach zauber2.js/fitness.js (umwickelt bildRegion, ortSheet, z2StelleBei, aktion, bildListeSheet), vor main.js.
    ============================================================ */
 // Rangfolge bei Überlappung: das kleine, feste Ziel vor dem großen (Kellerfenster vor Rita, Hühnchen vor Rita, Weg vor dem Rand der Quelle …)
@@ -72,6 +72,22 @@ if (typeof z2StelleBei === "function") (function () {
   };
 })();
 
+/* Horizont vor dem Funkeln (Funktionstest 27.12.): Das Eichen-Funkeln fing Tipps mitten auf die „Zitadelle Spandau“ ab.
+   Wer genau auf den gemalten Ausflug tippt (seine Fläche, wie sie gemalt ist) und nicht dicht (≤ 14 px) am Funkeln, meint den Ausflug.
+   Fenster-Ebene, Capture: läuft vor dem Funkel-Wächter (scene.js, document). */
+addEventListener("click", ev => {
+  const c = ev.target && ev.target.closest ? ev.target.closest("#bild-gross") : null; if (!c || !SZ.sk) return;
+  if (typeof LUPE !== "undefined" && LUPE.gezogen) return;
+  const r = c.getBoundingClientRect(), x = (ev.clientX - r.left - SZ.ox) / SZ.sk, y = (ev.clientY - r.top - SZ.oy) / SZ.sk;
+  const g = (SZ.regionen || []).find(q => q.ort === "horizont" && x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h); if (!g) return;
+  if (typeof spieleAktiv !== "function" || typeof fxP !== "function" || !FX.cv) return;
+  const fr = FX.cv.getBoundingClientRect(), fx = ev.clientX - fr.left, fy = ev.clientY - fr.top;
+  const nah = spieleAktiv().map(s => s.anker && s.anker()).filter(Boolean).map(a => { const [px, py] = fxP(a); return Math.hypot(fx - px, fy - py); });
+  if (!nah.length || Math.min(...nah) >= FUNKEL_TREFFER() || Math.min(...nah) <= 14) return; // kein Funkeln in Reichweite – oder genau drauf: wie bisher
+  ev.stopImmediatePropagation(); ev.preventDefault(); if (typeof lupeWeg === "function") lupeWeg();
+  ortSheet(g);
+}, true);
+
 /* ---------- Bestätigung: die getippte Fläche leuchtet kurz auf ---------- */
 function wbBuehne() { const b = document.getElementById("buehne-gross"), c = b && b.querySelector("#bild-gross"); return b && c ? { b, c } : null; }
 function wbPx(g) { // Region in Bildschirm-Pixeln (relativ zur Bühne), auf das Bild beschnitten
@@ -130,6 +146,7 @@ function wbTippPunkt(g) { // Punkt (Szenen-Koordinaten) nahe der Mitte, an dem e
     if (typeof z2GastBei === "function" && z2GastBei(x, y)) continue;
     if (typeof z2StelleBei === "function" && z2StelleBei(x, y)) continue;
     if (typeof z3DingBei === "function" && z3DingBei(x, y)) continue; // neue Fundstücke (zauber3.js) behalten ihren Fleck
+    if (typeof z3Heute === "function" && z3Heute().some(s => Math.hypot(s.x - x, s.y - y) * SZ.sk < (typeof Z3_PX === "number" ? Z3_PX : 24) + 6)) continue; // mit Rand: gerundete Tipps landen sonst auf dem Fundstück
     const d = Math.hypot(x - zx, y - zy); if (d < bd) { bd = d; best = [x, y]; }
   }
   return best;
@@ -144,21 +161,37 @@ function wbZiele() {
     schon.add(key); out.push({ g, name, p, wesen: wbIstWesen(g) });
   }
   if (SZ.z2Gast) { const G = Z2_GAESTE.find(x => x.id === SZ.z2Gast.id); if (G) out.push({ name: G.name, p: SZ.z2Gast.mitte, wesen: true }); }
-  // Neue Fundstücke (zauber3.js): gefundene mit Namen, noch versteckte als „?“ – die alten Fundstücke nie
-  if (typeof z3Heute === "function") for (const d of z3Heute()) { if (typeof z3DingBei === "function" && z3DingBei(d.x, d.y) !== d) continue;
-    out.push({ name: z3Gefunden(d.id) ? d.name : "?", p: [d.x, d.y], ding: true, frage: !z3Gefunden(d.id), z3: d }); }
+  // Neue Fundstücke (Runde 2, UX C5): keine Schilder mehr für Gefundenes; höchstens EIN „?“ – genau das Ding, zu dem der Tipp passt
+  const t = wbTippDing(); if (t) out.push({ name: "?", p: [t.x, t.y], ding: true, frage: true, z3: t });
   return out;
+}
+/* Ein sanfter Tipp zu EINEM noch nicht gefundenen Ding; wechselt bei jedem Öffnen der Hilfe */
+function wbTippDing() {
+  if (typeof z3Heute !== "function") return null;
+  const offen = z3Heute().filter(d => !z3Gefunden(d.id) && (typeof z3DingBei !== "function" || z3DingBei(d.x, d.y) === d));
+  return offen.length ? offen[(hash32("wb" + heute()) + (WB.tippN || 0)) % offen.length] : null;
+}
+function wbTippSatz(d) {
+  if (typeof z3Heute !== "function") return "";
+  const H = z3Heute(), n = H.filter(x => !z3Gefunden(x.id)).length; if (!H.length) return "";
+  if (!n) return `Alle ${H.length} neuen Dinge hast du gefunden.`;
+  return `Noch ${n === 1 ? "ein neues Ding" : n + " neue Dinge"} versteckt.${d && d.wo ? " " + d.wo : ""}`;
 }
 function wbHilfeWeg() { clearTimeout(WB.hilfeT); document.querySelectorAll(".wb-hilfe").forEach(e => { e.classList.add("weg"); setTimeout(() => e.remove(), REDUCED() ? 0 : 300); }); }
 function wbHilfe() {
   const B = wbBuehne(); if (!B || !SZ.sk) return;
   wbHilfeWeg(); B.b.querySelectorAll(".wb-hilfe").forEach(e => e.remove());
-  const W = B.c.clientWidth, H = B.c.clientHeight, ziele = wbZiele();
+  WB.tippN = (WB.tippN || 0) + 1;
+  const W = B.c.clientWidth, H = B.c.clientHeight, ziele = wbZiele(), tippD = (ziele.find(z => z.frage) || {}).z3 || null, tipp = wbTippSatz(tippD);
   const lage = document.createElement("div"); lage.className = "wb-hilfe" + (REDUCED() ? " still" : ""); lage.setAttribute("aria-hidden", "true");
   B.b.appendChild(lage);
+  let tippBox = null;
+  if (tipp) { const el = document.createElement("span"); el.className = "wb-tipp"; el.textContent = tipp; lage.appendChild(el);
+    const th = el.offsetHeight, tw = el.offsetWidth, ty = tippD && SZ.oy + tippD.y * SZ.sk > H * .62 ? 6 : H - th - 6; // nicht übers Ding legen, zu dem der Tipp gehört
+    el.style.top = ty + "px"; tippBox = { x: (W - tw) / 2, y: ty, w: tw, h: th }; }
   // Punkte zuerst (sie liegen fest), dann die Schilder: je Schild der erste freie Platz – über, unter, links, rechts vom Punkt …
   const P = z => [SZ.ox + z.p[0] * SZ.sk, SZ.oy + z.p[1] * SZ.sk];
-  const belegt = ziele.map(z => { const [px, py] = P(z); return { x: px - 8, y: py - 8, w: 16, h: 16 }; });
+  const belegt = ziele.map(z => { const [px, py] = P(z); return { x: px - 8, y: py - 8, w: 16, h: 16 }; }).concat(tippBox ? [tippBox] : []);
   for (const z of ziele) { if (z.frage) continue; const [px, py] = P(z), pk = document.createElement("span"); pk.className = "wb-punkt"; pk.style.left = px + "px"; pk.style.top = py + "px"; lage.appendChild(pk); }
   // Wesen zuerst (sie stehen eng beieinander), dann die Orte
   for (const z of ziele.slice().sort((a, b) => (b.frage ? 3 : b.wesen ? 2 : b.ding ? 1 : 0) - (a.frage ? 3 : a.wesen ? 2 : a.ding ? 1 : 0))) {
@@ -176,8 +209,8 @@ function wbHilfe() {
     if (d > 16) { const li = document.createElement("span"); li.className = "wb-linie"; // weiter weg: dünne Linie vom Schild zum Punkt
       li.style.cssText = `left:${px}px;top:${py}px;width:${d}px;transform:rotate(${Math.atan2(qy - py, qx - px)}rad)`; lage.insertBefore(li, lage.firstChild); }
   }
-  const fr = ziele.filter(z => z.frage).length, satz = ziele.filter(z => !z.frage).map(z => z.name).join(", ");
-  if (typeof sag === "function") sag("Antippen kannst du: " + satz + "." + (fr ? ` Dazu ${fr === 1 ? "steckt ein neues Ding" : "stecken " + fr + " neue Dinge"} im Bild, mit Fragezeichen markiert.` : ""));
+  const satz = ziele.filter(z => !z.frage).map(z => z.name).join(", ");
+  if (typeof sag === "function") sag("Antippen kannst du: " + satz + "." + (tipp ? " " + tipp : ""));
   WB.hilfeT = setTimeout(wbHilfeWeg, 6000);
 }
 // Ein Tipp irgendwohin (auch ins Bild) räumt die Schilder weg; Scrollen auch

@@ -1,6 +1,6 @@
 /* ============================================================
-   Ladenzeile (Interview 28.11., Punkt 9): Salon Hahnenkamm (Frisuren, Haarfarben, Haarschmuck) und
-   Tattoo-Studio Abziehbild (kleine Klebe-Tattoos, abwaschbar) – lustige Kleinigkeiten für Ritas Porträt.
+   Ladenzeile (Interview 28.11., Punkt 9): Salon Hahnenkamm (Frisuren, Haarfarben, Haarschmuck) und – seit 27.12. als Abteilung
+   im Salon (vorher eigener Laden „Tattoo-Studio Abziehbild“) – kleine Klebe-Tattoos, abwaschbar. Lustige Kleinigkeiten für Ritas Porträt.
    Die Teile sind ganz normale Kleiderschrank-Teile (D_SKINS, fuer: "rita", laden: "salon" | "tattoo"):
    gleicher Besitz (S.skins.besitz), gleiches Tragen (S.skins.an.rita), gleiche Sicherung, gleiches Rückgängig.
    Plätze: frisur · farbe · straehne · haar (Haarschmuck, teilt sich den Platz mit Tango-Rose und Blumen) · tattoo-wange · tattoo-hals.
@@ -165,7 +165,7 @@ const TATTOO_FRONT = `<svg class="lz-front-svg" viewBox="0 0 96 64" aria-hidden=
   <rect x="60" y="30" width="20" height="32" rx="2" fill="#6B4A30"/><circle cx="76" cy="47" r="1.4" fill="#E2A93B"/><rect x="62.6" y="33" width="14.8" height="9" rx="1.4" fill="#BFD3DC" opacity=".8"/>
   <path d="M48 17.4 C41.6 12.6 42.6 7.6 45.6 7.6 C46.8 7.6 48 8.6 48 9.8 C48 8.6 49.2 7.6 50.4 7.6 C53.4 7.6 54.4 12.6 48 17.4Z" fill="none" stroke="#F2C33A" stroke-width="1.6"/></svg>`;
 const SALON_LAEDEN = {
-  salon: { name: "Salon Hahnenkamm", titel: "Beim Friseur", unter: "Frisuren, Farben, Spangen", front: () => SALON_FRONT, markise: "#C8436A", markise2: "#FBEFF0",
+  salon: { name: "Salon Hahnenkamm", titel: "Salon Hahnenkamm", unter: "Frisuren, Farben, Schmuck und Tattoos", front: () => SALON_FRONT, markise: "#C8436A", markise2: "#FBEFF0",
     kasse: "Waschen, legen, staunen. Anprobieren im Spiegel kostet nichts.", bald: "Bald im Salon",
     huhn: ["Ich hab den Föhn schon vorgewärmt.", "Setz dich, ich hol schon mal den Spiegel.", "Spliss? Hier nicht. Hab ich verboten.", "Waschen, schneiden, Hühnchen zugucken lassen.", "Der Stuhl dreht sich. Ich hab’s ausprobiert. Dreimal."],
     gruppen: [["frisur", "Frisuren"], [["farbe", "straehne"], "Haarfarben und Strähne"], ["haar", "Haarschmuck"]] },
@@ -174,16 +174,24 @@ const SALON_LAEDEN = {
     huhn: ["Tut nicht weh. Hab’s am Flügel getestet.", "Alles nur aufgeklebt. Abwischen geht immer.", "Ich hätte gern ein Herz. Mit „Keks“ drin.", "Wasser marsch, und weg ist es. Fast schade.", "Die Rose steht dir. Sag ich als Fachhuhn."],
     gruppen: [["tattoo-wange", "Für die Wange"], ["tattoo-hals", "Für den Hals"]] }
 };
+/* Runde 2 (Max, 27.12.): aus drei Läden werden zwei. Das Tattoo-Studio zieht als Abteilung in den Salon Hahnenkamm –
+   ein Eingang, ein Blatt, innen zwei Abteilungen (SA_ABT). Alle Teile, IDs, Käufe und Funktionen bleiben (laden: "tattoo" am Teil);
+   alte Einstiege (data-act="sa-auf" data-v="tattoo") öffnen den Salon gleich bei den Tattoos. */
+const SA_ABT = [
+  { id: "haare", laden: "salon", name: "Haare", unter: "Frisuren, Farben, Spangen", gruppen: SALON_LAEDEN.salon.gruppen },
+  { id: "tattoo", laden: "tattoo", name: "Tattoos", unter: "zum Aufkleben, abwaschbar", gruppen: SALON_LAEDEN.tattoo.gruppen }
+];
+const saAbt = () => SA_ABT.find(a => a.id === SA.abt) || SA_ABT[0];
 function ladenzeileKarten() {
-  const neu = l => SALON_TEILE.some(s => s.laden === l && s.ab && s.ab === skMonat() && !skinHat(s.id));
-  return Object.entries(SALON_LAEDEN).map(([k, L]) => ortKarte({ act: `data-act="sa-auf" data-v="${k}"`, k: L.markise, laden: true, k2: "ort-" + k, bild: L.front(), titel: L.name, unter: L.unter, neu: neu(k) }));
+  const neu = SALON_TEILE.some(s => s.ab && s.ab === skMonat() && !skinHat(s.id)), L = SALON_LAEDEN.salon;
+  return [ortKarte({ act: `data-act="sa-auf" data-v="salon"`, k: L.markise, laden: true, k2: "ort-salon", bild: L.front(), titel: L.name, unter: L.unter, neu })];
 }
 function ladenzeileHTML() { return `<div class="ort-liste">${ladenzeileKarten().join("")}</div>`; } // alter Name
 
 /* ============================================================
    Salon und Studio (ein Blatt, zwei Läden): Spiegel mit Anprobe, Regal, Kasse
    ============================================================ */
-const SA = { laden: "salon", sel: null, frage: null, sicher: null }; // sicher: Kauf wartet auf „Ja“ (Blindtest 3: versehentliche Käufe)
+const SA = { laden: "salon", abt: "haare", sel: null, frage: null, sicher: null }; // sicher: Kauf wartet auf „Ja“ (Blindtest 3: versehentliche Käufe)
 function saTeile(l) { return SALON_TEILE.filter(s => s.laden === l); }
 /* Spiegel: was du trägst, dazu die Anprobe (nimmt sich ihren Platz) */
 function saSpiegelListe() {
@@ -198,17 +206,19 @@ function saLupe(liste, ort) {
   return `<span class="sa-lupe" aria-hidden="true">${ritaSVG(160, { skin: liste }).replace('viewBox="0 0 100 100"', `viewBox="${vb}"`).replace(/style="width:160px;height:160px"/, 'style="width:76px;height:76px"')}</span>`;
 }
 function saInhalt() {
-  const L = SALON_LAEDEN[SA.laden], t = talerStand(), liste = saSpiegelListe(), an = skinsEffektiv("rita");
+  const L = SALON_LAEDEN[SA.laden], L0 = SALON_LAEDEN.salon, AB = saAbt(), t = talerStand(), liste = saSpiegelListe(), an = skinsEffektiv("rita");
   const satz = L.huhn[hash32(SA.laden + heute()) % L.huhn.length], p = SA.sel && SKIN_MAP[SA.sel];
   const probe = p && !an.includes(p.id);
-  let h = `<div class="laden-front sa-front sa-${SA.laden}" style="--m1:${L.markise};--m2:${L.markise2}"><div class="markise sa-markise" aria-hidden="true"></div><p class="sa-schild">${esc(L.name)}</p><div class="laden-kasse"><button class="muenze-knopf" data-act="sk-muenze" aria-label="Münze drehen">${MUENZE("muenze gross")}</button><span><span class="zahl" style="font-weight:700;font-size:1.25em">${t} Taler</span><br><span class="klein">${esc(L.kasse)}</span></span></div>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> ${esc(satz)}</span></p>` : ""}</div>`;
+  const reiter = `<div class="sa-abt-reiter" role="group" aria-label="Abteilungen im Salon">${SA_ABT.map(a => `<button class="sa-abt-knopf" data-act="sa-abt" data-v="${a.id}" aria-pressed="${a.id === AB.id}"><span class="sa-abt-name">${esc(a.name)}</span><span class="sa-abt-unter">${esc(a.unter)}</span></button>`).join("")}</div>`;
+  let h = `<div class="laden-front sa-front sa-salon" style="--m1:${L0.markise};--m2:${L0.markise2}"><div class="markise sa-markise" aria-hidden="true"></div><p class="sa-schild">${esc(L0.name)}</p><div class="laden-kasse"><button class="muenze-knopf" data-act="sk-muenze" aria-label="Münze drehen">${MUENZE("muenze gross")}</button><span><span class="zahl" style="font-weight:700;font-size:1.25em">${t} Taler</span><br><span class="klein">${esc(L.kasse)}</span></span></div>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> ${esc(satz)}</span></p>` : ""}</div>`;
+  h += reiter;
   h += `<div class="sa-spiegel-rahmen"><div class="sa-spiegel">${ritaSVG(132, { skin: liste })}${p && /^tattoo-/.test(p.fach) ? saLupe(liste, p.fach) : ""}</div><p class="klein sa-spiegel-text">${probe ? `<span class="ks-probe-marke">zur Probe</span> ${esc(p.name)}` : liste.length ? `${A("Du trägst", "Sie tragen")}: ${esc(skNamen(liste))}` : A("So wie du bist. Schön.", "So wie Sie sind. Schön.")}</p>${saVersteckt(liste)}${saRueckKnoepfe(an, probe)}</div>`;
-  for (const [fach, name] of L.gruppen) {
-    const teile = saTeile(SA.laden).filter(s => [].concat(fach).includes(s.fach)), da = teile.filter(s => skinDa(s) || skinHat(s.id));
+  for (const [fach, name] of AB.gruppen) {
+    const teile = saTeile(AB.laden).filter(s => [].concat(fach).includes(s.fach)), da = teile.filter(s => skinDa(s) || skinHat(s.id));
     if (!da.length) continue;
     h += `<h3 class="ks-fach">${esc(name)}</h3><div class="ks-raster">${da.map(s => saKachel(s, t, an)).join("")}</div>`;
   }
-  const bald = saTeile(SA.laden).filter(s => !skinDa(s) && !skinHat(s.id)).sort((a, b) => a.ab < b.ab ? -1 : 1);
+  const bald = saTeile(AB.laden).filter(s => !skinDa(s) && !skinHat(s.id)).sort((a, b) => a.ab < b.ab ? -1 : 1);
   if (bald.length) h += `<section class="laden-abt sa-bald"><h3 class="abt-schild">${ic("uhr")} ${esc(L.bald)}</h3><div class="regal">${bald.map(s => `<div class="ware-kachel bald-kachel"><span class="ware-bild">${salonBild(s, 60)}</span><span class="ware-name">${esc(s.name)}</span><span class="klein">ab ${MONAT[Number(s.ab.slice(5)) - 1]}${s.ab.slice(0, 4) !== String(jetzt().getFullYear()) ? " " + s.ab.slice(0, 4) : ""}</span></div>`).join("")}</div><div class="regal-brett" aria-hidden="true"></div></section>`;
   h += `<p class="klein sa-fusszeile">Alles, was dir gehört, liegt auch im Kleiderschrank unter „Meine Sachen“ – dort kannst du frei kombinieren.</p>`;
   return h;
@@ -259,9 +269,11 @@ function saFuss() {
   const bild = `<span class="ks-vorschau sa-vorschau" aria-hidden="true">${ritaSVG(120, { skin: s.fach === "tattoo-hals" ? liste.filter(id => !skHalsDeckt([id]).length) : liste })}</span>`;
   return `<div class="ks-fuss mit-vorschau">${bild}<div class="ks-fuss-text"><span style="font-weight:700">${esc(s.name)}</span><span class="klein">${ort ? `Klebt ${ort.name}. ` : ""}${esc(s.text)}</span>${hinweis ? `<span class="klein sa-fuss-hinweis">${hinweis}</span>` : ""}${probe ? `<button class="knopf klein leise ks-probe-aus" data-act="sa-ohne">Ohne probieren</button>` : ""}</div>${k}</div>`;
 }
+function saAbtSetzen(v) { SA.abt = (SA_ABT.find(a => a.id === v || a.laden === v) || SA_ABT[0]).id; SA.laden = saAbt().laden; }
 function salonSheet(laden) {
-  SA.laden = SALON_LAEDEN[laden] ? laden : "salon"; SA.sel = null; SA.frage = null; SA.sicher = null;
-  sheet({ titel: SALON_LAEDEN[SA.laden].titel, id: SA.laden, inhalt: saInhalt(), fuss: saFuss(), onclose: () => { SA.sel = null; SA.frage = null; SA.sicher = null; } });
+  saAbtSetzen(laden === "tattoo" ? "tattoo" : "haare"); SA.sel = null; SA.frage = null; SA.sicher = null;
+  if (SA.abt === "tattoo" && typeof teilenGeoeffnet === "function") teilenGeoeffnet("tattoo");
+  sheet({ titel: SALON_LAEDEN.salon.titel, id: "salon", inhalt: saInhalt(), fuss: saFuss(), onclose: () => { SA.sel = null; SA.frage = null; SA.sicher = null; } });
 }
 /* Blatt neu malen, Scroll halten. anim: "frisch" (gekauft, einmal) oder "probe" (kurzer Wackler) */
 function salonNeu(anim) {
@@ -280,6 +292,10 @@ function saNachher() { figurenAktualisieren(); try { ksNeu("rita"); } catch (e) 
 function salonAktion(a, d) {
   switch (a) {
     case "sa-auf": { const offen = aktuellesSheet(); if (offen && !["laden", "schrank"].includes(offen.dataset.id)) { alleSheetsZu(); setTimeout(() => salonSheet(d.v), 240); } else salonSheet(d.v); return true; }
+    case "sa-abt": { if (d.v === SA.abt) return true; saAbtSetzen(d.v); SA.sel = null; SA.frage = null; SA.sicher = null; haptik("auswahl");
+      if (SA.abt === "tattoo" && typeof teilenGeoeffnet === "function") teilenGeoeffnet("tattoo");
+      salonNeu(); const sh = aktuellesSheet(), r2 = sh && sh.querySelector(".sa-abt-reiter"); // Reiter bleibt in Sicht (nur über imBlattZeigen)
+      if (r2) imBlattZeigen(r2, "nearest"); return true; }
     case "sa-probe": { const s = SKIN_MAP[d.id]; if (!s || !s.laden) return true; SA.frage = null; SA.sicher = null; SA.sel = SA.sel === s.id ? null : s.id; haptik("auswahl"); salonNeu(SA.sel ? "probe" : null); return true; }
     case "sa-kaufen": { const s = SKIN_MAP[d.id]; if (!s || !s.laden) return true; SA.sicher = s.id; haptik("auswahl"); salonNeu(); return true; }
     case "sa-kaufen-nein": { SA.sicher = null; haptik("auswahl"); salonNeu(); return true; }

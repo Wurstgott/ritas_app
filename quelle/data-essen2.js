@@ -23,7 +23,7 @@
     "ge-lachs": { mark: "gut", kcal: 480, fuer: 1, so: [
       "250 g Kartoffeln schälen, vierteln und in Salzwasser etwa 20 Minuten weich kochen.",
       "125 g Lachsfilet trocken tupfen und in 1 TL Öl bei mittlerer Hitze je Seite 4–5 Minuten braten, bis er innen nicht mehr glasig ist.",
-      "1 EL TK-Dill in der heißen Pfanne eine Minute mitbraten, die Kartoffeln darin schwenken, ein Spritzer Zitrone drüber."] },
+      "1 EL TK-Dill in der heißen Pfanne 2 Minuten mitbraten, die Kartoffeln darin schwenken, ein Spritzer Zitrone drüber."] },
     "ge-tomoz": { kcal: 510, fuer: 1, tipp: "Mit einem Vollkornbrötchen und leichtem Mozzarella, und die Tomaten dürfen doppelt drauf.", so: [
       "Backofen auf 200 °C vorheizen (Umluft 180 °C). Ein halbes Baguette (125 g) längs aufschneiden.",
       "2 Tomaten in Scheiben und eine halbe Kugel Mozzarella (60 g) in Stücken darauflegen, Kräuter drüber.",
@@ -32,27 +32,27 @@
       "Eine Hähnchenbrust (150 g) in 1 TL Öl bei mittlerer Hitze je Seite 5–6 Minuten braten, bis sie innen weiß ist und der Saft klar läuft.",
       "Eine halbe Gurke und 2 Tomaten waschen, selbst klein schneiden, mit Zitronensaft, 1 TL Öl und Pfeffer anmachen.",
       "Das Fleisch in Scheiben schneiden und warm neben den Salat legen."] },
-    "ge-omelett": { kcal: 320, fuer: 1, tipp: "Ruhig mehr Pilze und dafür nur ein Löffel Käse.", so: [
+    "ge-omelett": { kcal: 320, fuer: 1, bauch: "pilz", tipp: "Ruhig mehr Pilze und dafür nur ein Löffel Käse.", so: [
       "150 g Champignons putzen, klein schneiden und in 1 TL Öl etwa 5 Minuten braten.",
-      "2 Eier mit 2 EL Milch, Pfeffer und einer Prise Salz verquirlen und darübergießen, 20 g Reibekäse und 1 EL TK-Schnittlauch darüberstreuen.",
+      "2 Eier mit 2 EL Milch, 1 EL TK-Schnittlauch, Pfeffer und einer Prise Salz verquirlen und darübergießen, 20 g Reibekäse darüberstreuen.",
       "Deckel drauf und bei kleiner Hitze 6–8 Minuten stocken lassen, bis oben nichts Flüssiges mehr ist."] },
-    "ge-quark": { mark: "gut", kcal: 380, fuer: 1, tipp: "Magerquark mit einem Schuss Mineralwasser wird schön cremig.", so: [
+    "ge-quark": { mark: "gut", kcal: 380, fuer: 1, z: ["Kartoffeln", "Magerquark", "Gurke"], tipp: "Magerquark mit einem Schuss Mineralwasser wird schön cremig.", so: [
       "300 g Kartoffeln waschen, mit Schale 20–25 Minuten kochen und pellen.",
-      "150 g Quark mit einem Schuss Milch oder Wasser glatt rühren, ein Stück Gurke fein würfeln oder raspeln und unterheben.",
+      "150 g Magerquark mit einem Schuss Milch oder Wasser glatt rühren, ein Stück Gurke fein würfeln oder raspeln und unterheben.",
       "Mit Pfeffer und wenig Salz abschmecken. Wer mag, gibt 1 TL Leinöl darüber."] },
     "ge-ruehrei": { kcal: 410, fuer: 1, tipp: "Eine Tomate mit in die Pfanne, Vollkornbrot dazu, und das Rührei schön fest werden lassen.", so: [
       "2 Eier mit 2 EL Milch, 1 EL TK-Schnittlauch und einer Prise Salz verquirlen.",
       "In 1 TL Öl bei mittlerer Hitze 3–4 Minuten rühren, bis nichts Flüssiges mehr zu sehen ist.",
       "Mit 2 Scheiben Brot essen."] },
-    "ge-abendbrot": { art: "klein", kcal: 380, fuer: 1, tipp: "Knäcke mit Hüttenkäse statt Schnittkäse: viel Eiweiß, wenig Fett.", so: [
+    "ge-abendbrot": { art: "klein", kcal: 420, fuer: 1, z: ["Knäckebrot", "Frischkäse light", "Schnittkäse", "Gurke", "Eier"], tipp: "Knäcke mit Hüttenkäse statt Schnittkäse: viel Eiweiß, wenig Fett.", so: [
       "Ein Ei 10 Minuten hart kochen und abschrecken.",
-      "3 Scheiben Knäckebrot dünn bestreichen und mit 2 Scheiben Käse, Gurke und dem Ei in Scheiben belegen.",
+      "3 Scheiben Knäckebrot dünn mit Frischkäse light bestreichen und mit 2 Scheiben Käse, Gurke und dem Ei in Scheiben belegen.",
       "Dazu eine Kanne Tee, dann wird es auch im Winter gemütlich."] },
-    "ge-couscous": { kcal: 430, fuer: 1, tipp: "Halb so viel Feta und doppelt so viel Gurke.", so: [
+    "ge-couscous": { aus: true, kcal: 430, fuer: 1, tipp: "Halb so viel Feta und doppelt so viel Gurke.", so: [
       "60 g Couscous mit 100 ml kochendem Wasser übergießen und zugedeckt 5 Minuten quellen lassen.",
       "Gurke und eine Tomate selbst klein würfeln, mit Zitronensaft und 1 TL Öl untermischen.",
       "50 g Feta aus der Packung würfeln und in einer kleinen Pfanne 2–3 Minuten erhitzen, bis er weich und heiß ist, dann darüber."] },
-    "ge-bratkartoffeln": { mark: "", kcal: 480, fuer: 1, tipp: "Eine Paprika oder Tomaten mit in die Pfanne, dann ist es fast schon die Bauernpfanne.", alt: "ge2-bauernpfanne", so: [
+    "ge-bratkartoffeln": { mark: "", kcal: 480, bauch: "zwiebel", fuer: 1, tipp: "Eine Paprika oder Tomaten mit in die Pfanne, dann ist es fast schon die Bauernpfanne.", alt: "ge2-bauernpfanne", so: [
       "300 g gekochte Pellkartoffeln vom Vortag in Scheiben schneiden, eine halbe Zwiebel würfeln.",
       "In einer beschichteten Pfanne mit 1 EL Öl bei mittlerer Hitze 10–12 Minuten goldbraun braten, die Zwiebel nach 5 Minuten dazu.",
       "2 Eier verquirlen, darübergießen und rühren, bis sie ganz fest sind."] },
@@ -69,27 +69,28 @@
       "250 g Gnocchi aus dem Kühlregal 2 Minuten in Salzwasser ziehen lassen, bis sie oben schwimmen, und unter den Spinat mischen.",
       "20 g Reibekäse darüber, Deckel drauf und bei kleiner Hitze 3 Minuten ziehen lassen, bis der Käse ganz geschmolzen ist."] },
     "ge-tortellini": { kcal: 380, fuer: 1, tipp: "Eine Handvoll TK-Erbsen oder Möhrenscheiben mitkochen, dann ist mehr Gemüse im Teller.", so: [
-      "400 ml Wasser mit 1 TL Gemüsebrühe aufkochen.",
+      "400 ml Wasser mit ½ TL Gemüsebrühe aufkochen.",
       "125 g Tortellini darin nach Packung garen (frische 2–4 Minuten, getrocknete 10–12).",
-      "1 EL TK-Kräuter die letzte Minute mitkochen."] },
-    "ge-gemuesereis": { mark: "gut", kcal: 390, fuer: 1, tipp: "Ein Ei in der Pfanne mitgerührt bringt Eiweiß dazu.", so: [
+      "1 EL TK-Kräuter die letzten 2 Minuten mitkochen."] },
+    "ge-gemuesereis": { mark: "gut", kcal: 550, fuer: 1, z: ["TK-Gemüsepfanne", "Reis", "Eier", "TK-Petersilie"], tipp: "Naturreis braucht etwas länger und hält dafür länger satt.", so: [
       "60 g Reis nach Packung kochen (weißer etwa 15, Naturreis etwa 25 Minuten).",
       "300 g TK-Gemüsepfanne ohne Soße in 1 TL Öl 8–10 Minuten braten, bis alles richtig heiß und gar ist.",
-      "Mit einem kleinen Schuss Sojasoße und Pfeffer würzen und den Reis untermischen."] },
+      "Mit Pfeffer und Paprika edelsüß würzen, 1 EL TK-Petersilie 2 Minuten mitbraten.",
+      "2 Eier verquirlen, in der Pfanne mitrühren, bis sie ganz fest sind, und den Reis untermischen."] },
     "ge-fischstaebchen": { mark: "", kcal: 580, fuer: 1, tipp: "Zwei Stäbchen weniger und dafür doppelt so viele Erbsen.", alt: "ge2-seelachs", so: [
       "Backofen auf 220 °C vorheizen (Umluft 200 °C), 5 Fischstäbchen auf Backpapier 15–18 Minuten backen, einmal wenden.",
       "Püree nach Packung mit fettarmer Milch statt Butter anrühren.",
       "100 g TK-Erbsen in wenig Wasser 4–5 Minuten kochen."] },
     "ge-linsen": { mark: "selten", kcal: 580, fuer: 1, tipp: "Linsen ja, die Würstchen lieber weg oder Geflügelwürstchen.", alt: "ge2-linsen", so: [
-      "Eine halbe Dose Linsensuppe (400 g) unter Rühren erhitzen, bis sie richtig kocht.",
+      "Die Hälfte einer großen Dose Linsensuppe (400 g) unter Rühren erhitzen, bis sie richtig kocht.",
       "Ein Wiener Würstchen in Scheiben schneiden und 5 Minuten in der Suppe heiß werden lassen.",
       "Mit einer Scheibe Brot essen."] },
-    "ge-pfannkuchen": { mark: "selten", kcal: 500, suess: true, fuer: 1, tipp: "Mit fettarmer Milch und dünn ausgebacken, das Apfelmus ohne Zuckerzusatz.", alt: "ge2-bratapfel", so: [
-      "60 g Mehl, ein Ei, 125 ml Milch und eine Prise Salz glatt rühren und 5 Minuten ruhen lassen. Den rohen Teig nicht naschen.",
+    "ge-pfannkuchen": { mark: "selten", kcal: 500, suess: true, fuer: 1, z: ["Mehl", "Eier", "Fettarme Milch", "Apfelmus"], tipp: "Mit fettarmer Milch und dünn ausgebacken, das Apfelmus ohne Zuckerzusatz.", alt: "ge2-apfelquark", so: [
+      "60 g Mehl, ein Ei, 125 ml fettarme Milch und eine Prise Salz glatt rühren und 5 Minuten ruhen lassen.",
       "In einer beschichteten Pfanne mit je ½ TL Öl zwei dünne Pfannkuchen backen, je Seite etwa 2 Minuten, bis sie ganz durch sind.",
       "Mit 100 g Apfelmus und etwas Zimt essen."] },
-    "ge-milchreis": { mark: "selten", kcal: 530, suess: true, fuer: 2, tipp: "Mit fettarmer Milch und Zimt statt Zucker, die Kirschen bringen genug Süße.", alt: "ge2-haferbrei", so: [
-      "500 ml Milch mit 125 g Milchreis und 1 EL Zucker aufkochen, dann bei kleinster Hitze zugedeckt 30 Minuten quellen lassen, ab und zu umrühren.",
+    "ge-milchreis": { mark: "selten", kcal: 530, suess: true, fuer: 2, z: ["Milchreis", "Fettarme Milch", "Kirschen (Glas)", "Zimt"], tipp: "Mit fettarmer Milch und Zimt statt Zucker, die Kirschen bringen genug Süße.", alt: "ge2-gruetze", so: [
+      "500 ml fettarme Milch mit 125 g Milchreis und 1 EL Zucker aufkochen, dann bei kleinster Hitze zugedeckt 30 Minuten quellen lassen, ab und zu umrühren.",
       "Ein Glas Kirschen abtropfen lassen und die Kirschen in etwas Saft kurz erhitzen.",
       "Mit Zimt und den warmen Kirschen essen. Der Rest hält im Kühlschrank bis morgen."] }
   };
@@ -99,100 +100,102 @@
 /* ---------- Neue leichte Gerichte: warm, einfach, deutsch oder nordisch, höchstens 30 Minuten am Herd ----------
    min = Zeit am Herd (aktiv). Was im Ofen oder Topf von allein gart, steht in „dauer“ dazu. kcal pro Portion. */
 D.gerichte.push(
-  { id: "ge2-haferbrei", art: "klein", name: "Warmer Haferbrei mit Apfel und Zimt", min: 10, halt: "lang", mark: "gut", kcal: 350, fuer: 1, z: ["Haferflocken", "Fettarme Milch", "Äpfel", "Zimt"],
-    tipp: "Ein Löffel Magerquark obendrauf bringt noch mehr Eiweiß.", so: [
+  { id: "ge2-haferbrei", art: "klein", name: "Warmer Haferbrei mit Apfel und Zimt", min: 10, halt: "lang", mark: "gut", kcal: 380, fuer: 1, z: ["Haferflocken", "Fettarme Milch", "Äpfel", "Magerquark", "Zimt"],
+    tipp: "Statt Apfel geht auch eine reife Birne.", so: [
       "50 g Haferflocken mit 250 ml fettarmer Milch aufkochen und unter Rühren 3–4 Minuten köcheln lassen.",
       "Einen halben Apfel schälen, fein würfeln oder reiben und kurz mitkochen.",
-      "Mit Zimt bestreuen."] },
-  { id: "ge2-kabeljau", name: "Kabeljau mit Senfsoße und Salzkartoffeln", min: 25, halt: "frisch", mark: "gut", kcal: 400, fuer: 1, z: ["Kabeljaufilet", "Kartoffeln", "Senf", "Fettarme Milch", "TK-Dill"], so: [
+      "Vom Herd nehmen, 2 EL Magerquark unterrühren und mit Zimt bestreuen."] },
+  { id: "ge2-kabeljau", name: "Kabeljau mit Senfsoße und Salzkartoffeln", kat: "fisch", min: 25, halt: "frisch", mark: "gut", kcal: 400, fuer: 1, z: ["Kabeljau oder Seelachs (TK)", "Kartoffeln", "Senf", "Fettarme Milch", "TK-Dill"], so: [
       "250 g Kartoffeln schälen, vierteln und in Salzwasser etwa 20 Minuten kochen.",
-      "150 ml fettarme Milch mit 1 TL Speisestärke verrühren und aufkochen, 1–2 TL Senf und 1 EL TK-Dill einrühren, 1 Minute köcheln.",
-      "150 g Kabeljaufilet in die Soße legen und mit Deckel bei kleiner Hitze 8–10 Minuten ziehen lassen, bis er innen weiß ist und sich in Blättchen teilt."] },
-  { id: "ge2-seelachs", name: "Seelachs mit Schmorgurken und Dill", min: 25, halt: "frisch", mark: "gut", kcal: 360, fuer: 1, z: ["Seelachsfilet (TK)", "Schmorgurke", "Kartoffeln", "TK-Dill", "Zitrone"], so: [
-      "Den Seelachs am Vortag im Kühlschrank auftauen lassen. 250 g Kartoffeln schälen und etwa 20 Minuten kochen.",
-      "Eine halbe Schmorgurke schälen, entkernen, in Stücke schneiden und in 1 TL Öl mit einem Schluck Wasser 10 Minuten weich schmoren, 1 EL TK-Dill dazu.",
-      "150 g Seelachs auf die Gurken legen, Deckel drauf und 8–10 Minuten garen, bis er innen weiß ist. Ein Spritzer Zitrone drüber."] },
-  { id: "ge2-fischsuppe", name: "Nordische Fischsuppe mit Lauch und Möhren", min: 25, halt: "frisch", mark: "gut", kcal: 360, fuer: 2, z: ["Kabeljaufilet", "Lauch", "Möhren", "Kartoffeln", "Fettarme Milch", "TK-Dill"], so: [
+      "150 ml fettarme Milch mit 2 gestrichenen TL Speisestärke verrühren und aufkochen, 1–2 TL Senf und 1 EL TK-Dill einrühren, 2 Minuten köcheln, mit einer Prise Salz und Pfeffer abschmecken.",
+      "150 g Fischfilet (TK am Vortag im Kühlschrank aufgetaut) in die Soße legen und mit Deckel bei kleiner Hitze 8–10 Minuten ziehen lassen, bis er innen weiß ist und sich in Blättchen teilt."] },
+  { id: "ge2-seelachs", name: "Seelachs mit Schmorgurken und Dill", kat: "fisch", min: 25, halt: "frisch", mark: "gut", kcal: 360, fuer: 1, z: ["Seelachsfilet (TK)", "Schmorgurke", "Kartoffeln", "TK-Dill", "Zitrone"], so: [
+      "250 g Kartoffeln schälen und etwa 20 Minuten kochen.",
+      "Eine halbe Schmorgurke schälen, entkernen, in Stücke schneiden und in 1 TL Öl mit einem Schluck Wasser 10 Minuten weich schmoren, 1 EL TK-Dill dazu. Mit einer Salatgurke geht es auch, dann nur 5 Minuten schmoren.",
+      "150 g Seelachs auf die Gurken legen, Deckel drauf und 8–10 Minuten garen, bis er innen weiß ist. TK-Seelachs geht auch gefroren, dann 15 Minuten. Ein Spritzer Zitrone drüber."] },
+  { id: "ge2-fischsuppe", name: "Nordische Fischsuppe mit Lauch und Möhren", kat: "fisch", min: 25, halt: "frisch", mark: "gut", kcal: 360, fuer: 2, z: ["Kabeljau oder Seelachs (TK)", "Lauch", "Möhren", "Kartoffeln", "Fettarme Milch", "TK-Dill"], so: [
       "Eine Stange Lauch in Ringe, 2 Möhren und 2 Kartoffeln (300 g) in kleine Würfel schneiden und in 1 TL Öl kurz andünsten.",
       "600 ml Wasser mit 1 TL Brühe dazugießen und 12 Minuten köcheln, bis das Gemüse weich ist, dann 200 ml fettarme Milch dazu.",
-      "300 g Kabeljau in Würfeln und 2 EL TK-Dill hineingeben und 5–6 Minuten leise ziehen lassen, bis der Fisch ganz weiß ist.",
+      "300 g Fischfilet (TK am Vortag im Kühlschrank aufgetaut) in Würfeln und 2 EL TK-Dill hineingeben und 5–6 Minuten leise ziehen lassen, bis der Fisch ganz weiß ist.",
       "Den Rest am nächsten Tag einmal richtig aufkochen."] },
-  { id: "ge2-hering", name: "Hering in Tomatensoße mit Pellkartoffeln", min: 25, halt: "lang", mark: "gut", kcal: 540, fuer: 1, z: ["Hering in Tomatensoße (Dose)", "Kartoffeln", "Gurke"], so: [
-      "250 g Kartoffeln mit Schale 20–25 Minuten kochen und pellen.",
-      "Den Hering mit der Soße aus der Dose (200 g) in einem kleinen Topf sanft erwärmen.",
+  { id: "ge2-hering", name: "Hering in Tomatensoße mit Pellkartoffeln", kat: "fisch", min: 25, halt: "lang", mark: "gut", kcal: 380, fuer: 1, z: ["Hering in Tomatensoße (Dose)", "Kartoffeln", "Gurke"], so: [
+      "250 g Kartoffeln mit Schale ohne Salz 20–25 Minuten kochen und pellen.",
+      "Eine halbe Dose Hering mit Soße (100 g) in einem kleinen Topf sanft erwärmen. Den Rest umgefüllt kühlen und in 2 Tagen essen.",
       "Gurke in Scheiben dazu."] },
-  { id: "ge2-huehnersuppe", name: "Hühnersuppe mit Gemüse und Nudeln", min: 30, halt: "mittel", mark: "gut", kcal: 340, fuer: 2, z: ["Hähnchenbrust", "Suppengrün", "Suppennudeln", "TK-Petersilie"], so: [
-      "Ein Bund Suppengrün putzen und klein schneiden, mit 1 Liter Wasser und 1 TL Brühe aufkochen.",
+  { id: "ge2-huehnersuppe", name: "Hühnersuppe mit Gemüse und Nudeln", kat: "suppe", min: 30, halt: "mittel", mark: "gut", kcal: 340, fuer: 2, z: ["Hähnchenbrust", "Suppengrün", "Suppennudeln", "TK-Petersilie", "Lorbeerblatt"],
+    tipp: "Für den Rest die Nudeln getrennt kochen, sonst quellen sie über Nacht auf.", so: [
+      "Ein Bund Suppengrün putzen und klein schneiden, mit 1 Liter Wasser, 1 TL Brühe und einem Lorbeerblatt aufkochen.",
       "250 g Hähnchenbrust im Ganzen hineinlegen und 15–20 Minuten leise köcheln, bis sie innen ganz weiß ist, herausnehmen und klein zupfen.",
-      "80 g Suppennudeln nach Packung in der Suppe garen, Fleisch und 2 EL TK-Petersilie zurück in den Topf und kurz aufkochen."] },
-  { id: "ge2-geschnetzeltes", name: "Puten-Geschnetzeltes mit Champignons und Reis", min: 25, halt: "frisch", mark: "gut", kcal: 520, fuer: 1, z: ["Putenbrust", "Champignons", "Zwiebeln", "Fettarme Milch", "Reis"], so: [
+      "80 g Suppennudeln nach Packung in der Suppe garen, Fleisch und 2 EL TK-Petersilie zurück in den Topf und 2 Minuten mitkochen, das Lorbeerblatt herausnehmen."] },
+  { id: "ge2-geschnetzeltes", name: "Puten-Geschnetzeltes mit Champignons und Reis", kat: "gefluegel", bauch: "pilz", min: 25, halt: "frisch", mark: "gut", kcal: 520, fuer: 1, z: ["Putenbrust", "Champignons", "Zwiebeln", "Fettarme Milch", "Reis"], so: [
       "60 g Reis nach Packung kochen.",
       "125 g Putenbrust in feine Streifen schneiden und in 1 TL Öl 4–5 Minuten rundherum braten, bis nichts Rosa mehr zu sehen ist, herausnehmen.",
-      "Eine halbe Zwiebel und 150 g Champignons klein geschnitten 5 Minuten braten, 150 ml fettarme Milch mit 1 TL Speisestärke dazu, aufkochen, das Fleisch 2 Minuten mitköcheln."] },
-  { id: "ge2-putenbaellchen", name: "Putenbällchen in heller Soße mit Preiselbeeren", min: 30, halt: "frisch", mark: "gut", kcal: 520, fuer: 2, z: ["Putenhack", "Haferflocken", "Zwiebeln", "Kartoffeln", "Fettarme Milch", "Preiselbeeren (Glas)"], so: [
+      "Eine halbe Zwiebel und 150 g Champignons klein geschnitten 5 Minuten braten, 150 ml fettarme Milch mit 1 TL Speisestärke dazu, aufkochen, das Fleisch 2 Minuten mitköcheln. Mit Pfeffer, Paprika edelsüß und einer Prise Salz abschmecken."] },
+  { id: "ge2-putenbaellchen", name: "Putenbällchen in heller Soße mit Preiselbeeren", kat: "gefluegel", min: 30, halt: "frisch", mark: "gut", kcal: 520, fuer: 2, z: ["Putenhack", "Haferflocken", "Zwiebeln", "Kartoffeln", "Fettarme Milch", "Preiselbeeren (Glas)"], so: [
       "500 g Kartoffeln schälen und etwa 20 Minuten kochen.",
-      "250 g Putenhack mit 2 EL Haferflocken, einer halben fein gewürfelten Zwiebel, Pfeffer und einer Prise Salz verkneten, mit nassen Händen walnussgroße Bällchen formen. Danach Hände und Brett gründlich waschen.",
+      "2 EL Haferflocken in 3 EL Milch 5 Minuten einweichen. 250 g Putenhack mit den Flocken, einer halben fein gewürfelten Zwiebel, Pfeffer und einer Prise Salz verkneten, mit nassen Händen walnussgroße Bällchen formen. Danach Hände und Brett gründlich waschen.",
       "400 ml Wasser mit 1 TL Brühe aufkochen, die Bällchen hineinlegen und 12 Minuten leise ziehen lassen, bis sie innen nicht mehr rosa sind.",
       "200 ml fettarme Milch mit 1 EL Speisestärke einrühren und aufkochen. Mit einem Löffel Preiselbeeren essen."] },
-  { id: "ge2-kohlrabi", name: "Kohlrabi in heller Soße, Kartoffeln und Putenschnitzel", min: 25, halt: "mittel", mark: "gut", kcal: 490, fuer: 1, z: ["Kohlrabi", "Kartoffeln", "Putenschnitzel", "Fettarme Milch", "TK-Petersilie"], so: [
-      "250 g Kartoffeln schälen und etwa 20 Minuten kochen. Einen Kohlrabi schälen, in Stifte schneiden und in wenig Salzwasser 10 Minuten weich kochen.",
+  { id: "ge2-kohlrabi", name: "Kohlrabi in heller Soße, Kartoffeln und Putenschnitzel", kat: "gefluegel", min: 25, halt: "mittel", mark: "gut", kcal: 490, fuer: 1, z: ["Kohlrabi", "Kartoffeln", "Putenschnitzel", "Fettarme Milch", "TK-Petersilie"], so: [
+      "250 g Kartoffeln schälen und in wenig Salzwasser aufsetzen. Einen Kohlrabi schälen, in Stifte schneiden und nach 10 Minuten zu den Kartoffeln in denselben Topf geben, zusammen noch 10 Minuten weich kochen.",
       "Ein Putenschnitzel (125 g) in 1 TL Öl je Seite 3–4 Minuten braten, bis es innen weiß ist.",
-      "100 ml Kohlrabiwasser und 100 ml fettarme Milch mit 1 TL Speisestärke aufkochen, Kohlrabi und 1 EL TK-Petersilie hinein, 1 Minute köcheln."] },
-  { id: "ge2-blumenkohl", name: "Blumenkohl mit Petersilien-Kartoffeln", min: 25, halt: "mittel", mark: "gut", kcal: 430, fuer: 1, z: ["Blumenkohl", "Kartoffeln", "TK-Petersilie", "Fettarme Milch", "Reibekäse"],
-    tipp: "Ein gekochtes Ei oder etwas Hähnchen dazu bringt mehr Eiweiß.", so: [
+      "100 ml Kochwasser und 100 ml fettarme Milch mit 1 TL Speisestärke aufkochen, Kohlrabi und 1 EL TK-Petersilie hinein, 2 Minuten köcheln."] },
+  { id: "ge2-blumenkohl", name: "Blumenkohl mit Petersilien-Kartoffeln", kat: "ohne", min: 25, halt: "mittel", mark: "gut", kcal: 430, fuer: 1, z: ["Blumenkohl", "Kartoffeln", "TK-Petersilie", "Fettarme Milch", "Reibekäse"],
+    tipp: "Ein gekochtes Ei dazu bringt mehr Eiweiß. Die andere Hälfte Blumenkohl hält 4–5 Tage, gleich ein zweites Mal einplanen, oder TK-Blumenkohl nehmen.", so: [
       "Einen halben Blumenkohl (400 g) in Röschen teilen und mit 250 g geschälten Kartoffelstücken in Salzwasser 15–20 Minuten weich kochen.",
-      "150 ml fettarme Milch mit 1 TL Speisestärke aufkochen und 20 g Reibekäse darin schmelzen lassen, bis die Soße glatt ist.",
-      "Die Kartoffeln abgießen und mit 1 EL TK-Petersilie auf der heißen Platte kurz schwenken, die Soße über den Blumenkohl."] },
-  { id: "ge2-spinat", name: "Blattspinat mit Salzkartoffeln und Ei", min: 20, halt: "lang", mark: "gut", kcal: 450, fuer: 1, z: ["TK-Blattspinat", "Kartoffeln", "Eier", "Zwiebeln"],
-    tipp: "Gehackter Spinat geht genauso und ist noch zarter.", so: [
+      "150 ml fettarme Milch mit 1 TL Speisestärke aufkochen, 1 EL TK-Petersilie hinein und 2 Minuten köcheln, 20 g Reibekäse darin schmelzen lassen, bis die Soße glatt ist.",
+      "Kartoffeln und Blumenkohl abgießen, die Soße darüber."] },
+  { id: "ge2-spinat", name: "Spinat mit Salzkartoffeln und Ei", kat: "ohne", min: 20, halt: "lang", mark: "gut", kcal: 450, fuer: 1, z: ["Gehackter TK-Spinat", "Kartoffeln", "Eier", "Zwiebeln"],
+    tipp: "Ein Klecks Magerquark im Spinat macht ihn cremig, ganz ohne Sahne.", so: [
       "250 g Kartoffeln schälen und etwa 20 Minuten kochen, 2 Eier 10 Minuten hart kochen.",
-      "Eine halbe Zwiebel fein würfeln und in 1 TL Öl glasig dünsten, 300 g TK-Blattspinat dazu und mit Deckel 8–10 Minuten garen, bis er richtig heiß ist.",
+      "Eine halbe Zwiebel fein würfeln und in 1 TL Öl glasig dünsten, 300 g gehackten TK-Spinat dazu und mit Deckel 8–10 Minuten garen, bis er richtig heiß ist.",
       "Mit Pfeffer, Muskat und wenig Salz würzen, die Eier pellen und halbieren."] },
-  { id: "ge2-bauernpfanne", name: "Kartoffel-Gemüse-Pfanne mit Spiegelei", min: 25, halt: "mittel", mark: "gut", kcal: 440, fuer: 1, z: ["Kartoffeln", "Paprika", "Zwiebeln", "Eier", "TK-Schnittlauch"], so: [
+  { id: "ge2-bauernpfanne", name: "Kartoffel-Gemüse-Pfanne mit Spiegelei", kat: "ohne", min: 25, halt: "mittel", mark: "gut", kcal: 520, fuer: 1, z: ["Kartoffeln", "Paprika", "Zwiebeln", "Eier", "TK-Schnittlauch"], so: [
       "300 g gekochte Kartoffeln vom Vortag würfeln, eine Paprika und eine halbe Zwiebel klein schneiden.",
-      "Die Kartoffeln in 2 TL Öl in einer beschichteten Pfanne 8 Minuten braten, Paprika und Zwiebel dazu und 5 Minuten weiterbraten, bis die Paprika weich ist.",
-      "Ein Ei daneben in die Pfanne schlagen, 1 EL TK-Schnittlauch drüber, Deckel drauf und etwa 5 Minuten braten, bis auch das Eigelb fest ist."] },
-  { id: "ge2-linsen", name: "Möhren-Linsen-Eintopf", min: 25, halt: "lang", mark: "gut", kcal: 390, fuer: 2, z: ["Rote Linsen", "Möhren", "Kartoffeln", "Zwiebeln", "Gemüsebrühe"], so: [
+      "Die Kartoffeln in 2 TL Öl in einer beschichteten Pfanne 8 Minuten braten, Paprika und Zwiebel dazu und mit Deckel 6–8 Minuten schmoren, bis die Paprika ganz weich ist.",
+      "1 EL TK-Schnittlauch unter die Kartoffeln rühren, 2 Eier daneben in die Pfanne schlagen, Deckel drauf und etwa 5 Minuten braten, bis auch das Eigelb fest ist."] },
+  { id: "ge2-linsen", name: "Möhren-Linsen-Eintopf", kat: "suppe", min: 25, halt: "lang", mark: "gut", kcal: 390, fuer: 2, z: ["Rote Linsen", "Möhren", "Kartoffeln", "Zwiebeln", "Gemüsebrühe"], so: [
       "Eine Zwiebel würfeln, 2 Möhren und 2 Kartoffeln (300 g) klein schneiden und in 1 TL Öl andünsten.",
       "125 g rote Linsen im Sieb abspülen, mit 700 ml Wasser und 1 TL Brühe dazugeben und 12–15 Minuten köcheln, bis alles weich ist.",
       "Wer mag, die Hälfte mit dem Pürierstab sämig mixen. Mit Pfeffer und einem Spritzer Zitrone abschmecken."] },
-  { id: "ge2-erbsensuppe", name: "Schnelle grüne Erbsensuppe", min: 20, halt: "lang", mark: "gut", kcal: 310, fuer: 2, z: ["TK-Erbsen", "Kartoffeln", "Zwiebeln", "Gemüsebrühe", "Magerquark"], so: [
+  { id: "ge2-erbsensuppe", name: "Schnelle grüne Erbsensuppe", kat: "suppe", min: 20, halt: "lang", mark: "gut", kcal: 310, fuer: 2, z: ["TK-Erbsen", "Kartoffeln", "Zwiebeln", "Gemüsebrühe", "Magerquark"], so: [
       "Eine Zwiebel und eine Kartoffel (150 g) würfeln und in 1 TL Öl andünsten.",
       "450 g TK-Erbsen und 600 ml Wasser mit 1 TL Brühe dazu und 10 Minuten kochen.",
-      "Fein pürieren, 100 g Magerquark einrühren und noch einmal heiß werden lassen. Majoran oder Petersilie kurz mitkochen, wenn welche da ist."] },
-  { id: "ge2-kartoffelsuppe", name: "Kartoffelsuppe mit Majoran, ohne Speck", min: 30, halt: "lang", mark: "gut", kcal: 280, fuer: 2, z: ["Kartoffeln", "Möhren", "Lauch", "Gemüsebrühe", "Majoran"],
-    tipp: "Ein Klecks Magerquark oder ein paar Scheiben Geflügelwürstchen machen sie eiweißreicher.", so: [
+      "Fein pürieren, 100 g Magerquark einrühren und noch einmal heiß werden lassen. Majoran oder Petersilie 2 Minuten mitkochen, wenn welche da ist."] },
+  { id: "ge2-kartoffelsuppe", name: "Kartoffelsuppe mit Majoran, ohne Speck", kat: "suppe", min: 30, halt: "lang", mark: "gut", kcal: 310, fuer: 2, z: ["Kartoffeln", "Möhren", "Lauch", "Magerquark", "Gemüsebrühe", "Majoran"],
+    tipp: "Eine Scheibe Vollkornbrot mit Hüttenkäse dazu.", so: [
       "600 g Kartoffeln, eine Möhre und eine halbe Stange Lauch klein schneiden und in 1 TL Öl andünsten.",
       "800 ml Wasser mit 1 TL Brühe dazugießen und 20 Minuten köcheln, bis alles weich ist.",
-      "Grob stampfen oder halb pürieren, mit 1 TL Majoran und Pfeffer würzen."] },
-  { id: "ge2-haferbratlinge", name: "Haferbratlinge mit Möhren und Kräuterquark", min: 25, halt: "mittel", mark: "gut", kcal: 420, fuer: 2, z: ["Haferflocken", "Möhren", "Zwiebeln", "Eier", "Magerquark", "Frischer Schnittlauch"], so: [
-      "120 g Haferflocken mit 200 ml heißer Brühe übergießen und 10 Minuten quellen lassen.",
-      "Eine Möhre fein reiben, eine halbe Zwiebel fein würfeln, beides mit einem Ei unter die Flocken kneten und 6 flache Bratlinge formen.",
-      "In einer beschichteten Pfanne mit 1 EL Öl je Seite 4–5 Minuten braten, bis sie fest und innen durch sind.",
+      "Grob stampfen oder halb pürieren, mit 1 TL Majoran und Pfeffer würzen.",
+      "Zum Schluss 150 g Magerquark einrühren, nicht mehr kochen."] },
+  { id: "ge2-haferbratlinge", name: "Haferbratlinge mit Möhren und Kräuterquark", kat: "ohne", min: 25, halt: "mittel", mark: "gut", kcal: 420, fuer: 2, z: ["Haferflocken", "Möhren", "Zwiebeln", "Eier", "Magerquark", "Frischer Schnittlauch"], so: [
+      "120 g zarte Haferflocken mit 200 ml heißem Wasser und ½ TL Brühe übergießen und 10 Minuten quellen lassen.",
+      "Eine Möhre fein reiben, eine halbe Zwiebel fein würfeln, beides mit einem Ei unter die Flocken kneten und 6 flache Bratlinge fest andrücken.",
+      "In einer beschichteten Pfanne mit 1 EL Öl je Seite 4–5 Minuten braten, erst wenden, wenn sie unten braun sind, bis sie fest und innen durch sind.",
       "250 g Magerquark mit etwas Wasser glatt rühren, gewaschenen Schnittlauch klein schneiden und unterrühren."] },
-  { id: "ge2-ofenkartoffel", dauerWo: "im Ofen", name: "Ofenkartoffel mit Kräuterquark und Brokkoli", min: 10, dauer: 50, halt: "mittel", mark: "gut", kcal: 390, fuer: 1, z: ["Große Kartoffeln", "Magerquark", "Brokkoli", "Frischer Schnittlauch"], so: [
+  { id: "ge2-ofenkartoffel", dauerWo: "im Ofen", name: "Ofenkartoffel mit Kräuterquark und Brokkoli", kat: "ohne", tipp: "Gleich zwei backen, die zweite gibt morgen Bratkartoffeln.", min: 10, dauer: 50, halt: "mittel", mark: "gut", kcal: 390, fuer: 1, z: ["Große Kartoffeln", "Magerquark", "Brokkoli", "Frischer Schnittlauch"], so: [
       "Backofen auf 200 °C vorheizen (Umluft 180 °C). Eine große Kartoffel (300 g) waschen, mehrmals einstechen und 45–60 Minuten backen, bis sie innen weich ist.",
       "200 g Brokkoli in Röschen in wenig Salzwasser 6–8 Minuten garen.",
       "150 g Magerquark mit einem Schuss Wasser, gewaschenem Schnittlauch, Pfeffer und einer Prise Salz glatt rühren, die Kartoffel aufschneiden und füllen."] },
-  { id: "ge2-graupen", dauerWo: "im Topf", name: "Graupeneintopf mit Wurzelgemüse", min: 15, dauer: 40, halt: "lang", mark: "gut", kcal: 270, fuer: 2, z: ["Perlgraupen", "Möhren", "Sellerie", "Lauch", "Gemüsebrühe"],
-    tipp: "Mit einer gewürfelten Hähnchenbrust, die letzten 15 Minuten mitgekocht, wird ein richtiges Mittagessen daraus.", so: [
+  { id: "ge2-graupen", dauerWo: "im Topf", name: "Graupeneintopf mit Wurzelgemüse und Hähnchen", kat: "suppe", min: 15, dauer: 40, halt: "mittel", mark: "gut", kcal: 380, fuer: 2, z: ["Perlgraupen", "Möhren", "Sellerie", "Lauch", "Hähnchenbrust", "Gemüsebrühe"], so: [
       "2 Möhren, ein Stück Sellerie (100 g) und eine halbe Stange Lauch klein schneiden und in 1 TL Öl andünsten.",
-      "100 g Perlgraupen und 1 Liter Wasser mit 1 TL Brühe dazu, zugedeckt 35–40 Minuten leise köcheln, bis die Graupen weich sind.",
-      "Petersilie kurz mitkochen, mit Pfeffer abschmecken. Der Rest hält im Kühlschrank bis morgen, dann einmal richtig aufkochen."] },
-  { id: "ge2-wirsing", name: "Wirsing-Kartoffel-Topf mit Hähnchen", min: 30, halt: "mittel", mark: "gut", kcal: 370, fuer: 2, z: ["Wirsing", "Kartoffeln", "Hähnchenbrust", "Zwiebeln", "Gemüsebrühe"], so: [
+      "100 g Perlgraupen und 1 Liter Wasser mit 1 TL Brühe dazu, zugedeckt 35–40 Minuten leise köcheln, bis die Graupen weich sind. 250 g Hähnchenbrust in Würfeln die letzten 15 Minuten mitköcheln, bis sie innen weiß sind.",
+      "Wer mag, Petersilie 2 Minuten mitkochen, mit Pfeffer abschmecken. Der Rest hält im Kühlschrank bis morgen, dann einmal richtig aufkochen."] },
+  { id: "ge2-wirsing", name: "Wirsing-Kartoffel-Topf mit Hähnchen", kat: "suppe", tipp: "Der halbe Wirsing, der übrig bleibt, hält 4–5 Tage im Kühlschrank. Gleich ein zweites Mal einplanen?", min: 30, halt: "mittel", mark: "gut", kcal: 370, fuer: 2, z: ["Wirsing", "Kartoffeln", "Hähnchenbrust", "Zwiebeln", "Gemüsebrühe"], so: [
       "Einen halben Wirsing (400 g) in feine Streifen, 400 g Kartoffeln in Würfel und eine Zwiebel klein schneiden.",
       "250 g Hähnchenbrust in Würfeln in 1 TL Öl 5 Minuten rundherum anbraten, die Zwiebel dazu.",
       "Kartoffeln, Wirsing, 400 ml Wasser mit 1 TL Brühe und eine Prise Kümmel dazu, zugedeckt 15–20 Minuten köcheln, bis alles weich und das Fleisch durch ist."] },
-  { id: "ge2-bratapfel", dauerWo: "im Ofen", art: "klein", name: "Bratapfel mit Haferflocken und Zimt", min: 10, dauer: 25, halt: "lang", mark: "gut", kcal: 200, fuer: 1, z: ["Äpfel", "Haferflocken", "Zimt", "Rosinen"], so: [
+  { id: "ge2-bratapfel", dauerWo: "im Ofen", art: "klein", name: "Bratapfel mit Haferflocken und Zimt", min: 10, dauer: 25, halt: "lang", mark: "gut", kcal: 300, fuer: 1, z: ["Äpfel", "Haferflocken", "Zimt", "Rosinen", "Magerquark"], so: [
       "Backofen auf 180 °C vorheizen (Umluft 160 °C). Einen großen Apfel waschen und das Kerngehäuse ausstechen.",
       "1 EL Haferflocken, 1 TL Rosinen, Zimt und wer mag 1 TL Honig mischen und in den Apfel füllen.",
-      "In einer kleinen Form mit einem Schluck Wasser 25 Minuten backen, bis der Apfel weich ist."] },
+      "In einer kleinen Form mit einem Schluck Wasser 25 Minuten backen, bis der Apfel weich ist.",
+      "Mit 150 g Magerquark essen, mit etwas Milch glatt gerührt."] },
   /* Wintergebäck. Ohne Rum, Guss aus Puderzucker und Zitronensaft statt rohem Eiweiß, Mandeln gehackt (Stoma: gut kauen). Ein Blech, etwa 30 Stücke. */
-  { id: "ge2-berlinerbrot", dauerWo: "im Ofen", name: "Berliner Brot (ein Blech Wintergebäck)", min: 30, dauer: 25, halt: "lang", mark: "selten", kcal: 120, kcalStueck: true, suess: true, fuer: 0,
-    z: ["Mehl", "Zucker", "Eier", "Gehackte Mandeln", "Kakao", "Zimt", "Lebkuchengewürz", "Puderzucker", "Zitrone"],
+  { id: "ge2-berlinerbrot", dauerWo: "im Ofen", name: "Berliner Brot (ein Blech Wintergebäck)", min: 30, dauer: 25, halt: "lang", mark: "selten", kcal: 120, kcalStueck: true, suess: true, fuer: 0, bauch: "nuss",
+    z: ["Mehl", "Zucker", "Eier", "Gehackte Mandeln", "Kakao", "Zimt", "Lebkuchengewürz", "Backpulver", "Fettarme Milch", "Puderzucker", "Zitrone"],
     tipp: "Klein geschnitten reicht ein Stück zum Kaffee, und mit etwas weniger Zucker im Teig schmeckt es immer noch nach Winter.", alt: "ge2-bratapfel", so: [
       "Backofen auf 180 °C vorheizen (Umluft 160 °C). 2 Eier mit 200 g Zucker schaumig rühren.",
-      "250 g Mehl, 1 TL Backpulver, 2 EL Kakao, 1 TL Zimt, 2 TL Lebkuchengewürz, 200 g gehackte Mandeln und 3–4 EL Milch unterkneten. Den rohen Teig nicht naschen.",
+      "250 g Mehl, 1 TL Backpulver, 2 EL Kakao, 1 TL Zimt, 2 TL Lebkuchengewürz, 200 g gehackte Mandeln und 3–4 EL Milch unterkneten. Genascht wird erst, wenn es gebacken ist.",
       "Den Teig auf Backpapier etwa 1 cm dick ausrollen und 20–25 Minuten backen.",
       "150 g Puderzucker mit 2–3 EL Zitronensaft glatt rühren, auf das noch warme Gebäck streichen, abkühlen lassen und in etwa 30 Stücke schneiden."] },
   /* Ergänzt vom Prüfteam Essen-Fach (27.12.): eiweißreiche kleine Mahlzeiten und ein Klassiker mit heller Soße */
@@ -204,12 +207,43 @@ D.gerichte.push(
       "2 Scheiben Vollkornbrot mit einem halben Becher Hüttenkäse (100 g) bestreichen.",
       "Eine Tomate in Scheiben darauflegen, gewaschenen Schnittlauch drüberschneiden, ein wenig Pfeffer.",
       "Den angebrochenen Hüttenkäse gut verschlossen kühlen und in zwei Tagen aufbrauchen."] },
-  { id: "ge2-frikassee", name: "Leichtes Hühnerfrikassee mit Reis", min: 30, halt: "frisch", mark: "gut", kcal: 510, fuer: 2, z: ["Hähnchenbrust", "Champignons", "TK-Erbsen und Möhren", "Fettarme Milch", "Reis", "Zitrone"], so: [
+  { id: "ge2-frikassee", name: "Leichtes Hühnerfrikassee mit Reis", kat: "gefluegel", bauch: "pilz", min: 30, halt: "frisch", mark: "gut", kcal: 510, fuer: 2, z: ["Hähnchenbrust", "Champignons", "TK-Erbsen und Möhren", "Fettarme Milch", "Reis", "Zitrone"], so: [
       "120 g Reis nach Packung kochen.",
-      "300 g Hähnchenbrust in Würfeln in 500 ml Wasser mit 1 TL Brühe 10 Minuten leise köcheln, bis das Fleisch innen weiß ist.",
-      "200 g Champignons in Scheiben und 150 g TK-Erbsen und Möhren dazu und 5 Minuten mitkochen.",
-      "200 ml fettarme Milch mit 2 EL Speisestärke verrühren, einrühren und aufkochen, bis die Soße bindet. Mit Zitronensaft, Pfeffer und wenig Salz abschmecken."] }
+      "300 g Hähnchenbrust in Würfeln in 350 ml Wasser mit 1 TL Brühe 10 Minuten leise köcheln, bis das Fleisch innen weiß ist.",
+      "200 g Champignons klein geschnitten und 150 g TK-Erbsen und Möhren dazu und 5 Minuten mitkochen.",
+      "200 ml fettarme Milch mit 2 EL Speisestärke verrühren, einrühren und aufkochen, bis die Soße bindet. Mit Zitronensaft, Pfeffer, Muskat und wenig Salz abschmecken."] },
+  /* Runde 2 (27.12. abends, Gremium): Klassiker, die Rita kennt. Eiweiß im Rezept, höchstens 30 Minuten am Herd. */
+  { id: "ge2-senfeier", name: "Senfeier mit Salzkartoffeln", min: 25, halt: "mittel", mark: "", kcal: 430, fuer: 1, z: ["Eier", "Kartoffeln", "Senf", "Fettarme Milch", "TK-Petersilie"],
+    tipp: "Ein Ei und dafür ein Klecks Magerquark in die Soße.", so: [
+      "250 g Kartoffeln schälen, vierteln und in wenig Salzwasser etwa 20 Minuten kochen. 2 Eier 10 Minuten hart kochen, abschrecken und pellen.",
+      "250 ml fettarme Milch mit 2 gestrichenen TL Speisestärke verrühren und unter Rühren aufkochen.",
+      "2 TL mittelscharfen Senf und 1 EL TK-Petersilie einrühren und 2 Minuten leise köcheln, mit Pfeffer und einer Prise Zucker abschmecken.",
+      "Die Eier halbieren und in der Soße warm werden lassen."] },
+  { id: "ge2-putenbouletten", name: "Putenbouletten mit warmem Kartoffelsalat", kat: "gefluegel", bauch: "zwiebel", min: 30, halt: "frisch", mark: "gut", kcal: 500, fuer: 2,
+    z: ["Putenhack", "Kartoffeln", "Eier", "Haferflocken", "Zwiebeln", "Senf", "TK-Schnittlauch"], so: [
+      "600 g Kartoffeln mit Schale etwa 20 Minuten kochen. 2 EL Haferflocken in 3 EL Wasser 5 Minuten einweichen.",
+      "250 g Putenhack mit den Flocken, einem Ei, 1 TL Senf, Pfeffer und einer Prise Salz verkneten und 4 flache Bouletten formen. Danach Hände und Brett gründlich waschen.",
+      "In 2 TL Öl bei mittlerer Hitze je Seite 5–6 Minuten braten, bis sie innen nicht mehr rosa sind.",
+      "Eine Zwiebel fein würfeln und in 150 ml Wasser mit ½ TL Brühe 3 Minuten kochen, 1 EL TK-Schnittlauch 2 Minuten mitkochen, dann 2 EL Essig und 1 EL Öl dazu. Die Kartoffeln pellen, in Scheiben schneiden und warm untermischen."] },
+  { id: "ge2-rotbarsch", kurz: "Fischfilet", name: "Rotbarsch- oder Schollenfilet natur mit Gurkensalat", kat: "fisch", min: 25, halt: "frisch", mark: "gut", kcal: 380, fuer: 1,
+    z: ["Rotbarsch- oder Schollenfilet", "Kartoffeln", "Gurke", "Joghurt 1,5 %", "Zitrone", "Frischer Dill"], so: [
+      "200 g Kartoffeln schälen, vierteln und in wenig Salzwasser etwa 20 Minuten kochen.",
+      "Eine halbe Gurke waschen, selbst in dünne Scheiben schneiden und mit 3 EL Joghurt, einem Spritzer Zitrone, Pfeffer und gewaschenem, klein geschnittenem Dill anmachen.",
+      "150 g Fischfilet trocken tupfen, leicht salzen und in 1 TL Öl bei mittlerer Hitze je Seite 3–4 Minuten braten, bis es innen weiß ist und sich in Blättchen teilt."] },
+  { id: "ge2-steckrueben", name: "Steckrübeneintopf mit Möhren und Hähnchen", kat: "suppe", min: 30, halt: "mittel", mark: "gut", kcal: 380, fuer: 2,
+    z: ["Steckrübe", "Möhren", "Kartoffeln", "Hähnchenbrust", "Zwiebeln", "Gemüsebrühe", "TK-Petersilie"], so: [
+      "Eine kleine Steckrübe (500 g) schälen und würfeln, 2 Möhren und 300 g Kartoffeln klein schneiden, eine Zwiebel würfeln.",
+      "250 g Hähnchenbrust in Würfeln in 1 TL Öl 5 Minuten rundherum anbraten, die Zwiebel kurz mit.",
+      "Das Gemüse und 500 ml Wasser mit 1 TL Brühe dazu und zugedeckt 20 Minuten köcheln, bis alles weich und das Fleisch innen weiß ist.",
+      "Mit dem Stampfer ein paar Mal grob untereinanderdrücken, 1 EL TK-Petersilie 2 Minuten mitkochen, mit Pfeffer und Muskat abschmecken."] },
+  { id: "ge2-gruetze", art: "klein", name: "Warme Rote Grütze mit Magerquark", min: 10, halt: "lang", mark: "gut", kcal: 220, fuer: 1, z: ["TK-Beerenmischung", "Magerquark"], so: [
+      "150 g TK-Beerenmischung mit 50 ml Wasser aufkochen und 2 Minuten richtig sprudelnd kochen lassen.",
+      "1 gestrichenen TL Speisestärke in 1 EL kaltem Wasser glatt rühren, einrühren und kurz aufkochen, bis die Grütze bindet. Wer mag, 1 TL Zucker dazu.",
+      "150 g Magerquark mit etwas Milch cremig rühren und die warme Grütze darübergeben."] }
 );
+/* Zwischenzeilen in „Leicht und warm“ (essen.js esKat): fisch, gefluegel, suppe, ohne */
+(function () { const K = { "ge-lachs": "fisch", "ge-haehnchen": "gefluegel", "ge-quark": "ohne", "ge-gemuesereis": "ohne" };
+  for (const g of D.gerichte || []) if (K[g.id] && !g.kat) g.kat = K[g.id]; })();
 
 /* ---------- Zutaten: ein Satz beim Antippen (erste passende Regel zählt, deshalb Besonderes vor Allgemeinem) ---------- */
 D.zutatInfo = [
@@ -222,7 +256,7 @@ D.zutatInfo = [
   [/linsen|erbsen|bohnen/i, "Hülsenfrüchte bringen Eiweiß und Ballaststoffe mit und halten lange satt, fast ohne Fett."],
   [/matjes|rollmops|bismarck/i, "Matjes und Rollmops sind roh eingelegt. Für dich lieber Hering aus der Dose oder gebratenen Fisch."],
   [/hering/i, "Hering ist ein fetter Seefisch mit Omega-3-Fetten. Aus der Dose ist er schon durchgegart, Matjes und Rollmops dagegen sind roh eingelegt."],
-  [/kabeljau|seelachs|fischfilet|scholle/i, "Kabeljau und Seelachs sind mager und voller Eiweiß. Durchgegart ist der Fisch, wenn er innen weiß ist und sich in Blättchen teilt."],
+  [/kabeljau|seelachs|fischfilet|scholle|rotbarsch/i, "Kabeljau, Seelachs und Scholle sind mager und voller Eiweiß. Durchgegart ist der Fisch, wenn er innen weiß ist und sich in Blättchen teilt."],
   [/lachs|makrele/i, "Fetter Seefisch bringt Omega-3-Fette mit. Für dich am besten gebraten oder gedünstet, Räucherlachs nur erhitzt."],
   [/fischstäbchen/i, "Die Panade saugt in der Pfanne viel Fett auf. Im Ofen bleibt sie knusprig und leichter."],
   [/magerquark|hüttenkäse/i, "Viel Eiweiß, kaum Fett. Angebrochen gut gekühlt in zwei, drei Tagen aufbrauchen."],
@@ -267,6 +301,8 @@ D.zutatInfo = [
   [/brühe/i, "Brühe ist oft recht salzig. Ein Teelöffel reicht für einen halben Liter."],
   [/sojasoße/i, "Sojasoße ist sehr salzig, ein Schuss reicht."],
   [/mandeln|nüsse|walnüsse/i, "Nüsse und Mandeln haben gute Fette, eine kleine Handvoll ist genug. Gehackt und gut gekaut sind sie leichter für den Bauch."],
+  [/tk-beeren|beerenmischung/i, "Tiefgekühlte Beeren 2 Minuten sprudelnd kochen, dann sind sie für dich sicher und schmecken nach Sommer."],
+  [/steckrübe/i, "Steckrüben sind ein Berliner Winterklassiker, mild, satt machend und fast ohne Fett."],
   [/kakao/i, "Backkakao ist ungesüßt. Die Süße im Gebäck kommt vom Zucker."],
   [/zucker|schokolade/i, "Viel Zucker, besonders in süßen Getränken, macht auch der Leber zu schaffen. Zimt täuscht die Zunge ein bisschen."],
   [/zimt|lebkuchengewürz/i, "Zimt schmeckt süß, ohne Zucker zu sein."],
@@ -287,13 +323,14 @@ D.ekRisiko = [
 
 /* Kurz und leise unter der Gerichteliste („Gut zu wissen“, aufklappbar) */
 D.essenWissen = [
-  "Für deine Küche: Fisch, Fleisch und Eier ganz durchgaren, Käse aus pasteurisierter Milch, Tiefgekühltes immer kochen.",
-  "Lieber nicht: kalter Räucherlachs, Matjes, Mett, Rohmilchkäse und rohe Sprossen.",
+  "Fisch, Fleisch und Eier ganz durchgaren, Tiefgekühltes kochen. Lieber nicht: kalter Räucherfisch, Matjes, Mett, Rohmilchkäse, Sprossen.",
   "Grapefruit und Pomelo vertragen sich mit manchen Tabletten nicht. Eine Orange schmeckt fast genauso winterlich.",
   "Ein bisschen Eiweiß zu jeder Mahlzeit, ob Quark, Fisch, Ei oder Linsen, hält die Muskeln bei Kräften.",
   "Butter, Sahne, Wurst und fetter Käse treiben das Cholesterin eher hoch als ein Ei. In die Pfanne lieber Raps- oder Olivenöl.",
-  "Süße Getränke und Säfte machen der Leber zu schaffen, Wein und Bier ebenso. Kaffee darf bleiben, er scheint ihr sogar gutzutun.",
-  "Pilze, Nüsse, Paprika und Orangen klein schneiden und gut kauen, dazu über den Tag viel trinken. Dann hat es der Bauch leichter.",
+  "Salz steckt vor allem in Brot, Wurst, Käse und Fertigem. Mit Kräutern, Zitrone und Senf reicht weniger.",
+  "Über den Tag gut 1,5 Liter trinken, Wasser oder Tee. Bei einem Dünndarm-Stoma gilt beim Salz und Trinken manchmal anderes, das weiß deine Stomaberatung.",
+  "Süße Getränke und Säfte machen der Leber zu schaffen, Wein und Bier noch mehr, am besten lässt du sie weg. Kaffee darf bleiben, gern ohne viel Zucker.",
+  "Pilze, Nüsse, Paprika und Orangen klein schneiden und gut kauen, dann hat es der Bauch leichter.",
   "Reste schnell in den Kühlschrank und innerhalb von ein, zwei Tagen richtig heiß aufgewärmt essen."
 ];
 
@@ -313,6 +350,19 @@ D.blaehtIds = ["ge-linsen", "ge2-linsen", "ge2-erbsensuppe", "ge2-wirsing", "ge2
 D.blaehtRe = "linsen|erbsen|bohnen|kichererbsen|wirsing|kohl|kraut|blumenkohl|brokkoli|rosenkohl|zwiebelsuppe|zwiebelkuchen";
 D.blaehtKurz = "kann blähen";
 D.blaehtSatz = "Kann den Bauch blähen: lieber eine kleine Portion, gut kauen und ein wenig Kümmel mitkochen.";
+/* Runde 2 (Blindtest): Welle auch bei Pilzen, Mandeln und viel Zwiebel. Feld bauch am Gericht: "pilz" | "nuss" | "zwiebel" (essen.js esBauch) */
+D.bauchArten = {
+  pilz: { kurz: "gut kauen", satz: "Pilze klein schneiden und gut kauen, dann hat es der Bauch leichter." },
+  nuss: { kurz: "gut kauen", satz: "Mandeln gehackt nehmen und gut kauen, dann hat es der Bauch leichter." },
+  zwiebel: { kurz: "kann blähen", satz: "Viel Zwiebel kann blähen: lieber etwas weniger nehmen und weich dünsten." }
+};
+/* Süßes, wenn Hühnchens großes „Finger weg“ gerade Pause hat: eine leise Zeile in der Meldung (Blindtest B3) */
+D.huhnSuessLeise = [
+  "Hühnchen guckt kurz über den Rand: „Schon wieder was Süßes?“",
+  "Hühnchen: „Und dazu ein Stück Obst?“",
+  "Hühnchen räuspert sich ganz leise.",
+  "Hühnchen: „Morgen wieder was Herzhaftes?“"
+];
 /* Süße Hauptgerichte (Pfannkuchen, Milchreis, eigene wie Kaiserschmarrn): kein „ein Stück“, eigener Ruf und Satz (Blindtest 27.12.) */
 D.suessHauptRe = "milchreis|grießbrei|griesbrei|kaiserschmarrn|eierkuchen|pfannkuchen mit|arme ritter|dampfnudel|germknödel|quarkkeulchen|kartoffelpuffer mit apfelmus";
 D.huhnSuessHauptRuf = "Süß statt herzhaft?";

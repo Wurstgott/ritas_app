@@ -238,3 +238,43 @@ html[data-motion="ruhig"] .es-hs.es-hs-auf, html[data-motion="ruhig"] .es-hs.es-
 .es-zi-weg { margin: 8px 0 0; color: var(--tinte-2); }
 /* „frisch – besser gleich nach dem Einkauf“: neutral statt Braun */
 .liste-zeile .unter.es-hinweis, .es-hinweis { color: var(--tinte); font-weight: 700; }
+
+/* ---------- Runde 2 (27.12. abends): UX, Blindtest, Gremium ---------- */
+/* Wochenkopf: ein Satz, Knöpfe immer nebeneinander („Diese Woche | Nächste“) */
+html[data-size="3"] .es-woche { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.es-kopf-satz { margin-bottom: 6px; }
+/* Feiertag / Silvester: leiser Hinweis unter der Einkaufsrunde */
+.es-fei { display: flex; gap: 6px; align-items: flex-start; margin: -2px 0 8px; color: var(--tinte); font-weight: 600; }
+.es-fei .es-zi-ic { width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+/* „ab und zu“ als Wort statt Punkt */
+.es-abzu { color: var(--ocker); font-weight: 700; white-space: nowrap; }
+/* Auswahl: Kopf mit Legende und kcal-Schalter, Zwischenzeilen, zugeklappte Gruppen mit Anzahl */
+.es-wahl-kopf { margin: 6px 0 4px; }
+.es-wahl-kopf .es-kcal { margin-top: 6px; }
+.es-zwischen { margin: 14px 0 6px; font-size: .9rem; font-weight: 700; color: var(--tinte-2); letter-spacing: .01em; }
+.es-gruppe { margin-top: 12px; border-radius: 14px; background: var(--mulde); }
+.es-gruppe > summary { position: relative; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px; font-weight: 700; cursor: pointer; list-style: none; line-height: 1.3; hyphens: manual; -webkit-hyphens: manual; }
+.es-gruppe > summary::-webkit-details-marker { display: none; }
+.es-gruppe > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); opacity: .6; }
+.es-gruppe[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.es-gruppe-zahl { font-weight: 500; color: var(--tinte-2); }
+.es-gruppe > .liste { padding: 0 8px 8px; }
+/* Rezept steht unter dem Kasten „Jetzt geplant“, Mengen fett */
+.es-jetzt + .es-so { margin-top: 10px; }
+.es-so b { font-weight: 700; color: var(--tinte); }
+/* Keine Silbentrennung in kurzen Hinweiszeilen und im Rezept */
+.es-so, .es-zinfo, .es-z-kopf, .ek-schwer, .es-tipp, .es-bauch-satz, .es-auf-liste, .ek-fertig, .es-fei, .es-zi-weg, .es-legende, .es-kopf-satz { hyphens: manual; -webkit-hyphens: manual; }
+/* Einkaufsliste: „für Di · Lachs“ darf umbrechen; Wegräumen und Entfernen am Listenende */
+.ek-zeile .unter { white-space: normal; overflow: visible; text-overflow: clip; hyphens: manual; -webkit-hyphens: manual; }
+.ek-schwer { margin: 14px 0 0; }
+.ek-ende { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.ek-ende-zeile { display: flex; flex-wrap: wrap; gap: 8px; }
+.ek-ende-zeile .knopf { flex: 1 1 auto; min-height: 48px; justify-content: center; }
+/* Ideen: Zeile zum Essensplan */
+.es-ideen-bild { background: color-mix(in srgb, var(--licht) var(--tmix, 18%), var(--bogen)); }
+.es-ideen-bild svg { width: 40px; height: 40px; }
+.es-wahl-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.es-wahl-kopf .es-legende { margin: 0; flex: 1 1 220px; }
+.chip.es-kcal-chip { min-height: 44px; font-size: .86rem; font-weight: 600; background: transparent; box-shadow: inset 0 0 0 1.5px var(--linie); color: var(--tinte-2); }
+.chip.es-kcal-chip[aria-pressed="true"] { background: var(--moos); color: var(--auf-moos); box-shadow: none; }
+.chip.es-kcal-chip svg { width: 16px; height: 16px; }
