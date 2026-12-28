@@ -2,10 +2,10 @@
    Morgenwahl zum Selbst-Zusammenstellen (Ritas Wunsch, Interview 27.12.: „Erledigung, Training, Laufen, Pausen
    einzeln, selbst zusammenstellen“; „Bäume ausreißen“ und „Ruhiger Tag“ bleiben).
    Vier große An/Aus-Schalter: Erledigungen (e), Training (t), Laufen (l), Pausen (p). Dazu zwei schnelle Voreinstellungen,
-   die die Schalter passend setzen und gleich übernehmen: „Bäume ausreißen“ (e t l) und „Ruhiger Tag“ (p).
+   die die Schalter passend setzen und gleich übernehmen: „Bäume ausreißen“ (e t l p) und „Ruhiger Tag“ (p).
    Zustand: S.mw = { tage: { "JJJJ-MM-TT": { e, t, l, p } }, zuletzt: { e, t, l, p } } (frisch/migrieren in core.js).
    Was die alten Varianten bewirkten, kommt aus den Schaltern:
-     S.tf[tag] (Vorschläge, ✱, Filter, Ablenkung) – A: Bäume ausreißen (e t l, ohne Pausen) · C: weder Erledigungen noch
+     S.tf[tag] (Vorschläge, ✱, Filter, Ablenkung) – A: Bäume ausreißen (e t l, seit 28.12. mit Pausen – Blutdruck/Stoma) · C: weder Erledigungen noch
        Training noch Laufen · sonst B. S.tm[tag] bleibt für B wie bisher: Training oder Laufen → "sport", sonst "pause".
      „sport“-Wirkung (Erinnerung an Training aus „Mein Tag“) kommt von Training/Laufen, die Pause-Idee von Pausen,
      die Abend-Chips (views.js abendkarteHTML → tmAbendExtra) von allen vier Schaltern.
@@ -22,7 +22,7 @@ function MW_TEILE() {
     { k: "p", name: "Pausen", unter: "Tee und Füße hoch", icon: "tasse" }
   ];
 }
-function MW_VOR() { return { A: { e: 1, t: 1, l: 1, p: 0 }, C: { e: 0, t: 0, l: 0, p: 1 } }; }
+function MW_VOR() { return { A: { e: 1, t: 1, l: 1, p: 1 }, C: { e: 0, t: 0, l: 0, p: 1 } }; }
 var MW_ENTWURF = null; // Schalter vor dem Übernehmen (nicht gespeichert)
 
 function mwSauber(w) { const o = w && typeof w === "object" && !Array.isArray(w) ? w : {}; return { e: o.e ? 1 : 0, t: o.t ? 1 : 0, l: o.l ? 1 : 0, p: o.p ? 1 : 0 }; }
@@ -34,7 +34,7 @@ function mwS() {
 }
 /* aus einem alten Tag (nur tf/tm) die Schalter ableiten */
 function mwAusAlt(tf, tm) {
-  if (tf === "A") return { e: 1, t: 1, l: 1, p: 0 };
+  if (tf === "A") return { e: 1, t: 1, l: 1, p: 1 }; // seit 28.12.: volle Tage mit Pausen
   if (tf === "B") return tm === "sport" ? { e: 1, t: 1, l: 1, p: 0 } : { e: 1, t: 0, l: 0, p: 1 };
   if (tf === "C" || tf === "D") return { e: 0, t: 0, l: 0, p: 1 };
   return null;
@@ -60,7 +60,7 @@ function mwTag(tag = heute()) {
 }
 function mwTfAus(w) {
   if (!w.e && !w.t && !w.l) return "C";
-  if (mwGleich(w, MW_VOR().A)) return "A";
+  if (w.e && w.t && w.l) return "A"; // alles an = Bäume ausreißen, mit oder ohne Pausen
   return "B";
 }
 function mwListe(w) {
@@ -125,7 +125,7 @@ function mwWirkung(tag = heute()) {
   if (tf === "A" && TW.A) z.push(TW.A);
   if (w.t && typeof tmSportText === "function") { const st = tmSportText(tag); if (!(typeof fitKellerSheet === "function" && /^Obendrauf: Gymnastik, Training oder/.test(st))) z.push(st); } // allgemeiner Satz entfällt, die Zeile „Kleine Kraftrunde“ zeigt den Weg
   else if (w.l) z.push("Obendrauf: eine Runde laufen, wann es dir passt.");
-  if (w.p && tf !== "A") { const p = (D.pausenIdeen || []).filter(t => w.e || !/Einkauf|Wegen/.test(t)); /* ohne Erledigungen keine Idee „nach dem Einkauf“ */ if (p.length) z.push("Pause-Idee: " + p[hash32("pause" + S.seed + tag) % p.length]); }
+  if (w.p) { const p = (D.pausenIdeen || []).filter(t => w.e || !/Einkauf|Wegen/.test(t)); /* ohne Erledigungen keine Idee „nach dem Einkauf“ */ if (p.length) z.push("Pause-Idee: " + p[hash32("pause" + S.seed + tag) % p.length]); }
   if ((tf === "C" || tf === "D") && TW[tf]) z.push(TW[tf]);
   if (!z.length && TW[tf]) z.push(TW[tf]);
   return z.slice(0, 2);
