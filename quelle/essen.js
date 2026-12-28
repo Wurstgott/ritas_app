@@ -35,7 +35,9 @@ function esObj(x) { return x && typeof x === "object" && !Array.isArray(x); }
 /* Blindtest K1: frei eingetragene „Milch“ nimmt die „H-Milch“ eines Gerichts mit auf (nur beim Zusammenlegen mit Freiem) */
 /* Runde 2: Synonyme zusammen (Milch, H-Milch, fettarme Milch → milch; festkochende/große Kartoffeln → kartoffel) */
 function esKern(s) {
-  return esNorm(s).replace(/^h-(?=milch|sahne)/, "").replace(/^(fettarme|frische|h-)\s?milch\b.*$|^milch\b.*$/, "milch")
+  // freie Einträge wie „6 Eier“, „500 g Kartoffeln“, „1 Pck. Quark“, „ein Apfel“: Menge vorne weg, Ei/Eier, Apfel/Äpfel, Karotte/Möhre gleich
+  s = String(s || "").replace(/^\s*(\d+([.,]\d+)?|ein|eine|einen|zwei|drei|vier|fünf|sechs|ein paar|etwas)\s*(g|kg|ml|l|liter|stk\.?|stück|pck\.?|packung(en)?|becher|bund|dose[n]?|glas|gläser|beutel|netz|flasche[n]?|kopf|tüte[n]?)?\s+(?=\S)/i, "");
+  return esNorm(s).replace(/^(ei|eier)$/, "eier").replace(/^äpfel$|^apfel$/, "äpfel").replace(/^karotte$/, "möhre").replace(/^h-(?=milch|sahne)/, "").replace(/^(fettarme|frische|h-)\s?milch\b.*$|^milch\b.*$/, "milch")
     .replace(/^(festkochende|mehligkochende|vorwiegend festkochende|große|kleine)\s+(?=kartoffel)/, "").replace(/^kartoffeln?$/, "kartoffel");
 }
 /* So steht eine Zutat auf der Einkaufsliste (Milch einheitlich) */
