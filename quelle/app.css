@@ -330,7 +330,7 @@ nav.tabs .punkt { position: absolute; top: 10px; right: 22%; width: 9px; height:
 }
 .toast.hoch { bottom: calc(var(--toast-hoch, 200px) + env(safe-area-inset-bottom)); }
 @keyframes toastein { from { transform: translateY(16px); opacity: 0; } }
-.toast .text { grid-column: 2; font-weight: 600; line-height: 1.3; }
+.toast .text { grid-column: 2; font-weight: 600; line-height: 1.3; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
 .toast .text small { display: block; font-weight: 400; font-size: .86rem; opacity: .9; margin-top: 3px; }
 .toast .haken-svg { grid-column: 1; width: 30px; height: 30px; }
 .toast:not(:has(.haken-svg)) .text { grid-column: 1 / -1; }

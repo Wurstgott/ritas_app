@@ -84,13 +84,31 @@ function mwVon(tag = heute()) {
 }
 
 /* ---------- Morgens: die Schalter ---------- */
+/* Trainingstag laut ihrem Plan bzw. ihrer Gewohnheit „Training“ (fitness.js/fitkalender.js); null = kein Plan gewählt, dann zählt „wie zuletzt“ */
+function mwTrainingstag(tag = heute()) {
+  try {
+    if (typeof fkPlanTage !== "function" || typeof fitS !== "function") return null;
+    const F = fitS(), g = typeof fitGewohnheit === "function" ? fitGewohnheit() : null;
+    if (!F.plan && !g) return null;
+    const t = fkPlanTage(); if (!t.length) return null; // täglich: nichts vorgeben
+    return t.includes(tagDatum(tag).getDay());
+  } catch (e) { return null; }
+}
+/* Vorbelegung: heute schon gewählt → das; sonst wie beim letzten Mal, nur Training folgt ihrem Trainingsplan
+   (UX-Prüfung 28.12.: „wie zuletzt“ lag beim Training sonst immer einen Tag daneben) */
 function mwEntwurf() {
-  if (!MW_ENTWURF) { const M = mwS(), h = heute(); MW_ENTWURF = mwSauber(M.tage[h] || M.zuletzt || { e: 1, p: 1 }); }
+  if (!MW_ENTWURF) {
+    const M = mwS(), h = heute();
+    MW_ENTWURF = mwSauber(M.tage[h] || M.zuletzt || { e: 1, p: 1 });
+    if (!M.tage[h]) { const tt = mwTrainingstag(h); if (tt !== null) MW_ENTWURF.t = tt ? 1 : 0; }
+  }
   return MW_ENTWURF;
 }
 function mwSchalterHTML(w) {
+  const tt = mwTrainingstag() === true;
   return `<div class="mw-schalter" role="group" aria-label="Was gehört heute dazu?">${MW_TEILE().map(x => {
     const an = !!w[x.k];
+    if (x.k === "t" && tt) x = Object.assign({}, x, { unter: "Heute ist Trainingstag" });
     return `<button class="tf mw-teil${an ? " mw-an" : ""}" aria-pressed="${an}" data-act="mw-teil" data-k="${x.k}" data-fb="auswahl" aria-label="${esc(x.name)}: ${an ? "an" : "aus"}">${ic(x.icon)}<span class="mw-wort"><span class="mw-name">${esc(x.name)}</span><span class="tf-text mw-unter">${esc(x.unter)}</span></span><span class="mw-zu" aria-hidden="true"><span class="schalter${an ? " an" : ""}"></span><span class="mw-anaus">${an ? "An" : "Aus"}</span></span></button>`;
   }).join("")}</div>`;
 }
@@ -98,7 +116,7 @@ function mwWahlHTML() {
   const w = mwEntwurf(), leer = !w.e && !w.t && !w.l && !w.p;
   return `<div class="tagesform tm-wahl mw-wahl" id="mw-wahl">${mwSchalterHTML(w)}
     <button class="knopf haupt voll mw-los" data-act="mw-los">${ic("haken")} ${leer ? "Heute ganz ohne Plan" : "So wird mein Tag"}</button></div>
-    <div class="tm-anders mw-schnell" role="group" aria-label="Schnell gewählt"><span class="tm-anders-text">Oder gleich:</span><button class="tm-klein" aria-pressed="false" data-act="mw-vor" data-v="A">Bäume ausreißen</button><button class="tm-klein" aria-pressed="false" data-act="mw-vor" data-v="C">Ruhiger Tag</button></div>`;
+    <div class="mw-schnell" role="group" aria-labelledby="mw-schnell-h"><span class="mw-schnell-text" id="mw-schnell-h">Oder mit einem Tipp:</span><span class="mw-schnell-knoepfe"><button class="tm-klein mw-vor" data-act="mw-vor" data-v="A">${ic("sonne")}<span>Bäume ausreißen</span></button><button class="tm-klein mw-vor" data-act="mw-vor" data-v="C">${ic("lampe")}<span>Ruhiger Tag</span></button></span></div>`;
 }
 /* ---------- Nach der Wahl: Name, kleine Zeichen der Schalter, was es heute bewirkt ---------- */
 function mwWirkung(tag = heute()) {
@@ -107,7 +125,7 @@ function mwWirkung(tag = heute()) {
   if (tf === "A" && TW.A) z.push(TW.A);
   if (w.t && typeof tmSportText === "function") { const st = tmSportText(tag); if (!(typeof fitKellerSheet === "function" && /^Obendrauf: Gymnastik, Training oder/.test(st))) z.push(st); } // allgemeiner Satz entfällt, die Zeile „Kleine Kraftrunde“ zeigt den Weg
   else if (w.l) z.push("Obendrauf: eine Runde laufen, wann es dir passt.");
-  if (w.p && tf !== "A") { const p = D.pausenIdeen || []; if (p.length) z.push("Pause-Idee: " + p[hash32("pause" + S.seed + tag) % p.length]); }
+  if (w.p && tf !== "A") { const p = (D.pausenIdeen || []).filter(t => w.e || !/Einkauf|Wegen/.test(t)); /* ohne Erledigungen keine Idee „nach dem Einkauf“ */ if (p.length) z.push("Pause-Idee: " + p[hash32("pause" + S.seed + tag) % p.length]); }
   if ((tf === "C" || tf === "D") && TW[tf]) z.push(TW[tf]);
   if (!z.length && TW[tf]) z.push(TW[tf]);
   return z.slice(0, 2);
@@ -155,6 +173,18 @@ function mwUebernehmen(w, el, ev, alt) {
   if (tf === "B") T[h] = w.t || w.l ? "sport" : "pause"; else delete T[h];
   if (S.huhn && S.huhnSagt && S.huhnSagt.tag === h) S.huhnSagt.text = mwHuhnSatz(w, tf);
   speichern();
+  mwZeigen();
+}
+/* Rückmeldung sichtbar halten: Die Wahl klappt zur kurzen Zeile zusammen – stand Rita weiter unten (Tipp-Knöpfe),
+   lag die Bestätigung sonst über dem Bildschirmrand (Blindtest 28.12.). */
+function mwZeigen() {
+  setTimeout(() => {
+    const g = document.querySelector(".mw-gewaehlt"); if (!g) return;
+    const r = g.getBoundingClientRect();
+    if (r.top >= 8 && r.bottom <= innerHeight - 100) return;
+    const ruhig = typeof REDUCED === "function" ? REDUCED() : false;
+    window.scrollTo({ top: Math.max(0, scrollY + r.top - 120), behavior: ruhig ? "auto" : "smooth" });
+  }, (typeof REDUCED === "function" && REDUCED() ? 0 : 320) + 80); // main.js zeichnet nach 320 ms neu
 }
 function mwNeuZeichnen() {
   const alt = document.getElementById("mw-wahl"); if (!alt) { render({ halteScroll: true, ohneAnim: true }); return; }

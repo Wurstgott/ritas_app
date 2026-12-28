@@ -19,6 +19,16 @@
 .tf.mw-teil[aria-pressed="true"] .mw-anaus { color: var(--moos); }
 .tf.mw-teil[aria-pressed="false"] svg.ic-f { filter: saturate(.55); opacity: .8; }
 .mw-los { margin-top: 4px; min-height: 56px; }
+html[data-size="3"] .mw-los { min-height: max(64px, 2.6rem); }
+/* Zwei Tipp-Knöpfe: eigene Zeile, gleich breit nebeneinander (UX-Prüfung 28.12.: „Ruhiger Tag“ brach einzeln um, „Oder gleich:“ hing daneben) */
+.mw-schnell { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.mw-schnell-text { color: var(--tinte-2); font-size: .84rem; font-weight: 500; }
+.mw-schnell-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mw-schnell .mw-vor { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 6px 10px; text-align: center; line-height: 1.2; border-radius: 16px; background: var(--bogen); color: var(--tinte); hyphens: manual; -webkit-hyphens: manual; }
+.mw-schnell .mw-vor svg { width: 26px; height: 26px; flex: none; color: var(--moos); }
+.mw-schnell .mw-vor svg.ic-f { padding: 0; background: none; }
+html[data-size="3"] .mw-schnell .mw-vor { flex-direction: column; gap: 2px; padding: 6px 6px; }
+html[data-size="3"] .mw-schnell .mw-vor svg { width: 24px; height: 24px; }
 /* Nach der Wahl: kleine Zeichen der eingeschalteten Teile */
 .mw-gewaehlt .mw-marken { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .mw-gewaehlt .mw-marke { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--tinte); white-space: nowrap; }
@@ -35,7 +45,7 @@ html[data-size="3"] .bogen.mulde.tm-gewaehlt:has(.mw-fit) { grid-template-areas:
 .tm-gewaehlt > .mw-fit > svg.ic-f { padding: 0; background: none; }
 .tm-gewaehlt > .mw-fit > span { flex: 1; min-width: 0; }
 .tm-gewaehlt > .mw-fit > .mw-fit-pfeil { width: 20px; height: 20px; color: var(--moos); }
-.mw-gewaehlt .mw-zeile { display: block; }
+.mw-gewaehlt .mw-zeile { display: block; hyphens: manual; -webkit-hyphens: manual; }
 .mw-gewaehlt .mw-zeile + .mw-zeile { margin-top: 2px; }
 /* Schrift 3: Bild kleiner, Schalter bleibt groß */
 html[data-size="3"] .mw-teil { gap: 10px; padding: 8px 10px 8px 8px; }
