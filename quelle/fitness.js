@@ -36,8 +36,14 @@ if (typeof IC === "object") {
       info: ["Drei links, drei rechts – und schon sind sie oben.", "Lieber zweimal gehen als einmal schwer. Und schon sind sie oben.", "Gleich verteilt, Schritt für Schritt nach oben. Gut gemacht."] });
   const g = (D.gruppen || []).find(x => x && x.name === "Bewegung");
   if (g && Array.isArray(g.ids)) for (const id of ["krafttraining", "flaschen"]) if (!g.ids.includes(id)) g.ids.push(id);
+  /* Sebastian-Gremium 29.12.: Getränke hochholen gehört zu Ritas Alltag – im Blatt „Etwas anderes eintragen“ steht es jetzt gleich
+     nach „Spaziert“ (ohne Scrollen sichtbar), mit farbigem Symbol wie die Nachbarzeilen. Der Name bleibt (Einträge, Statistik). */
+  // Max 29.12.: Flaschen ist eher selten – steht logisch nach „Auf den Beinen im Alltag“; wer es oft macht, findet es oben unter „Oft bei dir“
+  if (g && Array.isArray(g.ids)) { const i = g.ids.indexOf("flaschen"); if (i >= 0) g.ids.splice(i, 1); const a = g.ids.indexOf("alltag"); g.ids.splice(a >= 0 ? a + 1 : g.ids.length, 0, "flaschen"); }
+  try { if (typeof ICF === "object" && !ICF.getraenk) ICF.getraenk = [0, 14].map(x => `<g transform="translate(${x} 0)"><path class="f-s" opacity=".75" d="M14.6 6h4.8v5l3 5.4V40a2.6 2.6 0 0 1-2.6 2.6h-5.6A2.6 2.6 0 0 1 11.6 40V16.4l3-5.4Z"/><path class="f-b" d="M11.6 21h10.8v19a2.6 2.6 0 0 1-2.6 2.6h-5.6a2.6 2.6 0 0 1-2.6-2.6Z"/><rect class="f-w" x="11.6" y="26" width="10.8" height="7"/><rect class="f-B" x="14.2" y="3.6" width="5.6" height="3.8" rx="1"/></g>`).join("");
+    const t = D.taetigkeiten.find(x => x.id === "flaschen"); if (t && ICF.getraenk) t.icon = "getraenk"; } catch (e) { }
   if (D.huehnchenReaktionen) D.huehnchenReaktionen.kiste = ["Flaschen oben, kein Ächzer. Ich hab zugeguckt.", "Lieber zweimal gehen als einmal schwer. Ich zähl die Stufen mit.",
-    "Oben angekommen! Ich hätte nur den Deckel geschafft.", "Sebastian bringt, du trägst hoch. Teamarbeit!", "Drei links, drei rechts. Wie eine Waage, nur hübscher."];
+    "Oben angekommen! Ich hätte nur den Deckel geschafft.", "Sebastian bringt, du trägst hoch. Teamarbeit!", "Drei links, drei rechts, schön im Gleichgewicht."];
   if (D.orte && !D.orte.keller) D.orte.keller = { name: "Der Fitnessraum", text: "Unten im Keller: Ergometer, Bank, Stepper und Sebastians Kisten. Durch die Tür sieht man den Tischtennisraum." };
 })();
 (function () { try { if (D.versteckt instanceof Set) { D.versteckt.add("SD298"); D.versteckt.add("SD292"); } else if (Array.isArray(D.versteckt)) D.versteckt.push("SD298", "SD292"); else D.versteckt = new Set(["SD298", "SD292"]); } catch (e) { } })();
@@ -46,7 +52,7 @@ if (typeof IC === "object") {
   const satz = { SD207: "Ruhig statt Rekordtempo: ausatmen beim Hochkommen, der Bauch bleibt locker.", SD208: "Ausatmen beim Anstrengen, der Bauch bleibt locker.", SD210: "Ausatmen beim Ziehen, der Bauch bleibt locker." };
   try { for (const x of (D.stattDaddeln || [])) if (x && satz[x.id] && !/Bauch bleibt locker/.test(x.text || "")) x.text = `${x.text} ${satz[x.id]}`; } catch (e) { }
 })();
-var FIT_HUHN_KRAFT = ["Kraft getankt! Ich hab im Keller nur zugeguckt. Mit Respekt.", "Unten geschwitzt, oben gefreut. So mag ich das.",
+var FIT_HUHN_KRAFT = ["Kraft getankt! Ich hab im Keller nur zugeguckt.", "Unten geschwitzt, oben gefreut. So mag ich das.",
   "Stark! Ich bin richtig stolz auf dich.", "Bis zum nächsten Training. Ich freu mich schon."];
 
 /* ---------- Die Übungen ----------
@@ -257,7 +263,7 @@ function fitTageText(t) { return (Array.isArray(t) ? t : []).slice().sort((a, b)
 
 /* ---------- Geräte im Raum (Treffer in Einheiten der Raumansicht 360 × 240) ---------- */
 var FIT_GERAETE = [
-  { id: "kisten", name: "Sebastians Kisten", r: [4, 92, 64, 62], ok: "", text: "Frisch gebracht: Wasser links, Saft rechts. Hochgetragen wird in kleinen Portionen – lieber zweimal gehen als einmal schwer.", knopf: { act: "fit-flaschen", text: "Flaschen hochgetragen" } },
+  { id: "kisten", name: "Sebastians Kisten", r: [4, 92, 64, 62], ok: "", text: "Frisch gebracht: Wasser links, Saft rechts. Hochgetragen wird in kleinen Portionen – lieber zweimal gehen als einmal schwer.", knopf: { act: "fit-flaschen", text: "Flaschen hochgetragen" }, knopf2: { act: "fit-seb-anruf", text: "Bei Sebastian bestellen (zum Spaß)" } },
   { id: "ergo", name: "Ergometer", r: [72, 116, 90, 90], ok: "gut", text: "Zum Aufwärmen: 5 bis 7 Minuten locker treten, kleiner Widerstand, aufrecht sitzen. Auf- und absteigen mit Halt.", ueb: "ergo" },
   { id: "bank", name: "Liegebank mit Gewichten", r: [162, 116, 78, 80], ok: "hilfe", text: "Die Bank gehört einem Bekannten aus dem Haus. Du nutzt sie im Sitzen: Flaschen-Übungen und Beine strecken. Drücken im Liegen lässt du weg, und die Scheiben lässt du dir auf ganz leicht umbauen.", ueb: "beinstrecken" },
   { id: "hanteln", name: "Kleine Hanteln", r: [240, 98, 44, 52], ok: "gut", text: "Bis 1,5 kg gehen sie wie die Flaschen. Alles, was schwerer ist, bleibt im Regal – die Wasserflasche wiegt genau, was draufsteht.", ueb: "bizeps" },
@@ -826,7 +832,8 @@ function fitInfoHTML(id) {
   if (!g) return `<p class="klein" style="margin:0">Tipp auf ein Gerät – dann siehst du, was damit geht.</p>`;
   const ok = g.ok ? `<span class="fit-ok fit-ok-${g.ok}">${esc(FIT_OK[g.ok])}</span>` : "";
   const knoepfe = [g.ueb && FIT_UEB[g.ueb] ? `<button class="knopf klein zweit" data-act="fit-uebung" data-id="${g.ueb}">${esc(g.ok === "nein" ? "Stattdessen: " + FIT_UEB[g.ueb].name : "Übung: " + FIT_UEB[g.ueb].name)}</button>` : "",
-    g.knopf ? `<button class="knopf klein zweit" data-act="${g.knopf.act}">${ic("flasche")} ${esc(g.knopf.text)}</button>` : "",
+    g.knopf ? (g.knopf.act === "fit-flaschen" && fitFlaschenHeute() ? `<p class="fit-schon klein">${ic("haken")} Heute schon eingetragen.</p>` : `<button class="knopf klein zweit" data-act="${g.knopf.act}">${ic("flasche")} ${esc(g.knopf.text)}</button>`) : "",
+    g.knopf2 ? `<button class="knopf klein leise" data-act="${g.knopf2.act}">${esc(g.knopf2.text)}</button>` : "",
     g.kuemmer && !fitS().k[g.kuemmer] ? `<button class="knopf klein zweit" data-act="fit-k" data-id="${g.kuemmer}">${ic("haken")} Hab ich im Blick</button>` : ""].filter(Boolean).join("");
   return `<div class="fit-info-kopf"><h3 style="margin:0">${esc(g.name)}</h3>${ok}</div><p style="margin:6px 0 0">${esc(g.text)}</p>${knoepfe ? `<div class="fit-info-knoepfe">${knoepfe}</div>` : ""}`;
 }
@@ -858,7 +865,7 @@ var FIT_HUHN_AKT = [
   { id: "knie", t: "Runter, hoch. Machst du eine mit?" },
   { id: "flaschen", t: "Drei links, drei rechts. Hast du das erfunden?" },
   { id: "stirn", t: "Puh. Wird dir auch warm hier unten?" },
-  { id: "hampel", t: "Ein halber Hampelmann zählt auch, oder?" },
+  { id: "hampel", t: "Arme hoch, Arme runter. Machst du mit?" },
   { id: "treten", t: "Ich trete schon mal vor. Kommst du nach?" },
   { id: "strecken", t: "Einmal lang machen. Bis wohin kommst du?" },
   { id: "zaehlen", t: "Und eins … und zwei … Zählst du weiter?" },
@@ -878,10 +885,11 @@ function fitHuhnTipp() {
 var FIT_SEB_SAETZE = ["Sebastian hat neue Kisten gebracht.", "Sebastian war da: alles hingeräumt, Etiketten nach vorn.", "Sebastian hat das Leergut mitgenommen und neue Kisten hingestellt.", "Frische Kisten von Sebastian stehen bereit."];
 function fitSebastianHTML() {
   const schon = fitFlaschenHeute(), satz = FIT_SEB_SAETZE[hash32("seb" + heute()) % FIT_SEB_SAETZE.length];
-  return `<div class="bogen fit-seb"><div class="fit-seb-kopf"><span class="fit-seb-bild fig-idle">${sebastianSVG(68)}</span><div><span class="c-kicker">Sebastian</span><p style="margin:2px 0 0">${esc(satz)}</p></div></div>
-    <p class="klein fit-regel"><span aria-hidden="true">${ic("flasche")}${ic("flasche")}</span> Deine Regel: drei links, drei rechts. Lieber zweimal gehen als einmal schwer.</p>
-    ${schon ? `<p class="fit-schon">${ic("haken")} Heute schon hochgetragen. Prima!</p>` : `<button class="knopf haupt voll" data-act="fit-flaschen">${ic("flasche")} Flaschen hochgetragen</button>`}
-    <button class="knopf leise" data-act="fit-seb-anruf">Bei Sebastian bestellen (zum Spaß)</button></div>`;
+  /* Sebastian-Gremium 29.12.: kleiner, ruhiger Kasten unter dem Trainingsplan statt großer Karte darüber. Der Haken ist ein
+     Zweitknopf; der Spaß-Anruf wohnt jetzt bei den Kisten im Raumbild. Eingetragen wird überall dieselbe Tätigkeit „flaschen“. */
+  return `<div class="bogen mulde fit-seb fit-seb-klein"><div class="fit-seb-kopf"><span class="fit-seb-bild fig-idle">${sebastianSVG(48)}</span><p style="margin:0">${esc(satz)}</p></div>
+    <p class="klein fit-regel">Deine Regel: drei links, drei rechts. Lieber zweimal gehen als einmal schwer.</p>
+    ${schon ? `<p class="fit-schon">${ic("haken")} Heute schon hochgetragen.</p>` : `<button class="knopf klein zweit" data-act="fit-flaschen">${ic("flasche")} Flaschen hochgetragen</button>`}</div>`;
 }
 /* „Meiner“ (Lücken-Team B2): Rita stellt sich aus den (bauchschonenden) Übungen selbst etwas zusammen. Die Dosis kommt aus
    ihrer Stufe (F.plan, sonst Start). F.plan bleibt eine der drei Stufen – „Meiner“ ist nur eine Auswahl obendrauf. */
@@ -965,8 +973,8 @@ function fitRegelnHTML() {
 }
 function fitKellerInhalt() {
   return `${fitRaumHTML()}${fitNaechstHTML()}${fitStomaHinweisHTML()}
-    <section class="fit-abschnitt">${fitSebastianHTML()}</section>
     <section class="fit-abschnitt" id="fit-plan"><h2 class="fit-h">Mein Trainingsplan</h2>${typeof fkKarteHTML === "function" ? `<button class="fk-link" data-act="fk-zeig">${ic("glocke")}<span>Erinnerung im Kalender</span></button>` : ""}<div id="fit-plan-inhalt">${fitPlanHTML(FIT_PLAN_SICHT)}</div>${typeof fkKarteHTML === "function" ? fkKarteHTML() : ""}</section>
+    <section class="fit-abschnitt">${fitSebastianHTML()}</section>
     <section class="fit-abschnitt">${fitRegelnHTML()}</section>
     <section class="fit-abschnitt" id="fit-kuemmer"><h2 class="fit-h">Was noch fehlt</h2><div id="fit-kuemmer-inhalt">${fitKuemmerHTML()}</div></section>`;
 }

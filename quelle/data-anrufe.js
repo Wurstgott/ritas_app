@@ -25,7 +25,7 @@ D.anrufe = [
       { text: "Na gut, bis Sonntag darfst du näher ran.", weiter: null },
       { text: "Die Gardine war zuerst da.", weiter: null } ] }
   },
-  schluss: "Ich sag nichts mehr. Ich frier jetzt still vor mich hin." },
+  schluss: "Ich sag nichts mehr. Machst du das Fenster bald wieder zu?" },
 
 { id: "huhn-02", wer: "huhn", thema: "Der Krimi gestern",
   knoten: {
@@ -160,7 +160,7 @@ D.anrufe = [
       { text: "Ich richt’s ihr aus.", weiter: null },
       { text: "Sehr großzügig von dir.", weiter: null } ] }
   },
-  schluss: "Sie ist weg. Na also. Der Vogel hier drin bin immer noch ich." },
+  schluss: "Sie ist weg. Jetzt bin ich wieder der einzige Vogel hier drin." },
 
 { id: "huhn-08", wer: "huhn", thema: "Postkarte an die Töpferei",
   knoten: {
@@ -206,7 +206,7 @@ D.anrufe = [
       { text: "Kartoffeln. Äpfel. Nichts Besonderes.", weiter: null },
       { text: "Ach, nur Gemüse. Ganz langweilig.", weiter: null } ] }
   },
-  schluss: "Na gut. Dann bin ich hier eben die ohne Eier. Steht mir auch." },
+  schluss: "Na gut. Dann bin ich hier eben die ohne Eier." },
 
 { id: "huhn-10", wer: "huhn", thema: "Staubwischen",
   knoten: {
@@ -275,7 +275,7 @@ D.anrufe = [
       { text: "Wenn’s trocken ist, press ich’s.", weiter: null },
       { text: "Morgen bring ich noch eins.", weiter: null } ] }
   },
-  schluss: "Grüß den Forst von mir. Das Eichhörnchen nicht, das hat’s nicht verdient." },
+  schluss: "Grüß den Forst von mir, auch das Eichhörnchen." },
 
 { id: "huhn-13", wer: "huhn", thema: "Zuschauen bei der Tanzstunde",
   knoten: {

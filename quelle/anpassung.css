@@ -1,0 +1,20 @@
+/* Anpassung an die Nutzung (anpassung.js, 29.12.) */
+.anp-vorschlag > .anp-unten { grid-column: 1 / -1; }
+.anp-vorschlag .anp-knoepfe { flex-wrap: wrap; gap: 8px; }
+.anp-vorschlag .anp-warum { position: relative; display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: .9rem; font-weight: 600; color: var(--tinte-2); }
+.anp-vorschlag .anp-warum-text { margin: 2px 0 0; }
+.anp-kachel .stapel { align-items: flex-start; }
+.c-kasten-neu { grid-column: 2; display: block; align-self: start; font-size: .74rem; font-weight: 600; line-height: 1.2; color: var(--moos); }
+.anp-thema-h { margin: 14px 0 6px; font-size: 1rem; }
+.anp-thema-h:first-of-type { margin-top: 4px; }
+.anp-zahl { font-weight: 500; color: var(--tinte-2); }
+.anp-weggelegt { margin-top: 16px; }
+.anp-weggelegt > summary { position: relative; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--tinte-2); cursor: pointer; }
+.anp-idee-weg { color: var(--tinte-2); }
+.anp-todo { margin-top: 10px; }
+.anp-todo .anp-knoepfe { margin-top: 8px; gap: 8px; }
+/* Morgenwahl: mehrere Schalter → kein großes Symbol links (die Zeichen tragen die Symbole) */
+.bogen.mulde.tm-gewaehlt.mw-ohne-ic { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name knopf" "text knopf"; }
+html[data-size="3"] .bogen.mulde.tm-gewaehlt.mw-ohne-ic { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name knopf" "text text"; }
+.bogen.mulde.tm-gewaehlt.mw-ohne-ic:has(.mw-unten) { grid-template-areas: "name knopf" "text knopf" "unten unten"; }
+html[data-size="3"] .bogen.mulde.tm-gewaehlt.mw-ohne-ic:has(.mw-unten) { grid-template-areas: "name knopf" "text text" "unten unten"; }

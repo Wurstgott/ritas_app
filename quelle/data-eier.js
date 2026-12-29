@@ -2,7 +2,7 @@
 D.eier = {
 "huhn-nachtschicht": {
 "wer": "huhn",
-"text": "Nachtschicht? Ich auch. Meine Augen sind aufgemalt, die gehen sowieso nicht zu.",
+"text": "Nachtschicht? Ich auch, meine Augen sind ja aufgemalt. Kannst du nicht schlafen?",
 "form": "sprechblase",
 "selten": 0.5
 },
@@ -20,7 +20,7 @@ D.eier = {
 },
 "christiane-rhabarber": {
 "wer": "christiane",
-"text": "Rhabarberkuchen mit Baiser. Das Baiser ist diesmal nicht zusammengefallen. Ich sag das nur, damit es irgendwo dokumentiert ist.",
+"text": "Rhabarberkuchen mit Baiser, und das Baiser ist diesmal nicht zusammengefallen. Wann kommst du probieren?",
 "form": "zettel",
 "selten": 0.6
 },
@@ -32,25 +32,25 @@ D.eier = {
 },
 "christiane-braeter": {
 "wer": "christiane",
-"text": "Der Bräter ist aus dem Keller. Das heißt: Die Saison ist eröffnet. Micha hat schon die Soßenkelle versteckt, damit er sie als Erster findet.",
+"text": "Der Bräter ist aus dem Keller, die Schmorsaison ist eröffnet. Was schmort bei dir als Erstes?",
 "form": "zettel",
 "selten": 0.8
 },
 "christiane-stueck": {
 "wer": "christiane",
-"text": "Für R. Finger weg, Micha.",
+"text": "Für R. Das Stück hab ich dir aufgehoben.",
 "form": "bild",
 "selten": 0.5
 },
 "christiane-stunde": {
 "wer": "christiane",
-"text": "Eine Stunde? Kam mir kürzer vor. Micha sagt, ihm kam’s länger vor. Er wollte das Telefon.",
+"text": "Eine Stunde? Kam mir kürzer vor. Wann telefonieren wir wieder?",
 "form": "toast",
 "selten": 0.6
 },
 "max-tschuess-zehn": {
 "wer": "max",
-"text": "Zehnmal hast du zuerst aufgelegt. Ich hab offiziell Beschwerde eingereicht. Bei Hühnchen. Es hat gelacht. Ich hab’s genau gehört.",
+"text": "Zehnmal hast du zuerst aufgelegt. Ich hab bei Hühnchen Beschwerde eingereicht, und es hat gelacht. Wie machst du das bloß?",
 "form": "brief",
 "selten": 1
 },
@@ -62,13 +62,13 @@ D.eier = {
 },
 "max-aufgelegt": {
 "wer": "max",
-"text": "Hab gerade aufgelegt. Oder du? Das klären wir nächstes Mal. Gründlich.",
+"text": "Hab gerade aufgelegt. Oder du? Das klären wir nächstes Mal.",
 "form": "toast",
 "selten": 0.4
 },
 "max-wieder-da": {
 "wer": "max",
-"text": "Da bist du ja! Hühnchen hat in der Zwischenzeit das Regal neu sortiert. Frag lieber nicht, nach welchem System.",
+"text": "Da bist du ja! Hühnchen hat in der Zwischenzeit das Regal nach seinem eigenen System sortiert. Was hast du so erlebt?",
 "form": "brief",
 "selten": 1
 },
@@ -80,31 +80,31 @@ D.eier = {
 },
 "huhn-100": {
 "wer": "huhn",
-"text": "Hundert Einträge. Ich hab jeden einzelnen mitgezählt und mich bei 47 einmal verzählt.",
+"text": "Hundert Einträge. Ich hab jeden mitgezählt, bei 47 hab ich mich einmal verzählt. Welcher war dein liebster?",
 "form": "zettel",
 "selten": 1
 },
 "max-250": {
 "wer": "max",
-"text": "250 Einträge! Die App hält das locker aus. Hühnchen ist etwas außer Atem.",
+"text": "250 Einträge! Die App hält das locker aus. Was davon hat dir am meisten Spaß gemacht?",
 "form": "brief",
 "selten": 1
 },
 "christiane-500": {
 "wer": "christiane",
-"text": "Max sagt, du bist bei 500 Einträgen. Ich hab gefragt, ob das mehr sind als meine Rezeptkarten. Sind es, ganz knapp.",
+"text": "Max sagt, du bist bei 500 Einträgen. Ich hab gefragt, ob das mehr sind als meine Rezeptkarten, und es sind ganz knapp mehr.",
 "form": "zettel",
 "selten": 1
 },
 "huhn-marathon": {
 "wer": "huhn",
-"text": "42,2 Kilometer insgesamt. Das ist ein Marathon. In Etappen, aber wer zählt da schon mit? Ich. Ich zähl mit.",
+"text": "42,2 Kilometer insgesamt, in Etappen. Das ist ein Marathon. Wo bist du am liebsten gegangen?",
 "form": "sprechblase",
 "selten": 1
 },
 "max-100km": {
 "wer": "max",
-"text": "100 Kilometer! Ich hab’s auf der Karte abgemessen: Luftlinie bist du damit bis hinter Wittenberg. Ich wäre schon in Potsdam eingekehrt.",
+"text": "100 Kilometer! Ich hab’s auf der Karte abgemessen: Luftlinie bist du damit bis hinter Wittenberg. Wo hast du unterwegs die schönste Pause gemacht?",
 "form": "brief",
 "selten": 1
 },
@@ -116,7 +116,7 @@ D.eier = {
 },
 "christiane-liste-kuchen": {
 "wer": "christiane",
-"text": "Kuchen erledigt? Ich will ein Foto. Oder ein Stück. Lieber ein Stück.",
+"text": "Kuchen erledigt? Was für einer ist es geworden?",
 "form": "toast",
 "selten": 0.7
 },
@@ -134,19 +134,19 @@ D.eier = {
 },
 "huhn-liste-fenster": {
 "wer": "huhn",
-"text": "Fenster geputzt? Endlich seh ich das Eichhörnchen wieder scharf. Es mich leider auch.",
+"text": "Fenster geputzt? Endlich seh ich das Eichhörnchen wieder scharf. Hast du es auch gesehen?",
 "form": "toast",
 "selten": 0.8
 },
 "huhn-liste-papier": {
 "wer": "huhn",
-"text": "Papierkram weg. Ich hab dabei respektvoll weggeschaut.",
+"text": "Papierkram weg. Ich hab respektvoll weggeschaut. Was machst du jetzt mit der freien Zeit?",
 "form": "toast",
 "selten": 0.6
 },
 "huhn-kapitel-13": {
 "wer": "huhn",
-"text": "Kapitel 13. Ich bin nicht abergläubisch. Ich klopf nur vorsichtshalber auf Holz.",
+"text": "Kapitel 13. Ich klopf vorsichtshalber auf Holz. Wie gefällt’s dir bisher?",
 "form": "toast",
 "selten": 1
 },
@@ -164,7 +164,7 @@ D.eier = {
 },
 "huhn-moment": {
 "wer": "huhn",
-"text": "Ich steh in deinem schönsten Moment? Das lass ich rahmen.",
+"text": "Ich steh in deinem schönsten Moment? Erzählst du mir, wie er war?",
 "form": "toast",
 "selten": 1
 },
@@ -188,13 +188,13 @@ D.eier = {
 },
 "max-gleis": {
 "wer": "max",
-"text": "In London fährt heute um elf ein ganz bestimmter Zug. Falls bei dir eine Eule klopft: Das war ich nicht.",
+"text": "In London fährt heute um elf ein ganz bestimmter Zug. Weißt du, welcher?",
 "form": "zettel",
 "selten": 1
 },
 "huhn-harry-geburtstag": {
 "wer": "huhn",
-"text": "Harry hat heute Geburtstag. Ich hab ihm nichts geschenkt. Er mir aber auch noch nie.",
+"text": "Harry hat heute Geburtstag. Was würdest du ihm schenken?",
 "form": "sprechblase",
 "selten": 1
 },
@@ -206,19 +206,19 @@ D.eier = {
 },
 "huhn-ostern": {
 "wer": "huhn",
-"text": "Ostern. Nein, ich lege keine Eier. Hör auf, so zu gucken.",
+"text": "Ostern. Nein, ich lege keine Eier. Suchst du welche?",
 "form": "sprechblase",
 "selten": 1
 },
 "max-nikolaus": {
 "wer": "max",
-"text": "Nikolaus! Stiefel rausgestellt? Ich hab Hühnchen gebeten nachzuschauen. Es kommt nicht vom Regal runter.",
+"text": "Nikolaus! Hast du deinen Stiefel rausgestellt? Was war drin?",
 "form": "brief",
 "selten": 1
 },
 "huhn-muetze": {
 "wer": "huhn",
-"text": "Die Mütze war nicht meine Idee. Aber sie steht mir, oder?",
+"text": "Die Mütze war nicht meine Idee. Wie findest du sie?",
 "form": "bild",
 "selten": 0.3
 },
@@ -236,7 +236,7 @@ D.eier = {
 },
 "max-geburtstag": {
 "wer": "max",
-"text": "Alles Liebe zum Geburtstag, Rita! Hühnchen hat ein Ständchen geprobt. Ich hab’s gehört. Sei froh, dass du’s nur lesen musst.",
+"text": "Alles Liebe zum Geburtstag, Rita! Hühnchen hat ein Ständchen geprobt, ich hab’s gehört. Was wünschst du dir heute?",
 "form": "brief",
 "selten": 1
 }

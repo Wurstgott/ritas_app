@@ -95,9 +95,11 @@ function frisch() {
     kursweg: { tage: {}, best: 0, stempel: {}, lohn: {}, erinnern: { aus: false, ruhe: "", zuletzt: "", stufe: 0 } }, // Kurs-Weg (kursweg.js): Übungstage, Serien-Stempel, Abschluss, Erinnerung
     sterne: { kennen: {}, gefunden: {}, taler: {}, echt: {}, wege: {}, stufe: 1 }, // Sternbilder lernen (sterne.js): je Sternbild „JJJJ-MM-TT“, taler einmal je Sternbild
     ideen2: { gemacht: {}, art: {}, wuerfel: 0 }, initiativ: { plaene: {}, taler: {} }, // Ideen „in der Art“, „Ich lade ein“ (initiativ.js)
+    anpassung: { vs: true }, // Anpassung an die Nutzung (anpassung.js, 29.12.): Vorschläge, Kachel-Angebot, Stöberkiste gesehen/weggelegt, wiederkehrende To-dos
     zauber2: { funde: {}, ueber: "" }, // Zauber im Bild (zauber2.js): gefundene Stellen { id: "JJJJ-MM-TT" }, Überraschung ab 10 Funden
     zauber3: { funde: {} }, // Neue Kleinigkeiten im Bild (zauber3.js, 27.12.): { id: "JJJJ-MM-TT" } erster Fund; die alten Funde oben bleiben unverändert
     talerBild: { stall: {}, wahl: "", gesagt: {} }, // Taler-Ausbau (talerbild.js, 27.12.): Hühnchens Stall { teil: "JJJJ-MM-TT" }, Spendenziel des Gutscheins, Hühnchens Kauf-Sätze
+    rueckschau: { gesehen: {}, weg: {} }, // Monats-Rückschau (rueckschau.js, 29.12.): je "JJJJ-MM" der Tag, an dem sie angesehen bzw. weggelegt wurde
     atimer: { tag: "", n: 0 }, freuden: { kaeufe: [] }, // Kleine Uhr: Anfangs-Taler je Tag (aufgabenuhr.js) · Kleine Freuden im Laden (laden3.js)
     zauber: { tausch: { stufe: 0, ding: "", zuletzt: "", weg: "", zettel: "", verlauf: [] }, kauz: { tage: [], saetze: [], heute: "", weg: "" }, meta: { zuletzt: "", gesagt: [] } } // Tauschkette, Waldkauz, leise Hühnchen-Sätze (zauber.js)
   };
@@ -223,6 +225,7 @@ function migrieren() {
   if (typeof bvMigrieren === "function") try { bvMigrieren(); } catch (e) { } // Karins Briefe: Stufen Anfänger/Fortgeschritten, alte Felder als Spiegel (brevvan.js)
   if (typeof atMigrieren === "function") try { atMigrieren(); } catch (e) { S.atimer = { tag: "", n: 0 }; } // Kleine Uhr (aufgabenuhr.js)
   if (typeof freudenMigrieren === "function") try { freudenMigrieren(); } catch (e) { S.freuden = { kaeufe: [] }; } // Kleine Freuden (laden3.js)
+  if (typeof anpMigrieren === "function") try { anpMigrieren(); } catch (e) { S.anpassung = { vs: true }; } // Anpassung an die Nutzung (anpassung.js)
   speichern();
 }
 

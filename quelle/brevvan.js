@@ -22,6 +22,8 @@ function bvS() {
   if (K.stufe !== "fort") K.stufe = "anfang";
   for (const st of ["anfang", "fort"]) { const L = o(K[st]) ? K[st] : (K[st] = {}); L.gelesen = tage(L.gelesen); L.gelernt = tage(L.gelernt); if (typeof L.tag !== "string" || (L.tag && !BV_TAG_RE.test(L.tag))) L.tag = ""; }
   if (!o(K.quiz)) K.quiz = {}; if (typeof K.quiz.tag !== "string") K.quiz.tag = ""; if (!Number.isFinite(K.quiz.runden)) K.quiz.runden = 0;
+  // Wackelwörter (29.12.): falsch beantwortet → kommen zuerst wieder; Zahl = richtige Antworten seitdem, nach 2× richtig raus
+  { const w = {}; if (o(K.quiz.wackel)) for (const k of Object.keys(K.quiz.wackel)) { const n = Number(K.quiz.wackel[k]); if (/^[A-Za-z0-9_-]{1,40}$/.test(k) && n >= 0 && n < 2) w[k] = Math.floor(n); } K.quiz.wackel = w; }
   // Spiegel → Stufen (alte Stände, alte Sicherungen); einmalig auch der alte Posttag
   for (const [alt, feld] of [["brevGelesen", "gelesen"], ["brevGelernt", "gelernt"]]) { const a = tage(S[alt]); for (const id of Object.keys(a)) { const L = K[bvStufeVonId(id)][feld]; if (!L[id]) L[id] = a[id]; } }
   if (neu && typeof S.brevTag === "string" && BV_TAG_RE.test(S.brevTag)) K.anfang.tag = S.brevTag;
@@ -137,18 +139,20 @@ const BV_Q_LOB = [["Rätt! Snyggt.", "Richtig! Schick."], ["Precis!", "Genau!"],
 function bvMisch(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 function bvQuizStart() {
   const st = bvStufe(), w = bvWoerter(st); if (w.length < 3) return;
-  const pool = (D.brevvan || []).filter(b => b.ord && b.ord.de), fragen = bvMisch(w).slice(0, 5).map(b => {
+  // Wörter, die zuletzt danebengingen, kommen zuerst (höchstens drei), der Rest gemischt
+  const wk = bvS().quiz.wackel, zuerst = bvMisch(w.filter(b => b.id in wk)).slice(0, 3), reihe = zuerst.concat(bvMisch(w.filter(b => !zuerst.includes(b))));
+  const pool = (D.brevvan || []).filter(b => b.ord && b.ord.de), fragen = reihe.slice(0, 5).map(b => {
     const falsch = bvMisch(pool.filter(x => x.id !== b.id && x.ord.de !== b.ord.de && bvStufeVon(x) === st)).slice(0, 2).map(x => x.ord.de);
     while (falsch.length < 2) { const x = pool[Math.floor(Math.random() * pool.length)]; if (x.id !== b.id && x.ord.de !== b.ord.de && !falsch.includes(x.ord.de)) falsch.push(x.ord.de); }
-    const opts = bvMisch([b.ord.de, ...falsch]); return { sv: b.ord.sv, de: b.ord.de, opts, richtig: opts.indexOf(b.ord.de) }; });
-  BVQ = { st, fragen, i: 0, punkte: 0, wahl: -1 };
+    const opts = bvMisch([b.ord.de, ...falsch]); return { id: b.id, sv: b.ord.sv, de: b.ord.de, opts, richtig: opts.indexOf(b.ord.de) }; });
+  BVQ = { st, fragen, i: 0, punkte: 0, wahl: -1, sitzt: 0 };
   sheet({ titel: "Wörter üben", id: "bv-quiz", inhalt: bvQuizHTML(), onclose: () => { BVQ = null; } });
 }
 function bvQuizHTML() {
   const Q = BVQ; if (!Q) return "";
   if (Q.i >= Q.fragen.length) {
     const n = Q.fragen.length, gut = Q.punkte >= n - 1, K = bvS(), schon = K.quiz.tag === heute();
-    const [sv, de] = gut ? ["Det sitter! Ska vi fortsätta i morgon?", "Das sitzt! Machen wir morgen weiter?"] : ["Det kommer! Ska vi ta en runda till?", "Das wird! Noch eine Runde?"];
+    const [sv, de] = Q.sitzt > 1 ? ["Orden från förra gången sitter nu.", "Die Wörter von neulich sitzen jetzt."] : Q.sitzt ? ["Ordet från förra gången sitter nu.", "Das Wort von neulich sitzt jetzt."] : gut ? ["Det sitter! Ska vi fortsätta i morgon?", "Das sitzt! Machen wir morgen weiter?"] : ["Det kommer! Ska vi ta en runda till?", "Das wird! Noch eine Runde?"];
     return `<div class="tel-kopf"><span class="tel-figur fig-idle">${karinSVG(44)}</span><span><span style="font-weight:700">Karin</span><br><span class="klein">${Q.punkte} von ${n} richtig</span></span></div>
       <div class="bv-zeile karin"><div class="bv-papier"><span class="bv-sv" lang="sv">${esc(sv)}</span><span class="bv-de">${esc(de)}</span></div></div>
       <div class="stapel" style="margin-top:14px">${schon ? `<p class="fit-schon klein" style="justify-content:center">${ic("haken")} Heute schon als „Neues gelernt“ eingetragen</p>` : `<button class="knopf haupt voll" data-act="bv-q-gelernt">${ic("funke")} „Neues gelernt“ eintragen</button>`}
@@ -164,7 +168,11 @@ function bvQuizHTML() {
 }
 function bvQuizWahl(i) {
   const Q = BVQ; if (!Q || Q.wahl >= 0 || Q.i >= Q.fragen.length || !(i >= 0)) return;
-  Q.wahl = i; if (i === Q.fragen[Q.i].richtig) { Q.punkte++; haptik("erfolg"); } else haptik("auswahl");
+  Q.wahl = i;
+  const f = Q.fragen[Q.i], wk = bvS().quiz.wackel;
+  if (i === f.richtig) { Q.punkte++; haptik("erfolg"); if (f.id && f.id in wk) { wk[f.id]++; if (wk[f.id] >= 2) { delete wk[f.id]; Q.sitzt++; } } }
+  else { haptik("auswahl"); if (f.id) wk[f.id] = 0; }
+  speichern();
   sheetInhalt(bvQuizHTML()); const w = aktuellesSheet()?.querySelector(".bv-q-weiter"); if (w) { imBlattZeigen(w, "nearest"); w.focus({ preventScroll: true }); }
 }
 function bvQuizWeiter() {

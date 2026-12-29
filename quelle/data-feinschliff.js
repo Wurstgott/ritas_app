@@ -31,10 +31,10 @@ function angebotId(name) { return [...String(name)].reduce((h, c) => (Math.imul(
 /* Hofladen: Hühnchen ahnt nichts. Oder doch? */
 if (D.huehnchenReaktionen) D.huehnchenReaktionen.hofladen = [
   "Hofladen? Was gab’s denn? … Nein, warte. Sag’s mir lieber nicht.",
-  "Du riechst nach Bauernhof. Ich stell keine Fragen.",
-  "Eier, Gemüse, Kuchen – ich hoffe, es waren Eier, Gemüse und Kuchen.",
+  "Du riechst nach Heu und frischer Luft. Was hast du mitgebracht?",
+  "Eier, Gemüse, Kuchen? Was war heute frisch?",
   "Schön, dass du draußen warst! Ich hab hier nur ganz kurz das Kochbuch zugeklappt.",
-  "Hofladen. Ich hab gehört, die haben da sehr nette … Möhren."
+  "Hofladen! Was kochst du daraus?"
 ];
 
 /* QR-Code-Jagd kennt Rita längst – raus */

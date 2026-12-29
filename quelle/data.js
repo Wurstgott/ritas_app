@@ -65,7 +65,7 @@ D.taetigkeiten = [
   { id: "tanzstunde", mutOpt: true, name: "Tanzstunde gegeben", kurz: "Tanzstunde", art: "min", std: 60, feld: "menschen", neben: "bewegung", bild: "tanz", tf: "AB", icon: "fuss",
     info: ["Tanzstunde gegeben – heute hat jemand von dir gelernt.", "Dein Tanzschüler weiß hoffentlich, was für eine Lehrerin er hat."] },
   { id: "tanzplanen", name: "Schritte und Musik für die Stunde ausgedacht", kurz: "Stunde planen", art: "min", std: 20, feld: "geist", bild: "tanz", tf: "BC", icon: "note",
-    info: ["Gut vorbereitet geht die Stunde leichter von der Hand."] },
+    info: ["Musik ausgesucht. Welches Lied kommt zuerst?"] },
   { id: "besuch", draussenOpt: true, mutOpt: true, muehOpt: true, name: "Besuch (bekommen oder gemacht)", kurz: "Besuch", art: "person", std: 60, feld: "menschen", bild: "fenster", tf: "AB", icon: "tassen",
     info: ["Zusammen gewesen – am Küchentisch, unterwegs oder in der Binger."] },
   { id: "telefon", muehOpt: true, name: "Telefonieren", kurz: "Telefonieren", art: "person", std: 20, feld: "menschen", bild: "fenster", tf: "ABCD", icon: "telefon",
@@ -92,7 +92,7 @@ D.taetigkeiten = [
   { id: "raetsel", draussenOpt: true, name: "Rätsel auf Papier", kurz: "Rätsel", art: "min", std: 20, feld: "geist", bild: "eiche", tf: "BC", icon: "raetsel",
     info: ["Knobeln hält den Kopf beweglich."] },
   { id: "radio", draussenOpt: true, name: "Radio, Podcast oder Doku gehört", kurz: "Gehört", art: "min", std: 30, feld: "geist", bild: "eiche", tf: "BCD", icon: "radio",
-    info: ["Gut zugehört. Das kannst du ja sowieso."] },
+    info: ["Gut zugehört. Was ist hängen geblieben?"] },
   { id: "gelernt", name: "Etwas Neues gelernt", kurz: "Gelernt", art: "min", std: 15, feld: "mut", bild: "mut", tf: "ABC", icon: "funke",
     info: ["Wieder was gelernt. Gesprächsstoff für die nächste Kaffeerunde."] },
   { id: "erinnern", name: "Erinnerungen aufgeschrieben oder erzählt", kurz: "Erinnert", art: "min", std: 20, feld: "geist", neben: "menschen", bild: "eiche", tf: "BC", icon: "feder",
@@ -106,7 +106,7 @@ D.taetigkeiten = [
   { id: "goennen", name: "Mir etwas gegönnt", kurz: "Gegönnt", art: "klein", feld: "geist", bild: "wiese", tf: "ABC", icon: "kuchen",
     info: ["Gegönnt. Steht völlig zu Recht auf der Liste."] },
   { id: "licht", name: "Licht, Himmel oder Abendrot angeschaut", kurz: "Angeschaut", art: "klein", feld: "geist", bild: "wiese", draussen: true, tf: "ABCD", icon: "sonne",
-    info: ["Gut hingeguckt. Der Himmel hat sowieso das beste Programm."] },
+    info: ["Gut hingeguckt. Was war am Himmel los?"] },
   { id: "natur", name: "Etwas in der Natur entdeckt", kurz: "Entdeckt", art: "klein", feld: "geist", bild: "wiese", draussen: true, tf: "ABC", icon: "blatt",
     info: ["Wer genau hinschaut, findet im Forst jeden Tag etwas Neues."] },
   // Hände & Haus
@@ -281,7 +281,7 @@ D.laden = [
   { id: "rueckendala", gruppe: "Spiel", name: "Kartenrücken „Dalapferd“", preis: 30, text: "Rote Dalapferdchen auf Blau, wie aus der Werkstatt bei Mora. Hühnchen zählt beim Spielen die Pferde mit.", icon: "karten" },
 
   { id: "rotkehlchen", gruppe: "Wald & Garten", name: "Rotkehlchen", preis: 50, text: "Kommt morgens, setzt sich auf den Zaun und guckt, ob du schon wach bist.", icon: "vogel" },
-  { id: "traenke", gruppe: "Wald & Garten", name: "Vogeltränke", preis: 40, text: "Eine flache Steinschale am Wiesenrand. Die Spatzen baden darin, die Amsel trinkt nur. Sie hat Stil.", icon: "schale" },
+  { id: "traenke", gruppe: "Wald & Garten", name: "Vogeltränke", preis: 40, text: "Eine flache Steinschale am Wiesenrand. Die Spatzen baden darin, die Amsel trinkt nur.", icon: "schale" },
   { id: "igelhaus", gruppe: "Wald & Garten", name: "Igelhaus", preis: 60, text: "Ein Igelhaus aus Laub und Reisig unter der Hecke. Der Mieter zahlt in Schmatzgeräuschen.", icon: "igel" },
   { id: "rosenbogen", gruppe: "Wald & Garten", name: "Rosenbogen", preis: 120, text: "Kletterrosen über dem Weg. Im Juni blühen sie, den Rest des Jahres tun sie wichtig.", icon: "blume" },
   { id: "haengematte", gruppe: "Wald & Garten", name: "Hängematte", preis: 150, text: "Zwischen zwei Kiefern. Hühnchen hat sie schon getestet und ist nicht wieder rausgekommen.", icon: "decke" },
@@ -300,7 +300,7 @@ D.laden = [
   { id: "rezepte3", gruppe: "Zum Lesen", name: "Rezeptheft „Schwedisch backen“", preis: 50, text: "Kanelbullar, Kladdkaka, Chokladbollar und Lussekatter für den Dezember. Fika kann kommen.", icon: "kuchen" },
   { id: "briefe", gruppe: "Zum Lesen", name: "Erste Sätze für Briefe", preis: 60, text: "Der erste Satz ist immer der schwerste. Hier sind fünfzehn. Den Rest kannst du sowieso.", icon: "brief" },
   { id: "fragen", gruppe: "Zum Lesen", name: "Fangfragen fürs Telefon", preis: 50, text: "25 Fragen, bei denen am anderen Ende erst gestutzt und dann gelacht wird. Zum Beispiel: „Wenn du einen Tag lang Kommissar wärst – wen würdest du verhören?“", icon: "telefon" },
-  { id: "tanzkarten", gruppe: "Zum Lesen", name: "Tanzkarten mit Geschichten", preis: 80, text: "Hambo, Schottis, Bugg und der Froschtanz zu Midsommar, dazu Geschichten zu Walzer, Foxtrott und Cha-Cha-Cha. Mit Musik zum Anhören. Die Schritte kennst du ja.", icon: "fuss" },
+  { id: "tanzkarten", gruppe: "Zum Lesen", name: "Tanzkarten mit Geschichten", preis: 80, text: "Hambo, Schottis, Bugg und der Froschtanz zu Midsommar, dazu Geschichten zu Walzer, Foxtrott und Cha-Cha-Cha. Mit Musik zum Anhören. Welchen Tanz kennst du noch von früher?", icon: "fuss" },
   { id: "orte2", gruppe: "Ausflüge", name: "Ausflugspaket „Weiter weg“", preis: 60, text: "Ziele für einen halben oder ganzen Tag, ein Stück weiter raus. Mit allem, was man vorher wissen will.", icon: "karte" }
 ];
 

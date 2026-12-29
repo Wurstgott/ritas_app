@@ -16,9 +16,9 @@ D.tagesmodi = [
 
 /* Pause-Ideen für „Ein normaler Tag mit Erledigungen“ (eine am Tag, unter der Wahl) */
 D.pausenIdeen = [
-  "Nach dem Einkauf erst Tee, dann Auspacken. Die Nudeln laufen nicht weg.",
+  "Nach dem Einkauf erst Tee, dann Auspacken.",
   "Zwischen zwei Wegen auf eine Bank setzen und fünf Minuten Leute gucken.",
-  "Füße hoch und ein Kapitel Krimi. Der Kommissar wartet so lange.",
+  "Füße hoch und ein Kapitel Krimi.",
   "Kurz hinlegen, Wecker auf 20 Minuten. Mehr nicht, sonst wird’s Mittagsschlaf.",
   "Ein Lied auflegen und dabei gar nichts tun. Nur das eine Lied.",
   "Ans Fenster stellen und zählen, wie viele Vögel vorbeikommen.",

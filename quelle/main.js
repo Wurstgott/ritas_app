@@ -97,7 +97,7 @@ function nachEintrag(r, text) {
   const { e, vorherStufe, nachStufe, neuKey } = r;
   const t = tat(e.t);
   const info = e.t === "ausflug" ? (e.umgekehrt ? "Umgekehrt – zählt genauso." : "Am Horizont steht jetzt ein neuer Ort.") : waehle(t.info || ["Eingetragen. Das zählt."], e.id);
-  const ort = e.t === "ausflug" ? "horizont" : e.t === "tagebuch" ? "tagebuch" : e.t === "abgehakt" ? "abgehakt" : e.t === "ruheuebung" ? "ruhe" : (e.mut ? "mut" : tat(e.t).bild);
+  const ort = e.t === "ausflug" ? "horizont" : e.t === "tagebuch" ? "tagebuch" : e.t === "abgehakt" ? "abgehakt" : e.t === "ruheuebung" ? "ruhe" : e.t === "ruhe" && (D.huehnchenReaktionen || {}).ausgeruht ? "ausgeruht" : (e.mut ? "mut" : tat(e.t).bild);
   const huhn = S.huhn ? (e.t === "hofladen" ? huehnchenReagiert("hofladen") : huehnchenReagiert(ort)) : "";
   try { eierEintrag(e); } catch (err) { }
   // Besuche kommen nicht mehr nach Einträgen, nur beim Öffnen – die Belohnung soll für sich stehen
@@ -296,7 +296,7 @@ function aktion(a, d, el, ev) {
     case "tschuess-auflegen": { const T = S.tschuess; if (!T || T.ende) break; T.verlauf.push(["rita", "Ich leg jetzt auf. Tschüss!"]); T.ende = "rita"; S.tschuessSiege = (S.tschuessSiege || 0) + 1; speichern(); haptik("erfolg"); render({ halteScroll: true, ohneAnim: true }); break; }
     case "liste-hilfe": listeHilfeSheet(); break;
     case "nach-hak": { $$(".toast").forEach(t => t.remove()); const t2 = window._nachHak; if (t2) eintragenSheet(t2); break; }
-    case "abend": { const t = tat(d.t), letzte = [...S.eintraege].reverse().find(e => e.t === d.t); const r = eintragSpeichern({ t: d.t, tag: heute(), km: t.art === "km" ? (letzte?.km || 2) : undefined, min: t.art === "min" || t.art === "person" ? (letzte?.min || t.std || 20) : undefined, person: t.art === "person" ? "_" : undefined, notiz: "" }); if (r) nachEintrag(r, `Eingetragen: ${eintragText(r.e)}.`); break; }
+    case "abend": { const t = tat(d.t), letzte = [...S.eintraege].reverse().find(e => e.t === d.t); const r = eintragSpeichern({ t: d.t, tag: heute(), km: t.art === "km" ? (letzte?.km || 2) : undefined, min: d.t === "ruhe" ? undefined : t.art === "min" || t.art === "person" ? (letzte?.min || t.std || 20) : undefined, person: t.art === "person" ? "_" : undefined, notiz: "" }); if (r) nachEintrag(r, `Eingetragen: ${eintragText(r.e).replace(/\.$/, "")}.`); break; } // Ausgeruht: keine erfundene Dauer (Blindtest 29.12.)
     case "abend-weg": S.abendWeg = heute(); speichern(); render({ halteScroll: true, ohneAnim: true }); break;
     case "zettel-weg": if (S.zettel) S.zettel.weg = true; speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); break;
     case "huhn-tap": { const h = el.querySelector(".huhn"); if (h) { h.classList.remove("freut"); void h.getBBox; h.classList.add("freut"); setTimeout(() => h.classList.remove("freut"), 1100); } haptik("auswahl"); eierHuhnTap(); break; }

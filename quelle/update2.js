@@ -126,15 +126,15 @@ const U2_KELLER = () => { try { return SHEETS.find(s => s.id === "keller") || nu
 const U2_STATIONEN = [
   { id: "u2-hallo", titel: "Was neu ist", tab: "heute", mitte: true, lacht: true,
     max: () => `Hallo ${(S && S.name) || "Rita"}! Ich hab ein bisschen umgebaut. Ich zeig dir kurz, wo was Neues ist. Den Rest findest du selbst.`,
-    huhn: "Ich hab beim Umbau zugeguckt. Sehr anstrengend." },
+    huhn: "Ich hab beim Umbau zugeguckt. Kommst du mit?" },
   { id: "u2-morgen", titel: "Am Morgen", tab: "heute", ueberspringen: true,
     ziel: [["#main .tm-wahl .tm-gross"], [".tm-wahl", ".tm-anders"], [".tm-gewaehlt"]], alle: true, // die zwei neuen Knöpfe, frei neben der Karte
     max: "Morgens stellst du dir deinen Tag jetzt selbst zusammen: Erledigungen, Training, Laufen und Pausen, jedes mit eigenem Schalter. Die Ideen richten sich danach.",
-    huhn: "Ich frag trotzdem weiter jeden Morgen. Das ist mein Job." },
+    huhn: "Ich frag trotzdem weiter jeden Morgen." },
   { id: "u2-essen", titel: "Einkauf und Essensplan", tab: "heute", ueberspringen: true,
     ziel: [["#einkauf-heute .es-knopf"], ["[data-act=ek-auf]", "[data-act=es-auf]"]], alle: true,
     max: "„Einkauf“ ist deine Einkaufsliste zum Abhaken, getrennt von der To-do-Liste. Im „Essensplan“ planst du die Woche, daraus wird die Liste. Sonntagabends fragt Hühnchen nach.",
-    huhn: "Tragen musst du allein. Ich hab nur Flügel." },
+    huhn: "Ich hak mit dir ab, tragen kann ich leider nichts." },
   { id: "u2-keller", titel: "Fitnessraum", tab: "lichtung", ueberspringen: true,
     // Das eine Blatt, das sich im Rundgang öffnet: kurz auf, bei „Weiter“ wieder zu
     vor: () => new Promise(r => { try { if (!U2_KELLER() && typeof fitKellerSheet === "function") fitKellerSheet(); } catch (e) { } setTimeout(r, REDUCED() ? 80 : 420); }),
@@ -142,7 +142,7 @@ const U2_STATIONEN = [
     ziel: [[".sheet:not(.zu)[data-id=keller] .fit-raum"], ["[data-act=fit-auf]"]],
     frei: () => !!U2_KELLER(),
     max: "Neu im Keller: dein Fitnessraum. Tipp ruhig auf die Geräte. Einen Plan suchst du dir aus, wenn du magst.",
-    huhn: "Ich bleib oben. Treppen sind nichts für Hühner." },
+    huhn: "Ich bleib oben. Erzählst du mir, wie’s unten aussieht?" },
   { id: "u2-schrank", titel: "Kleiderschrank", tab: "lichtung", ueberspringen: true,
     ziel: [["#main [data-act=sk-schrank]"]],
     max: "Im Kleiderschrank verschwindet nichts mehr. Unter „Meine Sachen“ liegt alles, was dir gehört, und du kombinierst, wie du magst. Deine Perlen hängen wieder dran.",
@@ -162,7 +162,7 @@ const U2_STATIONEN = [
     huhn: "Ich üb mit. Den Großen Wagen find ich schon." },
   { id: "u2-ende", titel: "Das war’s", tab: "heute", mitte: true, lacht: "ha",
     max: "Das war’s schon. Wenn was hakt oder dir was fehlt: Ich frag morgen noch mal kurz nach. Viel Spaß beim Stöbern!",
-    huhn: () => U2_HUHN() ? "Und ich bin wie immer hier. Wo auch sonst." : null }
+    huhn: () => U2_HUHN() ? "Und ich bin wie immer hier." : null }
 ];
 
 /* ---------- Die Stationen von 2.1 („Ich konnte es nicht lassen“) ---------- */

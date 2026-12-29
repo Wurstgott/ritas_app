@@ -1,0 +1,49 @@
+/* Rückschau „Dein Dezember“ (rueckschau.js, 29.12.): wenige große Zahlen mit Wort, ein schlichter Balken je Monatsviertel.
+   Farben nur aus den Tokens (hell/dunkel), Bewegung einmal ≤ 1 s, bei „ruhig“ sofort das Endbild. */
+.rs-monate { margin: 0 0 12px; }
+.rs-kopf { margin: 2px 0 14px; }
+.rs-andere { margin-top: 22px; }
+.rs-titel, .rs-nfd-titel { font-family: var(--f-schild); font-weight: 400; font-size: 1.45rem; line-height: 1.15; margin: 4px 0 0; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; text-wrap: balance; }
+.rs-unter { margin: 6px 0 0; color: var(--tinte-2); }
+.rs-zahlen { display: grid; gap: 10px; }
+.rs-zahl { display: flex; align-items: center; gap: 14px; background: var(--bogen); border-radius: 14px; padding: 12px 14px; box-shadow: var(--schatten-1); border-left: 5px solid var(--rs, var(--moos)); }
+.rs-z-ic { flex: none; width: 2.3em; height: 2.3em; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--rs, var(--moos)) var(--tmix), var(--bogen)); }
+.rs-z-ic svg { width: 1.45em; height: 1.45em; }
+.rs-z-ic .icon { fill: var(--rs, var(--moos)); }
+.rs-z-text { min-width: 0; line-height: 1.25; }
+.rs-z-gross { font-family: var(--f-schild); font-size: 1.6rem; line-height: 1.1; color: var(--tinte); font-variant-numeric: lining-nums; white-space: nowrap; }
+.rs-z-wort { font-weight: 700; hyphens: manual; -webkit-hyphens: manual; }
+.rs-z-unter { display: block; margin-top: 3px; font-size: .9rem; color: var(--tinte-2); hyphens: manual; -webkit-hyphens: manual; }
+.rs-ueber { margin: 20px 0 8px; font-weight: 700; color: var(--tinte); }
+.rs-balken .rs-ueber { margin-top: 18px; }
+.rs-bz { display: grid; grid-template-columns: 4.6em 1fr 3.9em; align-items: center; gap: 10px; min-height: 36px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.rs-bz-wann { color: var(--tinte-2); white-space: nowrap; }
+.rs-bz-spur { height: 14px; border-radius: 7px; background: var(--mulde); overflow: hidden; }
+.rs-bz-spur i { display: block; height: 100%; width: var(--w); border-radius: 7px; background: var(--moos); }
+.rs-bz-wert { text-align: right; white-space: nowrap; font-weight: 700; }
+.rs-balken.rs-los .rs-bz-spur i { animation: rsWachs .9s cubic-bezier(.2, .7, .2, 1) both; }
+.rs-balken.rs-los .rs-bz:nth-child(2) .rs-bz-spur i { animation-delay: .08s; }
+.rs-balken.rs-los .rs-bz:nth-child(3) .rs-bz-spur i { animation-delay: .16s; }
+.rs-balken.rs-los .rs-bz:nth-child(4) .rs-bz-spur i { animation-delay: .24s; }
+@keyframes rsWachs { from { width: 0; } to { width: var(--w); } }
+.rs-zahlen.rs-los .rs-zahl { animation: rsAuf .5s ease-out both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rsAuf { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rs-mehr { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; color: var(--moos); font-weight: 700; }
+.rs-mehr .icon { flex: none; width: 1.1em; height: 1.1em; margin-top: .15em; fill: currentColor; transform: rotate(-90deg); }
+.rs-neu { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rs-neu li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.3; }
+.rs-neu li > svg { flex: none; width: 1.5em; height: 1.5em; }
+.rs-neu li > span { padding-top: .1em; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+.rs-stimme { margin-top: 20px; }
+.rs-stimme .sprechblase { margin-bottom: 10px; }
+.rs-privat { display: flex; align-items: center; gap: 6px; margin: 8px 0 4px; color: var(--tinte-2); }
+.rs-privat .icon { width: 1em; height: 1em; fill: currentColor; flex: none; }
+/* Heute › Neu für dich */
+.rs-nfd .rs-nfd-titel { font-size: 1.2rem; margin: 0 0 6px; }
+.rs-nfd p { hyphens: manual; -webkit-hyphens: manual; }
+.rs-nfd-vor { font-weight: 700; }
+html[data-size="3"] .rs-bz { grid-template-columns: 4.2em 1fr 3.6em; font-size: .82rem; }
+html[data-size="3"] .rs-z-gross { font-size: 1.4rem; }
+html[data-size="3"] .rs-zahl { gap: 10px; padding: 10px 12px; }
+@media (prefers-reduced-motion: reduce) { .rs-balken .rs-bz-spur i, .rs-zahlen .rs-zahl { animation: none !important; } }
+html[data-motion="ruhig"] .rs-balken .rs-bz-spur i, html[data-motion="ruhig"] .rs-zahlen .rs-zahl { animation: none !important; }

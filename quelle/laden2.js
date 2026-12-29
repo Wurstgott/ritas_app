@@ -100,13 +100,13 @@ function nachLadenKauf(x) {
    ============================================================ */
 const SF = [
   { id: "sf-ballon", name: "Heißluftballon über dem Forst", preis: 30, m: [4, 5, 6, 7, 8, 9, 10], text: "Ein bunter Ballon schwebt einmal quer übers Bild. Hühnchen winkt, bis er weg ist.", satz: "Ich hab gewinkt! Die haben zurückgewinkt." },
-  { id: "sf-laternen", name: "Laternenumzug", preis: 30, m: [10, 11], text: "Kleine Laternen ziehen den Weg entlang. Hühnchen läuft vorneweg und singt. Den Text kann es nicht.", satz: "Laterne, Laterne … wie ging’s weiter? Egal, ich sing einfach." },
+  { id: "sf-laternen", name: "Laternenumzug", preis: 30, m: [10, 11], text: "Kleine Laternen ziehen den Weg entlang. Hühnchen läuft vorneweg und singt.", satz: "Laterne, Laterne … wie ging’s weiter? Egal, ich sing einfach." },
   { id: "sf-drachen", name: "Drachen steigen lassen", preis: 25, m: [9, 10, 11], text: "Ein roter Drachen tanzt über der Wiese. Wer ihn hält, verrät Hühnchen nicht.", satz: "Ich guck zu, wer die Schnur hält." },
   { id: "sf-kraniche", name: "Kraniche bestellen", preis: 25, m: [3, 10], text: "Ein ganzer Zug Kraniche über dem Haus. Laut wie immer, aber diesmal auf Bestellung.", satz: "Bestellt und geliefert. Ich hab nachgezählt: alle da." },
-  { id: "sf-seifen", name: "Seifenblasen-Nachmittag", preis: 25, m: [4, 5, 6, 7, 8, 9], text: "Hühnchen pustet Seifenblasen übers ganze Bild. Fangen ist erlaubt.", satz: "Die große war meine. Jetzt ist sie weg. Typisch." },
+  { id: "sf-seifen", name: "Seifenblasen-Nachmittag", preis: 25, m: [4, 5, 6, 7, 8, 9], text: "Hühnchen pustet Seifenblasen übers ganze Bild. Fangen ist erlaubt.", satz: "Die große war meine. Hast du sie platzen sehen?" },
   { id: "sf-regenbogen", name: "Regenbogen", preis: 25, m: [3, 4, 5, 6, 7, 8, 9], text: "Ein Regenbogen über dem Forst, ganz ohne Regen vorher.", satz: "Am Ende liegt ein Topf Gold. Ich geh mal gucken." },
-  { id: "sf-sternschnuppen", name: "Sternschnuppen", preis: 30, m: [7, 8, 11, 12], text: "Ein paar Sternschnuppen über dem Haus. Wünschen ist erlaubt, verraten nicht.", satz: "Ich hab mir was gewünscht. Es hat mit Kuchen zu tun." },
-  { id: "sf-schnee", name: "Eine Ladung Schnee", preis: 20, m: [11, 12, 1, 2], text: "Dicke Flocken, nur fürs Bild. Draußen bleibt alles, wie es ist.", satz: "Schnee! Ich hab eine Flocke gefangen. Kalt, die Dinger." },
+  { id: "sf-sternschnuppen", name: "Sternschnuppen", preis: 30, m: [7, 8, 11, 12], text: "Ein paar Sternschnuppen über dem Haus. Wünschen ist erlaubt, verraten nicht.", satz: "Ich hab mir was gewünscht. Du auch?" },
+  { id: "sf-schnee", name: "Eine Ladung Schnee", preis: 20, m: [11, 12, 1, 2], text: "Dicke Flocken, nur fürs Bild. Draußen bleibt alles, wie es ist.", satz: "Schnee! Ich hab eine Flocke gefangen." },
   { id: "sf-feuerwerk", name: "Feuerwerk über Spandau", preis: 40, m: [12, 1], text: "Ein kleines Feuerwerk über dem Haus, so oft du willst. Ohne Knallerei.", satz: "Oooh. Und ganz ohne Krach. So mag ich das." },
   { id: "sf-polarlicht", name: "Polarlicht", preis: 35, m: [11, 12, 1, 2, 3], text: "Grünes Licht über den Kiefern. In Schweden heißt es norrsken. In Spandau heißt es: Hast du das gesehen?", satz: "Hast du das gesehen? Das war norrsken. Sagt Karin." }
 ];

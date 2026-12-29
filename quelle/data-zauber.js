@@ -91,9 +91,9 @@ D.zauber = { kauz: KAUZ_SAETZE, meta: META_SAETZE, dinge: TAUSCH_DINGE, statione
   (D.tanzkarten || []).forEach(k => { if (k && /Tanzschüler/.test(k.tipp || "")) k.tipp = "Mal was anderes als Walzer."; });
   (D.huehnchenSaetze || []).forEach(s => { if (s && s.text === "Wenn du Tanzstunde gibst, zähl ich mit: eins, zwei, drei, eins, zwei, drei.") s.text = "Wenn du tanzt, zähl ich mit: eins, zwei, drei, eins, zwei, drei."; });
   if (Array.isArray(D.maxSaetze)) D.maxSaetze = D.maxSaetze.map(s => s === "Wie macht sich dein Tanzschüler? Erzähl mal, wenn wir telefonieren." ? "Kannst du eigentlich noch Foxtrott? Erzähl mal, wenn wir telefonieren." : s);
-  if (D.eier && D.eier["huhn-tanz-10"]) D.eier["huhn-tanz-10"].text = "Zehnmal getanzt. Ich frag mich langsam, ob ich inzwischen mal führen darf.";
+  if (D.eier && D.eier["huhn-tanz-10"]) D.eier["huhn-tanz-10"].text = "Zehnmal getanzt. Darf ich inzwischen mal führen?";
   (D.eier2 || []).forEach(e => {
-    if (e && e.id === "e2-tanz-mitgezaehlt") e.text = "Ich hab vom Regal aus mitgezählt. Einmal war’s vier statt drei. Ich sag nichts.";
+    if (e && e.id === "e2-tanz-mitgezaehlt") e.text = "Ich hab vom Regal aus mitgezählt. Welches Lied lief da?";
     if (e && e.id === "e2-tanzplanen-warteliste") e.text = "Du suchst Musik zum Tanzen aus? Ich trag mich hiermit offiziell auf die Warteliste ein.";
   });
   (D.stattDaddeln || []).forEach(x => { if (x && x.id === "SD723") x.text = "Du könntest Hühnchen einen Tanz auf den Leib schreiben: acht Takte, mit Schrittnamen wie „Körnerpick“ und „Flügelschwung“. Die Schritte auf einen Zettel schreiben und dann selbst einmal durchtanzen."; });

@@ -55,7 +55,7 @@ if (typeof SK_HALS_DECKT !== "undefined" && !SK_HALS_DECKT.includes("r-stola")) 
 const FREUDEN = [
   { id: "fr-kraeuter", name: "Ein Topf Kräuter fürs Fenster", preis: 40, icon: "blume", text: "Schnittlauch, Petersilie oder Basilikum vom Markt. Wonach duftet die Küche, wenn du morgens ein paar Blätter abzupfst?" },
   { id: "fr-strauss", name: "Ein Strauß für den Tisch", preis: 60, icon: "blume", text: "Tulpen, Zweige oder was der Blumenladen gerade hat. Wie lange schaust du ihn am ersten Abend an?" },
-  { id: "fr-tee", name: "Ein Kännchen Tee im Café", preis: 50, icon: "tasse", text: "Am Fenster, an einem ruhigen Vormittag, mit einer Zeitung, die nicht deine ist. Draußen dürfen die anderen frieren." },
+  { id: "fr-tee", name: "Ein Kännchen Tee im Café", preis: 50, icon: "tasse", text: "Am Fenster, an einem ruhigen Vormittag, mit einer Zeitung, die nicht deine ist." },
   { id: "fr-heft", name: "Eine Zeitschrift nach Lust", preis: 30, icon: "buch", text: "Die mit dem schönsten Titelbild, nicht die nützlichste. Für einen Nachmittag auf dem Sofa." },
   { id: "fr-raetsel", name: "Ein neues Rätselheft", preis: 30, icon: "raetsel", text: "Schwedenrätsel, Sudoku oder Kreuzworträtsel, dazu ein frisch gespitzter Bleistift." },
   { id: "fr-bad", name: "Ein Abend mit Schaumbad", preis: 30, icon: "waerme", text: "Wanne, Duft, ein Hörbuch und danach die warmen Socken. Wer klopft, muss warten." },

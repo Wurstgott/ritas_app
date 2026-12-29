@@ -6,7 +6,7 @@ D.ereignisse2 = [
   { id: "e2-huhn-nacht", wer: "huhn", wann: { von: 22, bis: 24 }, zeilen: ["Psst. Bist du noch wach?", "Ich auch. Ich zähle Kekse statt Schafe."],
     antworten: [{ text: "Wie viele bisher?", sagt: "Zwölf. Davon sind elf schon weg." }, { text: "Ab ins Bett!", sagt: "Jawohl. Gute Nacht, Rita!", effekt: "herzen" }] },
   { id: "e2-huhn-handy", wer: "huhn", zeilen: ["Ich hab versucht, dein Handy zu bedienen. Ohne Hände.", "Mit dem Schnabel hab ich aus Versehen was gewünscht."],
-    antworten: [{ text: "Was denn?", sagt: "Kuchen. Schau selbst.", aktion: "wunsch-huhn" }, { text: "Hühnchen!", sagt: "Ich wollte nur die Uhrzeit wissen. Ehrlich." }] },
+    antworten: [{ text: "Was denn?", sagt: "Kuchen. Schau selbst.", aktion: "wunsch-huhn" }, { text: "Hühnchen!", sagt: "Ich wollte nur die Uhrzeit wissen." }] },
   { id: "e2-huhn-advent", wer: "huhn", wann: { monat: 12, tag: 1 }, zeilen: ["Erster Dezember! Ich hab das Türchen schon aufgemacht.", "Mit dem Schnabel. Das Türchen ist jetzt … etwas größer."],
     antworten: [{ text: "Was war drin?", sagt: "Ein Schokoladen-Tannenbaum. Die Spitze fehlt. Keine Ahnung, wieso.", effekt: "konfetti" }, { text: "Das war meins!", sagt: "Ich hab’s nur vorgekostet. Aus Fürsorge." }] },
   { id: "e2-huhn-silvester", wer: "huhn", wann: { monat: 12, tag: 31 }, zeilen: ["Heute Nacht wird’s laut, hab ich gehört.", "Ich versteck mich unterm Sofakissen. Mit Proviant."],
@@ -104,5 +104,5 @@ D.ereignisse2 = [
   { id: "e2-karin-tinte", wer: "karin", wenn: () => typeof bvHeuteNeu === "function" && bvHeuteNeu(), zeilen: ["Ich hab dir mit Füller geschrieben!", "Sotis ist durch die Tinte gelaufen. Sie hat also mit unterschrieben."],
     antworten: [{ text: "Zeig her!", sagt: "Varsågod! Die Pfötchen sind echt.", aktion: "bv-auf" }, { text: "Arme Sotis!", sagt: "Ach was, die ist stolz drauf. Sie hält sich jetzt für eine Künstlerin." }] },
   { id: "e2-karin-smultron", wer: "karin", zeilen: ["Ein schwedisches Wort für dich: „smultronställe“.", "Wörtlich Walderdbeerstelle – ein Lieblingsort, den man nicht jedem verrät."],
-    antworten: [{ text: "Ich hab so einen!", sagt: "Im Forst, oder? Ich frag nicht weiter. Versprochen.", effekt: "herzen" }, { text: "Was für ein Wort!", sagt: "Ja, oder? Versuch mal, es schnell zu sagen." }] },
+    antworten: [{ text: "Ich hab so einen!", sagt: "Im Forst, oder? Ich frag nicht weiter.", effekt: "herzen" }, { text: "Was für ein Wort!", sagt: "Ja, oder? Versuch mal, es schnell zu sagen." }] },
 ];

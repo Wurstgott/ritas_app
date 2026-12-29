@@ -15,26 +15,26 @@
    Muss VOR main.js geladen werden (Skin-ID existiert dann schon bei skinsMigrieren()).
    ============================================================ */
 const Z2_STELLEN = [
-  { id: "fensterbank", x: 716, y: 572, ding: ["faeustling", "kiesel"], t: ["Auf einer Fensterbank am Flügel liegt ein einzelner roter Fäustling. Jemand hat ihn ordentlich hingelegt, damit er gefunden wird.", "Auf einer Fensterbank am Flügel liegt ein Kieselstein mit einem aufgemalten Lächeln. Er lächelt zurück, ehrlich."] },
+  { id: "fensterbank", x: 716, y: 572, ding: ["faeustling", "kiesel"], t: ["Auf einer Fensterbank am Flügel liegt ein einzelner roter Fäustling. Jemand hat ihn ordentlich hingelegt, damit er gefunden wird.", "Auf einer Fensterbank am Flügel liegt ein Kieselstein mit einem aufgemalten Lächeln. Er lächelt zurück."] },
   { id: "bank", x: 748, y: 872, ding: ["knopf", "knopf"], t: ["Unter der Bank: ein Hosenknopf aus Horn. Er sieht aus, als hätte er viel erlebt.", "Unter der Bank: ein Hosenknopf aus Horn. Er sieht aus, als hätte er viel erlebt."] },
   { id: "postkarte", x: 350, y: 895, ding: ["karte", "karte"], t: ["Am Straßenrand liegt eine Postkarte ohne Absender. Drauf steht nur: „Grüß den Wald.“", "Am Straßenrand liegt eine Postkarte ohne Absender. Drauf steht nur: „Grüß den Wald.“"] },
   { id: "dach", x: 300, y: 418, ding: ["federball", "federball"], t: ["Oben auf dem Dach liegt ein Federball. Seit wann, weiß keiner. Er wartet geduldig.", "Oben auf dem Dach liegt ein Federball. Seit wann, weiß keiner. Er wartet geduldig."] },
-  { id: "moos", x: 970, y: 858, ding: ["eichel", "schneckenhaus"], t: ["Im Moos unter der großen Kiefer: eine Eichel mit Hütchen. Sitzt perfekt.", "Im Moos unter der großen Kiefer: ein leeres Schneckenhaus, blitzblank. Zu vermieten."] },
+  { id: "moos", x: 970, y: 858, ding: ["eichel", "schneckenhaus"], t: ["Im Moos unter der großen Kiefer: eine Eichel mit Hütchen.", "Im Moos unter der großen Kiefer: ein leeres Schneckenhaus, blitzblank."] },
   { id: "antenne", x: 700, y: 410, ding: ["schleife", "schleife"], t: ["An der Antenne hängt ein Drachenschwanz aus Papierschleifen. Vom Drachen keine Spur.", "An der Antenne hängt ein Drachenschwanz aus Papierschleifen. Vom Drachen keine Spur."] },
-  { id: "gully", x: 232, y: 900, ding: ["muenze", "muenze"], t: ["Am Straßenrand blinkt ein Pfennig von 1971. Glück hat kein Verfallsdatum.", "Am Straßenrand blinkt ein Pfennig von 1971. Glück hat kein Verfallsdatum."] },
-  { id: "halme", x: 418, y: 872, ding: ["stein", "feder"], t: ["In den Halmen: ein flacher Stein, ideal zum Flitschen. Fürs Frühjahr aufheben.", "In den Halmen: eine kleine blaue Feder. Ein Eisvogel war hier – oder hat’s behauptet."] },
+  { id: "gully", x: 232, y: 900, ding: ["muenze", "muenze"], t: ["Am Straßenrand blinkt ein Pfennig von 1971. Wer hat ihn wohl verloren?", "Am Straßenrand blinkt ein Pfennig von 1971. Wer hat ihn wohl verloren?"] },
+  { id: "halme", x: 418, y: 872, ding: ["stein", "feder"], t: ["In den Halmen: ein flacher Stein, ideal zum Flitschen. Fürs Frühjahr aufheben.", "In den Halmen: eine kleine blaue Feder. War hier ein Eisvogel?"] },
   { id: "wurzel", x: 190, y: 640, ding: ["murmel", "murmel"], t: ["Zwischen den Wurzeln der Eiche: eine grüne Murmel mit Wirbel. Rollt immer zur Eiche zurück.", "Zwischen den Wurzeln der Eiche: eine grüne Murmel mit Wirbel. Rollt immer zur Eiche zurück."] },
-  { id: "rinde", x: 972, y: 604, ding: ["zettel", "zettel"], t: ["In der Rinde der großen Kiefer steckt ein eng gerollter Zettel: „Hier war’s schön.“ Mehr nicht. Reicht ja auch.", "In der Rinde der großen Kiefer steckt ein eng gerollter Zettel: „Hier war’s schön.“ Mehr nicht. Reicht ja auch."] },
-  { id: "wiesenrand", x: 560, y: 902, ding: ["zapfen", "klee"], t: ["Am Wiesenrand: ein Kiefernzapfen, so groß wie eine Faust. Der Wald gibt gern ein bisschen an.", "Am Wiesenrand: ein vierblättriges Kleeblatt. Zweimal nachgezählt."] },
+  { id: "rinde", x: 972, y: 604, ding: ["zettel", "zettel"], t: ["In der Rinde der großen Kiefer steckt ein eng gerollter Zettel: „Hier war’s schön.“", "In der Rinde der großen Kiefer steckt ein eng gerollter Zettel: „Hier war’s schön.“"] },
+  { id: "wiesenrand", x: 560, y: 902, ding: ["zapfen", "klee"], t: ["Am Wiesenrand: ein Kiefernzapfen, so groß wie eine Faust.", "Am Wiesenrand: ein vierblättriges Kleeblatt."] },
   { id: "kiefernfuss", x: 22, y: 640, ding: ["schluessel", "schluessel"], t: ["Am Stamm der Kiefer links: ein winziger alter Schlüssel. Zu welchem Schloss? Das behält er für sich.", "Am Stamm der Kiefer links: ein winziger alter Schlüssel. Zu welchem Schloss? Das behält er für sich."] },
-  { id: "krone", x: 62, y: 424, ding: ["laterne", "laterne"], t: ["Hoch in der Kiefer hängt eine Papierlaterne mit Mond drauf. Vom Laternelaufen übrig – jetzt ist sie Kunst.", "Hoch in der Kiefer hängt eine Papierlaterne mit Mond drauf. Vom Laternelaufen übrig – jetzt ist sie Kunst."] },
+  { id: "krone", x: 62, y: 424, ding: ["laterne", "laterne"], t: ["Hoch in der Kiefer hängt eine Papierlaterne mit Mond drauf. Vom Laternelaufen übrig.", "Hoch in der Kiefer hängt eine Papierlaterne mit Mond drauf. Vom Laternelaufen übrig."] },
   { id: "rinne", x: 800, y: 604, ding: ["ball", "ball"], t: ["In der Dachrinne am Flügel liegt ein verblichener Tennisball. Irgendwo sucht ihn bestimmt noch jemand.", "In der Dachrinne am Flügel liegt ein verblichener Tennisball. Irgendwo sucht ihn bestimmt noch jemand."] }
 ];
 const Z2_UEBER_AB = 10;
 const Z2_GAESTE = [
   { id: "sebastian", name: "Sebastian", port: () => sebastianSVG(30), saetze: ["Nur kurz die Kisten in den Keller. Schönen Tag dir, Rita!", "Wasser links, Saft rechts. Wie immer. Bis bald!", "Ich schleppe, du genießt. So ist das abgemacht."], wort: "Sebastian schiebt seine Sackkarre mit zwei Kisten die Zufahrt entlang." },
   { id: "greta", name: "Greta", port: () => gretaSVG(30), saetze: ["Ich sitz nur kurz hier und guck in die Bäume. Schön habt ihr’s!", "Hallo Rita! Diese Bank ist die beste im ganzen Viertel.", "Ich genieß die Ruhe. Und dich zu sehen, freut mich."], wort: "Greta sitzt auf einer kleinen Bank auf der Wiese." },
-  { id: "max", name: "Max", port: () => maxSVG(30), saetze: ["Hallo Rita! Ich wollte nur mal winken.", "Ich guck nur, ob alles läuft. Läuft!", "Huhu! Ich bin gleich wieder weg. Hab dich lieb."], wort: "Max winkt aus einem Fenster des Hauptgebäudes." },
+  { id: "max", name: "Max", port: () => maxSVG(30), saetze: ["Hallo Rita! Ich wollte nur mal winken.", "Ich guck nur, ob alles läuft.", "Huhu! Ich bin gleich wieder weg. Hab dich lieb."], wort: "Max winkt aus einem Fenster des Hauptgebäudes." },
   { id: "pauli", name: "Pauli", port: () => pauliSVG(30), saetze: ["Ich bin auf dem Sprung in den Forst. Rucksack voller Brote!", "Hallo Rita! Nur auf der Durchreise. Bleib, wie du bist.", "Wenn ich zurück bin, erzähl ich dir alles. Versprochen."], wort: "Pauli kommt mit Rucksack über die Wiese." }
 ];
 const Z2_ABSCHNITT = 17; // Tage: jede Figur einmal je Abschnitt (≈ 1× in 2–3 Wochen)
@@ -227,7 +227,7 @@ function z2Finden(s) {
   const zahl = z2FundZahl(); let ueber = false;
   if (zahl >= Z2_UEBER_AB && !Z.ueber) { Z.ueber = heute(); ueber = true;
     try { if (S.skins && S.skins.besitz && !S.skins.besitz["h-fundband"]) { S.skins.besitz["h-fundband"] = heute(); S.skins.geschenkt["h-fundband"] = heute(); } } catch (e) { }
-    S.briefe = S.briefe || []; S.briefe.push({ tag: heute(), wer: "huhn", text: "Zehn Sachen hast du im Bild gefunden! Ich hab dir aus dem ganzen Fundkram ein Schlüsselchen an ein rotes Band geknotet. Wozu es passt? Keine Ahnung. Aber es steht mir. Liegt im Kleiderschrank." }); }
+    S.briefe = S.briefe || []; S.briefe.push({ tag: heute(), wer: "huhn", text: "Zehn Sachen hast du im Bild gefunden! Ich hab dir aus dem ganzen Fundkram ein Schlüsselchen an ein rotes Band geknotet. Wozu es passt, weiß ich nicht. Es liegt im Kleiderschrank." }); }
   speichern(); haptik("auswahl"); z2Funkeln([s.x, s.y]);
   setTimeout(() => z2Blase([s.x, s.y], `<span class="wer">Gefunden</span>${esc(text)}`, text, s.y < 520), REDUCED() ? 0 : 450);
   if (ueber) setTimeout(() => toast("Zehn Fundstücke! Hühnchen hat dir etwas in den Kleiderschrank gelegt.\nDer Zettel dazu liegt in „Kurze Post“.", { erfolg: true }), REDUCED() ? 300 : 1600);

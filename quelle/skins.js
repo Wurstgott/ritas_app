@@ -52,8 +52,8 @@ const SKIN_REIHEN = [
   { id: "tanzsaal", name: "Tanzsaal", ids: ["r-tangorose", "r-federboa", "r-perlen", "h-fliege"], bonus: 50, satz: "Musik an, Licht runter. Hühnchen hat sich die Fliege schon dreimal zurechtgerückt." },
   { id: "schweden", name: "Schwedische Reihe", ids: ["r-lucia", "r-midsommar", "r-strick", "r-dalapferd", "h-wikinger", "h-elch"], bonus: 50, satz: "Alles komplett für Schweden. Karin würde sagen: „Nu är du nästan svensk.“" },
   { id: "krimi", name: "Krimi-Reihe", ids: ["r-kommissarin", "h-detektiv", "h-sonnenbrille", "r-katzenauge"], bonus: 50, satz: "Die Ermittlungsgruppe ist vollständig. Der Fall kann kommen." },
-  { id: "welt", name: "Hühnchens Weltreise", ids: ["h-chullo", "h-pirat", "h-astronaut", "h-taucher"], bonus: 50, satz: "Einmal um die Welt und zurück auf die Fensterbank. Hühnchen hat nicht mal Jetlag." },
-  { id: "sommer", name: "Sommerfrische", ids: ["r-sonnenhut", "r-sonnenbrille", "h-strohhut", "h-schleife"], bonus: 50, satz: "Fertig für die Sommerfrische. Fehlt nur noch der Sommer." },
+  { id: "welt", name: "Hühnchens Weltreise", ids: ["h-chullo", "h-pirat", "h-astronaut", "h-taucher"], bonus: 50, satz: "Einmal um die Welt und zurück auf die Fensterbank. Wohin würdest du als Nächstes reisen?" },
+  { id: "sommer", name: "Sommerfrische", ids: ["r-sonnenhut", "r-sonnenbrille", "h-strohhut", "h-schleife"], bonus: 50, satz: "Fertig für die Sommerfrische. Wohin geht’s zuerst?" },
   { id: "winter", name: "Winterfein", ids: ["r-bommel", "r-zauberschal", "r-ohrenwaermer", "h-schal"], bonus: 50, satz: "Warm eingepackt bis zur Nasenspitze. Hühnchen wickelt sich den Schal heute doppelt." },
   { id: "buehne", name: "Bühne frei", ids: ["h-cape", "h-hexe", "h-zylinder", "h-party"], bonus: 50, satz: "Einmal alles für die große Bühne. Hühnchen verbeugt sich schon." }
 ];
@@ -69,7 +69,7 @@ const D_SKINS = [
       SC(34.4, 41.8, .7, "#FFF6DC"), SC(65.6, 41.8, .7, "#FFF6DC")] } },
   { id: "r-perlen", fuer: "rita", fach: "hals", name: "Perlen wie damals am Schalter", preis: 70, reihe: "tanzsaal", text: "Kette und Ohrringe wie damals am Schalter. Heute ohne Kundschaft, dafür mit Hühnchen.",
     r: { vorn: [...skPerlen([[41.2, 77], [43.2, 79.6], [45.5, 81.5], [47.8, 82.6], [50.2, 83], [52.6, 82.6], [54.9, 81.5], [57.1, 79.6], [59, 77]], 1.55), SC(31, 60.4, 3.3, "#F6F1E4"), SC(30, 59.3, 1, "#FFFFFF", { op: .9 }), SC(69, 60.4, 3.3, "#F6F1E4"), SC(68, 59.3, 1, "#FFFFFF", { op: .9 })] } },
-  { id: "r-zauberschal", fuer: "rita", fach: "hals", name: "Zauberschal, rot-gold", preis: 60, reihe: "winter", text: "Rot-gold geringelt wie in Gryffindor, lang genug für zweimal rum. Zaubern kann er noch nicht.",
+  { id: "r-zauberschal", fuer: "rita", fach: "hals", name: "Zauberschal, rot-gold", preis: 60, reihe: "winter", text: "Rot-gold geringelt wie in Gryffindor, lang genug für zweimal rum.",
     r: { vorn: [SP("M36.5 73.6 Q50 82.6 63.5 73.6 L65 80 Q50 89.6 35 80Z", "#8E2430"),
       SP("M39.5 75.6 L42.6 77.2 L42.2 84 L38.6 82.6Z M46.4 78.6 L49.6 79.2 L49.6 86 L46 85.6Z M53.4 78.8 L56.6 78 L57.4 84.8 L53.8 85.6Z M60.2 76 L63 74.6 L64 80.8 L60.8 82.6Z", "#E2B13C"),
       SP("M38.6 80.6 L33 100 L41.4 100.5 L44.4 82.6Z", "#8E2430"), SP("M36.6 87.4 L42.8 89.2 L42 92 L35.8 90.2Z M34.6 94 L41.2 95.6 L40.6 98.6 L33.8 97Z", "#E2B13C")] } },
@@ -83,12 +83,12 @@ const D_SKINS = [
       ...[32, 38, 44, 50, 56, 62, 68].map((x, i) => SC(x, i % 2 ? 19.2 : 20.4, .95, "#F7F1E6")),
       SP("M25.2 26.2 Q50 21.6 74.8 26.2 L75.4 34 Q50 29.4 24.6 34Z", "#EFE7D6"), SL("M30 25.6 L29.6 32.4 M36 24.4 L35.8 31.2 M42 23.6 L42 30.4 M48 23.2 L48 30 M54 23.2 L54 30 M60 23.6 L60.2 30.4 M66 24.4 L66.4 31.2 M71 25.4 L71.4 32.2", "#D6CCB8", 1),
       SC(50, 7.2, 6.4, "#F7F2E8"), SC(47.6, 5.2, 2, "#FFFFFF"), SC(53.4, 8.6, 1.6, "#E6DED0")] } },
-  { id: "r-barett", fuer: "rita", fach: "kopf", name: "Maler-Barett", naechst: "das Maler-Barett", preis: 90, text: "Ein rotes Barett, ein Pinsel hinterm Ohr und ein paar Farbkleckse. Fehlt nur noch die Staffelei.",
+  { id: "r-barett", fuer: "rita", fach: "kopf", name: "Maler-Barett", naechst: "das Maler-Barett", preis: 90, text: "Ein rotes Barett, ein Pinsel hinterm Ohr und ein paar Farbkleckse. Was malst du als Erstes?",
     r: { vorn: [SE(46, 20, 23.5, 8.6, "#B83A2E", { rot: -10 }), SP("M24 24.6 Q46 30.6 68.6 19.4", null, { s: "#8E2A22", w: 2.6 }), SL("M44.6 11.8 L43.6 8.2", "#8E2A22", 1.8),
       SE(40, 16.6, 8, 2.4, "#CF4A3C", { rot: -14, op: .8 }),
       SL("M63.6 41 L76 24.6", "#8A5A2B", 1.7), SP("M73.6 27.6 L75.8 24.8 L77.4 26 L75.2 28.8Z", "#B8B8B0"), SP("M75.6 25 Q78.4 20.8 80 19.8 Q80.4 21.8 77.2 26.2Z", "#3E7FB8"),
       SC(28, 91, 2.6, "#3E7FB8"), SC(33.4, 95.4, 1.9, "#E8C23A"), SC(71.4, 92.4, 2.3, "#5BA35A"), SC(25.4, 96.6, 1.4, "#E8C23A"), SC(61.6, 57.6, .9, "#3E7FB8", { op: .8 })] } },
-  { id: "r-helm", fuer: "rita", fach: "kopf", name: "Roller-Helm mit Blitz", preis: 120, text: "Für die nächste Runde mit dem Voi-Roller. Der Blitz macht nicht schneller. Hühnchen hat nachgemessen.",
+  { id: "r-helm", fuer: "rita", fach: "kopf", name: "Roller-Helm mit Blitz", preis: 120, text: "Für die nächste Runde mit dem Voi-Roller. ",
     r: { vorn: [SP("M25.6 32.6 Q23.8 8.6 50 6.8 Q76.2 8.6 74.4 32.6 Q50 27.4 25.6 32.6Z", "#2F8F8A"), SP("M27 22 Q30 11.6 42 8.4 Q32 13 29.6 23Z", "#46ABA5", { op: .8 }),
       SL("M38.6 11.6 Q40.4 18 39.4 25.8 M61.4 11.6 Q59.6 18 60.6 25.8", "#1E5E5A", 2.2), SP("M53.6 11 L47.4 19.6 L51.6 19.6 L46.6 28.6 L56.6 17.4 L52.2 17.4 L56.6 11Z", "#F2C33A"),
       SP("M27.4 30.4 Q50 25.2 72.6 30.4 L73.4 34 Q50 29 26.6 34Z", "#1E4E4A"), SL("M27.8 34 L30.4 54 M72.2 34 L69.6 54", "#1E2A2A", 1)] } },
@@ -104,11 +104,11 @@ const D_SKINS = [
   { id: "r-ohrenwaermer", fuer: "rita", fach: "kopf", name: "Ohrenwärmer, flieder", preis: 70, reihe: "winter", ab: "2026-12", saison: [12, 1, 2], text: "Flauschig, flieder, mit Bügel übers Haar. Hält warm und sieht aus wie zwei kleine Wolken.",
     r: { vorn: [SL("M28 52 Q24 14 50 12 Q76 14 72 52", "#7E5A92", 3.4), SL("M29 46 Q27 19 50 16.8", "#9C7AAE", 1, { op: .8 }),
       ...[[29, 56.4, 7.6], [71, 56.4, 7.6]].flatMap(([x, y, r]) => [SC(x, y, r, "#E7DCEF"), SC(x - 4.6, y - 4.4, 3, "#F1EAF6"), SC(x + 4.4, y - 4.4, 3, "#F1EAF6"), SC(x - 5.4, y + 2.6, 3, "#E0D3EA"), SC(x + 5.4, y + 2.6, 3, "#E0D3EA"), SC(x, y + 5.6, 3, "#E0D3EA"), SC(x - 1.4, y - 1.6, 2.2, "#FFFFFF", { op: .7 })])] } },
-  { id: "r-konfetti", fuer: "rita", fach: "augen", name: "Konfetti-Brille, pink", preis: 60, ab: "2027-02", saison: [2], text: "Zwei pinke Sterne als Brille, dazu Konfetti. Für Fasching. Oder für einen Dienstag, der’s nötig hat.",
+  { id: "r-konfetti", fuer: "rita", fach: "augen", name: "Konfetti-Brille, pink", preis: 60, ab: "2027-02", saison: [2], text: "Zwei pinke Sterne als Brille, dazu Konfetti. Für Fasching oder einen grauen Dienstag.",
     r: { vorn: [SP("M43 40.4 L44.8 44.4 L49.2 44.6 L45.8 47.4 L47 51.6 L43 49.2 L39 51.6 L40.2 47.4 L36.8 44.6 L41.2 44.4Z M57 40.4 L58.8 44.4 L63.2 44.6 L59.8 47.4 L61 51.6 L57 49.2 L53 51.6 L54.2 47.4 L50.8 44.6 L55.2 44.4Z", "rgba(255,255,255,.2)", { s: "#E0558A", w: 1.8 }),
       SL("M48.8 46.4 Q50 45.4 51.2 46.4", "#E0558A", 1.3), SL("M36.8 45 L31.6 43.8 M63.2 45 L68.4 43.8", "#E0558A", 1.1),
       ...[[22, 30, "#3E7FB8"], [78, 34, "#F2C33A"], [26, 78, "#5BA35A"], [80, 74, "#E0558A"], [16, 54, "#F2C33A"], [84, 54, "#3E7FB8"]].map(([x, y, c], i) => SP(`M${x} ${y} l2.4 ${i % 2 ? -1 : 1} l.6 1.8 l-2.4 ${i % 2 ? 1 : -1}Z`, c))] } },
-  { id: "r-blumen", fuer: "rita", fach: "kopf", name: "Blumen im Haar, rosa", preis: 70, ab: "2027-04", saison: [4, 5], text: "Drei Blüten und zwei Blätter, seitlich ins Haar gesteckt. Die Amseln am Forst halten dich jetzt für eine von ihnen.",
+  { id: "r-blumen", fuer: "rita", fach: "kopf", name: "Blumen im Haar, rosa", preis: 70, ab: "2027-04", saison: [4, 5], text: "Drei Blüten und zwei Blätter, seitlich ins Haar gesteckt. Wer sieht sie zuerst?",
     r: { vorn: [SE(31.4, 30.4, 4.6, 2, "#5D9A50", { rot: -40 }), SE(38.4, 22, 4.2, 1.8, "#4F8A45", { rot: 30 }), ...skBluete(30.6, 24, 4, "#E9A0B8", "#F2E3A0"), ...skBluete(37.4, 27.6, 3, "#FBF8EE"), ...skBluete(26.6, 31.6, 2.6, "#C7B6E6", "#F2E3A0")] } },
   { id: "r-strick", fuer: "rita", fach: "ganz", name: "Schwedenpulli, blau", preis: 150, reihe: "schweden", text: "Dunkelblau mit weißer Bordüre und Rollkragen. Darin liest sich ein Schwedenkrimi gleich doppelt so spannend.",
     r: { vorn: [SP("M12.6 100 Q14.6 77.6 50 75.2 Q85.4 77.6 87.4 100Z", "#2E4E8E"),
@@ -116,26 +116,26 @@ const D_SKINS = [
       ...[18, 25, 32, 39, 46, 53, 60, 67, 74, 81].map((x, i) => SP(`M${x} ${92.2 - Math.sin((x - 14) / 72 * Math.PI) * 4.6} l2.4 -2.8 l2.4 2.8 l-2.4 2.8Z`, "#F3EDE0")),
       ...[21.5, 35.5, 49.5, 63.5, 77.5].map(x => SC(x, 85.8 - Math.sin((x - 14) / 72 * Math.PI) * 4, .8, "#F3EDE0")),
       SP("M39.4 73.4 Q50 78.6 60.6 73.4 L61.8 80.4 Q50 86.6 38.2 80.4Z", "#3A5C9E"), SL("M41 76 L40.6 81 M44.6 77.4 L44.4 82.6 M48.4 78 L48.4 83.4 M52 78 L52 83.4 M55.6 77.4 L55.8 82.6 M59.2 76 L59.6 81", "#2E4E8E", .9)] } },
-  { id: "r-kommissarin", fuer: "rita", fach: "ganz", name: "Kommissarin", naechst: "den Kommissarinnen-Mantel", preis: 220, reihe: "krimi", text: "Trenchcoat mit hochgestelltem Kragen, Hut und Notizblock. In Ystad hätten sie dich längst eingestellt.",
+  { id: "r-kommissarin", fuer: "rita", fach: "ganz", name: "Kommissarin", naechst: "den Kommissarinnen-Mantel", preis: 220, reihe: "krimi", text: "Trenchcoat mit hochgestelltem Kragen, Hut und Notizblock. Welchen Fall löst du zuerst?",
     r: { vorn: [SP("M11.6 100 Q13.4 79 39.6 75.4 L50 88.6 L60.4 75.4 Q86.6 79 88.4 100Z", "#C8AE7E"),
       SP("M39.6 75.4 L34.4 69.8 L32.6 79.4 L44.2 88.8 L50 88.6Z", "#B39663"), SP("M60.4 75.4 L65.6 69.8 L67.4 79.4 L55.8 88.8 L50 88.6Z", "#B39663"),
       SP("M24 92 Q50 96 76 92 L76 95.6 Q50 99.6 24 95.6Z", "#A88A58"), SC(44.6, 93.2, 1.2, "#6B4E2E"), SC(55.4, 93.2, 1.2, "#6B4E2E"),
       SP("M70.4 84.6 L80.6 83.4 L82 96 L71.8 97.2Z", "#FBF6EA"), SL("M72.6 87.4 L79.6 86.6 M72.9 90 L79.9 89.2 M73.2 92.6 L80.2 91.8", "#9AA3B0", .7),
       SE(50, 24.4, 31, 5.6, "#4A3A2E"), SP("M32 23.6 Q31 9.4 50 8.6 Q69 9.4 68 23.6 Q50 26.2 32 23.6Z", "#5E4A3A"),
       SL("M43.6 10.4 Q50 14.2 56.4 10.4", "#4A3A2E", 1.3), SP("M32.3 19.4 Q50 22.4 67.7 19.4 L68 23.6 Q50 26.2 32 23.6Z", "#2E241C")] } },
-  { id: "r-forscherin", fuer: "rita", fach: "ganz", name: "Forscherin", naechst: "die Forscherinnen-Ausrüstung", preis: 200, ab: "2027-07", text: "Hellgrüner Tropenhut und ein Fernglas um den Hals. Für die Kraniche über dem Forst – und ganz unauffällig für den Nachbarn.",
+  { id: "r-forscherin", fuer: "rita", fach: "ganz", name: "Forscherin", naechst: "die Forscherinnen-Ausrüstung", preis: 200, ab: "2027-07", text: "Hellgrüner Tropenhut und ein Fernglas um den Hals. Für die Kraniche über dem Forst.",
     r: { vorn: [SE(50, 24.6, 35, 6.6, "#A9B58A"), SP("M10 24.6 Q50 36 90 24.6 Q50 32 10 24.6Z", "#8E9A6E"), SP("M30.4 24 Q29.4 6.6 50 6 Q70.6 6.6 69.6 24 Q50 27 30.4 24Z", "#BCC89C"),
       SP("M30.8 19.4 Q50 22.6 69.2 19.4 L69.6 24 Q50 27 30.4 24Z", "#6E5A3A"), SL("M38 12 Q50 9.8 62 12", "#A9B58A", .8),
       SL("M41 76 Q46 86 45.4 90 M59 76 Q54 86 54.6 90", "#4A3A2E", 1.1), SP("M40.4 88.6 H48.6 V98.6 H40.4Z M51.4 88.6 H59.6 V98.6 H51.4Z", "#2E3238"), SP("M48.6 91 H51.4 V95 H48.6Z", "#4A4E56"),
       SC(44.5, 97.4, 2.6, "#7FA7B5"), SC(55.5, 97.4, 2.6, "#7FA7B5")] } },
   /* Laden-Lektorat: Tanzsaal, Schweden, Harry Potter, Herbst */
-  { id: "r-tangorose", fuer: "rita", fach: "kopf", name: "Tango-Rose", preis: 70, reihe: "tanzsaal", ab: "2026-10", text: "Eine rote Rose überm Ohr. Damit lernt selbst Hühnchen den Ocho. Zumindest guckt es so.",
+  { id: "r-tangorose", fuer: "rita", fach: "kopf", name: "Tango-Rose", preis: 70, reihe: "tanzsaal", ab: "2026-10", text: "Eine rote Rose überm Ohr, wie beim Tango.",
     r: { vorn: [SE(65.6, 41.6, 4.4, 1.9, "#4F8A45", { rot: 38 }), SE(76.4, 41.2, 4, 1.7, "#5D9A50", { rot: -34 }), SL("M71 41 L71.6 46", "#4F8A45", 1),
       SC(71, 35.6, 6, "#A51E28"), SC(71, 35.4, 4.6, "#C8303A"), SL("M71.2 32.4 Q74.4 33.4 73.6 36.6 Q71.6 39 69 37 Q68.6 34.6 71 34.4 Q72.4 35.2 71.4 36.4", "#86141E", 1.1), SC(69, 33.4, 1.1, "#F0707A", { op: .6 })] } },
-  { id: "r-federboa", fuer: "rita", fach: "hals", name: "Federboa", preis: 110, reihe: "tanzsaal", ab: "2026-10", text: "Für die Damenwahl. Hühnchen guckt die Federn misstrauisch an. Verwandtschaft?",
+  { id: "r-federboa", fuer: "rita", fach: "hals", name: "Federboa", preis: 110, reihe: "tanzsaal", ab: "2026-10", text: "Für die Damenwahl. Hühnchen guckt die Federn sehr genau an.",
     r: { vorn: [...[[25, 85], [27.4, 92], [26, 99], [29, 80], [33, 82.6], [37, 84.8], [41, 86.6], [45, 87.8], [50, 88.4], [55, 87.8], [59, 86.6], [63, 84.8], [67, 82.6], [71, 80], [74, 85.6], [73.6, 92.4], [75, 99]].flatMap(([x, y], i) => [
       SE(x - 1.6, y + .6, 4.6, 2.6, "#D96A98", { rot: (i * 47) % 180 }), SE(x + 1.4, y - .8, 4.4, 2.4, "#EE93B6", { rot: (i * 71 + 30) % 180 }), SE(x, y, 3, 1.8, "#F7BFD3", { rot: (i * 29 + 60) % 180 })])] } },
-  { id: "r-zauberbrille", fuer: "rita", fach: "augen", name: "Runde Zauberbrille", preis: 50, ab: "2026-10", text: "Rund, mit dünnem Goldrand. Ein Junge aus dem Schrank unter der Treppe hat so eine. Dir steht sie besser.",
+  { id: "r-zauberbrille", fuer: "rita", fach: "augen", name: "Runde Zauberbrille", preis: 50, ab: "2026-10", text: "Rund, mit dünnem Goldrand. So eine hat auch ein Junge aus dem Schrank unter der Treppe.",
     r: { vorn: [SC(43.5, 47.6, 5.2, "rgba(255,255,255,.14)", { s: "#B8902E", w: 1.2 }), SC(56.5, 47.6, 5.2, "rgba(255,255,255,.14)", { s: "#B8902E", w: 1.2 }),
       SL("M48.6 46.6 Q50 45.4 51.4 46.6", "#B8902E", 1.1), SL("M38.4 46.8 L33 45.4 M61.6 46.8 L67 45.4", "#B8902E", 1), SL("M40.6 45.6 Q41.6 44.4 43 44.2 M53.6 45.6 Q54.6 44.4 56 44.2", "#FFFFFF", .8, { op: .7 })] } },
   { id: "r-dalapferd", fuer: "rita", fach: "hals", name: "Dalapferd-Brosche", preis: 50, reihe: "schweden", ab: "2026-10", text: "Ein rotes Pferdchen aus Dalarna. In Schweden steht es auf jedem zweiten Fensterbrett, bei dir am Kragen.",
@@ -152,11 +152,11 @@ const D_SKINS = [
       ...[[28.6, 8.6], [44, 5.8], [56, 5.8], [71.4, 8.6]].map(([x, y]) => SC(x, y, 1.4, "#F6D77A"))] } },
 
   /* ===== Hühnchen ===== */
-  { id: "h-schleife", fuer: "huhn", fach: "kopf", name: "Große Schleife, pink", preis: 30, reihe: "sommer", geschenk: "start", text: "Pink mit Punkten, hinten am Kopf. Hühnchen sagt, sie sei „gar nicht so wichtig“. Guckt aber dauernd in den Spiegel.",
+  { id: "h-schleife", fuer: "huhn", fach: "kopf", name: "Große Schleife, pink", preis: 30, reihe: "sommer", geschenk: "start", text: "Pink mit Punkten, hinten am Kopf. Hühnchen sagt, sie sei „gar nicht so wichtig“.",
     s: { kopf: [SP("M49 20 L39.6 13.6 Q36.6 20.4 40 26.6Z", "#E0558A"), SP("M49 20 L56.4 14.6 Q59.6 20 56.8 25.6Z", "#E0558A"), SP("M47.6 22 L44.4 30 L47.4 29.2 L49.4 22.6Z", "#C7437A"),
       SC(41, 17, .9, "#FFF"), SC(40.8, 23, .9, "#FFF"), SC(54.8, 18, .8, "#FFF"), SC(55.6, 22.6, .8, "#FFF"), SC(49, 20, 2.8, "#C7437A")] },
     f: { kopf: [SP("M80 19 L72.6 13.4 Q70.4 19 73 24.4Z", "#E0558A"), SP("M80 19 L87.4 13 Q90.4 19 87.4 24.8Z", "#E0558A"), SC(74, 16.6, .8, "#FFF"), SC(86.6, 17, .8, "#FFF"), SC(86.8, 22, .8, "#FFF"), SC(80, 19, 2.6, "#C7437A")] } },
-  { id: "h-sonnenbrille", fuer: "huhn", fach: "augen", name: "Undercover-Brille, schwarz", preis: 40, reihe: "krimi", text: "Hühnchen ist jetzt inkognito. Dass es trotzdem jeder erkennt, findet es unerklärlich.",
+  { id: "h-sonnenbrille", fuer: "huhn", fach: "augen", name: "Undercover-Brille, schwarz", preis: 40, reihe: "krimi", text: "Hühnchen ist jetzt inkognito. Erkennst du es trotzdem?",
     s: { kopf: [SL("M56 27.6 L47.6 26.4", "#1C2620", 1.6), SP("M56 25.6 H73.4 Q75 25.6 74.6 27.6 L73.2 35 Q72.6 37.8 69.4 37.8 H60 Q57 37.8 56.4 35 L55 27.6 Q54.8 25.6 56 25.6Z", "#1C2620"),
       SL("M74.4 28.4 L76.6 29", "#1C2620", 1.4), SL("M58.4 28.6 L62.4 28.6", "#FFFFFF", 1.2, { op: .7 })] },
     f: { kopf: [SP("M53.5 26.5 H66 Q66.6 26.5 66.4 27.2 L65 34.5 Q64.5 36.6 62 36.6 H57.6 Q55 36.6 54.4 34.4 L53 27.4 Q52.9 26.5 53.5 26.5Z M70 26.5 H82.5 Q83.1 26.5 83 27.4 L81.6 34.4 Q81 36.6 78.4 36.6 H74 Q71.5 36.6 71 34.5 L69.6 27.2 Q69.4 26.5 70 26.5Z", "#1C2620"), SL("M66 28.4 H70", "#1C2620", 1.6), SL("M55.6 28.6 L58.6 28.6 M72.2 28.6 L75.2 28.6", "#FFFFFF", 1.1, { op: .7 })] } },
@@ -177,7 +177,7 @@ const D_SKINS = [
     f: { kopf: [SP("M55 20.4 Q48.6 14.4 52.2 8.4 Q54.4 2.2 60.6 3.6 Q64.6 -2.4 71 .6 Q77 -2.4 80.2 4 Q86.2 8.4 81.6 20.4 Q68 16.6 55 20.4Z", "#FBFAF6"), SL("M59.6 5.8 Q61.2 11 60.2 16.6 M70.6 2.8 Q71.4 10 70.6 16 M78.6 6.4 Q77.6 12 77 17.4", "#E2DED4", 1.1),
       SP("M54.6 20 Q68 16.2 82 20 L81.6 25.4 Q68 21.4 55.2 25.4Z", "#F1EDE4"), SP("M56 50.6 Q68 56.4 80 50.6 L78.6 55.6 Q68 60 57.4 55.6Z", "#D9473A")] },
     hoch: 6, vbKopf: "38 -4 62 62", vbFront: "38 -4 62 62" },
-  { id: "h-wikinger", fuer: "huhn", fach: "kopf", name: "Wikinger", preis: 180, reihe: "schweden", deckt: "kamm", text: "Helm mit Hörnern und ein geflochtener Zopf. Echte Wikinger hatten keine Hörner. Hühnchen hat trotzdem welche. „Skål!“ – auch beim Tee.",
+  { id: "h-wikinger", fuer: "huhn", fach: "kopf", name: "Wikinger", preis: 180, reihe: "schweden", deckt: "kamm", text: "Helm mit Hörnern und ein geflochtener Zopf. Echte Wikinger hatten übrigens keine Hörner.",
     s: { kopf: [SE(48.2, 29.2, 2.8, 3.6, "#E8C66A"), SE(47, 34.8, 2.7, 3.5, "#E2BC5C"), SE(46.4, 40.4, 2.5, 3.3, "#E8C66A"), SC(46.6, 44.4, 1.3, "#C8363A"),
       SP("M53.4 15.6 Q45.6 11.6 43.6 .4 Q41 10.6 49.6 19.6Z", "#EFE6D2"), SP("M72.6 15.6 Q80.4 11.6 82.4 .4 Q85 10.6 76.4 19.6Z", "#EFE6D2"), SL("M45.6 6.6 L47.6 7.4 M80.4 6.6 L78.4 7.4", "#C9BEA4", 1),
       SP("M47.6 24.4 Q46.6 7.6 63 6.6 Q79.4 7.6 78.6 24.4 Q63 20.6 47.6 24.4Z", "#8E959A"), SP("M51 12 Q56 8.6 62 8.2 Q54 11.4 52.2 17Z", "#B4BABE", { op: .8 }),
@@ -196,7 +196,7 @@ const D_SKINS = [
     f: { kopf: [SE(68, 21, 22, 4.6, "#3E2A60"), SP("M56.2 20 Q62.6 6.6 66.6 -.6 Q62 -4.6 54.8 -5.6 Q64.6 -9.6 71.4 -2 Q75.4 7.6 80 19.8 Q68 22.8 56.2 20Z", "#5A3E86"),
       SP("M57.8 16.2 Q68 18.6 78.6 16 L79.8 19.4 Q68 22.2 56.6 19.6Z", "#5B8A47"), SC(75.6, 17.2, 2.6, "#E8902E"), SL("M75.6 14.6 L76.2 13.2", "#5B8A47", 1), SC(65.4, 6.4, .9, "#F2D27A"), SC(69.6, 12, .7, "#F2D27A")] },
     hoch: 10, vbKopf: "34 -10 68 68", vbFront: "34 -10 68 68" },
-  { id: "h-detektiv", fuer: "huhn", fach: "ganz", name: "Detektiv", preis: 220, reihe: "krimi", deckt: "kamm", text: "Karierte Mütze und Lupe. Hühnchen ermittelt. Hauptverdächtiger: der Hofladen.",
+  { id: "h-detektiv", fuer: "huhn", fach: "ganz", name: "Detektiv", preis: 220, reihe: "krimi", deckt: "kamm", text: "Karierte Mütze und Lupe. Hühnchen ermittelt. Was ist verschwunden?",
     s: { koerper: [SL("M41.2 69 L48 76", "#6B4A30", 2.8), SC(36, 63.6, 6.6, "rgba(214,236,244,.55)", { s: "#6B4A30", w: 1.9 }), SL("M32.4 60.6 Q34 59.4 35.6 59.6", "#FFFFFF", 1, { op: .8 })],
       kopf: [SP("M49.4 22 Q42 20.6 39.6 24 Q45 25.8 50.2 24.6Z", "#7A5C3A"), SP("M76.6 22 Q84 20.8 86.4 24 Q81 25.8 75.8 24.6Z", "#7A5C3A"),
         SP("M47 24.6 Q46 8 63 7 Q80 8 79 24.6 Q63 20.4 47 24.6Z", "#8B6B45"),
@@ -207,7 +207,7 @@ const D_SKINS = [
       SL("M56 10.6 Q54.4 18 55 24 M62 8.2 Q61 15 61.6 22.4 M68 7.4 L68 22 M74 8.2 Q75 15 74.4 22.4 M80 10.6 Q81.6 18 81 24", "#6A4E2E", .7, { op: .75 }), SL("M51 15.6 Q68 11 85 15.6 M50.4 20.8 Q68 16.4 85.6 20.8", "#6A4E2E", .7, { op: .75 }),
       SP("M55 24 Q68 31.4 81 24 Q68 27.6 55 24Z", "#7A5C3A"), SP("M66.4 7.4 L62.4 4.6 L63.2 8.8Z M69.6 7.4 L73.6 4.6 L72.8 8.8Z", "#6A4E2E"), SC(68, 7.2, 1.2, "#6A4E2E"),
       SL("M81.6 38.4 L88.6 46.8", "#6B4A30", 2.8), SC(75, 31, 9.4, "rgba(214,236,244,.4)", { s: "#6B4A30", w: 1.9 }), SC(74.2, 32.2, 5.6, "#1C2620"), SC(76.4, 29.4, 2, "#FFFFFF")] } },
-  { id: "h-pirat", fuer: "huhn", fach: "ganz", name: "Pirat", preis: 240, reihe: "welt", deckt: "kamm", text: "Dreispitz mit Keks-Wappen, Augenklappe, gestreiftes Halstuch und eine eigene Flagge. Arrr. Bitte.",
+  { id: "h-pirat", fuer: "huhn", fach: "ganz", name: "Pirat", preis: 240, reihe: "welt", deckt: "kamm", text: "Dreispitz mit Keks-Wappen, Augenklappe, gestreiftes Halstuch und eine eigene Flagge.",
     s: { koerper: [SL("M28 84 L28 61", "#6B4A30", 1.4), SP("M28 61.4 L41 64.4 L28 68.6Z", "#1C2620"), SC(32.4, 64.8, 1.3, "#F3EDE0"),
         SP("M53.4 47.4 Q63 53.4 72.4 47 L71.4 52.6 Q63 57.8 55 52.8Z", "#D9473A"), SL("M55.6 49.4 Q63 54 71 49.4 M56 51.8 Q63 56.2 70.6 51.8", "#FBF6EA", .9), SP("M61 53.6 L63.4 61 L66.2 53.6Z", "#D9473A")],
       kopf: [SL("M50 24.4 Q61 21 79.6 26.6", "#1C2620", 1.4), SP("M47 21.4 Q47 9 63 8 Q79 9 79 21.4Z", "#2A2A30"), SP("M41 22.6 Q43.6 13.2 50.2 15 Q63 19.4 75.8 15 Q82.4 13.2 85 22.6 Q63 26.6 41 22.6Z", "#1E1E24"),
@@ -217,7 +217,7 @@ const D_SKINS = [
       SL("M63.4 10.4 L72.6 18.4 M72.6 10.4 L63.4 18.4", "#F3EDE0", 1.2), SC(68, 14.4, 3.3, "#E0B070"), SC(67, 13.6, .5, "#8A5A2B"), SC(69.2, 15.2, .5, "#8A5A2B"),
       SP("M56 50.6 Q68 56.4 80 50.6 L78.6 55.6 Q68 60 57.4 55.6Z", "#D9473A"), SL("M57.6 52.6 Q68 57.6 78.6 52.6", "#FBF6EA", .9)],
       }, vbKopf: "36 2 62 60", vbFront: "40 2 56 56" },
-  { id: "h-astronaut", fuer: "huhn", fach: "ganz", name: "Raumfahrt-Huhn", naechst: "das Raumfahrt-Kostüm", preis: 250, reihe: "welt", text: "Helmkugel mit goldenem Visier, Antenne, Sauerstoff-Rucksack und Abzeichen mit Stern. Kleiner Schritt für ein Huhn, großer Schritt für die Hühnheit.",
+  { id: "h-astronaut", fuer: "huhn", fach: "ganz", name: "Raumfahrt-Huhn", naechst: "das Raumfahrt-Kostüm", preis: 250, reihe: "welt", text: "Helmkugel mit goldenem Visier, Antenne, Sauerstoff-Rucksack und Abzeichen mit Stern.",
     s: { koerper: [SP("M31.4 45 H39.6 Q41 45 41 46.4 V62.6 Q41 64 39.6 64 H31.4 Q30 64 30 62.6 V46.4 Q30 45 31.4 45Z", "#D4DBE1"), SP("M30 50 H41 V53 H30Z", "#9AA6B0"), SC(35.5, 44, 1.8, "#D9473A"), SL("M33 57 V61 M36 57 V61", "#B9C2CA", 1),
         SL("M41 50 Q50 54.6 58 52.6", "#8E959A", 1.4), SP("M43.6 52 Q63 61 83 49.6 L83.4 55 Q63 66.6 43.6 57.6Z", "#E8ECEF"), SL("M44 54.6 Q63 63.4 83 52.2", "#B9C2CA", .8), SC(57.4, 66, 4.4, "#3E5F9E"),
         SP("M57.4 62.8 L58.3 65 L60.6 65.1 L58.8 66.6 L59.4 68.8 L57.4 67.6 L55.4 68.8 L56 66.6 L54.2 65.1 L56.5 65Z", "#F2D27A")],
@@ -226,11 +226,11 @@ const D_SKINS = [
     f: { kopf: [SL("M72 9.6 L76.4 1.4", "#8E959A", 1.3), SC(76.8, .6, 1.8, "#D9473A"), SC(68, 33, 24.4, "rgba(220,236,246,.2)", { s: "#C9D2DA", w: 2.4 }), SP("M47.4 24 Q55 10.6 68 10 Q81 10.6 88.6 24 Q78 20.4 68 20.4 Q58 20.4 47.4 24Z", "rgba(232,178,62,.42)", { s: "#C9A24A", w: .8, cls: "skin-visier" }),
       SL("M47.6 26.6 Q52 14.4 63.4 10.8", "#FFFFFF", 2.2, { op: .75 }), SP("M50 52 Q68 59 86 52 L85.2 57.6 Q68 64 50.8 57.6Z", "#E8ECEF")] },
     hoch: 6, vbKopf: "38 -4 62 62", vbFront: "38 -4 62 62" },
-  { id: "h-cape", fuer: "huhn", fach: "hals", name: "Super-Huhn", naechst: "das Super-Cape", preis: 130, reihe: "buehne", text: "Rotes Cape, gelbes Blitz-Abzeichen. Hühnchen rettet heute … den Keks.",
+  { id: "h-cape", fuer: "huhn", fach: "hals", name: "Super-Huhn", naechst: "das Super-Cape", preis: 130, reihe: "buehne", text: "Rotes Cape, gelbes Blitz-Abzeichen. Wen rettet Hühnchen heute?",
     s: { hinten: [SP("M60.6 46.6 Q40 43.4 21 55.6 Q11.6 72.4 21.6 88.6 Q29 80 37.6 84.4 Q33.6 70 45.6 58.6 Q53.6 52.4 62 50.6Z", "#D9473A", { cls: "skin-cape" }), SP("M58 47.6 Q42 46 27 55 Q36 50.6 46 51.6Z", "#B8382C", { op: .7 })],
       koerper: [SP("M62.2 57.4 L70.6 57.4 L70.6 63.4 Q66.4 67.6 62.2 63.4Z", "#F2C33A"), SP("M67.4 58.2 L64.6 61.8 L66.6 61.8 L64.8 65.4 L68.8 60.8 L66.8 60.8 L68.6 58.2Z", "#D9473A"), SC(60.4, 49.4, 1.9, "#F2C33A")] },
     f: { kopf: [SP("M50.4 48.6 Q49.4 39.6 52.4 33.6 L56.4 51.6Z M85.6 48.6 Q86.6 39.6 83.6 33.6 L79.6 51.6Z", "#D9473A"), SC(68, 52.4, 2, "#F2C33A")] } },
-  { id: "h-taucher", fuer: "huhn", fach: "augen", name: "Taucherbrille mit Schnorchel", preis: 70, reihe: "welt", saison: [6, 7, 8], text: "Gelbe Taucherbrille, blauer Schnorchel. Für die Quelle im Bild. Die ist zwar flach, aber Hühnchen hat kurze Beine.",
+  { id: "h-taucher", fuer: "huhn", fach: "augen", name: "Taucherbrille mit Schnorchel", preis: 70, reihe: "welt", saison: [6, 7, 8], text: "Gelbe Taucherbrille, blauer Schnorchel. Für die Quelle im Bild.",
     s: { kopf: [SL("M77.4 41.4 Q70 46.4 59.6 44.6 Q52.4 43 51.6 32.4 L51.6 5.6", "#2F6FA8", 2.8), SP("M50 1.8 H53.4 V6.4 H50Z", "#E8902E"),
       SL("M54.6 28.4 Q50 26.4 47.4 27.2", "#2F6FA8", 2.4), SE(65, 31, 10.6, 11.6, "rgba(150,210,230,.3)", { s: "#F2C33A", w: 2.6 }), SL("M58.6 25.6 Q61 23.6 64 23.4", "#FFFFFF", 1.2, { op: .7 })] },
     f: { kopf: [SL("M80.4 41.6 Q86.4 38.6 87.2 30.4 L87.2 3.4", "#2F6FA8", 2.8), SP("M85.6 -.4 H89 V4.2 H85.6Z", "#E8902E"),
@@ -242,7 +242,7 @@ const D_SKINS = [
         SP("M52.9 13.6 L73.9 13.4 L74.1 18.4 L52.7 18.6Z", "#8E2A5A"), SL("M55.6 1.6 L55.8 11", "#4A4A54", 1.2, { op: .8 })] },
     f: { kopf: [SE(68, 20.2, 18.6, 3.8, "#1E1E24"), SP("M57 20 L58 -1 Q68 -3.2 78 -1 L79 20Z", "#2A2A30"), SE(68, -1.2, 10, 2, "#3A3A42"), SP("M57.3 14.2 L78.7 14.2 L78.9 19.2 L57.1 19.2Z", "#8E2A5A"), SL("M60 2.2 L60.2 11.6", "#4A4A54", 1.2, { op: .8 })] },
     hoch: 8, vbKopf: "36 -6 64 64", vbFront: "36 -6 64 64" },
-  { id: "h-schal", fuer: "huhn", fach: "hals", name: "Ringelschal, grün-weiß", preis: 50, reihe: "winter", ab: "2027-01", saison: [12, 1, 2], text: "Grün-weiß geringelt, viel zu lang. Hühnchen tritt nur ganz selten drauf.",
+  { id: "h-schal", fuer: "huhn", fach: "hals", name: "Ringelschal, grün-weiß", preis: 50, reihe: "winter", ab: "2027-01", saison: [12, 1, 2], text: "Grün-weiß geringelt, viel zu lang.",
     s: { koerper: [SP("M51.6 45.4 Q63 54.4 74.4 45.6 L74.4 51.6 Q63 60.4 51.6 51.6Z", "#3F8F5A"), SL("M55.4 48.6 L55 54.2 M60.2 51 L60 56.8 M65.4 51.4 L65.6 57 M70.4 49.2 L70.8 54.6", "#F3EDE0", 2),
       SP("M55.6 52.6 Q51 66 50.4 79.6 L56.4 80 Q57 66 60.2 54Z", "#3F8F5A"), SL("M54.6 57.4 L59 58.2 M53.2 63 L57.8 63.6 M52 68.6 L56.8 69 M51.2 74.2 L56.4 74.6", "#F3EDE0", 2), SL("M50.8 80 L50.4 82.4 M52.8 80.2 L52.6 82.6 M54.8 80.2 L54.8 82.6 M56.4 80.2 L56.6 82.4", "#3F8F5A", .9)] },
     f: { kopf: [SP("M51.6 48.6 Q68 57.2 84.4 48.6 L84.4 55 Q68 63.6 51.6 55Z", "#3F8F5A"), SL("M56 51 L55.6 57 M62 53.4 L61.8 59.6 M68 54.6 L68 60.8 M74 53.4 L74.2 59.6 M80 51 L80.4 57", "#F3EDE0", 2)] } },
@@ -267,11 +267,11 @@ const D_SKINS = [
     f: { kopf: [SE(68, 19.4, 27, 5.4, "#E7C77C"), SP("M41.2 19.8 Q68 31 94.8 19.8 Q68 26.6 41.2 19.8Z", "#C9A456"), SP("M55.6 19 Q55.2 5.6 68 5 Q80.8 5.6 80.4 19 Q68 21.6 55.6 19Z", "#F0D48F"),
       SP("M55.8 15.2 Q68 17.6 80.2 15.2 L80.4 19 Q68 21.6 55.6 19Z", "#C9563A"), ...skBluete(59.4, 16.4, 2.2, "#FBF8EE")] },
     vbKopf: "36 -2 62 62", vbFront: "36 -2 62 62" },
-  { id: "h-party", fuer: "huhn", fach: "kopf", name: "Partyhütchen", preis: 50, ab: "2027-08", reihe: "buehne", text: "Spitzes Hütchen mit Bommel und Gummiband. Hühnchen behauptet, es hätte heute Geburtstag. Das behauptet es jeden Tag.",
+  { id: "h-party", fuer: "huhn", fach: "kopf", name: "Partyhütchen", preis: 50, ab: "2027-08", reihe: "buehne", text: "Spitzes Hütchen mit Bommel und Gummiband. Hühnchen behauptet, es hätte heute Geburtstag.",
     s: { kopf: [SP("M55.6 17.6 L61.4 -6 L69.4 16.4Z", "#3E7FB8"), SL("M57 12 L68 10.6 M58.6 5.6 L66.2 4.8", "#F2D27A", 1.8), SC(61.4, -6.6, 2.6, "#E0558A")] },
     f: { kopf: [SP("M61.6 16 L68 -7 L74.4 16Z", "#3E7FB8"), SL("M63 10.4 L73 10.4 M64.8 4 L71.2 4", "#F2D27A", 1.8), SC(68, -7.6, 2.6, "#E0558A")] },
     hoch: 10, vbKopf: "34 -10 68 68", vbFront: "34 -10 68 68" },
-  { id: "h-fliege", fuer: "huhn", fach: "hals", name: "Fliege, schwarz", naechst: "die Fliege", preis: 60, reihe: "tanzsaal", ab: "2026-10", es: "die Fliege", text: "Schwarze Fliege, frisch gebügelt. Hühnchen ist heute dein Tanzpartner. Es führt nicht, es wird geführt.",
+  { id: "h-fliege", fuer: "huhn", fach: "hals", name: "Fliege, schwarz", naechst: "die Fliege", preis: 60, reihe: "tanzsaal", ab: "2026-10", es: "die Fliege", text: "Schwarze Fliege, frisch gebügelt. Hühnchen ist heute dein Tanzpartner.",
     s: { koerper: [SL("M56.4 48.6 Q63.4 53.6 71.2 48.4", "#FBF8F1", 1.6), SP("M63.6 53.6 L57.8 50.2 L58 57.2Z", "#1C2620"), SP("M63.6 53.6 L69.4 50.2 L69.2 57.2Z", "#1C2620"), SC(63.6, 53.6, 1.9, "#34403A"), SL("M59.4 52 L60.2 52.6", "#FFFFFF", .7, { op: .5 })] },
     f: { kopf: [SP("M68 55 L60.4 51 L60.6 59Z", "#1C2620"), SP("M68 55 L75.6 51 L75.4 59Z", "#1C2620"), SC(68, 55, 2.1, "#34403A")] }, vbFront: "38 2 60 60" },
   { id: "h-elch", fuer: "huhn", fach: "kopf", name: "Elchgeweih", naechst: "das Elchgeweih", preis: 80, reihe: "schweden", saison: [11, 12, 1], ab: "2026-10", es: "das Geweih", text: "Ein Geweih aus Filz. Hühnchen ruft jetzt „Älg!“ und erwartet, dass die Autos bremsen.",
@@ -279,7 +279,7 @@ const D_SKINS = [
       SL("M55.4 17.4 Q53.6 10 49.4 5.6 M54.2 12 L49.8 12.4 M52.4 8.4 Q53 4.2 55.4 2", "#9A6A3E", 2.6), SL("M71.4 16 Q73.4 8.4 78.6 4.6 M72.8 10.8 L77.4 11.4 M75.2 7 Q75.2 2.8 73 .6", "#B07A44", 2.6)] },
     f: { kopf: [SL("M51 26 Q68 13.6 85 26", "#6B4A30", 2.2), SL("M60.4 18.4 Q57 10.6 51.6 6.8 M58.2 13 L53 13.8 M55.2 9.2 Q55.6 4.6 58.4 2.6", "#9A6A3E", 2.6), SL("M75.6 18.4 Q79 10.6 84.4 6.8 M77.8 13 L83 13.8 M80.8 9.2 Q80.4 4.6 77.6 2.6", "#9A6A3E", 2.6)] },
     hoch: 8, vbKopf: "36 -6 64 64", vbFront: "36 -6 64 64" },
-  { id: "h-haendel", fuer: "huhn", fach: "kopf", name: "Händel-Perücke", naechst: "die Händel-Perücke", preis: 150, deckt: "kamm", ab: "2026-10", es: "die Perücke", text: "Weiß, gelockt, barock. Hühnchen summt jetzt den ganzen Tag das Halleluja. Falsch, aber mit Hingabe.",
+  { id: "h-haendel", fuer: "huhn", fach: "kopf", name: "Händel-Perücke", naechst: "die Händel-Perücke", preis: 150, deckt: "kamm", ab: "2026-10", es: "die Perücke", text: "Weiß, gelockt, barock. Hühnchen summt jetzt den ganzen Tag das Halleluja.",
     s: { kopf: [...[[44.6, 30], [43.8, 36.4], [44.4, 42.6], [46.6, 48.4], [40.4, 33.6], [40, 40], [41.4, 46.2]].map(([x, y], i) => SC(x, y, 4.2, i % 2 ? "#E6E0D2" : "#F4F0E6")),
       ...[[49.4, 22.4], [53.6, 16.4], [59.6, 12.6], [66.4, 12], [72.6, 14.4], [77.2, 19.4], [48.6, 27.6]].map(([x, y], i) => SC(x, y, 5, i % 2 ? "#E6E0D2" : "#F7F3EA")),
       SL("M51 21 Q53 18 56 18 M61 14.4 Q63.6 13 66 14.2 M70.6 16 Q73.4 16.4 75 19", "#CFC8B6", 1)] },
@@ -304,23 +304,23 @@ const D_SKINS = [
 /* Farbe des Monats (Laden-Lektorat): jeden Monat eine neue Farbvariante eines bekannten Teils – so geht der Schrank nie leer.
    [Vorbild, neue id, Name, ab Monat, Farbtausch, Text] */
 const SKIN_VARIANTEN = [
-  ["r-zauberschal", "r-zauberschal-blau", "Zauberschal, blau-bronze", "2026-11", { "#8E2430": "#1F3B73", "#E2B13C": "#B07A44" }, "Blau und bronze wie bei Ravenclaw. Die sind klug, heißt es. Passt."],
+  ["r-zauberschal", "r-zauberschal-blau", "Zauberschal, blau-bronze", "2026-11", { "#8E2430": "#1F3B73", "#E2B13C": "#B07A44" }, "Blau und bronze wie bei Ravenclaw. Die sind klug, heißt es."],
   ["r-bommel", "r-bommel-gruen", "Bommelmütze, tannengrün", "2026-12", { "#C8463B": "#2F6B4A", "#A9382F": "#245539" }, "Die Bommelmütze in Tannengrün, passend zum Forst."],
-  ["h-schal", "h-schal-rot", "Ringelschal, rot-weiß", "2027-01", { "#3F8F5A": "#C8363A" }, "Rot-weiß geringelt. Hühnchen sieht damit aus wie ein Leuchtturm. Ein kleiner."],
-  ["r-zauberschal", "r-zauberschal-gruen", "Zauberschal, grün-silber", "2027-02", { "#8E2430": "#1F5A3A", "#E2B13C": "#C9CED2" }, "Grün und silber. Hühnchen sagt, die sind nicht alle schlimm. Ein paar schon."],
-  ["h-sonnenbrille", "h-sonnenbrille-rosa", "Undercover-Brille, rosa", "2027-03", { "#1C2620": "#C9507E" }, "Inkognito in Rosa. Fällt noch mehr auf. Hühnchen ist das egal."],
-  ["r-strick", "r-strick-rot", "Schwedenpulli, rot", "2027-04", { "#2E4E8E": "#A8322E", "#26427A": "#8E2826", "#3A5C9E": "#B8403A" }, "Rot mit weißer Bordüre, wie die Häuser in Småland. Fehlt nur der Elch im Garten."],
+  ["h-schal", "h-schal-rot", "Ringelschal, rot-weiß", "2027-01", { "#3F8F5A": "#C8363A" }, "Rot-weiß geringelt. Hühnchen sieht damit aus wie ein kleiner Leuchtturm."],
+  ["r-zauberschal", "r-zauberschal-gruen", "Zauberschal, grün-silber", "2027-02", { "#8E2430": "#1F5A3A", "#E2B13C": "#C9CED2" }, "Grün und silber. Hühnchen sagt, die sind nicht alle schlimm."],
+  ["h-sonnenbrille", "h-sonnenbrille-rosa", "Undercover-Brille, rosa", "2027-03", { "#1C2620": "#C9507E" }, "Inkognito, diesmal in Rosa."],
+  ["r-strick", "r-strick-rot", "Schwedenpulli, rot", "2027-04", { "#2E4E8E": "#A8322E", "#26427A": "#8E2826", "#3A5C9E": "#B8403A" }, "Rot mit weißer Bordüre, wie die Häuser in Småland."],
   ["r-sonnenbrille", "r-sonnenbrille-braun", "Sonnenbrille, Schildpatt", "2027-05", { "#1E262C": "#6B3E22" }, "Braun gesprenkelt wie in alten Filmen. Darin sieht jeder Balkon nach Riviera aus."],
   ["h-schleife", "h-schleife-gelb", "Große Schleife, gelb", "2027-06", { "#E0558A": "#EBB52E", "#C7437A": "#C98F1C" }, "Die Schleife in Sonnengelb. Hühnchen guckt jetzt doppelt so oft in den Spiegel."],
   ["h-strohhut", "h-strohhut-blau", "Strohhut mit blauem Band", "2027-07", { "#C9563A": "#2F5E8E" }, "Der Strohhut, diesmal mit blauem Band. Blau und Gelb, sehr schwedisch."],
   ["r-zauberschal", "r-zauberschal-gelb", "Zauberschal, gelb-schwarz", "2027-08", { "#8E2430": "#2A2A2A", "#E2B13C": "#E8C23A" }, "Gelb und schwarz wie bei Hufflepuff. Die sind treu und backen gern, sagt man."],
   ["r-katzenauge", "r-katzenauge-tuerkis", "Katzenaugen-Brille, türkis", "2027-09", { "#C0282A": "#2A8C8A" }, "Türkis statt Rot. Ermittelt wird trotzdem."],
-  ["h-chullo", "h-chullo-blau", "Bommelmütze mit Ohrenklappen, blau", "2027-10", { "#C8363A": "#2F5E8E" }, "Die Ohrenklappen-Mütze in Blau. Blau trägt man jetzt, sagt Hühnchen. Woher es das weiß, sagt es nicht."],
+  ["h-chullo", "h-chullo-blau", "Bommelmütze mit Ohrenklappen, blau", "2027-10", { "#C8363A": "#2F5E8E" }, "Die Ohrenklappen-Mütze in Blau. Blau trägt man jetzt, sagt Hühnchen."],
   ["r-ohrenwaermer", "r-ohrenwaermer-mint", "Ohrenwärmer, mint", "2027-11", { "#7E5A92": "#3F7A6A", "#9C7AAE": "#6FA898", "#E7DCEF": "#DCEFE8", "#F1EAF6": "#EDF8F4", "#E0D3EA": "#CFE8DF" }, "Flauschig in Mint. Wie zwei kleine Pfefferminzwolken."],
-  ["r-bommel", "r-bommel-blau", "Bommelmütze, blau-gelb", "2027-12", { "#C8463B": "#2F5E8E", "#A9382F": "#244A78", "#F7F2E8": "#F2C33A", "#F7F1E6": "#F2C33A" }, "Blau mit gelbem Bommel. Schwedischer geht eine Mütze nicht."],
+  ["r-bommel", "r-bommel-blau", "Bommelmütze, blau-gelb", "2027-12", { "#C8463B": "#2F5E8E", "#A9382F": "#244A78", "#F7F2E8": "#F2C33A", "#F7F1E6": "#F2C33A" }, "Blau mit gelbem Bommel, in den Farben Schwedens."],
   ["h-schal", "h-schal-blau", "Ringelschal, blau-gelb", "2028-01", { "#3F8F5A": "#2F5E8E", "#F3EDE0": "#F2C33A" }, "Blau-gelb geringelt. Hühnchen ruft jetzt „Heja Sverige!“, auch wenn gar kein Spiel ist."],
   ["r-konfetti", "r-konfetti-gold", "Konfetti-Brille, gold", "2028-02", { "#E0558A": "#C9A24A" }, "Die Sternchenbrille in Gold. Für Fasching oder einen Mittwoch, der glänzen soll."],
-  ["h-fliege", "h-fliege-rot", "Fliege, rot gepunktet", "2028-03", { "#1C2620": "#B8303A", "#34403A": "#8E2028" }, "Rot statt Schwarz. Für Tanzabende, an denen Hühnchen auffallen will. Also für alle."],
+  ["h-fliege", "h-fliege-rot", "Fliege, rot gepunktet", "2028-03", { "#1C2620": "#B8303A", "#34403A": "#8E2028" }, "Rot statt Schwarz. Für Tanzabende, an denen Hühnchen auffallen will."],
   ["r-blumen", "r-blumen-gelb", "Blumen im Haar, gelb", "2028-04", { "#E9A0B8": "#F2D27A", "#C7B6E6": "#FBF8EE" }, "Gelbe Blüten, seitlich gesteckt. Wie Löwenzahn, nur ordentlicher."]
 ];
 { const tausch = (v, m) => Array.isArray(v) ? v.map(x => tausch(x, m)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tausch(x, m)])) : typeof v === "string" && m[v] ? m[v] : v;
@@ -342,14 +342,14 @@ function skKonflikt(a, b) { if (!a || !b || a.id === b.id) return false; const p
 const SKIN_REAKTION = {
   "h-pirat": { kraniche: "Vögel voraus! Kurs halten!", katze: "Eine Schiffskatze! Die heuern wir an." },
   "h-detektiv": { nachbar: "Verdächtig freundlich, der Mann.", eichhoernchen: "Die Nuss ist weg. Ich hab da einen Verdacht." },
-  "h-astronaut": { kraniche: "Das sind keine Ufos. Hab ich geprüft.", laterne: "Bodenkontrolle an Laterne: Licht ist an." },
-  "h-koch": { eichhoernchen: "Nüsse roh? Na gut. Jeder, wie er mag.", igel: "Apfel ohne Zimt. Na ja, er ist ja kein Feinschmecker." },
+  "h-astronaut": { kraniche: "Das sind keine Ufos, hab ich geprüft.", laterne: "Bodenkontrolle an Laterne: Licht ist an." },
+  "h-koch": { eichhoernchen: "Nüsse roh? Na gut. Jeder, wie er mag.", igel: "Apfel ohne Zimt? Dem würd ich was kochen." },
   "h-wikinger": { kraniche: "Skål, ihr Vögel!", schneemann: "Den nehmen wir mit auf die nächste Fahrt." },
-  "h-hexe": { laterne: "Das war Zauberei. Und ein bisschen der Schalter." },
+  "h-hexe": { laterne: "Das war Zauberei." },
   "h-taucher": { blumen: "Gegossen. Falls es zu viel war: Ich tauch nach." },
   "h-zylinder": { seifenblasen: "Zack, weg. Ich sag ja: Zauberei." },
-  "h-elch": { kraniche: "Ich bin ein Elch. Elche fliegen nicht. Ich guck nur.", katze: "Keine Angst. Ich bin ein freundlicher Elch." },
-  "h-fliege": { nachbar: "Er hat gewinkt. Ich hab mich verbeugt. So macht man das." },
+  "h-elch": { kraniche: "Elche fliegen nicht. Ich guck lieber zu.", katze: "Keine Angst. Ich bin ein freundlicher Elch." },
+  "h-fliege": { nachbar: "Er hat gewinkt, und ich hab mich verbeugt." },
   "h-haendel": { blumen: "Gegossen. Mit Gefühl, wie ein Adagio.", laterne: "Licht an! Und jetzt: Feuerwerksmusik." }
 };
 for (const s of D_SKINS) if (s.variante && SKIN_REAKTION[s.variante]) SKIN_REAKTION[s.id] = SKIN_REAKTION[s.variante];
@@ -830,7 +830,7 @@ function wareBild(x, gr = 64) {
 }
 const LADEN_FRONT = `<svg class="laden-front-svg" viewBox="0 0 96 64" aria-hidden="true"><rect x="10" y="20" width="76" height="42" fill="#E8DCC0"/><rect x="10" y="20" width="76" height="42" fill="none" stroke="#B5A486" stroke-width="2"/><path d="M6 10h84l-4 12H10Z" fill="#B5532F"/><path d="M18 10l-3 12M30 10l-2 12M42 10l-1 12M54 10l1 12M66 10l2 12M78 10l3 12" stroke="#F3E6CF" stroke-width="5"/><path d="M10 22 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 8 0 q4 5 4 0" fill="#B5532F"/><rect x="16" y="32" width="34" height="22" rx="2" fill="#BFD3DC"/><rect x="58" y="30" width="20" height="32" rx="2" fill="#6B4A30"/><circle cx="74" cy="47" r="1.4" fill="#E2A93B"/><g><circle cx="24" cy="48" r="4" fill="#C8363A"/><rect x="31" y="42" width="7" height="10" fill="#3E7FB8"/><path d="M40 52 l4-10 l4 10Z" fill="#E2A93B"/></g></svg>`;
 /* Hühnchen hilft im Laden aus: ein Satz pro Tag an der Kasse */
-const LADEN_HUHN = ["Anfassen erlaubt. Kaufen auch.", "Ich krieg keine Provision. Sag ich nur.", "Die Sternbilder hab ich nachts schon mal angeguckt. Leuchten gut.", "Wenn du was suchst: Ich weiß, wo alles steht.", "Na? Ich hab extra Staub gewischt.", "Das Rotkehlchen hat gefragt, ob’s bei dir einziehen darf. Ich hab gesagt: Frag die Chefin.", "Rabatt gibt’s nicht. Aber ich halt dir die Tür auf.", "Schau mal ins Schaufenster. Hab ich selbst dekoriert."];
+const LADEN_HUHN = ["Anfassen erlaubt. Kaufen auch.", "Ich krieg keine Provision, ich mag einfach die Sachen hier.", "Die Sternbilder hab ich nachts schon mal angeguckt. Welches kennst du?", "Wenn du was suchst: Ich weiß, wo alles steht.", "Na? Ich hab extra Staub gewischt.", "Das Rotkehlchen hat gefragt, ob’s bei dir einziehen darf. Ich hab gesagt: Frag die Chefin.", "Rabatt gibt’s nicht. Aber ich halt dir die Tür auf.", "Schau mal ins Schaufenster. Hab ich selbst dekoriert."];
 /* Fortschritt statt ausgegrautem Knopf */
 function skFortschritt(preis, t, satz) {
   const n = Math.max(0, Math.ceil(preis - t)), pct = Math.min(100, Math.round(t / preis * 100));
@@ -864,7 +864,7 @@ function kramladenInhalt() {
   const halle = abt.find(a => a.id === "halle");
   const halleBlock = halle ? `<section class="laden-abt halle-block" id="abt-halle"><h3 class="abt-schild">${ic("brief")} Aus Halle</h3><p class="klein halle-erklaer">Echte Überraschungen von Max, per Post oder beim nächsten Besuch. Eingelöst wird mit einer Signal-Nachricht an ihn.</p><div class="regal">${halle.waren.map(x => wareKachel(x, t)).join("")}</div></section>` : "";
   const satz = LADEN_HUHN[hash32("laden" + heute()) % LADEN_HUHN.length];
-  let h = `<div class="laden-front"><div class="markise" aria-hidden="true"></div><div class="laden-kasse"><button class="muenze-knopf" data-act="sk-muenze" aria-label="Münze drehen">${MUENZE("muenze gross")}</button><span><span class="zahl" style="font-weight:700;font-size:1.25em">${t} Taler</span><br><span class="klein">Gibt’s für alles, was du einträgst, und fürs Spielen im Bild. Verfallen nie – anders als Quark.</span></span></div>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> ${esc(satz)}</span></p>` : ""}<p class="laden-naechst">${ic("stern")}<span>${esc(naechstesText())}</span></p></div>`;
+  let h = `<div class="laden-front"><div class="markise" aria-hidden="true"></div><div class="laden-kasse"><button class="muenze-knopf" data-act="sk-muenze" aria-label="Münze drehen">${MUENZE("muenze gross")}</button><span><span class="zahl" style="font-weight:700;font-size:1.25em">${t} Taler</span><br><span class="klein">Gibt’s für alles, was du einträgst, und fürs Spielen im Bild. Verfallen nie.</span></span></div>${S.huhn ? `<p class="laden-huhn">${huhnSVG({ gr: 40, kopf: true })}<span><span class="wer">Hühnchen</span> ${esc(satz)}</span></p>` : ""}<p class="laden-naechst">${ic("stern")}<span>${esc(naechstesText())}</span></p></div>`;
   // Reiter (goennen.js hängt seit dem Umbau V2 nichts mehr davor ein)
   h += `<div class="laden-chips-rahmen"><div class="chips laden-chips" role="group" aria-label="Abteilungen">${teile.map(a => `<button class="chip laden-reiter" data-act="sk-abt" data-v="${a.id}" aria-pressed="${a.id === an}">${a.icon ? ic(a.icon) : `<span class="reiter-huhn" aria-hidden="true">${huhnSVG({ gr: 24, kopf: true, skin: false })}</span>`}<span>${esc(a.name)}</span></button>`).join("")}</div></div>`;
   h += teil("fenster", (typeof sfRegal === "function" ? sfRegal() : "") + (typeof baldRegal === "function" ? baldRegal() : "") + halleBlock);

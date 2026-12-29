@@ -342,7 +342,7 @@ D.huhnSuess = [
   "Ein Stück, und den Rest bewach ich für dich.",
   "Wie wär’s mit einem Bratapfel? Der ist auch süß und nicht so frech.",
   "Ich sag’s ja nur, weil ich dich mag.",
-  "Ein Stück ist erlaubt. Ich zähle mit."
+  "Ein Stück, und dann geht die Dose wieder zu?"
 ];
 /* Bauch (Stoma): Hülsenfrüchte, Kohl, Blumenkohl, Brokkoli können blähen – das Blatt bleibt, dazu ein leiser Hinweis (Blindtest 27.12.).
    Kein Verbot, keine Diagnose. Eigene Gerichte: nach Name und Zutaten (D.blaehtRe). */

@@ -159,7 +159,7 @@ D.wissen = [
 {
 "id": "W09",
 "titel": "Natur und Wohlbefinden: Eine deutsche Übersichtsarbeit hält Erholung, Stressabbau, bessere Stimmung und …",
-"text": "Eine deutsche Übersichtsarbeit hält für gut belegt: Zeit im Wald hilft bei Erholung, Stimmung und Schlaf. Mehr verspricht sie nicht – und das reicht ja auch.",
+"text": "Eine deutsche Übersichtsarbeit hält für gut belegt: Zeit im Wald hilft bei Erholung, Stimmung und Schlaf. Mehr verspricht sie nicht.",
 "beleg": "mittel",
 "quelle": "https://ihrs-en.ibe.med.uni-muenchen.de/health-resorts/forest-therapy/review-waldtherapie-final.pdf",
 "quelleName": "Schuh & Immich 2013, IBE München (PDF)"

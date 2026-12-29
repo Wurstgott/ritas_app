@@ -213,14 +213,14 @@ const KW_SAETZE = {
       "Als Nächstes kommt „{titel}“. Hast du heute fünf Minuten für mich?",
       "{app} hat nach dir gefragt. Also, nicht wirklich. Aber ich. Machen wir weiter?",
       "Kleine Frage unter uns: Gibt’s heute ein neues Häkchen?"],
-  2: ["Ich zähl ja nicht mit. Naja, ein bisschen. Machen wir noch ein bisschen weiter?",
+  2: ["Ich zähl ein bisschen mit. Machen wir weiter?",
       "Ich steh schon eine Weile bei Schritt {nr}. Holst du mich ab?",
       "Ich hab den Weg schon zweimal gefegt. Gehst du ein Stück mit?",
-      "Nur ein Schritt. Ich halt auch den Schnabel dabei."],
+      "Nur ein Schritt, ich halt dabei den Schnabel. Kommst du?"],
   3: ["Ich hab mich mitten auf den Weg gesetzt und rühr mich nicht, bis du kommst. Kommst du?",
-      "Ich hab {app} einen Brief geschrieben. Ohne Finger. Da gibt’s nämlich eine Diktierfunktion.",
+      "Ich hab {app} einen Brief diktiert, ganz ohne Finger. Probierst du’s auch?",
       "Ich sitz bei Schritt {nr} und schau sehnsüchtig in die Ferne. Siehst du mich?",
-      "Soll ich lauter gackern? Ich kann lauter gackern."]
+      "Soll ich lauter gackern?"]
 };
 const KW_LACHT = new Set(["3:1"]); // „Diktierfunktion“: Hühnchen lacht dabei
 const kwStufe = tage => tage >= 9 ? 3 : tage >= 5 ? 2 : tage >= 2 ? 1 : 0;

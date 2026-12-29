@@ -278,3 +278,25 @@ html[data-size="3"] .es-woche { grid-template-columns: repeat(2, minmax(0, 1fr))
 .chip.es-kcal-chip { min-height: 44px; font-size: .86rem; font-weight: 600; background: transparent; box-shadow: inset 0 0 0 1.5px var(--linie); color: var(--tinte-2); }
 .chip.es-kcal-chip[aria-pressed="true"] { background: var(--moos); color: var(--auf-moos); box-shadow: none; }
 .chip.es-kcal-chip svg { width: 16px; height: 16px; }
+
+/* ---------- Design-Gremium 29.12. (Visual · UX 70+ · Blindtest) ---------- */
+/* Einkaufsrunde im Plan: Titel eine ruhige Zeile (darf ausgewogen umbrechen), „für Mo–Mi“ leise darunter, Korb oben bündig */
+.es-runde.es-runde-plan { align-items: flex-start; margin: 20px 0 8px; }
+.es-runde.es-runde-plan > svg { margin-top: .1em; }
+.es-runde-plan .es-runde-titel { display: block; line-height: 1.25; text-wrap: balance; }
+.es-runde-plan .es-runde-fuer { display: block; margin-top: 1px; white-space: normal; }
+/* Vergangene Tage: flach in der Mulde statt halb durchsichtig – sieht „vorbei“ aus, nicht kaputt; Text bleibt gut lesbar */
+.es-tag.es-vorbei { opacity: 1; background: color-mix(in srgb, var(--mulde) 45%, transparent); box-shadow: inset 0 0 0 1.5px var(--linie-fein); }
+.es-tag.es-vorbei .titel, .es-tag.es-vorbei .es-wt { color: var(--tinte-2); }
+.es-tag.es-vorbei .es-marke { opacity: .75; }
+/* Heute: feiner Moos-Rand, im Tageskopf „heute“ statt Datum */
+.es-tag.es-heute { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--moos) 70%, transparent), var(--kante); }
+.es-heute-wt small { color: var(--moos); font-weight: 700; }
+.es-wt { width: auto; min-width: 46px; }
+html[data-size="3"] .es-wt { width: auto; min-width: 40px; }
+/* Frisch-Tausch: konkrete Frage unter der Runde, darunter ein klarer Ja-Knopf (Sprach-/UX-Gremium 29.12.) */
+.es-frisch-tipp { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ocker) 12%, transparent); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.es-frisch-tipp p { margin: 0; flex: 1 1 12em; font-weight: 600; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+.es-frisch-tipp .knopf { min-height: 48px; flex: 0 0 auto; white-space: nowrap; }
+html[data-size="3"] .es-wt small { font-size: .7rem; }
+.es-off { white-space: nowrap; }

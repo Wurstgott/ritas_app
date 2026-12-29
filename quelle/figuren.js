@@ -398,13 +398,15 @@ function pauliSVG(gr = 64) {
 }
 
 /* Sebastian (Getränkehändler, liefert die Kisten in den Keller) – Team A, 28.11.: sehr lang (der Kopf stößt fast oben an den Rahmen),
-   kurz geschoren, oben schon licht, praktisch bartlos, freundliches Lachen, grüne Schürze, eine Kiste vor dem Bauch. */
+   praktisch bartlos, freundliches Lachen, grüne Schürze, eine Kiste vor dem Bauch.
+   29.12. nach Max’ Erinnerung: ganz hellblond (nicht grau), ordentlich kurz geschnitten, oben licht, keine Strähnen über den Kopf,
+   jünger (Mitte 40 bis 50), Kinn und Kiefer etwas kantiger. */
 function sebastianSVG(gr = 64) {
   const id = "sb" + (sebastianSVG.n = (sebastianSVG.n || 0) + 1);
   const T = sebastianSVG.t || (sebastianSVG.t = {
     // Stoppeln: dicht an den Seiten, oben nur noch ein Hauch
-    seite: figStriche(41, 90, (x, y) => { const dx = Math.abs(x - 50); return y > 21 && y < 44 && dx > 14.4 && dx < 18 && ((x - 50) / 18) ** 2 + ((y - 38) / 25) ** 2 < 1; }, "#6E5A44", ".4", ".55", .22, [31, 18, 38, 28]),
-    oben: figStriche(43, 46, (x, y) => ((x - 50) / 16.5) ** 2 + ((y - 23) / 9) ** 2 < 1 && y < 22, "#7A6650", ".35", ".28", .2, [33, 12, 34, 12])
+    seite: figStriche(41, 90, (x, y) => { const dx = Math.abs(x - 50); return y > 27 && y < 44 && dx > 14.6 && dx < 17.6 && ((x - 50) / 18) ** 2 + ((y - 38) / 25) ** 2 < 1; }, "#B8964E", ".4", ".5", .22, [31, 24, 38, 22]),
+    oben: figStriche(43, 46, (x, y) => ((x - 50) / 16.5) ** 2 + ((y - 23) / 9) ** 2 < 1 && y < 22, "#D2B46E", ".35", ".22", .2, [33, 12, 34, 12])
   });
   return `<svg class="portrait sebastian" viewBox="0 0 100 100" style="width:${gr}px;height:${gr}px" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="49.2"/></clipPath></defs><g clip-path="url(#${id})">
   <circle cx="50" cy="50" r="48" fill="#E2EBE3"/>
@@ -413,15 +415,15 @@ function sebastianSVG(gr = 64) {
   <path d="M33.6 85.4 Q50 87.6 66.4 85.4" stroke="#F4EDD6" stroke-width=".7" fill="none" stroke-dasharray="1.6 1.4" opacity=".55"/>
   <path d="M43 60 L57 60 L57.6 77.6 Q50 81 42.4 77.6Z" fill="#E7BA98"/><path d="M43 64 Q50 69 57 64 L57 67.6 Q50 71.6 43 67.6Z" fill="#C99878" opacity=".35"/>
   <ellipse cx="31.8" cy="43.4" rx="2.8" ry="4.8" fill="#EDC2A2"/><ellipse cx="68.2" cy="43.4" rx="2.8" ry="4.8" fill="#EDC2A2"/><path d="M31.4 41 Q30.2 43.4 31.6 46 M68.6 41 Q69.8 43.4 68.4 46" stroke="#C88A68" stroke-width=".6" fill="none"/>
-  <path d="M50 11.6 C61.6 11.6 67.6 21 67.6 35.6 C67.6 48 66.6 55.4 63.8 60.6 C61 66.2 56 69.4 50 70 C44 69.4 39 66.2 36.2 60.6 C33.4 55.4 32.4 48 32.4 35.6 C32.4 21 38.4 11.6 50 11.6Z" fill="#F3CFB2"/>
-  <path d="M32.5 41 C32 30 34.2 21.6 38.8 17.2 L41 21.4 C37.4 24.6 35.4 30 35 39.6Z M67.5 41 C68 30 65.8 21.6 61.2 17.2 L59 21.4 C62.6 24.6 64.6 30 65 39.6Z" fill="#6E5A44" opacity=".62"/>
-  <path d="M38 19.4 C42 13 58 13 62 19.4 C57.6 16.4 42.4 16.4 38 19.4Z" fill="#6E5A44" opacity=".3"/>${T.seite}${T.oben}
+  <path d="M50 11.6 C61.6 11.6 67.6 21 67.6 35.6 C67.6 46 67.2 52.6 65.8 57.8 L63.4 63.4 Q61.2 68 56 69.2 Q50 70.4 44 69.2 Q38.8 68 36.6 63.4 L34.2 57.8 C32.8 52.6 32.4 46 32.4 35.6 C32.4 21 38.4 11.6 50 11.6Z" fill="#F3CFB2"/>
+  <path d="M31.7 45.4 C31 37 31.6 29.6 33.8 24.8 Q35.8 21.6 38.6 21.8 C36.4 26.6 35.8 33.4 35.8 42.4 Q34 44.8 31.7 45.4Z M68.3 45.4 C69 37 68.4 29.6 66.2 24.8 Q64.2 21.6 61.4 21.8 C63.6 26.6 64.2 33.4 64.2 42.4 Q66 44.8 68.3 45.4Z" fill="#E2C47C"/>
+  <path d="M33 41 C32.6 34 33.2 28.6 35.2 25 M67 41 C67.4 34 66.8 28.6 64.8 25" stroke="#F2E2B2" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M38.4 21.4 C42.6 16.4 57.4 16.4 61.6 21.4 C57.4 18.8 42.6 18.8 38.4 21.4Z" fill="#E2C47C" opacity=".3"/>${T.seite}${T.oben}
   <path d="M43.6 15.6 Q50 13.4 56.4 15.6" stroke="#FCE6D4" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
-  <path d="M39.4 36.4 Q43.2 34.8 47 36 M53 36 Q56.8 34.8 60.6 36.4" stroke="#8A7258" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+  <path d="M39.4 36.4 Q43.2 34.8 47 36 M53 36 Q56.8 34.8 60.6 36.4" stroke="#B8954F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
   <g class="augen"><g class="auge-l"><ellipse cx="43.4" cy="41" rx="3" ry="1.8" fill="#FFFDF5"/><circle cx="43.7" cy="41.1" r="1.6" fill="#6F8A96"/><circle cx="43.7" cy="41.1" r=".74" fill="#1C2620"/><circle cx="44.2" cy="40.6" r=".4" fill="#fff"/><path d="M40 41 Q43.4 38 46.8 41" stroke="#4A3A2E" stroke-width="1" fill="none" stroke-linecap="round"/></g><g class="auge-r"><ellipse cx="56.6" cy="41" rx="3" ry="1.8" fill="#FFFDF5"/><circle cx="56.9" cy="41.1" r="1.6" fill="#6F8A96"/><circle cx="56.9" cy="41.1" r=".74" fill="#1C2620"/><circle cx="57.4" cy="40.6" r=".4" fill="#fff"/><path d="M53.2 41 Q56.6 38 60 41" stroke="#4A3A2E" stroke-width="1" fill="none" stroke-linecap="round"/></g></g>
-  <path d="M38.6 42.2 L37.2 42.8 M61.4 42.2 L62.8 42.8" stroke="#D9A588" stroke-width=".5" stroke-linecap="round"/>
   <path d="M50.4 41.6 Q48.6 50.4 51.6 51.6 Q50.2 52.8 48.4 52.2" stroke="#D39C80" stroke-width="1.05" fill="none" stroke-linecap="round"/>
-  <path d="M41.6 56 Q41 59.6 43 62 M58.4 56 Q59 59.6 57 62" stroke="#E2AE92" stroke-width=".7" fill="none" stroke-linecap="round"/>
+  <path d="M38.4 64.6 Q40.6 67.4 44 68.4 M61.6 64.6 Q59.4 67.4 56 68.4" stroke="#E0AC8E" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".45"/>
   <g class="mund"><path d="M43 56.6 Q50 63.4 57 56.6 Q50 58.4 43 56.6Z" fill="#9A3A2E"/><path d="M44.3 57 Q50 58.8 55.7 57 L55 58.2 Q50 59.7 45 58.2Z" fill="#FFFDF5"/></g>
   <ellipse cx="50" cy="65.6" rx="6" ry="2.2" fill="#D8A58A" opacity=".16"/>
   <ellipse cx="38.6" cy="50.6" rx="3.2" ry="1.9" fill="#E98B6E" opacity=".32"/><ellipse cx="61.4" cy="50.6" rx="3.2" ry="1.9" fill="#E98B6E" opacity=".32"/>

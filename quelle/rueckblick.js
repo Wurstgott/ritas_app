@@ -324,7 +324,7 @@ function tbWarteText() {
 function tbKachelText() {
   try {
     if (rbGeschrieben([heute()])) return "Heute schon geschrieben";
-    if (tbWartet()) return `Wartet seit ${tbWarteTage() >= 8 ? "über einer Woche" : tbZahlwort(tbWarteTage()) + " Tagen"}`;
+    // Wartet es, sagt das nur die Leiste auf „Heute“ (Gremium 29.12.: nicht dreifach)
     return abendLeisteAn() ? "Deine Frage für heute Abend" : "Abends eine Frage, dazu der Merkzettel";
   } catch (e) { return "Eine Frage für heute Abend"; }
 }
