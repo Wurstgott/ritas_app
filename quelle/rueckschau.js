@@ -31,7 +31,7 @@ const RS_WEGE = [
 function rsS() {
   const o = v => v && typeof v === "object" && !Array.isArray(v);
   if (!o(S.rueckschau)) S.rueckschau = {};
-  const R = S.rueckschau; if (!o(R.gesehen)) R.gesehen = {}; if (!o(R.weg)) R.weg = {};
+  const R = S.rueckschau; if (!o(R.gesehen)) R.gesehen = {}; if (!o(R.weg)) R.weg = {}; if (!o(R.zeig)) R.zeig = {};
   return R;
 }
 const rsMonatVon = t => String(t || "").slice(0, 7);
@@ -211,7 +211,15 @@ function rsHeuteMonat() {
   const h = heute(), vm = rsVormonat(h.slice(0, 7));
   if (Number(h.slice(8)) > 7 || !S.start || S.start.slice(0, 7) > vm) return "";
   const R = rsS(); if (R.gesehen[vm] || R.weg[vm]) return "";
+  // Blindtest 3 (29.12.): an zwei Tagen gezeigt und nicht angetippt → still in die Sammlung (Rückschau bleibt dort)
+  const z = Array.isArray(R.zeig[vm]) ? R.zeig[vm] : [];
+  if (z.filter(t => t !== h).length >= 2) return "";
   return rsLohnt(vm) ? vm : "";
+}
+/* von neuFuerDichHTML (views.js) gerufen, wenn die Karte wirklich auf „Heute“ steht */
+function rsGezeigt(m) {
+  const R = rsS(), h = heute(), z = Array.isArray(R.zeig[m]) ? R.zeig[m] : (R.zeig[m] = []);
+  if (!z.includes(h)) { z.push(h); speichern(); }
 }
 function rsHeuteHTML(m) {
   const d = rsDaten(m), z = rsZahlen(d)[0];

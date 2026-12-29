@@ -138,6 +138,8 @@ function zbHeute(setzen) {
   if (!zbAn() || zbBlockiert()) return null;
   const h = heute(), Z = zauberS(), T = Z.tausch, K = Z.kauz;
   // Heute getauscht und noch nicht weggelegt: die Figur bleibt mit ihrem Danke
+  // Blindtest 3 (29.12.): das Danke steht nur, solange die App offen ist – nach dem nächsten Öffnen ist der Platz wieder frei
+  if (T.zuletzt === h && T.weg !== h && T.verlauf.length && typeof anpSitzung === "function") { const si = anpSitzung(); if (!T.dankSitz) T.dankSitz = si; else if (T.dankSitz !== si) { T.weg = h; T.dankSitz = ""; } }
   if (T.zuletzt === h && T.weg !== h && T.verlauf.length) { const s = ZB_ST().find(x => x.id === T.verlauf[T.verlauf.length - 1].id); if (s) return { art: "tausch", s, fertig: true }; }
   const s = zbStationAm(h);
   if (s) return { art: "tausch", s };
@@ -181,7 +183,7 @@ function zbEinsetzen(html, karte) {
 function zbTauschen(id, h = heute()) {
   const Z = zauberS(), T = Z.tausch, st = ZB_ST(), s = st[T.stufe || 0];
   if (!s || s.id !== id) return;
-  T.stufe = (T.stufe || 0) + 1; T.ding = s.gibt; T.zuletzt = h; T.weg = ""; T.verlauf.push({ id: s.id, tag: h });
+  T.stufe = (T.stufe || 0) + 1; T.ding = s.gibt; T.zuletzt = h; T.weg = ""; T.dankSitz = ""; T.verlauf.push({ id: s.id, tag: h });
   if (s.ende && S.skins && S.skins.besitz && !S.skins.besitz["h-tauschmuetze"]) { S.skins.besitz["h-tauschmuetze"] = h; if (S.skins.geschenkt) S.skins.geschenkt["h-tauschmuetze"] = h; }
   speichern(); haptik("erfolg");
 }
@@ -312,7 +314,7 @@ function zbArm() {
   const altAktion = aktion;
   aktion = function (a, d, el, ev) {
     if (a === "zb-tausch") { zbTauschen(d.v); render({ halteScroll: true, ohneAnim: true }); return; }
-    if (a === "zb-fertig") { zauberS().tausch.weg = heute(); speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return; }
+    if (a === "zb-fertig") { zauberS().tausch.weg = heute(); zauberS().tausch.dankSitz = ""; speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return; }
     if (a === "zb-muetze") { try { skAnziehen("huhn", "h-tauschmuetze"); speichern(); haptik("erfolg"); } catch (e) { } render({ halteScroll: true, ohneAnim: true }); return; }
     if (a === "zb-kauz-weg") { zauberS().kauz.weg = heute(); speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return; }
     if (a === "zb-kette") { zbKetteSheet(); haptik("auswahl"); return; }

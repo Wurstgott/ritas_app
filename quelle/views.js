@@ -217,6 +217,7 @@ function neuFuerDichHTML(tf) {
   if (!n || n.tag !== h || n.id !== karte.id) S.neuFuer = { tag: h, id: karte.id }; // wird beim nächsten speichern() mitgesichert
   if (n && n.tag === h && n.id !== karte.id && String(n.id).startsWith("ent:")) entdeckenVerdraengt(n.id.slice(4)); // heute doch etwas Wichtigeres: Hinweis kommt an einem anderen Tag
   if (String(karte.id).startsWith("ent:")) entdeckenGezeigt(karte.id.slice(4));
+  if (String(karte.id).startsWith("rs:") && typeof rsGezeigt === "function") rsGezeigt(karte.id.slice(3)); // nach 2 Tagen ohne Antippen still weg (rueckschau.js)
   return `<section class="abschnitt neu-fuer-dich" aria-labelledby="nfd-h"><h2 id="nfd-h" class="nfd-kopf">Neu für dich</h2>${karte.html}</section>`;
 }
 /* Einmaliger Hinweis: Briefe, Setzkasten und Fundstücke liegen jetzt in „Meine Sammlung“ */
@@ -715,7 +716,7 @@ function hilftSheet() {
 function ideeSheet(id) {
   const v = (D.stattDaddeln || []).find(x => x.id === id); if (!v) return;
   const t = tat(v.t || "frei");
-  sheet({ titel: v.titel, inhalt: `<p>${esc(v.text)}</p>${typeof ideeVarianteHTML === "function" ? ideeVarianteHTML(v) : ""}${v.schritte ? `<ol class="idee-schritte">${v.schritte.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${v.links ? `<div class="stapel" style="margin:10px 0">${v.links.map(l => `<a class="knopf zweit voll" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)} ↗</a>`).join("")}</div>` : ""}${v.gedicht ? `<div class="bogen mulde idee-gedicht"><p style="margin:0 0 6px;font-weight:700">${esc(v.gedicht.titel || "")}${v.gedicht.autor ? ` <span class="klein">· ${esc(v.gedicht.autor)}</span>` : ""}</p><p class="serif" style="white-space:pre-line;margin:0">${esc(v.gedicht.original || "")}</p>${v.gedicht.deutsch ? `<details style="margin-top:8px"><summary class="klein" style="font-weight:700">Auf Deutsch</summary><p class="serif" style="white-space:pre-line;margin:6px 0 0">${esc(v.gedicht.deutsch)}</p></details>` : ""}${v.gedicht.hinweis ? `<p class="klein" style="margin:8px 0 0">${esc(v.gedicht.hinweis)}</p>` : ""}</div>` : ""}${v.hoeren ? `<div class="stapel" style="margin:10px 0">${v.hoeren.map(l => `<a class="knopf haupt voll" href="${esc(l.url)}" target="_blank" rel="noopener">${ic("kopfhoerer")} ${esc(l.text)}</a>${S.spotify && l.spotify ? `<a class="knopf zweit voll" href="https://open.spotify.com/search/${encodeURIComponent(l.spotify)}" target="_blank" rel="noopener">${ic("note")} In Spotify öffnen</a>` : ""}`).join("")}</div>${!S.spotify && v.hoeren.some(l => l.spotify) ? `<p class="klein" style="margin:-2px 0 10px">Mit Spotify ginge das mit einem Tipp. <button class="link-knopf" data-act="spotify-info">Max hätte da ein Angebot …</button></p>` : ""}` : ""}${v.optionen ? `<div class="chips" style="margin:8px 0">${v.optionen.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}${typeof redeBlock === "function" ? redeBlock(v) : ""}<p class="klein">${v.min ? `Etwa ${v.min} Minuten` : "Kurz"}${v.haltung ? ` · ${esc(v.haltung)}` : ""}</p>`,
+  sheet({ titel: v.titel, inhalt: `<p>${esc(v.text)}</p>${typeof ideeVarianteHTML === "function" ? ideeVarianteHTML(v) : ""}${v.schritte ? `<ol class="idee-schritte">${v.schritte.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${v.links ? `<div class="stapel" style="margin:10px 0">${v.links.map(l => `<a class="knopf zweit voll" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)} ↗</a>`).join("")}</div>` : ""}${v.gedicht ? `<div class="bogen mulde idee-gedicht"><p style="margin:0 0 6px;font-weight:700">${esc(v.gedicht.titel || "")}${v.gedicht.autor ? ` <span class="klein">· ${esc(v.gedicht.autor)}</span>` : ""}</p><p class="serif" style="white-space:pre-line;margin:0">${esc(v.gedicht.original || "")}</p>${v.gedicht.deutsch ? `<details style="margin-top:8px"><summary class="klein" style="font-weight:700">Auf Deutsch</summary><p class="serif" style="white-space:pre-line;margin:6px 0 0">${esc(v.gedicht.deutsch)}</p></details>` : ""}${v.gedicht.hinweis ? `<p class="klein" style="margin:8px 0 0">${esc(v.gedicht.hinweis)}</p>` : ""}</div>` : ""}${v.hoeren ? `<div class="stapel" style="margin:10px 0">${v.hoeren.map(l => `<a class="knopf haupt voll" href="${esc(l.url)}" target="_blank" rel="noopener">${ic("kopfhoerer")} ${esc(l.text)}</a>${S.spotify && l.spotify ? `<a class="knopf zweit voll" href="https://open.spotify.com/search/${encodeURIComponent(l.spotify)}" target="_blank" rel="noopener">${ic("note")} In Spotify öffnen</a>` : ""}`).join("")}</div>${!S.spotify && v.hoeren.some(l => l.spotify) ? `<p class="klein" style="margin:-2px 0 10px">Mit Spotify öffnet sich das mit einem Tipp. <button class="link-knopf" data-act="spotify-info">Mehr dazu</button></p>` : ""}` : ""}${v.optionen ? `<div class="chips" style="margin:8px 0">${v.optionen.map(o => `<span class="chip">${esc(o)}</span>`).join("")}</div>` : ""}${typeof redeBlock === "function" ? redeBlock(v) : ""}<p class="klein">${v.min ? `Etwa ${v.min} Minuten` : "Kurz"}${v.haltung ? ` · ${esc(v.haltung)}` : ""}</p>`,
     fuss: `<div class="stapel">${v.min >= 5 ? `<button class="knopf haupt voll" data-act="timer-start" data-t="${t.id}" data-min="${v.min}" data-name="${esc(v.titel)}">${ic("uhr")} Mit Timer: ${v.min} Min.</button>` : ""}<button class="knopf zweit voll" data-act="idee-erledigt" data-id="${v.id}">${ic("haken")} Gemacht – eintragen</button>${typeof ideeArtFuss === "function" ? ideeArtFuss(v) : ""}${typeof anpIdeeWegKnopf === "function" ? anpIdeeWegKnopf(v) : ""}</div>` });
 }
 
@@ -1144,18 +1145,21 @@ function figurenMalen() {
 /* ---------- Hühnchen spricht ---------- */
 function huehnchenSatz() {
   const h = heute(), d = jetzt(), std = d.getHours(), mon = d.getMonth() + 1;
-  if (S.huhnSagt && S.huhnSagt.tag === h && S.huhnSagt.text) return S.huhnSagt.text;
   const wann = std < 11 ? "morgens" : std < 17 ? "mittags" : "abends";
+  // Blindtest 3 (29.12.): ein Satz von mittags (z. B. nach dem Abhaken) steht abends nicht mehr in der Blase
+  if (S.huhnSagt && S.huhnSagt.tag === h && S.huhnSagt.text) { if (!S.huhnSagt.wann) S.huhnSagt.wann = wann; if (S.huhnSagt.wann === wann) return S.huhnSagt.text; }
   const zuletzt = S.huhnZuletzt || [];
   let pool = (D.huehnchenSaetze || []).filter(x => (!x.wann || x.wann === "immer" || x.wann === wann) && (!x.monate || x.monate.includes(mon)));
   const frisch = pool.filter(x => !zuletzt.includes(x.text)); if (frisch.length) pool = frisch;
   const x = pool.length ? pool[hash32(S.seed + h + wann) % pool.length] : { text: "Ich bin da. Was steht heute auf der Liste?" };
-  if (!zuletzt.includes(x.text)) { S.huhnZuletzt = [x.text, ...zuletzt].slice(0, 25); S.huhnSagt = { tag: h, text: x.text }; speichern(); }
+  if (!zuletzt.includes(x.text)) { S.huhnZuletzt = [x.text, ...zuletzt].slice(0, 25); S.huhnSagt = { tag: h, text: x.text, wann }; speichern(); }
   return x.text;
 }
 function huehnchenReagiert(ort) {
   const r = (D.huehnchenReaktionen || {})[ort]; if (!r || !r.length) return "";
-  const t = r[Math.floor(Math.random() * r.length)];
+  const z = Array.isArray(S.huhnReakZ) ? S.huhnReakZ : [], frei = r.filter(x => !z.includes(x)), aus = frei.length ? frei : r; // nicht zweimal hintereinander denselben Satz
+  const t = aus[Math.floor(Math.random() * aus.length)];
+  S.huhnReakZ = [t, ...z.filter(x => x !== t)].slice(0, 30);
   S.huhnSagt = { tag: heute(), text: t }; speichern(); return t;
 }
 /* Post von Max: etwa jeden vierten Tag, immer derselbe Satz an diesem Tag */
@@ -1375,6 +1379,9 @@ function schnellHeute(tf) {
 function draussenVorschlagHTML() {
   // heute schon vorbei (z. B. 10:00 um 13:30) → nicht mehr anbieten (Blindtest Morgenwahl 29.12.)
   const nochDa = x => { const d = angebotNaechstes(x); if (d !== heute()) return true; const u = /(\d{1,2}):(\d{2})/.exec(String(x.wann || "")); if (!u) return true; const j = jetzt(); return j.getHours() * 60 + j.getMinutes() < (+u[1]) * 60 + (+u[2]) - 15; };
-  const a = (D.angebote || []).filter(x => !angebotVorbei(x) && angebotNaechstes(x) && nochDa(x) && !(S.angLuft !== false && x.luft === "drinnen voll")).sort((x, y) => angebotNaechstes(x) < angebotNaechstes(y) ? -1 : 1)[0];
-  return `<section class="abschnitt"><div class="bogen streifen k-draussen"><h3>Heute raus?</h3>${a ? `<p style="margin:0">${esc(a.name.replace(/[„“"]/g, ""))}</p><p class="klein" style="margin:2px 0 8px">${esc(angebotWann(a))}</p>` : ""}<div class="zeile" style="flex-wrap:wrap;gap:8px">${a ? `<button class="knopf klein zweit" data-act="angebote">Angebote ansehen</button>` : ""}<button class="knopf klein zweit" data-act="bingo-auf">${ic("blatt")} Forst-Bingo</button><button class="knopf klein leise" data-act="ausflug">Ausflug planen</button></div></div></section>`;
+  // Blindtest 3 (29.12.): nur was heute bis in drei Tagen ist; sonst kein Termin unter „Heute raus?“
+  const bald = x => { const d = angebotNaechstes(x); return !!d && d <= tagPlus(heute(), 3); };
+  const a = (D.angebote || []).filter(x => !angebotVorbei(x) && angebotNaechstes(x) && bald(x) && nochDa(x) && !(S.angLuft !== false && x.luft === "drinnen voll")).sort((x, y) => angebotNaechstes(x) < angebotNaechstes(y) ? -1 : 1)[0];
+  const wann = a => { const d = angebotNaechstes(a), w = angebotWann(a); return d === heute() ? w.replace(/^\S+ \S+?(, |$)/, "Heute$1") : d === tagPlus(heute(), 1) ? w.replace(/^\S+ \S+?(, |$)/, "Morgen$1") : w; };
+  return `<section class="abschnitt"><div class="bogen streifen k-draussen"><h3>Heute raus?</h3>${a ? `<p style="margin:0">${esc(a.name.replace(/[„“"]/g, ""))}</p><p class="klein" style="margin:2px 0 8px">${esc(wann(a))}</p>` : ""}<div class="zeile" style="flex-wrap:wrap;gap:8px"><button class="knopf klein zweit" data-act="angebote">Angebote ansehen</button><button class="knopf klein zweit" data-act="bingo-auf">${ic("blatt")} Forst-Bingo</button><button class="knopf klein leise" data-act="ausflug">Ausflug planen</button></div></div></section>`;
 }

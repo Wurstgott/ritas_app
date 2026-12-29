@@ -295,15 +295,21 @@ function mwPasst(k, v) {
   if (k === "e") return /^(Ordnen|Listen|Handy|Gut geschützt|Essen)$/.test(kat);
   return false;
 }
+/* Blindtest 3 (29.12.): alle drei Plätze passend zur Wahl (reihum je Teil), keine Hausarbeit ohne „Erledigungen“,
+   und ab Mittag einmal eine neue Auswahl (ist die Runde schon gelaufen, rückt Laufen nach hinten) */
+function mwHausarbeit(v) { return /^(Ordnen|Gut geschützt)$/.test(String(v.kat || "")) || v.t === "ordnung" || /putz|entstaub|aufräum|wisch|staubsaug|fenster putz/i.test((v.titel || "") + " " + (v.text || "")); }
 function mwVorschlaege(tf, n, key) {
-  const w = mwTag(), basis = vorschlaege(tf, 60, key);
-  if (!w || tf === "C" || tf === "D") return basis.slice(0, n);
-  const out = [];
-  for (const k of ["l", "t", "p", "e"]) {
-    if (!w[k] || out.length >= n - 1) continue;
-    const v = basis.find(x => !out.includes(x) && mwPasst(k, x)); if (v) out.push(v);
+  const w = mwTag();
+  if (!w || tf === "C" || tf === "D") return vorschlaege(tf, n, key);
+  const nach = mwPhase() !== "morgen", basis = vorschlaege(tf, 80, key + (nach ? "-n" : ""));
+  let ks = ["l", "t", "p", "e"].filter(k => w[k]);
+  if (nach && ks.length > 1 && ks.includes("l") && typeof mwRundeDa === "function" && mwRundeDa()) ks = ks.filter(k => k !== "l").concat("l");
+  const ok = v => w.e || !mwHausarbeit(v), out = [];
+  for (let r = 0; r < n && out.length < n; r++) for (const k of ks) {
+    if (out.length >= n) break;
+    const v = basis.find(x => !out.includes(x) && ok(x) && mwPasst(k, x)); if (v) out.push(v);
   }
-  for (const v of basis) { if (out.length >= n) break; if (!out.includes(v)) out.push(v); }
+  for (const v of basis) { if (out.length >= n) break; if (!out.includes(v) && ok(v)) out.push(v); }
   return out;
 }
 /* Hühnchens Satz zur Wahl */

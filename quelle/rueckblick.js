@@ -313,12 +313,11 @@ function tbWarteTage() {
 }
 // ab drei Tagen ohne Tagebuch eine sanfte Erinnerung (Ritas Wunsch: „schon 3–4 Tage nicht geschrieben“). Nur Funktionen, kein var/const:
 // abendLeisteHTML läuft schon beim ersten render(), bevor diese Datei ausgewertet ist.
-function tbWartet() { return tbWarteTage() >= 3; }
+// Blindtest 3 (29.12.): ohne Tageszähler und höchstens jeden zweiten Tag (3., 5., 7. … Tag ohne Eintrag)
+function tbWartet() { const n = tbWarteTage(); return n >= 3 && (n - 3) % 2 === 0; }
 function tbZahlwort(n) { return ["", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben"][n] || String(n); }
 function tbWarteText() {
-  const n = tbWarteTage();
-  if (n >= 8) return A("Dein Tagebuch wartet seit über einer Woche. Magst du heute eine Frage?", "Ihr Tagebuch wartet seit über einer Woche. Mögen Sie heute eine Frage?");
-  return A(`Dein Tagebuch wartet seit ${tbZahlwort(n)} Tagen. Magst du heute eine Frage?`, `Ihr Tagebuch wartet seit ${tbZahlwort(n)} Tagen. Mögen Sie heute eine Frage?`);
+  return A("Magst du heute eine Frage?", "Mögen Sie heute eine Frage?");
 }
 /* Untertitel des Fachs „Tagebuch“ unter „Ideen“ (views.js cFunde) */
 function tbKachelText() {

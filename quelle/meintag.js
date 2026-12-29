@@ -116,6 +116,14 @@ function meinTagHTML() {
   const h = heute(), alle = mtAktiv();
   if (!alle.length) {
     if (S.meinTag && S.meinTag.weg) return "";
+    // Blindtest 3 (29.12.): an zwei Tagen gezeigt und nicht angetippt → zwei Wochen Pause, dann wieder
+    {
+      const E = S.mtEinl && typeof S.mtEinl === "object" && !Array.isArray(S.mtEinl) ? S.mtEinl : (S.mtEinl = { tage: [] });
+      if (!Array.isArray(E.tage)) E.tage = [];
+      if (E.pause && E.pause > h) return "";
+      if (E.tage.filter(t => t !== h).length >= 2) { E.pause = tagPlus(h, 14); E.tage = []; speichern(); return ""; }
+      if (!E.tage.includes(h)) { E.tage.push(h); speichern(); }
+    }
     return `<section class="abschnitt mt-abschnitt"><div class="bogen mt-einladung"><div class="mt-einl-kopf">${ic("uhr")}<h3 style="margin:0;flex:1">Mein Tag</h3><button class="knopf klein leise mt-einl-weg" data-act="mt-einladung-weg" aria-label="Hinweis ausblenden">${ic("schliessen")}</button></div>
       <p style="margin:0 0 10px">Was machst du regelmäßig? Spazieren, Gymnastik, Tee am Nachmittag … Hier hakst du’s jeden Tag ab.</p>
       <button class="knopf klein zweit voll" data-act="mt-sheet">${ic("plus")} Feste Gewohnheiten anlegen</button></div></section>`;

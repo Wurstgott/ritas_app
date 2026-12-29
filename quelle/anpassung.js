@@ -257,13 +257,16 @@ function anpTodoNachHaken(x) {
     if (tage.length < 2) return;
     const a = tage[tage.length - 2], b = tage[tage.length - 1], abst = anpTage(a, b);
     const wochen = Math.max(1, Math.min(8, Math.round((abst || 28) / 7)));
-    P.todoFrage = { text: x.text.trim(), tag: heute(), wochen };
+    P.todoFrage = { text: x.text.trim(), tag: heute(), wochen, sitz: anpSitzung() };
     speichern();
   } catch (e) { }
 }
 function anpWochenText(n) { return n === 1 ? "einer Woche" : n + " Wochen"; }
+/* Blindtest 3 (29.12.): Die Frage gilt nur, solange die App offen ist – nach Neuladen oder am nächsten Tag ist sie still weg */
+function anpSitzung() { if (!window._anpSitz) window._anpSitz = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); return window._anpSitz; }
 function anpTodoFrageHTML() {
-  const P = anpS(), f = P.todoFrage; if (!f || f.tag !== heute()) return "";
+  const P = anpS(), f = P.todoFrage; if (!f) return "";
+  if (f.tag !== heute() || f.sitz !== anpSitzung()) { P.todoFrage = null; speichern(); return ""; }
   return `<div class="bogen mulde anp-todo" role="note"><p style="margin:0">„${esc(f.text)}“: In etwa ${anpWochenText(f.wochen)} wieder auf die Liste?</p><div class="zeile anp-knoepfe"><button class="knopf klein zweit" data-act="anp-todo-ja">Ja</button><button class="knopf klein leise" data-act="anp-todo-nein">Nein</button></div></div>`;
 }
 /* fällige Punkte still wieder auf die Liste (ohne Benachrichtigung, ohne „überfällig“) */
