@@ -192,7 +192,8 @@ function zeichneSzene(canvas, opt = {}) {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) { canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); }
   const sk = Math.max(cw / VW, ch / VH);
-  const ox = (cw - VW * sk) / 2, oy = (ch - VH * sk) * .72;
+  // Vorschau auf „Heute“ (Streifen 16:8,5): unten verankern, damit Weg, Wiese, Bank, Figuren und Hühnchen im Ausschnitt sind – dort wächst es am häufigsten (bild-heute, 31.12.)
+  const ox = (cw - VW * sk) / 2, oy = (ch - VH * sk) * (canvas.id === "bild-heute" ? 1 : .72);
   ctx.setTransform(dpr * sk, 0, 0, dpr * sk, dpr * ox, dpr * oy);
   ctx.clearRect(-ox / sk, -oy / sk, cw / sk, ch / sk);
 

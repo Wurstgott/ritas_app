@@ -204,7 +204,10 @@ function z3MalenRoh(ctx, s, nacht) {
       ctx.fillStyle = "rgba(220,240,255,.95)"; for (let i = 0; i < 7; i++) { const a = i * 2.3; ctx.beginPath(); ctx.arc(x + Math.cos(a) * (4 + i), y + Math.sin(a) * (4 + i), .9, 0, TAU); ctx.fill(); } break;
     case "eispfuetze":
       P(p => ellipse(p, x, y, 18, 6, -.05), "#9EC2DC", .8); ctx.strokeStyle = "rgba(70,110,140,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y, 18, 6, -.05, 0, TAU); ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.beginPath(); ctx.ellipse(x - 5, y - 1.6, 7, 1.2, -.1, 0, TAU); ctx.fill();
-      strich("rgba(255,255,255,.7)", .6, () => { ctx.moveTo(x + 2, y + 3); ctx.lineTo(x + 8, y - 1); ctx.lineTo(x + 12, y + 1); }); break;
+      strich("rgba(255,255,255,.7)", .6, () => { ctx.moveTo(x + 2, y + 3); ctx.lineTo(x + 8, y - 1); ctx.lineTo(x + 12, y + 1); });
+      // 31.12. (Max: man sah nicht, dass man draufTippen kann): kleiner Eis-Glanzstern, damit sie als Ding auffällt
+      strich("rgba(255,255,255,.95)", 1, () => { ctx.moveTo(x + 9, y - 9); ctx.lineTo(x + 9, y - 1); ctx.moveTo(x + 5, y - 5); ctx.lineTo(x + 13, y - 5); });
+      strich("rgba(255,255,255,.8)", .7, () => { ctx.moveTo(x + 6.5, y - 7.5); ctx.lineTo(x + 11.5, y - 2.5); ctx.moveTo(x + 11.5, y - 7.5); ctx.lineTo(x + 6.5, y - 2.5); }); break;
     case "kreidesonne":
       strich("rgba(250,236,160,.95)", 1.4, () => { ctx.moveTo(x + 8, y); ctx.ellipse(x, y, 8, 4, 0, 0, TAU); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; ctx.moveTo(x + Math.cos(a) * 11, y + Math.sin(a) * 5.4); ctx.lineTo(x + Math.cos(a + .15) * 17, y + Math.sin(a + .15) * 8.4); } });
       ctx.fillStyle = "rgba(250,236,160,.95)"; ctx.fillRect(x - 3, y - 1.4, 1.4, 1.2); ctx.fillRect(x + 1.6, y - 1.4, 1.4, 1.2); break;
