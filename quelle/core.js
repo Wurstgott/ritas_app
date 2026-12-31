@@ -86,6 +86,7 @@ function frisch() {
     installKarte: "", nachherTag: "", meilensteine: {},
     entdecken: { gezeigt: {}, weg: {} }, // „Neu für dich“ › Entdecken (views.js): einmalige Hinweise auf Akte, Memory, Redensarten
     goenn: { ausgestellt: -1, gesehen: 0, karten: [], ideen: [] }, // Gönn-Karten (goennen.js); -1 = noch nie gezählt
+    nfdZeig: {}, // „Neu für dich“: an welchen Tagen eine Dauerkarte stand (views.js nfdGezeigt) – nach 2 Tagen still weg
     letzteSicherung: "",
     geburtstag: "12-07", entdeckt: {}, // Briefe von Max (maxbriefe.js)
     maxBriefe: { archiv: [], gbMigr: 0, entMigr: 0, letzteEmpf: "", puste: "", gbTaler: "", benutzt: {} },

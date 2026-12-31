@@ -77,8 +77,15 @@ function gkPruefen() {
   const n = Math.floor(gkGesammelt() / GK_SCHRITT);
   if (g.ausgestellt < 0) { g.ausgestellt = n; if (n >= 1) gkNeueKarte(n); return; } // Einführung: höchstens eine Karte für das schon Gesammelte
   let neu = 0;
-  while (g.ausgestellt < n) { g.ausgestellt++; if (neu++ < 3 && gkOffen().length < GK_OFFEN_MAX) gkNeueKarte(g.ausgestellt); } // Zähler läuft immer weiter, nur der Stapel wächst nicht
+  while (g.ausgestellt < n) { g.ausgestellt++; if (neu++ < 3 && gkOffen().length < GK_OFFEN_MAX && gkWocheFrei()) gkNeueKarte(g.ausgestellt); } // Zähler läuft immer weiter, nur der Stapel wächst nicht
 }
+/* Höchstens eine neue Karte pro Woche (Blindtest 3): seit der letzten Karte mindestens 7 Tage */
+function gkWocheFrei() {
+  const t = S.goenn.karten.map(k => k.tag).filter(Boolean).sort().pop();
+  return !t || tagPlus(t, 7) <= heute();
+}
+/* Schlüssel der Überraschung auf „Heute“: die neueste neue Karte (nicht der Zähler – der läuft auch ohne neue Karte weiter) */
+function gkNeuId() { const k = S.goenn.karten.reduce((m, x) => (x.nr || 0) > m ? (x.nr || 0) : m, 0); return "gk:" + k; }
 /* Status wird aus Liste und Einträgen abgeleitet – so bleibt alles zurücknehmbar */
 function gkStatus(k) {
   const e = S.eintraege.find(x => x.goenn === k.id); if (e) return { s: "gegoennt", tag: e.tag };
@@ -89,6 +96,7 @@ const gkOffen = () => S.goenn.karten.filter(k => gkStatus(k).s !== "gegoennt");
 /* „Neu“ heißt: Seit dem letzten Ansehen ist wirklich eine Karte dazugekommen – und vorher lagen noch keine GK_OFFEN_MAX offenen da */
 const gkNeu = () => { const g = S.goenn; if (!(g.gesehen < g.ausgestellt)) return false;
   const o = gkOffen(), neu = o.filter(k => (k.nr || 0) > g.gesehen).length;
+  if (typeof nfdAusgesessen === "function" && nfdAusgesessen(gkNeuId())) return false; // an zwei Tagen gezeigt, nicht angetippt: still in der Sammlung
   return neu > 0 && o.length - neu < GK_OFFEN_MAX; };
 
 /* ---------- Bilder ---------- */

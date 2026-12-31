@@ -40,3 +40,4 @@ html[data-size="3"] .zb-knoepfe { flex-direction: column; }
 .zb-v-bild { flex: none; }
 .zb-kauz-kopf { align-items: center; margin-bottom: 8px; }
 .zb-kauz-kopf .zb-fig { margin-bottom: 0; }
+.zb-im-blatt { margin: 14px 0 4px; }

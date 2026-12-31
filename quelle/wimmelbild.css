@@ -25,3 +25,9 @@
 .bild-blase .z3-funkel-unter { margin-top: 5px; }
 .wb-tipp { position: absolute; left: 50%; transform: translateX(-50%); max-width: calc(100% - 16px); width: max-content; box-sizing: border-box; padding: 5px 12px; border-radius: 10px; background: var(--bogen, #FBF8F1); color: var(--tinte); font: 700 max(13px, calc(var(--base) * .64))/1.3 var(--f-text); text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.28); border: 2px dashed #E2A93B; hyphens: manual; -webkit-hyphens: manual; }
 .bild-worte .z3-zaehler, .bild-blase { hyphens: manual; -webkit-hyphens: manual; }
+/* Hilfe in Stufen (31.12.): ab dem 2. Öffnen am Tag ein deutliches „?“ mit einem sanften Puls, ab dem 3. ein Kreis ums Ding */
+.wb-schild.frage { min-width: 30px; height: 30px; line-height: 26px; padding: 0 8px; font-size: 18px; background: #F2C36B; color: #2A2016; border-color: #FFFDF6; box-shadow: 0 0 0 3px rgba(226,169,59,.5), 0 2px 8px rgba(0,0,0,.3); animation: wb-frage-puls 1.4s ease-in-out 1; }
+@keyframes wb-frage-puls { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.3); box-shadow: 0 0 0 10px rgba(226,169,59,.28), 0 2px 8px rgba(0,0,0,.3); } 70% { transform: scale(.96); } }
+.wb-kreis { position: absolute; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; border: 3px dashed #F2C36B; box-shadow: 0 0 0 2px rgba(255,253,246,.7), inset 0 0 0 2px rgba(255,253,246,.5); pointer-events: none; animation: wb-kreis-ein 1.2s ease-out 1; }
+@keyframes wb-kreis-ein { from { transform: scale(2.4); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); } }
+.wb-hilfe.still .wb-schild.frage, .wb-hilfe.still .wb-kreis { animation: none; }

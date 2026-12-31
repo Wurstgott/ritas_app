@@ -200,8 +200,12 @@ function z2StelleBei(x, y) {
   return best && !z2Geschuetzt(x, y) ? best : null;
 }
 function z2GastBei(x, y) {
-  const g = SZ.z2Gast; if (!g) return null; const m = Math.max(0, (44 / SZ.sk - g.w) / 2), n = Math.max(0, (44 / SZ.sk - g.h) / 2);
-  return x >= g.x - m && x <= g.x + g.w + m && y >= g.y - n && y <= g.y + g.h + n && !z2Geschuetzt(x, y) ? g : null;
+  const g = SZ.z2Gast; if (!g) return null; let m = Math.max(0, (44 / SZ.sk - g.w) / 2), n = Math.max(0, (44 / SZ.sk - g.h) / 2);
+  // Steht Rita oder Hühnchen direkt darunter (Greta auf der Bank über der Wiese), wächst die Fläche nach oben statt über die beiden (Nachbesserung 31.12.)
+  const unten = (SZ.regionen || []).some(q => (q.ort === "figuren" || q.ort === "huehnchen") && q.x < g.x + g.w + m && q.x + q.w > g.x - m && q.y >= g.y + g.h - 4 && q.y < g.y + g.h + 2 * n + 48 / SZ.sk);
+  if (unten) { m = Math.max(0, (48 / SZ.sk - g.w) / 2); n = Math.max(0, (48 / SZ.sk - g.h) / 2); } // 48: etwas Luft über 44 px
+  const o = unten ? 2 * n + 8 : n, u = unten ? -8 : n; // die Füße gehören dann zur Fläche darunter (Fingerkuppen-Luft)
+  return x >= g.x - m && x <= g.x + g.w + m && y >= g.y - o && y <= g.y + g.h + u && !z2Geschuetzt(x, y) ? g : null;
 }
 function z2Blase(P, html, text, unten) {
   const b = FX.cv && FX.cv.parentElement; if (!b) return; b.querySelectorAll(".bild-blase").forEach(x => x.remove());

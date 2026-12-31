@@ -187,7 +187,7 @@ function neuOhneRahmen(html) { return String(html || "").replace(/^\s*<section c
 function neuFuerDichKandidaten(tf) {
   const h = heute(), k = [];
   try { if (typeof zettelHTML === "function") { const z = zettelHTML(); if (z) k.push({ id: "zettel", html: neuOhneRahmen(z) }); } } catch (e) { }
-  try { if (typeof gkHinweisHTML === "function") { const g = gkHinweisHTML(); if (g) k.push({ id: "gk:" + S.goenn.ausgestellt, html: neuOhneRahmen(g) }); } } catch (e) { }
+  try { if (typeof gkHinweisHTML === "function") { const g = gkHinweisHTML(); if (g) k.push({ id: typeof gkNeuId === "function" ? gkNeuId() : "gk:" + S.goenn.ausgestellt, html: neuOhneRahmen(g) }); } } catch (e) { }
   try { const sm = sammlungHinweisHTML(); if (sm) k.push({ id: "sammlung", html: sm }); } catch (e) { }
   const tagNr = Math.round((tagDatum(h) - tagDatum(S.start)) / 864e5);
   const hw = tf && tagNr >= 3 && !postHeute() ? hinweisDesTages() : null;
@@ -206,7 +206,7 @@ function nfdPrio(id) {
 }
 function neuFuerDichHTML(tf) {
   if (!S.onboard) return "";
-  const h = heute(), k = neuFuerDichKandidaten(tf); let n = S.neuFuer && typeof S.neuFuer === "object" ? S.neuFuer : null;
+  const h = heute(), k = neuFuerDichKandidaten(tf).filter(x => !nfdAusgesessen(x.id)); let n = S.neuFuer && typeof S.neuFuer === "object" ? S.neuFuer : null;
   if (!k.length) return "";
   const prio = nfdPrio;
   let karte;
@@ -218,7 +218,29 @@ function neuFuerDichHTML(tf) {
   if (n && n.tag === h && n.id !== karte.id && String(n.id).startsWith("ent:")) entdeckenVerdraengt(n.id.slice(4)); // heute doch etwas Wichtigeres: Hinweis kommt an einem anderen Tag
   if (String(karte.id).startsWith("ent:")) entdeckenGezeigt(karte.id.slice(4));
   if (String(karte.id).startsWith("rs:") && typeof rsGezeigt === "function") rsGezeigt(karte.id.slice(3)); // nach 2 Tagen ohne Antippen still weg (rueckschau.js)
+  nfdGezeigt(karte.id);
   return `<section class="abschnitt neu-fuer-dich" aria-labelledby="nfd-h"><h2 id="nfd-h" class="nfd-kopf">Neu für dich</h2>${karte.html}</section>`;
+}
+/* Dauerkarten (Blindtest 3, Nachbesserung 31.12.): Karten, die bis zum Antippen stehen würden, kommen an höchstens zwei Tagen.
+   Danach still weg – sie liegen ja dort, wo sie dauerhaft zu finden sind (Gönn-Karte und Hinweis in „Meine Sammlung“,
+   Fitnessraum im Keller, Anleitung in den Einstellungen). Bei fit/install nach 14 Tagen Pause ein neuer Anlauf.
+   Zustand: S.nfdZeig = { id: [JJJJ-MM-TT, …] }. Nur Function-Deklarationen: läuft schon beim ersten Aufbau. */
+function nfdDauerArt(id) { const k = String(id).split(":")[0]; return k === "gk" || k === "sammlung" ? "immer" : k === "fit" || k === "install" ? "pause" : ""; }
+function nfdZeigS() { if (!S.nfdZeig || typeof S.nfdZeig !== "object" || Array.isArray(S.nfdZeig)) S.nfdZeig = {}; return S.nfdZeig; }
+function nfdAusgesessen(id) {
+  const art = nfdDauerArt(id); if (!art) return false;
+  const h = heute(), z = (nfdZeigS()[id] || []).filter(t => typeof t === "string"), frueher = z.filter(t => t !== h);
+  if (z.includes(h) || frueher.length < 2) return false; // heute schon gezeigt: bleibt für heute stehen
+  if (art === "pause" && tagPlus(frueher[frueher.length - 1], 14) <= h) { delete nfdZeigS()[id]; return false; } // neuer Anlauf
+  return true;
+}
+function nfdGezeigt(id) {
+  if (!nfdDauerArt(id)) return;
+  const Z = nfdZeigS(), h = heute(), z = Array.isArray(Z[id]) ? Z[id] : (Z[id] = []);
+  if (z.includes(h)) return;
+  z.push(h); if (z.length > 4) z.splice(0, z.length - 4);
+  const ids = Object.keys(Z); if (ids.length > 40) ids.sort((a, b) => String((Z[a] || []).slice(-1)[0]).localeCompare(String((Z[b] || []).slice(-1)[0]))).slice(0, ids.length - 40).forEach(x => delete Z[x]);
+  speichern(); // einmal am Tag je Karte
 }
 /* Einmaliger Hinweis: Briefe, Setzkasten und Fundstücke liegen jetzt in „Meine Sammlung“ */
 function sammlungHinweisHTML() {

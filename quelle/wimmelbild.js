@@ -31,7 +31,29 @@ function wbRect(g) {
   // Tanzboden vorn (ab Stufe 6) liegt eingeklemmt zwischen Kellerfenster und Weg: bleibt so groß, wie er gemalt ist
   // (sein Blatt erreicht man immer auch über die Balkon-Lichter „Musik im Haus“)
   if (g.ort === "tanz" && (SZ.regionen || []).some(q => q.ort === "keller" && q.y < g.y && q.y + q.h > g.y)) return { x: g.x, y: g.y, w: g.w, h: g.h };
+  if (wbIstWesen(g)) wbWesenRect(g, R, m);
   return R;
+}
+/* Wesen (Nachbesserung 31.12.): Rita und Hühnchen stehen oft dicht beieinander, nachts sitzt Hühnchen neben dem Kellerfenster.
+   Die 44-px-Fläche wächst dann zur freien Seite – weg vom Nachbarn – statt mittig über ihn. Die gemalte Figur bleibt immer drin.
+   Am Bildrand rückt die Fläche nach innen, damit sie ganz antippbar bleibt. */
+function wbWesenRect(g, R, m) {
+  const mx = g.x + g.w / 2, links = [], rechts = [];
+  for (const q of SZ.regionen || []) {
+    if (q === g || !(wbIstWesen(q) || q.ort === "keller")) continue;
+    const qw = q.ort === "keller" ? q.w : Math.max(q.w, m), qh = q.ort === "keller" ? q.h : Math.max(q.h, m);
+    const qx = q.x + q.w / 2 - qw / 2, qy = q.y + q.h / 2 - qh / 2;
+    if (qy > R.y + R.h || qy + qh < R.y || qx > R.x + R.w || qx + qw < R.x) continue; // berührt die Fläche nicht
+    (q.x + q.w / 2 < mx ? links : rechts).push(q);
+  }
+  if (rechts.length && !links.length) R.x = g.x + g.w - R.w;  // Nachbar rechts: Fläche wächst nach links
+  else if (links.length && !rechts.length) R.x = g.x;          // Nachbar links: nach rechts
+  const B = typeof wbBuehne === "function" && wbBuehne();
+  if (B && SZ.sk) {
+    const x0 = -SZ.ox / SZ.sk + 2, y0 = -SZ.oy / SZ.sk + 2, x1 = (B.c.clientWidth - SZ.ox) / SZ.sk - 2, y1 = (B.c.clientHeight - SZ.oy) / SZ.sk - 2;
+    if (R.x + R.w > x1) R.x = Math.max(Math.min(g.x, x1 - R.w), x1 - R.w); if (R.x < x0) R.x = Math.min(x0, g.x);
+    if (R.y + R.h > y1) R.y = Math.max(Math.min(g.y, y1 - R.h), y1 - R.h); if (R.y < y0) R.y = Math.min(y0, g.y);
+  }
 }
 function wbPrio(g) { return g.ort === "mut" && g.x < 100 ? WB_PRIO.mutWald : WB_PRIO[g.ort] != null ? WB_PRIO[g.ort] : 50; }
 function wbRegionBei(x, y) {
@@ -162,15 +184,25 @@ function wbZiele() {
   }
   if (SZ.z2Gast) { const G = Z2_GAESTE.find(x => x.id === SZ.z2Gast.id); if (G) out.push({ name: G.name, p: SZ.z2Gast.mitte, wesen: true }); }
   // Neue Fundstücke (Runde 2, UX C5): keine Schilder mehr für Gefundenes; höchstens EIN „?“ – genau das Ding, zu dem der Tipp passt
-  const t = wbTippDing(); if (t) out.push({ name: "?", p: [t.x, t.y], ding: true, frage: true, z3: t });
+  const t = wbTippDing(); if (t && wbHilfeStufeJetzt(t) >= 2) out.push({ name: "?", p: [t.x, t.y], ding: true, frage: true, z3: t }); // „?“ erst ab dem 2. Öffnen am Tag
   return out;
 }
-/* Ein sanfter Tipp zu EINEM noch nicht gefundenen Ding; wechselt bei jedem Öffnen der Hilfe */
+/* Ein sanfter Tipp zu EINEM noch nicht gefundenen Ding – am selben Tag immer dasselbe, damit die Hilfe stufenweise deutlicher werden kann */
 function wbTippDing() {
   if (typeof z3Heute !== "function") return null;
   const offen = z3Heute().filter(d => !z3Gefunden(d.id) && (typeof z3DingBei !== "function" || z3DingBei(d.x, d.y) === d));
-  return offen.length ? offen[(hash32("wb" + heute()) + (WB.tippN || 0)) % offen.length] : null;
+  return offen.length ? offen[hash32("wb" + heute()) % offen.length] : null;
 }
+/* Hilfe in Stufen (Max 31.12.): 1. Öffnen am Tag nur der Satz, 2. dazu das „?“ mit sanftem Puls am Ding, ab dem 3. ein Kreis drumherum.
+   Zählt je Tag und Ding (S.zauber3.hilfe = { tag, id, n }); ist das Ding gefunden, fängt das nächste wieder beim Satz an. */
+function wbHilfeStufe(d) {
+  if (!d || typeof z3S !== "function") return 0;
+  const Z = z3S(), h = heute(); let x = Z.hilfe;
+  if (!x || typeof x !== "object" || x.tag !== h || x.id !== d.id) x = Z.hilfe = { tag: h, id: d.id, n: 0 };
+  x.n = (Number(x.n) || 0) + 1; speichern();
+  return x.n;
+}
+function wbHilfeStufeJetzt(d) { try { const x = z3S().hilfe; return x && x.tag === heute() && x.id === d.id ? Number(x.n) || 0 : 0; } catch (e) { return 0; } }
 function wbTippSatz(d) {
   if (typeof z3Heute !== "function") return "";
   const H = z3Heute(), n = H.filter(x => !z3Gefunden(x.id)).length; if (!H.length) return "";
@@ -182,7 +214,7 @@ function wbHilfe() {
   const B = wbBuehne(); if (!B || !SZ.sk) return;
   wbHilfeWeg(); B.b.querySelectorAll(".wb-hilfe").forEach(e => e.remove());
   WB.tippN = (WB.tippN || 0) + 1;
-  const W = B.c.clientWidth, H = B.c.clientHeight, ziele = wbZiele(), tippD = (ziele.find(z => z.frage) || {}).z3 || null, tipp = wbTippSatz(tippD);
+  const tippD = wbTippDing(), stufe = wbHilfeStufe(tippD), W = B.c.clientWidth, H = B.c.clientHeight, ziele = wbZiele(), tipp = wbTippSatz(tippD);
   const lage = document.createElement("div"); lage.className = "wb-hilfe" + (REDUCED() ? " still" : ""); lage.setAttribute("aria-hidden", "true");
   B.b.appendChild(lage);
   let tippBox = null;
@@ -197,7 +229,9 @@ function wbHilfe() {
   for (const z of ziele.slice().sort((a, b) => (b.frage ? 3 : b.wesen ? 2 : b.ding ? 1 : 0) - (a.frage ? 3 : a.wesen ? 2 : a.ding ? 1 : 0))) {
     const el = document.createElement("span"); el.className = "wb-schild" + (z.wesen ? " wesen" : "") + (z.ding ? " ding" : "") + (z.frage ? " frage" : ""); el.textContent = z.name; if (z.frage) el.setAttribute("aria-label", "Hier steckt etwas Neues"); el._ziel = z; lage.appendChild(el);
     const pw = el.offsetWidth, ph = el.offsetHeight, [px, py] = P(z);
-    if (z.frage) { const x = clamp(px - pw / 2, 4, W - pw - 4), y = clamp(py - ph / 2, 4, H - ph - 4); belegt.push({ x, y, w: pw, h: ph }); el.style.left = x + "px"; el.style.top = y + "px"; continue; } // „?“ sitzt genau auf dem Ding
+    if (z.frage) { const x = clamp(px - pw / 2, 4, W - pw - 4), y = clamp(py - ph / 2, 4, H - ph - 4); belegt.push({ x, y, w: pw, h: ph }); el.style.left = x + "px"; el.style.top = y + "px"; // „?“ sitzt genau auf dem Ding
+      if (stufe >= 3) { const k = document.createElement("span"); k.className = "wb-kreis"; k.style.left = px + "px"; k.style.top = py + "px"; lage.insertBefore(k, el); }
+      continue; }
     const kand = [[px - pw / 2, py - ph - 9], [px - pw / 2, py + 9], [px - pw - 10, py - ph / 2], [px + 10, py - ph / 2]];
     for (let dy = -150; dy <= 150; dy += 5) for (let dx = -180; dx <= 180; dx += 8) kand.push([px - pw / 2 + dx, py - ph / 2 + dy]); // sonst: nächster freier Platz
     kand.forEach(k => { k[0] = clamp(k[0], 4, W - pw - 4); k[1] = clamp(k[1], 4, H - ph - 4); });

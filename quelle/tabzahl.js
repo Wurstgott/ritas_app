@@ -12,7 +12,7 @@ const TZ_QUELLEN = {
   heute: () => {
     const k = [];
     try { for (const f of [mbGbFaellig(), mbBriefFaellig()]) if (f && !f.gelesen) k.push(`mb:${f.art}:${f.tag}`); } catch (e) { }
-    try { if (S.goenn && gkNeu()) k.push("gk:" + S.goenn.ausgestellt); } catch (e) { }
+    try { if (S.goenn && gkNeu()) k.push(typeof gkNeuId === "function" ? gkNeuId() : "gk:" + S.goenn.ausgestellt); } catch (e) { }
     return k;
   },
   ideen: () => {

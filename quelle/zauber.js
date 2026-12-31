@@ -142,7 +142,7 @@ function zbHeute(setzen) {
   if (T.zuletzt === h && T.weg !== h && T.verlauf.length && typeof anpSitzung === "function") { const si = anpSitzung(); if (!T.dankSitz) T.dankSitz = si; else if (T.dankSitz !== si) { T.weg = h; T.dankSitz = ""; } }
   if (T.zuletzt === h && T.weg !== h && T.verlauf.length) { const s = ZB_ST().find(x => x.id === T.verlauf[T.verlauf.length - 1].id); if (s) return { art: "tausch", s, fertig: true }; }
   const s = zbStationAm(h);
-  if (s) return { art: "tausch", s };
+  if (s && zbStationZeigen(s, h)) return { art: "tausch", s };
   if (T.zuletzt === h) return null;
   if (K.weg === h) return null;
   if (zbKauzAm(h, jetzt().getHours())) {
@@ -150,6 +150,30 @@ function zbHeute(setzen) {
     return { art: "kauz", satz: K.heute === h ? K.saetze[K.saetze.length - 1] : zbKauzSatz() };
   }
   return null;
+}
+/* Dosierung (Nachbesserung 31.12.): eine fällige Station steht in der ersten Sitzung des Tages. Nach „Später“ oder beim
+   nächsten Öffnen am selben Tag ist der Platz wieder frei. An zwei Tagen gezeigt und nicht getauscht: 4 Tage Pause, dann wieder.
+   Die Kette bleibt, wo sie ist; getauscht werden kann jederzeit auch in „Meine Sammlung“ › Tauschkette.
+   Zustand: S.zauber.tausch.zeig = { id, tage: [JJJJ-MM-TT], pause, sitz, sitzTag, spaeter } */
+function zbZeig(s) {
+  const T = zauberS().tausch;
+  if (!T.zeig || typeof T.zeig !== "object" || T.zeig.id !== s.id) T.zeig = { id: s.id, tage: [], pause: "", sitz: "", sitzTag: "", spaeter: "" };
+  if (!Array.isArray(T.zeig.tage)) T.zeig.tage = [];
+  return T.zeig;
+}
+function zbStationZeigen(s, h) {
+  const Zg = zbZeig(s);
+  if (Zg.spaeter === h) return false;
+  if (Zg.pause && h < Zg.pause) return false;
+  if (!Zg.tage.includes(h) && Zg.tage.length >= 2) { Zg.pause = tagPlus(h, 4); Zg.tage = []; speichern(); return false; }
+  if (Zg.sitzTag === h && Zg.sitz && typeof anpSitzung === "function" && Zg.sitz !== anpSitzung()) return false;
+  return true;
+}
+function zbStationGezeigt(s, h) {
+  const Zg = zbZeig(s); let neu = false;
+  if (!Zg.tage.includes(h)) { Zg.tage.push(h); neu = true; }
+  if (Zg.sitzTag !== h && typeof anpSitzung === "function") { Zg.sitzTag = h; Zg.sitz = anpSitzung(); neu = true; }
+  if (neu) speichern();
 }
 /* Der nächste Satz: erst alle einmal, dann von vorn (gespeichert wird der Text) */
 function zbKauzSatz() {
@@ -170,7 +194,7 @@ function zbKarteHTML(x) {
   const tausch = !x.fertig && krieg ? `<span class="zb-ding">${gib ? `Du gibst: ${esc(gib.name)}<br>` : ""}Du bekommst: ${esc(krieg.name)}</span>` : "";
   const knoepfe = x.fertig
     ? `${s.ende && typeof skinHat === "function" && skinHat("h-tauschmuetze") && !(typeof skAn === "function" && skAn("huhn").includes("h-tauschmuetze")) ? `<button class="knopf klein haupt" data-act="zb-muetze">Hühnchen aufsetzen</button>` : ""}<button class="knopf klein leise" data-act="zb-fertig">Fertig</button>`
-    : `<button class="knopf klein haupt" data-act="zb-tausch" data-v="${esc(s.id)}">${esc(s.knopf)}</button>`;
+    : `<button class="knopf klein haupt" data-act="zb-tausch" data-v="${esc(s.id)}">${esc(s.knopf)}</button><button class="knopf klein leise" data-act="zb-spaeter" data-v="${esc(s.id)}">Später</button>`;
   const text = x.fertig ? s.danach : s.sagt;
   return `<section class="abschnitt zb-platz"><div class="zb-karte" data-zb="tausch" data-station="${esc(s.id)}"><span class="zb-fig">${zbFigur(s.wer, 64)}</span><div class="sprechblase zb-blase"><span class="wer">${esc(ZB_WER[s.wer] || "")}</span><span class="zb-text">${esc(text)}</span>${tausch}${x.fertig && krieg ? `<span class="zb-ding">Liegt jetzt in deiner Sammlung: ${esc(krieg.name)}</span>` : ""}<span class="zb-knoepfe">${knoepfe}</span></div></div></section>`;
 }
@@ -241,6 +265,9 @@ function zbKetteSheet() {
   let h = fertig
     ? `<p style="margin-top:0">Fertig getauscht. Am Ende hat Greta aus Karins Wolle eine Mütze für Hühnchen gestrickt.</p>`
     : `<div class="bogen zb-jetzt"><span class="zb-jetzt-bild" aria-hidden="true">${zbDingSVG(T.ding, 44)}</span><div><p class="klein" style="margin:0">Liegt gerade bei dir</p><p style="margin:2px 0 0;font-weight:700">${esc(d ? d.name : "")}</p>${d ? `<p class="klein" style="margin:4px 0 0">${esc(d.text)}</p>` : ""}</div></div><p class="klein">Vielleicht kann jemand das gut gebrauchen. Wer, das zeigt sich in ein paar Tagen.</p>`;
+  try { const s = !fertig && zbAn() ? zbStationAm(heute()) : null; const gib = s && s.will && ZB_DING(s.will), krieg = s && ZB_DING(s.gibt);
+    if (s && s.wer !== "huhn") h += `<div class="zb-karte zb-im-blatt"><span class="zb-fig">${zbFigur(s.wer, 56)}</span><div class="sprechblase zb-blase"><span class="wer">${esc(ZB_WER[s.wer] || "")}</span><span class="zb-text">${esc(s.sagt)}</span>${krieg ? `<span class="zb-ding">${gib ? `Du gibst: ${esc(gib.name)}<br>` : ""}Du bekommst: ${esc(krieg.name)}</span>` : ""}<span class="zb-knoepfe"><button class="knopf klein haupt" data-act="zb-tausch" data-v="${esc(s.id)}">${esc(s.knopf)}</button></span></div></div>`;
+    if (s && s.wer !== "huhn") h = h.replace(`<p class="klein">Vielleicht kann jemand das gut gebrauchen. Wer, das zeigt sich in ein paar Tagen.</p>`, ""); } catch (e) { }
   h += `<h3 style="margin-top:16px">Bisher</h3><ol class="zb-verlauf">` + T.verlauf.map(v => { const s = st.find(x => x.id === v.id); if (!s) return ""; const k = ZB_DING(s.gibt);
     return `<li><span class="zb-v-bild" aria-hidden="true">${zbDingSVG(s.gibt, 28)}</span><span><b>${esc(k ? k.name : "")}</b><br><span class="klein">${esc(s.wer === "huhn" ? "Gefunden von Hühnchen" : `Von ${ZB_WER[s.wer] || ""}`)} · ${esc(datumKurz(v.tag))}</span></span></li>`; }).join("") + `</ol>`;
   sheet({ titel: "Tauschkette", id: "zb-kette", inhalt: h });
@@ -278,7 +305,7 @@ function zbArm() {
     try {
       if (html.indexOf("es-frage-platz") < 0 && html.indexOf("u2-karte") < 0) {
         const x = zbHeute(false);
-        if (x) { const neu = zbEinsetzen(html, zbKarteHTML(x)); if (neu != null) { if (x.art === "kauz") zbHeute(true); html = neu; } }
+        if (x) { const neu = zbEinsetzen(html, zbKarteHTML(x)); if (neu != null) { if (x.art === "kauz") zbHeute(true); if (x.art === "tausch" && !x.fertig) zbStationGezeigt(x.s, heute()); html = neu; } }
       }
     } catch (e) { }
     return html;
@@ -313,7 +340,9 @@ function zbArm() {
   };
   const altAktion = aktion;
   aktion = function (a, d, el, ev) {
-    if (a === "zb-tausch") { zbTauschen(d.v); render({ halteScroll: true, ohneAnim: true }); return; }
+    if (a === "zb-tausch") { zbTauschen(d.v); const sh = aktuellesSheet(); if (sh && sh.dataset.id === "zb-kette") zbKetteSheet(); render({ halteScroll: true, ohneAnim: true }); return; }
+    if (a === "zb-spaeter") { const s = ZB_ST().find(x => x.id === d.v); if (s) zbZeig(s).spaeter = heute(); speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true });
+      if (zauberS().tausch.stufe > 0) toast("Die Tauschkette wartet in „Meine Sammlung“."); return; }
     if (a === "zb-fertig") { zauberS().tausch.weg = heute(); zauberS().tausch.dankSitz = ""; speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return; }
     if (a === "zb-muetze") { try { skAnziehen("huhn", "h-tauschmuetze"); speichern(); haptik("erfolg"); } catch (e) { } render({ halteScroll: true, ohneAnim: true }); return; }
     if (a === "zb-kauz-weg") { zauberS().kauz.weg = heute(); speichern(); haptik("auswahl"); render({ halteScroll: true, ohneAnim: true }); return; }

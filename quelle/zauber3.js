@@ -19,7 +19,7 @@ const MD = (m, d) => m * 100 + d; // Monat/Tag als Zahl (1215 = 15.12.)
 const z3Zeit = (von, bis) => dt => { const x = MD(dt.getMonth() + 1, dt.getDate()); return von <= bis ? x >= von && x <= bis : x >= von || x <= bis; };
 const Z3_DINGE = [
   // ---- das ganze Jahr ----
-  { id: "wetterhahn", name: "Wetterhahn", x: 800, y: 436, anim: "wind", gr: 1.3,
+  { id: "wetterhahn", name: "Wetterhahn", x: 800, y: 436, anim: "wind", gr: 1.5,
     t: "Auf dem Dach des Seitenflügels dreht sich ein kleiner Wetterhahn aus Blech in den Wind. Wohin würde er dich heute schicken?",
     n: "Der Wetterhahn knarzt leise und dreht sich ein Stück weiter, als hätte er dir zugehört.",
     wo: "Eins sitzt auf einem Dach." },
@@ -40,11 +40,11 @@ const Z3_DINGE = [
     n: "Der weiße Faden franst schon aus, und irgendwo wird gleich jemand abgeholt.",
     wo: "Eins zieht ganz oben über den Himmel." },
   // ---- Winter und Jahreswechsel ----
-  { id: "gebaeck", name: "Blechdose mit Gebäck", gr: 1.15, x: 430, y: 516, mx: -16, my: -2, anim: "duft", zeit: z3Zeit(1115, 115),
+  { id: "gebaeck", name: "Blechdose mit Gebäck", gr: 1.5, x: 430, y: 516, mx: -16, my: -2, anim: "duft", zeit: z3Zeit(1115, 115),
     t: "Auf einem Balkon steht eine Blechdose mit Gebäck, der Deckel einen Spalt offen, und Hühnchen passt angeblich nur auf. Riechst du den Zimt bis hier unten?",
     n: "Irgendwo knackt eine Mandel, und Hühnchen schaut sehr unschuldig in die andere Richtung.",
     wo: "Eins steht auf einem Balkon und riecht nach Zimt." },
-  { id: "kerzenbogen", name: "Kerzenbogen im Fenster", x: 905, y: 505, anim: "flacker", zeit: z3Zeit(1201, 106), leuchtet: true,
+  { id: "kerzenbogen", name: "Kerzenbogen im Fenster", gr: 1.3, x: 905, y: 505, anim: "flacker", zeit: z3Zeit(1201, 106), leuchtet: true,
     t: "Drüben im Fenster leuchtet ein Kerzenbogen, elektrisch, und flackert trotzdem kurz, wenn du hinschaust. Ob er sich an echte Flammen erinnert?",
     n: "Wieder dieses kleine Flackern, ganz warm. Wer weiß, was in so einem Draht alles wohnt.",
     wo: "Eins leuchtet drüben in einem Fenster." },
@@ -52,12 +52,12 @@ const Z3_DINGE = [
     t: "Oben auf dem Dach balanciert ein kleiner Schornsteinfeger mit Zylinder und Leiter, der zum neuen Jahr Glück bringen soll. Was wünschst du dir fürs nächste?",
     n: "Er tippt sich an den Zylinder, und ein bisschen Ruß rieselt glitzernd herunter.",
     wo: "Eins balanciert ganz oben auf dem großen Haus." },
-  { id: "eiszapfen", name: "Eiszapfen", x: 150, y: 380, anim: "tropfen", gr: 1.3, zeit: z3Zeit(1201, 228),
+  { id: "eiszapfen", name: "Eiszapfen", x: 150, y: 380, anim: "tropfen", gr: 1.5, zeit: z3Zeit(1201, 228),
     t: "An einem kahlen Ast hängen Eiszapfen wie gläserne Flöten, und einer lässt gerade einen Tropfen fallen. Hörst du ihn unten aufschlagen?",
     n: "Wieder ein Tropfen, und für einen Augenblick steckt der ganze Himmel darin.",
     wo: "Eins hängt an einem kahlen Ast links und tropft." },
   // ---- Platz A: Waldrand rechts vorn, je Jahreszeit ein anderes Ding ----
-  { id: "schlitten", name: "Alter Schlitten", x: 905, y: 852, anim: "flocken", zeit: z3Zeit(1201, 228),
+  { id: "schlitten", name: "Alter Schlitten", x: 905, y: 852, gr: 1.4, anim: "flocken", zeit: z3Zeit(1201, 228), // 31.12.: größer und heller – zwischen Farn und Zaunpfosten ging er unter
     t: "Am Waldrand lehnt ein alter Holzschlitten mit blank gefahrenen Kufen. Weißt du noch, wie kalt die Hände damals waren und wie warm der Kakao danach?",
     n: "Ein bisschen Schnee rutscht von der Sitzfläche, als wollte er dir Platz machen.",
     wo: "Eins lehnt rechts vorn am Waldrand." },
@@ -91,7 +91,7 @@ const Z3_DINGE = [
     n: "Ein Tropfen rollt den Faden entlang und bleibt in der Mitte hängen.",
     wo: "Eins glitzert zwischen zwei Halmen links." },
   // ---- Platz C: auf der Straße ----
-  { id: "eispfuetze", name: "Gefrorene Pfütze", x: 296, y: 824, anim: "glitzer", zeit: z3Zeit(1201, 228),
+  { id: "eispfuetze", name: "Gefrorene Pfütze", gr: 1.35, x: 296, y: 824, anim: "glitzer", zeit: z3Zeit(1201, 228),
     t: "Auf der Straße ist eine Pfütze zu Eis gefroren, und darin liegt der Himmel wie unter Glas. Würdest du hineinschliddern, nur ein kleines Stück?",
     n: "Unter dem Eis wandert eine Luftblase, wenn man lange genug hinschaut.",
     wo: "Eins liegt auf der Straße und spiegelt den Himmel." },
@@ -156,11 +156,11 @@ function z3MalenRoh(ctx, s, nacht) {
         ctx.fillStyle = "#E8D2A8"; ctx.beginPath(); ctx.ellipse(x + dx, y + dy + .2, 1, .6, 0, 0, TAU); ctx.fill(); }
       P(p => { poly(p, [[x + 6, y - 6], [x + 19, y - 12], [x + 20, y - 10], [x + 7, y - 4]], null, 0); }, "#8A3236", .6); break;
     case "kerzenbogen": { // elektrischer Schwibbogen im Fenster
-      const an = nacht > .15 || LICHT.gold > .3 || jetzt().getHours() >= 15;
+      const an = true, tags = !(nacht > .15 || LICHT.gold > .3 || jetzt().getHours() >= 15); // 31.12.: elektrisch – leuchtet auch tags (der Tipp sagt „leuchtet“), nur schwächer
       const b = new Path2D(); b.moveTo(x - 12, y + 8); b.arc(x, y + 8, 12, Math.PI, 0); b.lineTo(x + 9.6, y + 8); b.arc(x, y + 8, 9.6, 0, Math.PI, true); b.closePath(); ctx.fillStyle = "#3A2A20"; ctx.fill(b); ctx.fillRect(x - 13.5, y + 8, 27, 2.2);
       for (let i = 0; i < 5; i++) { const a = Math.PI + (i + .5) / 5 * Math.PI, lx = x + Math.cos(a) * 10.8, ly = y + 8 + Math.sin(a) * 10.8; ctx.fillStyle = "#FBF6EA"; ctx.fillRect(lx - .9, ly - 3, 1.8, 4);
-        if (an) gluehen(ctx, lx, ly - 4.5, 7, .75); ctx.fillStyle = an ? "#FFD98A" : "#E8DCC0"; ctx.beginPath(); ctx.ellipse(lx, ly - 4.4, 1, 1.6, 0, 0, TAU); ctx.fill(); }
-      if (an) gluehen(ctx, x, y, 26, .4); break; }
+        if (an) gluehen(ctx, lx, ly - 4.5, 7, tags ? .55 : .75); ctx.fillStyle = tags ? "#FFCF6A" : "#FFD98A"; ctx.beginPath(); ctx.ellipse(lx, ly - 4.4, 1, 1.6, 0, 0, TAU); ctx.fill(); }
+      if (an) gluehen(ctx, x, y, 26, tags ? .22 : .4); break; }
     case "schornsteinfeger": { // auf dem Schornstein: schwarz, Zylinder, Leiter über der Schulter, Bürste
       strich("#8A6A48", 1.4, () => { ctx.moveTo(x + 6, y + 12); ctx.lineTo(x + 14, y - 12); ctx.moveTo(x + 9, y + 12); ctx.lineTo(x + 17, y - 12); for (let k = 0; k < 5; k++) { const t = k / 4; ctx.moveTo(x + 6 + 8 * t, y + 12 - 24 * t); ctx.lineTo(x + 9 + 8 * t, y + 12 - 24 * t); } });
       P(p => { rr(p, x - 4.5, y - 6, 9, 13, 2); rr(p, x - 4, y + 6, 3.4, 8, 1); rr(p, x + .6, y + 6, 3.4, 8, 1); }, "#26262C", 1);
@@ -169,13 +169,14 @@ function z3MalenRoh(ctx, s, nacht) {
       P(p => { rr(p, x - 4.2, y - 20, 8.4, 7, 1); rr(p, x - 6, y - 14, 12, 1.8, .8); }, "#1E1E24", 0);
       strich("#26262C", 1, () => { ctx.moveTo(x - 4, y - 3); ctx.lineTo(x - 11, y - 14); }); ctx.fillStyle = "#26262C"; ctx.beginPath(); ctx.arc(x - 11.6, y - 15, 2.6, 0, TAU); ctx.fill(); break; }
     case "eiszapfen":
-      for (let i = 0; i < 6; i++) { const ex = x - 15 + i * 6, l = [9, 15, 7, 17, 10, 6][i]; P(p => poly(p, [[ex - 2, y - 8], [ex + 2, y - 8], [ex, y - 8 + l]], null, 0), "#DCEBF5", 0);
+      for (let i = 0; i < 6; i++) { const ex = x - 15 + i * 6, l = [9, 15, 7, 17, 10, 6][i]; P(p => poly(p, [[ex - 2, y - 8], [ex + 2, y - 8], [ex, y - 8 + l]], null, 0), "#C4DCEE", .5);
         ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(ex - .9, y - 8, .8, l * .5); }
       ctx.fillStyle = "#F4F8FA"; ctx.fillRect(x - 19, y - 10, 38, 2.6); break;
     case "schlitten":
       strich("#5A3A1E", 1.8, () => { ctx.moveTo(x - 14, y + 12); ctx.lineTo(x + 6, y + 12); ctx.quadraticCurveTo(x + 13, y + 12, x + 12, y + 4); });
-      P(p => { poly(p, [[x - 12, y - 18], [x + 8, y - 14], [x + 8, y - 10], [x - 12, y - 14]], null, 0); poly(p, [[x - 12, y - 8], [x + 8, y - 4], [x + 8, y], [x - 12, y - 4]], null, 0); }, "#B0773E", 1.2);
-      P(p => { rr(p, x - 11, y - 18, 3, 30, 1); rr(p, x + 4, y - 14, 3, 26, 1); }, "#8A5A2B", .6);
+      P(p => { poly(p, [[x - 12, y - 18], [x + 8, y - 14], [x + 8, y - 10], [x - 12, y - 14]], null, 0); poly(p, [[x - 12, y - 8], [x + 8, y - 4], [x + 8, y], [x - 12, y - 4]], null, 0); }, "#D08C46", 1.2);
+      P(p => { rr(p, x - 11, y - 18, 3, 30, 1); rr(p, x + 4, y - 14, 3, 26, 1); }, "#7A4A22", .6);
+      ctx.fillStyle = "#C23B33"; ctx.fillRect(x - 3, y - 13.4, 3.4, 9); // rote Kordel ums Brett
       ctx.fillStyle = "rgba(250,250,246,.95)"; ctx.beginPath(); ctx.ellipse(x - 2, y - 16, 9, 2, .2, 0, TAU); ctx.fill(); break;
     case "osterglocken":
       strich("#4F8A3E", 1.4, () => { for (const d of [-7, 0, 7]) { ctx.moveTo(x + d, y + 14); ctx.lineTo(x + d * .7, y - 4); } });
@@ -202,7 +203,7 @@ function z3MalenRoh(ctx, s, nacht) {
       strich("rgba(250,250,250,.85)", .5, () => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 11, y + Math.sin(a) * 11); } for (const r of [3.5, 7, 10.5]) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } });
       ctx.fillStyle = "rgba(220,240,255,.95)"; for (let i = 0; i < 7; i++) { const a = i * 2.3; ctx.beginPath(); ctx.arc(x + Math.cos(a) * (4 + i), y + Math.sin(a) * (4 + i), .9, 0, TAU); ctx.fill(); } break;
     case "eispfuetze":
-      P(p => ellipse(p, x, y, 18, 6, -.05), "#B9D3E4", 0); ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.beginPath(); ctx.ellipse(x - 5, y - 1.6, 7, 1.2, -.1, 0, TAU); ctx.fill();
+      P(p => ellipse(p, x, y, 18, 6, -.05), "#9EC2DC", .8); ctx.strokeStyle = "rgba(70,110,140,.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y, 18, 6, -.05, 0, TAU); ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.8)"; ctx.beginPath(); ctx.ellipse(x - 5, y - 1.6, 7, 1.2, -.1, 0, TAU); ctx.fill();
       strich("rgba(255,255,255,.7)", .6, () => { ctx.moveTo(x + 2, y + 3); ctx.lineTo(x + 8, y - 1); ctx.lineTo(x + 12, y + 1); }); break;
     case "kreidesonne":
       strich("rgba(250,236,160,.95)", 1.4, () => { ctx.moveTo(x + 8, y); ctx.ellipse(x, y, 8, 4, 0, 0, TAU); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; ctx.moveTo(x + Math.cos(a) * 11, y + Math.sin(a) * 5.4); ctx.lineTo(x + Math.cos(a + .15) * 17, y + Math.sin(a + .15) * 8.4); } });
@@ -298,6 +299,36 @@ function z3Tippen(s) {
   const text = erstes ? s.t : s.n;
   setTimeout(() => { if (typeof z2Blase === "function") z2Blase([s.x, s.y - 14], kopf + esc(text), (erstes ? `Gefunden, ${n} von ${alle}: ` : s.name + ": ") + text, s.y < 420); }, REDUCED() ? 0 : 380);
   z3ZaehlerAuffrischen();
+  if (erstes && alle && n >= alle) z3AlleGefunden(alle);
+}
+/* ---------- Abschluss (Max 31.12.): alle Dinge der Jahreszeit gefunden ----------
+   Einmal je Jahreszeit: +10 Taler, ein Eintrag in den Fundstücken, nach der Fund-Blase ein Satz von Hühnchen (oder Max, wenn Hühnchen aus ist).
+   Zustand: S.zauber3.fertig = { "winter-2026": "JJJJ-MM-TT" } (Winter zählt zum Jahr seines Dezembers). */
+const Z3_ALLE_TALER = 10;
+function z3Jahreszeit(d) {
+  const dt = d || jetzt(), m = dt.getMonth() + 1, j = dt.getFullYear();
+  if (m === 12 || m <= 2) return { id: "winter-" + (m === 12 ? j : j - 1), name: "Winter" };
+  return m <= 5 ? { id: "fruehling-" + j, name: "Frühling" } : m <= 8 ? { id: "sommer-" + j, name: "Sommer" } : { id: "herbst-" + j, name: "Herbst" };
+}
+function z3AlleGefunden(alle) {
+  const Z = z3S(); if (!Z.fertig || typeof Z.fertig !== "object" || Array.isArray(Z.fertig)) Z.fertig = {};
+  const jz = z3Jahreszeit(); if (Z.fertig[jz.id]) return;
+  Z.fertig[jz.id] = heute();
+  const zahl = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"][alle] || String(alle);
+  S.taler = (Number(S.taler) || 0) + Z3_ALLE_TALER;
+  S.fundstuecke = [{ id: "z3-alle-" + jz.id, tag: heute(), wer: S.huhn !== false ? "huhn" : "", text: `Alle ${jz.name}-Fundstücke gefunden: ${alle} kleine Dinge im Bild. Mit der nächsten Jahreszeit kommt Neues dazu.` }, ...(S.fundstuecke || [])];
+  speichern();
+  try { if (typeof plaketteMalen === "function" && typeof talerStand === "function") plaketteMalen(talerStand(), true); } catch (e) { }
+  const huhn = S.huhn !== false && SZ.anker && SZ.anker.huhn;
+  const satz = `Alle ${zahl} gefunden. Welches war dein liebstes?`;
+  const unter = `+${Z3_ALLE_TALER} Taler · Steht jetzt in deinen Fundstücken. Mit der nächsten Jahreszeit kommt Neues ins Bild.`;
+  setTimeout(() => {
+    if (!document.getElementById("bild-gross") || (typeof SHEETS !== "undefined" && SHEETS.length) || typeof z2Blase !== "function") { toast(`${satz}\n+${Z3_ALLE_TALER} Taler`, { erfolg: true, dauer: 6000 }); return; }
+    const P = huhn ? SZ.anker.huhn : [500, 300];
+    if (huhn && typeof z2Funkeln === "function" && !REDUCED()) z2Funkeln(P); // ein kurzer Glanz am Hühnchen (≤ 1,2 s)
+    haptik("erfolg");
+    z2Blase(P, `<span class="wer">${huhn ? "Hühnchen" : "Max"}</span>${esc(satz)}<span class="wb-unter">${esc(unter)}</span>`, (huhn ? "Hühnchen: " : "Max: ") + satz + " " + unter, P[1] < 300);
+  }, REDUCED() ? 3000 : 5000);
 }
 // Fenster-Ebene, Capture: läuft vor den Klick-Wächtern auf document (Funkeln, Gäste, Orte) – entscheidet selbst, wer gewinnt
 addEventListener("click", ev => {
