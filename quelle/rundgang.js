@@ -69,7 +69,7 @@
       max: "Und hier liegt deine Sammlung: meine Briefe, der Setzkasten mit den Andenken von Ausflügen, Fundstücke und Gönn-Karten. Alles an einem Ort.",
       huhn: "Hab ich aufgeräumt. Gern geschehen." },
     { id: "einst", titel: "Einstellungen", tab: "heute", ziel: [["[data-act=go][data-go=einstellungen]"], ["[data-go=einstellungen]"], ["#knopf-einst"]],
-      max: "Am Zahnrad machst du die Schrift größer. Und unter „Wunsch an Max“ schreibst du mir, was fehlt oder nervt. Ich nehm’s sportlich." },
+      max: "Hier oben am Zahnrad machst du die Schrift in der App größer. Und unter „Hilfe und Infos“ schreibst du mir, was fehlt oder nervt. Ich nehm’s sportlich." },
     { id: "ende", titel: "Geschafft", tab: "heute", ziel: [["[data-act=sk-taler]"], ["#taler-plakette"]], rund: true, pad: 5, mitmach: "muenze",
       max: () => belohnt() ? "Geschafft! Die Taler gab’s schon beim ersten Mal – Hühnchen hat aufgepasst."
         : `Geschafft! Fürs Mitkommen gibt’s ${BELOHNUNG} Taler – tipp auf die Münze.`,

@@ -266,8 +266,8 @@ function fkKarteHTML() {
     <p class="fk-frage" style="hyphens:manual;-webkit-hyphens:manual">Soll dein Handy dich an die Kleine Kraftrunde erinnern, auch wenn die App zu ist?</p>
     <p class="fk-so">Welcher Kalender ist auf deinem Handy? Schau mal auf das Symbol.</p>
     <div class="fk-app-wahl">
-      <button class="fk-app" data-act="fk-app" data-v="google">${fkAppSVG("google")}<span><b>Blaues Quadrat mit „31“</b><span class="klein">Google Kalender</span></span></button>
-      <button class="fk-app" data-act="fk-app" data-v="samsung">${fkAppSVG("samsung")}<span><b>Kalenderblatt mit dem heutigen Datum</b><span class="klein">Samsung Kalender</span></span></button>
+      <button class="fk-app" data-act="fk-app" data-v="google">${fkAppSVG("google")}<span><b>Blaues Quadrat mit einer Zahl</b><span class="klein">Google Kalender</span></span></button>
+      <button class="fk-app" data-act="fk-app" data-v="samsung">${fkAppSVG("samsung")}<span><b>Weißes Kalenderblatt mit Datum</b><span class="klein">Samsung Kalender, nur auf Samsung-Handys</span></span></button>
       <button class="fk-app" data-act="fk-app" data-v="anders">${fkAppSVG("anders")}<span><b>Ein anderer Kalender</b><span class="klein">geht auch</span></span></button>
     </div>
     <button class="knopf klein leise fk-weg2" data-act="fk-app" data-v="unsicher">Weiß ich nicht</button></div>`;
